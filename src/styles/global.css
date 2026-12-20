@@ -171,6 +171,8 @@
 }
 
 @theme {
+  --breakpoint-xs: 22.5rem;
+
   --text-*: initial;
   --text-11: 0.6875rem;
   --text-12: 0.75rem;
@@ -203,10 +205,22 @@
 }
 
 @utility page-x {
-  padding-inline: max(5rem, (100% - 80rem) / 2);
+  padding-inline: max(var(--page-gutter), (100% - 80rem) / 2);
 }
 
 @layer base {
+  :root {
+    --page-gutter: 1.25rem;
+
+    @media (width >= 48rem) {
+      --page-gutter: 2.5rem;
+    }
+
+    @media (width >= 80rem) {
+      --page-gutter: 5rem;
+    }
+  }
+
   html {
     line-height: normal;
     color-scheme: light;

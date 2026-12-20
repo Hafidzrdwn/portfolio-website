@@ -1,13 +1,15 @@
 ---
 interface Props {
 	class?: string;
+	compact?: boolean;
 }
 
-const { class: className } = Astro.props;
+const { class: className, compact = false } = Astro.props;
+const tail = compact ? 'max-lg:hidden' : undefined;
 ---
 
 <span class:list={['flex items-end font-display font-semibold', className]}>
-	<span class="text-ink-strong">hafidz</span>
-	<span class="text-faint">rdwn</span>
+	<span class="text-ink-strong">h<span class={tail}>afidz</span></span>
+	<span class="text-faint">r<span class={tail}>dwn</span></span>
 	<slot />
 </span>

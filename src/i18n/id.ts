@@ -14,9 +14,11 @@ export const id = {
     language: 'Bahasa',
     theme: 'Ganti tema',
     cv: 'Unduh CV',
+    cvShort: 'CV',
+    dock: 'Navigasi bagian',
   },
   hero: {
-    headline: ['Halo, aku', 'Hafidz.', 'Aku bangun logikanya', 'sampai tampilannya'],
+    headline: { greeting: 'Halo, aku', name: 'Hafidz.', build: 'Aku bangun', logic: 'logikanya', reach: 'sampai', craft: 'tampilannya' },
     status: { time: '17.45 WIB', activity: 'lagi ngoding' },
     role: {
       before: 'Aku developer ',
@@ -30,7 +32,10 @@ export const id = {
       'Sebelumnya bangun web bareng {inosoft}, {flyhigh} dan {gmp}.',
       'Di sela-selanya, aku ngajar anak {smk1} bikin web pertama mereka.',
     ],
+    proof: { before: 'Aku', struck: 'frontend', after: 'developer.', correction: 'eh, kadang backend', note: 'jadi ya, full-stack' },
     ask: 'Mau {work} dulu, atau langsung {chat}',
+    askShort: 'Mau {work} dulu?',
+    chatLink: 'atau langsung ngobrol',
     work: 'lihat karyaku',
     chat: 'ngobrol',
     socials: 'Kamu bisa cari aku di {github}, {linkedin} dan {instagram}, atau kirim {email} aja.',

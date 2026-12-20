@@ -16,9 +16,11 @@ export const en: Dictionary = {
     language: 'Language',
     theme: 'Toggle theme',
     cv: 'Download CV',
+    cvShort: 'CV',
+    dock: 'Jump to section',
   },
   hero: {
-    headline: ['Hi, I’m', 'Hafidz.', 'I build the logic', 'all the way to the UI'],
+    headline: { greeting: 'Hi, I’m', name: 'Hafidz.', build: 'I build', logic: 'the logic', reach: 'all the way', craft: 'to the UI' },
     status: { time: '17:45 WIB', activity: 'coding' },
     role: {
       before: 'I started out ',
@@ -32,7 +34,10 @@ export const en: Dictionary = {
       'Before that I built the web with {inosoft}, {flyhigh} and {gmp}.',
       'In between, I teach {smk1} students to build their first website.',
     ],
+    proof: { before: 'I’m a', struck: 'frontend', after: 'developer.', correction: 'eh, sometimes backend', note: 'so yeah, full-stack' },
     ask: 'Wanna {work} first, or just {chat}',
+    askShort: 'Wanna {work} first?',
+    chatLink: 'or let’s just talk',
     work: 'see my work',
     chat: 'let’s talk',
     socials: 'You can find me on {github}, {linkedin} and {instagram}, or just send an {email}.',

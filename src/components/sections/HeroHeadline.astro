@@ -3,35 +3,74 @@ import { Icon } from 'astro-icon/components';
 import { useTranslations } from '../../i18n';
 import HeroAvatar from './HeroAvatar.astro';
 
-const [greeting, name, logic, craft] = useTranslations(Astro.currentLocale).hero.headline;
-const swatches = ['bg-ink-strong', 'bg-muted', 'bg-border', 'bg-success'];
-const line = 'flex items-center gap-5 whitespace-nowrap';
+const words = useTranslations(Astro.currentLocale).hero.headline;
+type Word = keyof typeof words;
+type Mark = 'avatar' | 'toggle' | 'swatches';
+type Size = 'sm' | 'lg';
 
-// One design pixel, shrunk until the headline (513 incl. avatar overhang), lead and CTA fit the first screen (500px = nav, paddings, hero foot).
-const unit = 'clamp(0.6px, min(100vw / 1440, (100svh - 500px) / 513), 1px)';
+// Phones scale a 390px design pixel up to tablets. Desktops shrink one 1440px design pixel until the headline (513 incl. avatar overhang), lead and CTA fit the first screen (500px = nav, paddings, hero foot).
+const layouts: { size: Size; class: string; style: string; lines: (Word | Mark)[][] }[] = [
+	{
+		size: 'sm',
+		class: 'gap-1.5 pt-14 leading-[1.05] tracking-[-0.016em] lg:hidden',
+		style: '--m: clamp(0.8px, (100vw - 40px) / 350, 1.5px); --spacing: calc(var(--m) * 4); font-size: calc(var(--m) * 36)',
+		lines: [['greeting', 'avatar'], ['name', 'build'], ['logic', 'toggle'], ['reach', 'swatches'], ['craft']],
+	},
+	{
+		size: 'lg',
+		class: 'gap-1 pt-25 tracking-[-0.022em] max-lg:hidden',
+		style: '--u: clamp(0.6px, min(100vw / 1440, (100svh - 500px) / 513), 1px); --spacing: calc(var(--u) * 4); font-size: calc(var(--u) * 104)',
+		lines: [['greeting', 'avatar', 'name'], ['build', 'logic', 'toggle'], ['reach', 'craft', 'swatches']],
+	},
+];
+
+const isWord = (piece: Word | Mark): piece is Word => piece in words;
+
+// Neighbouring words share one text node so they keep a real space instead of the flex gap.
+const chunks = (line: (Word | Mark)[]) =>
+	line.reduce<({ text: string } | { mark: Mark })[]>((out, piece) => {
+		const last = out.at(-1);
+		if (!isWord(piece)) out.push({ mark: piece });
+		else if (last && 'text' in last) last.text += ` ${words[piece]}`;
+		else out.push({ text: words[piece] });
+		return out;
+	}, []);
+
+const toggle = {
+	sm: { box: 'h-9 w-16.5 p-1', knob: 'size-7', icon: 'size-3.5' },
+	lg: { box: 'h-21 w-37.5 p-2', knob: 'size-17', icon: 'size-7' },
+};
+const swatch = { sm: 'size-7 inset-ring-3 not-first:-ml-2', lg: 'size-18 inset-ring-4 not-first:-ml-4.5' };
+const swatches = ['bg-ink-strong', 'bg-muted', 'bg-border', 'bg-success'];
+const gap = { sm: 'gap-2', lg: 'gap-5' };
 ---
 
-<h1
-	class="flex flex-col items-center gap-1 pt-25 font-display font-semibold tracking-[-0.022em] text-ink-strong"
-	style={`--u: ${unit}; --spacing: calc(var(--u) * 4); font-size: calc(var(--u) * 104)`}
->
-	<span class={line}>
-		{greeting}
-		<HeroAvatar />
-		{name}
-	</span>
-	<span class={line}>
-		{logic}
-		<span class="flex h-21 w-37.5 items-center justify-end rounded-full bg-inverse p-2" aria-hidden="true">
-			<span class="grid size-17 place-items-center rounded-full bg-bg text-ink-strong">
-				<Icon name="lucide:braces" class="size-7" />
+<h1 class="font-display font-semibold text-ink-strong">
+	{
+		layouts.map(({ size, class: className, style, lines }) => (
+			<span class:list={['flex flex-col items-center', className]} style={style}>
+				{lines.map((line) => (
+					<span class:list={['flex items-center whitespace-nowrap', gap[size]]}>
+						{chunks(line).map((piece) => {
+							if ('text' in piece) return piece.text;
+							if (piece.mark === 'avatar') return <HeroAvatar withStatus={size === 'lg'} class={size === 'sm' ? '[--spacing:calc(var(--m)*1.68)]' : undefined} />;
+							if (piece.mark === 'toggle')
+								return (
+									<span class:list={['flex items-center justify-end rounded-full bg-inverse', toggle[size].box]} aria-hidden="true">
+										<span class:list={['grid place-items-center rounded-full bg-bg text-ink-strong', toggle[size].knob]}>
+											<Icon name="lucide:braces" class={toggle[size].icon} />
+										</span>
+									</span>
+								);
+							return (
+								<span class="flex" aria-hidden="true">
+									{swatches.map((color) => <span class:list={['rounded-full inset-ring-bg', swatch[size], color]} />)}
+								</span>
+							);
+						})}
+					</span>
+				))}
 			</span>
-		</span>
-	</span>
-	<span class={line}>
-		{craft}
-		<span class="flex" aria-hidden="true">
-			{swatches.map((color) => <span class:list={['size-18 rounded-full inset-ring-4 inset-ring-bg not-first:-ml-4.5', color]} />)}
-		</span>
-	</span>
+		))
+	}
 </h1>

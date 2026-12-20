@@ -1,0 +1,28 @@
+---
+import { Icon } from 'astro-icon/components';
+import { sections } from '../data/links';
+import { useTranslations } from '../i18n';
+
+const t = useTranslations(Astro.currentLocale);
+const icons: Record<(typeof sections)[number], string> = {
+	stack: 'lucide:layers',
+	about: 'lucide:user-round',
+	experience: 'lucide:briefcase',
+	projects: 'lucide:folder-open',
+	contact: 'lucide:message-circle',
+};
+---
+
+<nav
+	aria-label={t.controls.dock}
+	class="fixed inset-x-4 bottom-[calc(12px+env(safe-area-inset-bottom))] z-40 mx-auto flex max-w-112 gap-0.5 rounded-sheet bg-inverse p-1.5 shadow-[0_12px_32px_#0f172a40] lg:hidden"
+>
+	{
+		sections.map((id) => (
+			<a href={`#${id}`} class="flex h-13 min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-panel text-11 font-medium text-on-inverse/72">
+				<Icon name={icons[id]} class="size-5" />
+				<span class="max-xs:sr-only">{t.nav[id]}</span>
+			</a>
+		))
+	}
+</nav>
