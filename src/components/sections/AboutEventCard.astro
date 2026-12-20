@@ -13,7 +13,7 @@ const { event, open = false } = Astro.props;
 const roleLine = 'block not-first:-mt-3.5';
 ---
 
-<li class:list={['relative h-105 shrink-0 overflow-hidden rounded-sheet bg-surface-night', open ? 'w-135' : 'w-51']}>
+<li class:list={['relative h-105 min-w-0 overflow-hidden rounded-sheet bg-surface-night', open ? 'flex-540' : 'flex-204']}>
 	<Image src={eventPhotos[event.key]} alt="" widths={[752, 1376]} sizes="752px" class="absolute inset-0 size-full object-cover" />
 	<span class="absolute inset-0 bg-[linear-gradient(to_bottom,#0d0d0d99,#0d0d0d1a_40%,#0d0d0d33_55%,#0d0d0df0)]"></span>
 	{
@@ -28,7 +28,7 @@ const roleLine = 'block not-first:-mt-3.5';
 					<h4 class="font-display text-28 font-semibold tracking-[-0.21px] text-paper">{event.title}</h4>
 					<span class="h-0.5 bg-success"></span>
 					<p class="text-14 font-medium text-night-ink">{event.meta}</p>
-					<p class="text-14 leading-[1.5] text-night-muted">{event.description}</p>
+					<p class="text-14 leading-normal text-night-muted">{event.description}</p>
 				</div>
 			</>
 		) : (
@@ -38,7 +38,7 @@ const roleLine = 'block not-first:-mt-3.5';
 					{event.role}
 				</p>
 				<h4 class="sr-only">{event.title}</h4>
-				<span class="absolute top-91.5 left-37.5 grid size-8.5 place-items-center rounded-full bg-night-line text-paper inset-ring inset-ring-night-line">
+				<span class="absolute right-5 bottom-5 grid size-8.5 place-items-center rounded-full bg-night-line text-paper inset-ring inset-ring-night-line">
 					<Icon name="lucide:plus" class="size-4" />
 				</span>
 			</>
