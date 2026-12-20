@@ -1,0 +1,42 @@
+---
+import { Image } from 'astro:assets';
+import photo from '../../assets/about-photo.png';
+import { commitPanel } from '../../data/commit-panel';
+import { useTranslations } from '../../i18n';
+
+const { note, photoAlt } = useTranslations(Astro.currentLocale).about;
+const levelFill: Record<string, string> = {
+	'0': 'fill-commit-0',
+	'1': 'fill-commit-1',
+	'2': 'fill-commit-2',
+	'3': 'fill-commit-3',
+	'4': 'fill-commit-4',
+	s: 'fill-success',
+};
+---
+
+<div class="relative h-150 w-110 shrink-0">
+	<div class="absolute top-42.5 left-0 h-107.5 w-110 overflow-hidden rounded-sheet bg-bg-subtle outline -outline-offset-1 outline-border">
+		<svg viewBox="0 0 440 430" class="size-full" aria-hidden="true">
+			{
+				commitPanel.map((row, y) =>
+					[...row].map((level, x) => <rect x={x * 18 - 16} y={y * 18 - 1} width="14" height="14" rx="2" class={levelFill[level]} />),
+				)
+			}
+		</svg>
+	</div>
+	<Image src={photo} alt={photoAlt} width={381} height={777} class="absolute -top-3 left-17.5 h-153 w-75 object-cover" />
+	<p class="absolute top-14 left-0 origin-top-left -rotate-6 font-hand text-24 leading-[1.05] whitespace-pre-line text-ink">{note}</p>
+	<svg
+		viewBox="0 0 70 70"
+		preserveAspectRatio="none"
+		class="absolute top-23 left-29.5 h-10.5 w-12.5 overflow-visible stroke-ink"
+		fill="none"
+		stroke-width="1.8"
+		stroke-linecap="round"
+		stroke-linejoin="round"
+		aria-hidden="true"
+	>
+		<path d="M0 6c18-6 36 4 44 28m0 0l-11-3m11 3l2-11" vector-effect="non-scaling-stroke" />
+	</svg>
+</div>

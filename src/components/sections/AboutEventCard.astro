@@ -1,0 +1,47 @@
+---
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import { eventPhotos } from '../../data/events';
+import type { Dictionary } from '../../i18n/id';
+
+interface Props {
+	event: Dictionary['about']['events']['items'][number];
+	open?: boolean;
+}
+
+const { event, open = false } = Astro.props;
+const roleLine = 'block not-first:-mt-3.5';
+---
+
+<li class:list={['relative h-105 shrink-0 overflow-hidden rounded-sheet bg-surface-night', open ? 'w-135' : 'w-51']}>
+	<Image src={eventPhotos[event.key]} alt="" widths={[752, 1376]} sizes="752px" class="absolute inset-0 size-full object-cover" />
+	<span class="absolute inset-0 bg-[linear-gradient(to_bottom,#0d0d0d99,#0d0d0d1a_40%,#0d0d0d33_55%,#0d0d0df0)]"></span>
+	{
+		open ? (
+			<>
+				<p class="absolute top-4.5 right-6 text-right font-display text-64 font-semibold tracking-[-1.41px] text-paper">
+					<span class:list={[roleLine, 'opacity-25']} aria-hidden="true">{event.role}</span>
+					<span class:list={[roleLine, 'opacity-55']} aria-hidden="true">{event.role}</span>
+					<span class={roleLine}>{event.role}</span>
+				</p>
+				<div class="absolute right-6 bottom-6 left-6 flex flex-col gap-2">
+					<h4 class="font-display text-28 font-semibold tracking-[-0.21px] text-paper">{event.title}</h4>
+					<span class="h-0.5 bg-success"></span>
+					<p class="text-14 font-medium text-night-ink">{event.meta}</p>
+					<p class="text-14 leading-[1.5] text-night-muted">{event.description}</p>
+				</div>
+			</>
+		) : (
+			<>
+				<p class="absolute top-6 left-6 font-mono text-11 text-night-ink">{event.date}</p>
+				<p class="absolute top-98 left-6.5 origin-top-left -rotate-90 font-display text-44 font-semibold tracking-[-0.7px] whitespace-nowrap text-paper">
+					{event.role}
+				</p>
+				<h4 class="sr-only">{event.title}</h4>
+				<span class="absolute top-91.5 left-37.5 grid size-8.5 place-items-center rounded-full bg-night-line text-paper inset-ring inset-ring-night-line">
+					<Icon name="lucide:plus" class="size-4" />
+				</span>
+			</>
+		)
+	}
+</li>

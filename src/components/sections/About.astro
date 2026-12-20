@@ -1,0 +1,36 @@
+---
+import { Icon } from 'astro-icon/components';
+import { aboutSocials } from '../../data/links';
+import { useTranslations } from '../../i18n';
+import AboutEvents from './AboutEvents.astro';
+import AboutPhoto from './AboutPhoto.astro';
+
+const t = useTranslations(Astro.currentLocale).about;
+---
+
+<section id="about" class="page-x flex flex-col gap-20 border-t border-border bg-bg py-24">
+	<div class="flex items-end gap-20">
+		<AboutPhoto />
+		<div class="flex flex-1 flex-col gap-4.5 pb-6">
+			<p class="font-mono text-14 text-success-text">{t.eyebrow}</p>
+			<h2 class="font-display text-52 leading-[1.02] font-semibold tracking-[-0.83px] whitespace-pre-line text-ink-strong">{t.title}</h2>
+			{t.paragraphs.map((text, index) => <p class:list={["text-18 leading-[1.65] text-muted", index === 0 && "mt-5.5"]}>{text}</p>)}
+			<div class="flex items-center gap-3.5 pt-2.5">
+				<p class="text-14 text-muted">{t.socialsLabel}</p>
+				<ul class="flex gap-2">
+					{
+						aboutSocials.map(({ name, icon, href }) => (
+							<li>
+								<a href={href} aria-label={name} class="grid size-10 place-items-center rounded-xl bg-bg text-ink inset-ring inset-ring-border">
+									<Icon name={icon} class="size-4.5" />
+								</a>
+							</li>
+						))
+					}
+				</ul>
+				<p class="font-mono text-12 text-faint">{t.handle}</p>
+			</div>
+		</div>
+	</div>
+	<AboutEvents />
+</section>

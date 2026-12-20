@@ -24,6 +24,10 @@
   --pf-commit-4: #4ade80;
   --pf-paper: #ffffff;
   --pf-flag-red: #e70011;
+  --pf-surface-night: #0d0d0d;
+  --pf-night-ink: #ffffffe6;
+  --pf-night-muted: #ffffffb3;
+  --pf-night-line: #ffffff1a;
 }
 
 [data-theme="dark"] {
@@ -69,6 +73,10 @@
   --color-commit-4: var(--pf-commit-4);
   --color-paper: var(--pf-paper);
   --color-flag-red: var(--pf-flag-red);
+  --color-surface-night: var(--pf-surface-night);
+  --color-night-ink: var(--pf-night-ink);
+  --color-night-muted: var(--pf-night-muted);
+  --color-night-line: var(--pf-night-line);
 
   --font-display: var(--font-geist);
   --font-sans: var(--font-inter);

@@ -15,4 +15,11 @@ export const footerSocials = [
 	{ name: 'Email', href: links.email },
 ];
 
+export const aboutSocials = [
+	{ name: 'GitHub', icon: 'lucide:github', href: links.github },
+	{ name: 'LinkedIn', icon: 'lucide:linkedin', href: links.linkedin },
+	{ name: 'Instagram', icon: 'lucide:instagram', href: links.instagram },
+	{ name: 'Email', icon: 'lucide:mail', href: links.email },
+];
+
 export const sections = ['stack', 'about', 'experience', 'projects', 'contact'] as const;
