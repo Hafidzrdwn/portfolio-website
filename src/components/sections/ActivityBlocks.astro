@@ -1,0 +1,30 @@
+---
+import type { ActivityDay } from '../../lib/activity';
+import { anchor, blockLevels, drawOrder, type SkylineView } from '../../lib/skyline';
+
+interface Props {
+	days: ActivityDay[];
+	view: SkylineView;
+	id: string;
+}
+
+const { days, view, id } = Astro.props;
+---
+
+<defs>
+	{
+		blockLevels.map(({ level, top, front, side }) => (
+			<g id={`${id}-${level}`}>
+				{level > 0 && <path d={side.d} style={`fill: ${side.fill}`} />}
+				{level > 0 && <path d={front.d} style={`fill: ${front.fill}`} />}
+				<path d={top.d} style={`fill: ${top.fill}`} />
+			</g>
+		))
+	}
+</defs>
+{
+	drawOrder(days).map((day) => {
+		const { x, y } = anchor(view, day);
+		return <use href={`#${id}-${day.level}`} x={x} y={y} />;
+	})
+}

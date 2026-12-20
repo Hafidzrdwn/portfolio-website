@@ -209,6 +209,8 @@ export const id = {
     chartLabel: 'Grafik kontribusi GitHub {year}, total {total} kontribusi.',
     streak: 'Streak {days} hari',
     range: '{from} sampai {to}',
+    rangeCount: '{count} dari 12 bulan',
+    pager: { previous: 'Tiga bulan sebelumnya', next: 'Tiga bulan berikutnya' },
     peakCount: '{count} kontribusi',
     facts: { weekday: 'Hari paling rajin', month: 'Bulan tersibuk', language: 'Bahasa terbanyak', repos: 'Repo publik' },
     scale: { less: 'Sepi', more: 'Padat' },
@@ -216,7 +218,10 @@ export const id = {
   contact: {
     title: 'Punya ide?\nAyo ngobrol.',
     lead: 'Ada ide proyek, tawaran kerja, atau sekadar mau tanya soal kode? Ceritain aja dulu. Aku balas secepatnya, biasanya di hari yang sama.',
+    leadShort: 'Ada ide proyek atau tawaran kerja? Ceritain aja dulu, biasanya aku balas di hari yang sama.',
     hints: { whatsapp: 'Paling cepat', email: 'Buat detail proyek', linkedin: 'Profil kerja', github: 'Lihat kodenya' },
+    shareTitle: 'atau buka langsung di',
+    shareHints: { whatsapp: 'paling cepat', email: 'detail', linkedin: 'profil', github: 'kode' },
     chat: {
       status: 'biasanya balas < 1 jam',
       more: 'Opsi lainnya',
@@ -230,6 +235,7 @@ export const id = {
       messageLabel: 'Pesan',
       placeholder: 'Ceritain singkat proyekmu di sini…',
       hint: 'Enter buat kirim · lanjut di WhatsApp',
+      hintShort: 'Lanjut di WhatsApp',
       send: 'Kirim',
     },
   },

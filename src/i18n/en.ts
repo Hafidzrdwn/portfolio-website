@@ -211,6 +211,8 @@ export const en: Dictionary = {
     chartLabel: 'GitHub contribution chart for {year}, {total} contributions in total.',
     streak: '{days}-day streak',
     range: '{from} to {to}',
+    rangeCount: '{count} of 12 months',
+    pager: { previous: 'Previous three months', next: 'Next three months' },
     peakCount: '{count} contributions',
     facts: { weekday: 'Most active day', month: 'Busiest month', language: 'Top language', repos: 'Public repos' },
     scale: { less: 'Quiet', more: 'Busy' },
@@ -218,7 +220,10 @@ export const en: Dictionary = {
   contact: {
     title: 'Got an idea?\nLet’s talk.',
     lead: 'A project idea, a job offer, or just a question about code? Tell me about it. I reply as soon as I can, usually the same day.',
+    leadShort: 'A project idea or a job offer? Tell me about it, I usually reply the same day.',
     hints: { whatsapp: 'Fastest', email: 'For project details', linkedin: 'Work profile', github: 'See the code' },
+    shareTitle: 'or open it directly in',
+    shareHints: { whatsapp: 'fastest', email: 'details', linkedin: 'profile', github: 'code' },
     chat: {
       status: 'usually replies in < 1 hour',
       more: 'More options',
@@ -232,6 +237,7 @@ export const en: Dictionary = {
       messageLabel: 'Message',
       placeholder: 'Tell me briefly about your project…',
       hint: 'Enter to send · continues in WhatsApp',
+      hintShort: 'Continues in WhatsApp',
       send: 'Send',
     },
   },

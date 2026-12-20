@@ -43,6 +43,8 @@
   --pf-night-fill: #ffffff0d;
   --pf-night-bubble: #262626;
   --pf-paper-ink: #111111;
+  --pf-brand-linkedin: #0a66c2;
+  --pf-brand-github: #1f2328;
   --pf-paper-faint: #11111166;
   --pf-info: #6366f1;
   --pf-archived: #9ca3af;
@@ -146,6 +148,8 @@
   --color-night-fill: var(--pf-night-fill);
   --color-night-bubble: var(--pf-night-bubble);
   --color-paper-ink: var(--pf-paper-ink);
+  --color-brand-linkedin: var(--pf-brand-linkedin);
+  --color-brand-github: var(--pf-brand-github);
   --color-paper-faint: var(--pf-paper-faint);
   --color-info: var(--pf-info);
   --color-archived: var(--pf-archived);
@@ -269,6 +273,18 @@
     color-mix(in srgb, #14532d 28%, #0d0d0d) 257px,
     color-mix(in srgb, #14532d 7%, #0d0d0d) 343px,
     #0d0d0d 506px
+  );
+}
+
+/* The phone card's shader reaches less far, so the halo stays in the top-right corner instead of washing the whole top edge. */
+@utility corner-glow-tight {
+  background-color: var(--color-surface-night);
+  background-image: radial-gradient(
+    ellipse 80% 42% at 100% 0%,
+    #14532d,
+    color-mix(in srgb, #14532d 70%, #0d0d0d) 30%,
+    color-mix(in srgb, #14532d 30%, #0d0d0d) 65%,
+    #0d0d0d
   );
 }
 

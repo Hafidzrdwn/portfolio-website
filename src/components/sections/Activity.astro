@@ -2,6 +2,8 @@
 import { activity } from '../../data/activity';
 import { getLang, useTranslations } from '../../i18n';
 import { busiestBy, formatDay, toDays } from '../../lib/activity';
+import ActivityQuarter from './ActivityQuarter.astro';
+import ActivityScale from './ActivityScale.astro';
 import ActivitySkyline from './ActivitySkyline.astro';
 
 const lang = getLang(Astro.currentLocale);
@@ -17,23 +19,16 @@ const facts = [
 	{ label: t.facts.language, value: `${activity.topLanguage.name} ${activity.topLanguage.share}%` },
 	{ label: t.facts.repos, value: activity.publicRepos },
 ];
-const scale = [
-	'h-1.5 bg-skyline-0',
-	'h-2.5 bg-commit-2',
-	'h-3.5 bg-commit-3',
-	'h-4.5 bg-commit-4',
-	'h-5.5 bg-skyline-4',
-];
 ---
 
-<section id="activity" class="page-x flex flex-col gap-8 border-t border-border bg-bg pt-20 pb-24">
-	<div class="flex items-end justify-between gap-10">
+<section id="activity" class="page-x flex flex-col gap-6 border-t border-border bg-bg py-14 lg:gap-8 lg:pt-20 lg:pb-24">
+	<div class="flex flex-col gap-6 max-lg:max-w-xl lg:flex-row lg:items-end lg:justify-between lg:gap-10">
 		<div class="flex flex-col gap-3">
 			<p class="font-mono text-14 text-success-text">{t.eyebrow}</p>
-			<h2 class="font-display text-52 leading-[1.02] font-semibold tracking-[-0.83px] whitespace-pre-line text-ink-strong">{t.title}</h2>
+			<h2 class="font-display text-32 leading-[1.02] font-semibold tracking-[-0.54px] whitespace-pre-line text-ink-strong lg:text-52 lg:tracking-[-0.83px]">{t.title}</h2>
 		</div>
-		<div class="flex shrink-0 flex-col items-end gap-1.5">
-			<div class="flex gap-0.5 rounded-md p-0.5 inset-ring inset-ring-border-strong" role="group" aria-label={t.yearLabel}>
+		<div class="flex items-end justify-between lg:shrink-0 lg:flex-col lg:gap-1.5">
+			<div class="flex gap-0.5 rounded-md p-0.5 inset-ring inset-ring-border-strong max-lg:order-last" role="group" aria-label={t.yearLabel}>
 				{
 					activity.years.map((year) => (
 						<button
@@ -46,26 +41,25 @@ const scale = [
 					))
 				}
 			</div>
-			<p class="font-display text-104 leading-none font-semibold tracking-[-2.46px] text-ink-strong">{activity.total}</p>
-			<p class="text-14 text-muted">{t.totalLabel.replace('{year}', String(activity.year))}</p>
+			<div class="flex flex-col gap-0.5 lg:contents">
+				<p class="font-display text-64 leading-none font-semibold tracking-[-1.41px] text-ink-strong lg:text-104 lg:tracking-[-2.46px]">{activity.total}</p>
+				<p class="text-13 text-muted lg:text-14">{t.totalLabel.replace('{year}', String(activity.year))}</p>
+			</div>
 		</div>
 	</div>
-	<ActivitySkyline days={days} />
-	<div class="flex items-center justify-between gap-6 pt-6">
-		<dl class="flex items-center">
+	<ActivitySkyline days={days} class="max-lg:hidden" />
+	<ActivityQuarter days={days} class="max-lg:max-w-xl lg:hidden" />
+	<div class="max-lg:max-w-xl lg:flex lg:items-center lg:justify-between lg:gap-6 lg:pt-6">
+		<dl class="grid grid-cols-2 gap-x-4 lg:flex lg:items-center">
 			{
 				facts.map(({ label, value }) => (
-					<div class="flex items-center gap-2.5 px-6 text-14 first:pl-0 not-first:shadow-[inset_1px_0_0_var(--color-border-strong)]">
-						<dt class="text-muted">{label}</dt>
-						<dd class="font-semibold text-ink-strong">{value}</dd>
+					<div class="flex flex-col gap-0.5 border-t border-border py-3.5 even:-ml-4 even:pl-4 lg:flex-row lg:items-center lg:gap-2.5 lg:border-0 lg:px-6 lg:py-0 lg:even:ml-0 lg:even:pl-6 lg:first:pl-0 lg:not-first:shadow-[inset_1px_0_0_var(--color-border-strong)]">
+						<dt class="text-12 text-muted lg:text-14">{label}</dt>
+						<dd class="text-15 font-semibold text-ink-strong lg:text-14">{value}</dd>
 					</div>
 				))
 			}
 		</dl>
-		<p class="flex items-center gap-1.5 text-12 text-faint">
-			{t.scale.less}
-			{scale.map((bar) => <span class:list={['w-2.5 rounded-2xs', bar]} aria-hidden="true" />)}
-			{t.scale.more}
-		</p>
+		<ActivityScale class="max-lg:hidden" />
 	</div>
 </section>

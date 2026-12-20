@@ -16,40 +16,47 @@ const columnTitle = 'text-13 font-semibold text-faint';
 ---
 
 <footer class="overflow-hidden border-t border-border bg-bg">
-	<div class="page-x flex gap-12 pt-16 pb-12">
-		<div class="flex flex-1 flex-col gap-3.5">
+	<div class="page-x flex flex-col gap-8 pt-12 pb-8 lg:flex-row lg:gap-12 lg:pt-16 lg:pb-12">
+		<div class="flex flex-col gap-3.5 lg:flex-1">
 			<div class="flex items-center gap-2.5">
 				<LogoMark />
 				<Wordmark class="text-28 tracking-[-0.21px]" />
 			</div>
-			<p class="w-80 text-15 leading-[1.6] text-muted">{t.footer.tagline}</p>
+			<p class="text-15 leading-[1.6] text-muted max-lg:max-w-xl lg:w-80">{t.footer.tagline}</p>
 			<StatusActivity />
 		</div>
 
-		<nav class="flex w-45 flex-col gap-3" aria-label={t.footer.navigation}>
-			<h2 class={columnTitle}>{t.footer.navigation}</h2>
-			{sections.map((id) => <FooterLink href={`#${id}`}>{t.nav[id]}</FooterLink>)}
-		</nav>
+		<div class="grid grid-cols-2 gap-4 max-lg:max-w-xl lg:contents">
+			<nav class="flex flex-col gap-3 lg:w-45" aria-label={t.footer.navigation}>
+				<h2 class={columnTitle}>{t.footer.navigation}</h2>
+				{sections.map((id) => <FooterLink href={`#${id}`}>{t.nav[id]}</FooterLink>)}
+			</nav>
 
-		<div class="flex w-45 flex-col gap-3">
-			<h2 class={columnTitle}>{t.footer.social}</h2>
-			{footerSocials.map(({ name, href }) => <FooterLink href={href} external>{name}</FooterLink>)}
+			<div class="flex flex-col gap-3 lg:w-45">
+				<h2 class={columnTitle}>{t.footer.social}</h2>
+				{footerSocials.map(({ name, href }) => <FooterLink href={href} external>{name}</FooterLink>)}
+			</div>
 		</div>
 
-		<div class="flex w-50 flex-col gap-3">
+		<div class="flex flex-col gap-3 max-lg:max-w-xl lg:w-50">
 			<h2 class={columnTitle}>{t.footer.preferences}</h2>
 			<LanguageSelect />
 			<ThemeSelect />
+			<a href="#top" class="flex items-center justify-center gap-2 rounded-lg px-3.5 py-2.5 text-15 font-medium text-ink inset-ring inset-ring-border-strong lg:hidden">
+				{t.footer.backToTop}
+				<Icon name="lucide:rocket" class="size-3.5 -rotate-45" />
+			</a>
 		</div>
 	</div>
 
-	<div class="page-x flex items-center justify-between border-t border-border py-5 text-13 text-muted">
+	<div class="page-x flex items-center justify-between border-t border-border py-4.5 text-13 text-muted lg:py-5">
 		<p>© {new Date().getFullYear()} Hafidz Ridwan Cahya. {t.footer.madeWith}</p>
-		<a href="#top" class="flex items-center gap-1.5 font-medium">
+		<a href="#top" class="flex items-center gap-1.5 font-medium max-lg:hidden">
 			{t.footer.backToTop}
 			<Icon name="lucide:rocket" class="size-3.5 -rotate-45 text-ink" />
 		</a>
 	</div>
 
-	<CommitWatermark />
+	<CommitWatermark compact class="lg:hidden" />
+	<CommitWatermark class="max-lg:hidden" />
 </footer>

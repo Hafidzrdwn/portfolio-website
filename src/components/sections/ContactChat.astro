@@ -7,14 +7,16 @@ import { useTranslations } from '../../i18n';
 
 const t = useTranslations(Astro.currentLocale).contact.chat;
 const nightBox = 'bg-night-fill inset-ring inset-ring-night-line';
+// Phones show only the opening message.
+const bubbleWidth = (index: number) => (index === 0 ? 'w-59 lg:w-75' : `max-lg:hidden ${index === t.messages.length - 1 ? 'w-70' : 'w-75'}`);
 ---
 
-<div class="relative h-155.5 w-130 shrink-0">
-	<div class="absolute -top-62.5 left-0 h-90 w-130 overflow-hidden" aria-hidden="true">
+<div class="relative lg:h-155.5 lg:w-130 lg:shrink-0">
+	<div class="absolute -top-62.5 left-0 h-90 w-130 overflow-hidden max-lg:hidden" aria-hidden="true">
 		<Image src={contactWave} alt="" widths={[356, 712]} sizes="356px" class="absolute top-0 left-27.5 h-auto w-89" />
 	</div>
 	<div
-		class="absolute top-3 left-5 w-120 origin-top-left rotate-2 overflow-hidden rounded-2xl bg-night-raised shadow-[0_30px_60px_#00000080] outline -outline-offset-1 outline-night-line"
+		class="overflow-hidden rounded-2xl bg-night-raised shadow-[0_30px_60px_#00000080] outline -outline-offset-1 outline-night-line lg:absolute lg:top-3 lg:left-5 lg:w-120 lg:origin-top-left lg:rotate-2"
 	>
 		<div class="flex items-center gap-3 px-4.5 py-4 shadow-[inset_0_-1px_0_var(--color-night-line)]">
 			<Image src={avatarHead} alt="" widths={[34, 68]} sizes="34px" class="h-10.5 w-8.5 object-contain" />
@@ -26,7 +28,7 @@ const nightBox = 'bg-night-fill inset-ring inset-ring-night-line';
 				<Icon name="lucide:ellipsis" class="size-4.5" />
 			</button>
 		</div>
-		<ol class="flex flex-col gap-2.5 p-4.5">
+		<ol class="flex flex-col gap-2.5 px-4 pt-4 pb-1.5 lg:p-4.5">
 			{
 				t.messages.map(({ from, text, time }, index) => {
 					const visitor = from === 'visitor';
@@ -35,7 +37,7 @@ const nightBox = 'bg-night-fill inset-ring inset-ring-night-line';
 							class:list={[
 								'flex flex-col gap-1 rounded-panel px-3.5 py-2.5',
 								visitor ? 'self-end rounded-tr-xs bg-paper' : 'rounded-tl-xs bg-night-bubble',
-								index === t.messages.length - 1 ? 'w-70' : 'w-75',
+								bubbleWidth(index),
 							]}
 						>
 							<p class:list={['text-14 leading-normal', visitor ? 'text-paper-ink' : 'text-paper']}>{text}</p>
@@ -46,19 +48,22 @@ const nightBox = 'bg-night-fill inset-ring inset-ring-night-line';
 			}
 		</ol>
 		<form class="flex flex-col gap-2.5 px-4 pt-3.5 pb-4 shadow-[inset_0_1px_0_var(--color-night-line)]">
-			<div class="flex items-center gap-1.5" role="group" aria-label={t.templatesLabel}>
-				{t.templates.map((template) => <button type="button" class:list={['rounded-full px-2.5 py-1.5 text-13 font-medium text-night-muted', nightBox]}>{template}</button>)}
+			<div class="flex items-center gap-1.5 overflow-x-auto [scrollbar-width:none]" role="group" aria-label={t.templatesLabel}>
+				{t.templates.map((template) => <button type="button" class:list={['shrink-0 rounded-full px-2.5 py-1.5 text-13 font-medium text-night-muted', nightBox]}>{template}</button>)}
 			</div>
-			<div class:list={['flex h-29 flex-col justify-between rounded-panel pt-3.5 pr-3.5 pb-3 pl-4', nightBox]}>
+			<div class:list={['flex flex-col justify-between lg:h-29 rounded-panel pt-3.5 pr-3.5 pb-3 pl-4', nightBox]}>
 				<textarea
 					aria-label={t.messageLabel}
 					placeholder={t.placeholder}
 					rows="1"
-					class="resize-none bg-transparent text-15 leading-normal text-paper outline-none placeholder:text-night-subtle"
+					class="resize-none bg-transparent text-15 leading-normal text-paper outline-none [field-sizing:content] placeholder:text-night-subtle"
 				></textarea>
 				<div class="flex items-center justify-between">
-					<p class="font-mono text-11 text-night-subtle">{t.hint}</p>
-					<button type="submit" disabled class="flex h-9 items-center gap-1.5 rounded-full bg-success pr-3.5 pl-3 text-14 font-semibold text-on-success disabled:opacity-55">
+					<p class="font-mono text-11 text-night-subtle max-xs:hidden">
+						<span class="lg:hidden">{t.hintShort}</span>
+						<span class="max-lg:hidden">{t.hint}</span>
+					</p>
+					<button type="submit" disabled class="ml-auto flex h-9 items-center gap-1.5 rounded-full bg-success pr-3.5 pl-3 text-14 font-semibold text-on-success disabled:opacity-55">
 						<Icon name="lucide:send" class="size-3.75" />
 						{t.send}
 					</button>

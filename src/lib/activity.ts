@@ -1,4 +1,5 @@
-import { languages, type Lang } from '../i18n';
+import { activity } from '../data/activity';
+import { languages, useTranslations, type Lang } from '../i18n';
 
 export type ActivityDay = { date: Date; week: number; weekday: number; level: number };
 
@@ -41,4 +42,19 @@ export function monthStarts(days: ActivityDay[], year: number) {
 
 export function formatDay(date: Date, lang: Lang, options: Intl.DateTimeFormatOptions) {
 	return new Intl.DateTimeFormat(languages[lang].locale, { ...options, timeZone: 'UTC' }).format(date);
+}
+
+// The skyline's annotations and its accessible summary, shared by the full-year and the quarter view.
+export function skylineCopy(days: ActivityDay[], lang: Lang) {
+	const t = useTranslations(lang).activity;
+	const streak = longestStreak(days);
+	const peakDay = findDay(days, activity.peak.date);
+	const title = t.streak.replace('{days}', String(streak.length));
+	const range = t.range
+		.replace('{from}', formatDay(streak.from.date, lang, { day: 'numeric', month: 'short' }))
+		.replace('{to}', formatDay(streak.to.date, lang, { day: 'numeric', month: 'short' }));
+	const peakDate = formatDay(peakDay.date, lang, { weekday: 'long', day: 'numeric', month: 'short' });
+	const peakCount = t.peakCount.replace('{count}', String(activity.peak.count));
+	const chart = `${t.chartLabel.replace('{year}', String(activity.year)).replace('{total}', String(activity.total))} ${title}, ${range}. ${peakDate}, ${peakCount}.`;
+	return { streak, peakDay, streakTitle: title, streakRange: range, peakDate, peakCount, chartLabel: chart };
 }
