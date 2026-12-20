@@ -32,6 +32,8 @@
   --pf-paper: #ffffff;
   --pf-flag-red: #e70011;
   --pf-surface-night: #0d0d0d;
+  --pf-surface-raised: #ffffff;
+  --pf-scrim: #0a0a0a73;
   --pf-night-ink: #ffffffe6;
   --pf-night-muted: #ffffffb3;
   --pf-night-line: #ffffff1a;
@@ -96,6 +98,7 @@
   --pf-wallpaper-mark: #ffffff0f;
   --pf-glass-rim: #ffffff1a;
   --pf-grid-line: #1f1f1f;
+  --pf-surface-raised: #161616;
   --pf-field-base: #171a18;
   --pf-field-glow: #134e2a;
   --pf-field-shade: #0b0d0c;
@@ -132,6 +135,8 @@
   --color-paper: var(--pf-paper);
   --color-flag-red: var(--pf-flag-red);
   --color-surface-night: var(--pf-surface-night);
+  --color-surface-raised: var(--pf-surface-raised);
+  --color-scrim: var(--pf-scrim);
   --color-night-ink: var(--pf-night-ink);
   --color-night-muted: var(--pf-night-muted);
   --color-night-line: var(--pf-night-line);

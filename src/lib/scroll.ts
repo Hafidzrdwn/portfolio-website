@@ -51,3 +51,10 @@ export function initSmoothScroll() {
 		smooth.scrollTo(scrollY, { immediate: true, force: true });
 	});
 }
+
+// A modal sheet freezes the page behind it, and Lenis has to pause too or the wheel still moves the page.
+export function setScrollLocked(locked: boolean) {
+	document.documentElement.style.overflow = locked ? 'hidden' : '';
+	if (locked) lenis?.stop();
+	else lenis?.start();
+}

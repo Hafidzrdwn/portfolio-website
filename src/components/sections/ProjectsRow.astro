@@ -15,38 +15,52 @@ const { project, index, open = false } = Astro.props;
 const t = useTranslations(Astro.currentLocale).projects;
 const copy = t.items[project.key];
 const caseId = `project-${project.key}`;
+const stack = project.stack.slice(0, 3).join(' · ');
 ---
 
-<li class:list={['flex flex-col gap-7 px-6 shadow-[inset_0_-1px_0_var(--color-border)]', open ? 'pt-6 pb-8' : 'py-4.5']}>
-	<div class="flex items-center gap-6">
-		<span class:list={['font-mono text-13', open ? 'text-success-text' : 'text-faint']}>{String(index + 1).padStart(2, '0')}</span>
+<li class:list={['relative flex flex-col gap-7 p-4 shadow-[inset_0_-1px_0_var(--color-border)] lg:px-6', open ? 'lg:pt-6 lg:pb-8' : 'lg:py-4.5']}>
+	<div class="flex items-start gap-3 lg:items-center lg:gap-6">
+		<span class:list={['font-mono text-13 max-lg:hidden', open ? 'text-success-text' : 'text-faint']}>{String(index + 1).padStart(2, '0')}</span>
 		<Image
 			src={project.image}
 			alt=""
 			width={96}
 			height={54}
 			densities={[1, 2]}
-			class:list={['h-13.5 w-24 shrink-0 rounded-sm object-cover outline', open ? '-outline-offset-2 outline-2 outline-success' : '-outline-offset-1 outline-border']}
+			class:list={[
+				'h-10 w-16 shrink-0 rounded-sm object-cover outline -outline-offset-1 outline-border max-xs:hidden lg:h-13.5 lg:w-24',
+				open && 'lg:-outline-offset-2 lg:outline-2 lg:outline-success',
+			]}
 		/>
 		<div class="flex min-w-0 flex-1 flex-col gap-1">
-			<div class="flex items-center gap-2.5">
-				<h3 class="text-20 font-semibold tracking-[-0.2px] text-ink-strong">{project.name}</h3>
-				<span class="rounded-sm bg-bg-muted px-2.5 py-1 text-12 font-medium text-muted">{project.role}</span>
+			<div class="flex flex-col items-start gap-1 lg:flex-row lg:items-center lg:gap-2.5">
+				<h3 class="text-18 font-semibold tracking-[-0.2px] text-ink-strong lg:text-20">{project.name}</h3>
+				<span class="rounded-sm bg-bg-muted px-2.5 py-1 text-12 leading-[15px] font-medium text-muted">{project.role}</span>
 			</div>
-			<p class="text-14 text-muted">{open ? copy.summary : copy.hook}</p>
+			<p class="text-14 text-muted max-lg:hidden">{open ? copy.summary : copy.hook}</p>
+			<p class="font-mono text-11 leading-[15px] text-muted lg:hidden">{stack}</p>
 		</div>
-		<p class="w-60 shrink-0 font-mono text-13 text-muted">{project.stack.slice(0, 3).join(' · ')}</p>
+		<p class="w-60 shrink-0 font-mono text-13 text-muted max-lg:hidden">{stack}</p>
 		<button
 			type="button"
 			aria-expanded={open ? 'true' : 'false'}
 			aria-controls={caseId}
 			aria-label={t.toggle.replace('{name}', project.name)}
 			class:list={[
-				'grid size-9 shrink-0 place-items-center rounded-full',
+				'grid size-9 shrink-0 place-items-center rounded-full max-lg:hidden',
 				open ? 'bg-success text-on-success' : 'bg-bg text-ink inset-ring inset-ring-border-strong',
 			]}
 		>
 			<Icon name={open ? 'lucide:minus' : 'lucide:plus'} class="size-4" />
+		</button>
+		<button
+			type="button"
+			data-open-project={index}
+			aria-haspopup="dialog"
+			aria-label={t.toggle.replace('{name}', project.name)}
+			class="grid size-8 shrink-0 place-items-center rounded-full bg-bg text-ink inset-ring inset-ring-border-strong after:absolute after:inset-0 lg:hidden"
+		>
+			<Icon name="lucide:chevron-right" class="size-4" />
 		</button>
 	</div>
 	{open && <ProjectsCase project={project} id={caseId} />}

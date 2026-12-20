@@ -128,6 +128,7 @@ export const id = {
     eyebrow: '/karya',
     title: 'Karya pilihan.',
     description: 'Tiap proyek berawal dari masalah nyata. Klik untuk lihat apa yang aku bangun dan hasilnya.',
+    descriptionTouch: 'Tiap proyek berawal dari masalah nyata. Ketuk proyek buat lihat apa yang aku bangun dan hasilnya.',
     filters: { all: 'Semua', web: 'Web', mobile: 'Mobile' },
     filterLabel: 'Saring proyek',
     steps: { problem: 'Masalah', built: 'Yang aku bangun', result: 'Hasil' },
@@ -136,6 +137,7 @@ export const id = {
     code: 'Source code',
     private: 'Repo dan demo-nya privat.',
     toggle: 'Buka detail {name}',
+    sheet: { position: '{n} dari {total}', previous: 'Proyek sebelumnya', next: 'Proyek berikutnya', close: 'Tutup' },
     items: {
       sintesis: {
         summary: 'Aplikasi web untuk administrasi magang',

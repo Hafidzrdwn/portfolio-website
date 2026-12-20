@@ -130,6 +130,7 @@ export const en: Dictionary = {
     eyebrow: '/projects',
     title: 'Selected work.',
     description: 'Every project starts from a real problem. Click to see what I built and how it turned out.',
+    descriptionTouch: 'Every project starts from a real problem. Tap one to see what I built and how it turned out.',
     filters: { all: 'All', web: 'Web', mobile: 'Mobile' },
     filterLabel: 'Filter projects',
     steps: { problem: 'Problem', built: 'What I built', result: 'Outcome' },
@@ -138,6 +139,7 @@ export const en: Dictionary = {
     code: 'Source code',
     private: 'The repo and demo are private.',
     toggle: 'Open {name} details',
+    sheet: { position: '{n} of {total}', previous: 'Previous project', next: 'Next project', close: 'Close' },
     items: {
       sintesis: {
         summary: 'Web app for internship administration',

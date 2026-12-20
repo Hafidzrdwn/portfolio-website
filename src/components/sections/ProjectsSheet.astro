@@ -1,0 +1,118 @@
+---
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import { projects } from '../../data/projects';
+import { useTranslations } from '../../i18n';
+import ProjectsActions from './ProjectsActions.astro';
+import ProjectsStory from './ProjectsStory.astro';
+
+const t = useTranslations(Astro.currentLocale).projects;
+const section = t.eyebrow.replace('/', '');
+const navButton = 'grid size-7.5 place-items-center rounded-md text-ink-strong inset-ring inset-ring-border disabled:opacity-40';
+---
+
+<dialog
+	data-project-sheet
+	class="mx-0 mt-auto mb-0 h-[min(726px,calc(100dvh-4.5rem))] max-h-none w-full max-w-none translate-y-full overflow-hidden rounded-t-[24px] bg-surface-raised text-ink shadow-[inset_0_1px_0_var(--color-border)] transition-[translate,display,overlay] transition-discrete duration-300 ease-[cubic-bezier(0.2,0,0,1)] backdrop:bg-transparent backdrop:transition-[background-color,display,overlay] backdrop:transition-discrete backdrop:duration-300 open:translate-y-0 open:backdrop:bg-scrim md:mx-auto md:max-w-xl motion-reduce:transition-none motion-reduce:backdrop:transition-none starting:open:translate-y-full starting:open:backdrop:bg-transparent lg:hidden"
+	data-position={t.sheet.position}
+>
+	<div class="flex size-full flex-col gap-3.5 px-5 pt-2.5 pb-5">
+		<div class="flex flex-col items-center gap-2.5">
+			<span class="h-1 w-10 rounded-full bg-border-strong" aria-hidden="true"></span>
+			<div class="flex w-full items-center justify-between">
+				<div class="flex gap-1.5">
+					<button type="button" data-step="-1" aria-label={t.sheet.previous} class={navButton}>
+						<Icon name="lucide:chevron-up" class="size-3.75" />
+					</button>
+					<button type="button" data-step="1" aria-label={t.sheet.next} class={navButton}>
+						<Icon name="lucide:chevron-down" class="size-3.75" />
+					</button>
+					<p data-position-label class="flex items-center px-1 font-mono text-12 text-faint" aria-live="polite"></p>
+				</div>
+				<button type="button" data-close aria-label={t.sheet.close} class="grid size-7.5 place-items-center rounded-full bg-bg-muted text-ink-strong">
+					<Icon name="lucide:x" class="size-3.75" />
+				</button>
+			</div>
+		</div>
+
+		<div data-sheet-body data-lenis-prevent class="min-h-0 flex-1 overflow-y-auto overscroll-contain [scrollbar-width:none]">
+			{
+				projects.map((project, index) => (
+					<article data-project-index={index} aria-labelledby={`sheet-${project.key}`} hidden={index !== 0} class="flex flex-col gap-4.5">
+						<div class="flex flex-col gap-2.5">
+							<div class="flex flex-wrap items-center justify-between gap-2">
+								<p class="font-mono text-12 whitespace-nowrap text-faint">
+									{section} / {String(index + 1).padStart(2, '0')} / {t.filters[project.category].toLowerCase()}
+								</p>
+								<span class="rounded-sm bg-bg-muted px-2.5 py-1 text-12 leading-[15px] font-medium whitespace-nowrap text-muted">{project.role}</span>
+							</div>
+							<h2 id={`sheet-${project.key}`} class="font-display text-32 font-semibold tracking-[-0.48px] text-ink-strong">
+								{project.name}
+							</h2>
+							<p class="text-15 leading-[1.55] text-muted">{t.items[project.key].summary}</p>
+						</div>
+						<div class="flex flex-col gap-6">
+							<Image
+								src={project.image}
+								alt=""
+								widths={[350, 700]}
+								sizes="(min-width: 768px) 536px, calc(100vw - 40px)"
+								loading="lazy"
+								class="h-44 w-full rounded-xl object-cover outline -outline-offset-1 outline-border"
+							/>
+							<div class="flex flex-col">
+								<ProjectsStory project={project} />
+							</div>
+						</div>
+					</article>
+				))
+			}
+		</div>
+
+		{
+			projects.map((project, index) => (
+				<div data-project-index={index} hidden={index !== 0} class="pt-8.5 shadow-[inset_0_1px_0_var(--color-border)]">
+					<ProjectsActions project={project} fill />
+				</div>
+			))
+		}
+	</div>
+</dialog>
+
+<script>
+	import { setScrollLocked } from '../../lib/scroll';
+
+	// ClientRouter swaps pages without reloading, so the sheet is wired again after every navigation.
+	document.addEventListener('astro:page-load', () => {
+		const sheet = document.querySelector<HTMLDialogElement>('[data-project-sheet]');
+		if (!sheet) return;
+		const body = sheet.querySelector<HTMLElement>('[data-sheet-body]')!;
+		const label = sheet.querySelector<HTMLElement>('[data-position-label]')!;
+		const steps = sheet.querySelectorAll<HTMLButtonElement>('[data-step]');
+		const parts = [...sheet.querySelectorAll<HTMLElement>('[data-project-index]')];
+		const total = parts.length / 2;
+		let current = 0;
+
+		const show = (index: number) => {
+			current = index;
+			for (const part of parts) part.hidden = Number(part.dataset.projectIndex) !== index;
+			body.scrollTop = 0;
+			label.textContent = sheet.dataset.position!.replace('{n}', String(index + 1)).replace('{total}', String(total));
+			steps[0].disabled = index === 0;
+			steps[1].disabled = index === total - 1;
+		};
+
+		for (const button of document.querySelectorAll<HTMLButtonElement>('[data-open-project]')) {
+			button.addEventListener('click', () => {
+				show(Number(button.dataset.openProject));
+				sheet.showModal();
+				setScrollLocked(true);
+			});
+		}
+		for (const step of steps) step.addEventListener('click', () => show(current + Number(step.dataset.step)));
+		sheet.querySelector('[data-close]')!.addEventListener('click', () => sheet.close());
+		// A click that lands on the dialog itself came through the backdrop, because the content fills the whole sheet.
+		sheet.addEventListener('click', (event) => event.target === sheet && sheet.close());
+		sheet.addEventListener('close', () => setScrollLocked(false));
+	});
+</script>

@@ -3,20 +3,23 @@ import { projects } from '../../data/projects';
 import { useTranslations } from '../../i18n';
 import ProjectsFilter from './ProjectsFilter.astro';
 import ProjectsRow from './ProjectsRow.astro';
+import ProjectsSheet from './ProjectsSheet.astro';
 
 const t = useTranslations(Astro.currentLocale).projects;
 ---
 
-<section id="projects" class="page-x flex flex-col gap-10 bg-bg py-24">
-	<div class="flex items-end justify-between gap-10">
-		<div class="flex flex-col gap-2.5">
+<section id="projects" class="page-x flex flex-col gap-6 bg-bg py-14 lg:gap-10 lg:py-24">
+	<div class="flex flex-col gap-4.5 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
+		<div class="flex flex-col gap-2.5 max-lg:max-w-xl">
 			<p class="font-mono text-14 text-success-text">{t.eyebrow}</p>
-			<h2 class="font-display text-52 font-semibold tracking-[-0.83px] text-ink-strong">{t.title}</h2>
-			<p class="text-16 text-muted">{t.description}</p>
+			<h2 class="font-display text-32 font-semibold tracking-[-0.54px] text-ink-strong lg:text-52 lg:tracking-[-0.83px]">{t.title}</h2>
+			<p class="text-15 text-muted lg:hidden">{t.descriptionTouch}</p>
+			<p class="text-16 text-muted max-lg:hidden">{t.description}</p>
 		</div>
 		<ProjectsFilter />
 	</div>
 	<ul class="flex flex-col overflow-hidden rounded-panel bg-bg outline -outline-offset-1 outline-border-strong">
 		{projects.map((project, index) => <ProjectsRow project={project} index={index} open={index === 0} />)}
 	</ul>
+	<ProjectsSheet />
 </section>

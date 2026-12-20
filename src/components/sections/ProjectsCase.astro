@@ -1,8 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import type { projects } from '../../data/projects';
-import { useTranslations } from '../../i18n';
-import Button from '../Button.astro';
+import ProjectsActions from './ProjectsActions.astro';
+import ProjectsStory from './ProjectsStory.astro';
 
 interface Props {
 	project: (typeof projects)[number];
@@ -10,16 +10,9 @@ interface Props {
 }
 
 const { project, id } = Astro.props;
-const t = useTranslations(Astro.currentLocale).projects;
-const copy = t.items[project.key];
-const steps = [
-	{ label: t.steps.problem, text: copy.problem },
-	{ label: t.steps.built, text: copy.built },
-	{ label: t.steps.result, text: copy.result },
-];
 ---
 
-<div id={id} class="flex gap-10 pl-12">
+<div id={id} class="flex gap-10 pl-12 max-lg:hidden">
 	<Image
 		src={project.image}
 		alt=""
@@ -28,46 +21,7 @@ const steps = [
 		class="aspect-[560/315] h-auto w-140 max-w-[55%] shrink-0 self-start rounded-xl object-cover outline -outline-offset-1 outline-border"
 	/>
 	<div class="flex min-w-0 flex-1 flex-col">
-		<ol>
-			{
-				steps.map(({ label, text }, index) => {
-					const last = index === steps.length - 1;
-					return (
-						<li class="flex gap-4">
-							<div class="flex flex-col items-center">
-								<span
-									class:list={[
-										'grid size-6.5 shrink-0 place-items-center rounded-full font-mono text-12 font-medium',
-										last ? 'bg-inverse text-on-inverse' : 'bg-bg text-ink inset-ring inset-ring-border-strong',
-									]}
-								>
-									{index + 1}
-								</span>
-								{!last && <span class="w-px flex-1 bg-border-strong" />}
-							</div>
-							<div class:list={['flex flex-col gap-1 pt-0.5', last ? 'pb-6' : 'pb-5']}>
-								<p class="text-13 font-semibold text-faint">{label}</p>
-								<p class="text-15 leading-[1.55] text-ink">{text}</p>
-							</div>
-						</li>
-					);
-				})
-			}
-		</ol>
-		<dl class="grid grid-cols-2 gap-3 pt-5 shadow-[inset_0_1px_0_var(--color-border)]">
-			<div class="flex flex-col gap-0.5">
-				<dt class="text-12 text-faint">{t.meta.role}</dt>
-				<dd class="text-14 font-medium text-ink">{project.role}</dd>
-			</div>
-			<div class="flex flex-col gap-0.5">
-				<dt class="text-12 text-faint">{t.meta.stack}</dt>
-				<dd class="text-14 font-medium text-ink">{project.stack.join(', ')}</dd>
-			</div>
-		</dl>
-		<div class="flex items-center gap-2.5 pt-5">
-			{project.live && <Button href={project.live} size="md" icon="lucide:arrow-up-right">{t.live}</Button>}
-			{project.code && <Button href={project.code} variant="secondary" size="md" leadingIcon="lucide:github">{t.code}</Button>}
-			{!project.live && !project.code && <p class="text-13 text-faint">{t.private}</p>}
-		</div>
+		<ProjectsStory project={project} />
+		<ProjectsActions project={project} class="pt-5" />
 	</div>
 </div>

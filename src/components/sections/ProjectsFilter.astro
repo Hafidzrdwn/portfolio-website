@@ -14,7 +14,7 @@ const filters = [
 ];
 ---
 
-<div class="flex gap-1 rounded-lg bg-bg-muted p-1" role="group" aria-label={t.filterLabel}>
+<div class="flex gap-1 rounded-lg max-lg:self-start bg-bg-muted p-1" role="group" aria-label={t.filterLabel}>
 	{
 		filters.map(({ label, count, active }) => (
 			<button
