@@ -200,6 +200,26 @@ export const en: Dictionary = {
     facts: { weekday: 'Most active day', month: 'Busiest month', language: 'Top language', repos: 'Public repos' },
     scale: { less: 'Quiet', more: 'Busy' },
   },
+  contact: {
+    title: 'Got an idea?\nLet’s talk.',
+    lead: 'A project idea, a job offer, or just a question about code? Tell me about it. I reply as soon as I can, usually the same day.',
+    hints: { whatsapp: 'Fastest', email: 'For project details', linkedin: 'Work profile', github: 'See the code' },
+    chat: {
+      status: 'usually replies in < 1 hour',
+      more: 'More options',
+      messages: [
+        { from: 'visitor', text: 'Hi Hafidz, I’m looking for a developer to build an internal dashboard. Can we talk this week?', time: '09:12' },
+        { from: 'hafidz', text: 'Hi! Absolutely. Tell me what you need first, and I’ll help think through the flow too 🙌', time: '09:14' },
+        { from: 'visitor', text: 'Great! I’ll send the feature list and deadline over WhatsApp.', time: '09:16' },
+      ],
+      templatesLabel: 'Message templates',
+      templates: ['Build a website', 'Internal dashboard', 'Job offer'],
+      messageLabel: 'Message',
+      placeholder: 'Tell me briefly about your project…',
+      hint: 'Enter to send · continues in WhatsApp',
+      send: 'Send',
+    },
+  },
   footer: {
     tagline: 'Full-stack web developer from Surabaya. Coding with heart, chatting over coffee.',
     navigation: 'Navigation',

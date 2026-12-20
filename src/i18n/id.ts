@@ -198,6 +198,26 @@ export const id = {
     facts: { weekday: 'Hari paling rajin', month: 'Bulan tersibuk', language: 'Bahasa terbanyak', repos: 'Repo publik' },
     scale: { less: 'Sepi', more: 'Padat' },
   },
+  contact: {
+    title: 'Punya ide?\nAyo ngobrol.',
+    lead: 'Ada ide proyek, tawaran kerja, atau sekadar mau tanya soal kode? Ceritain aja dulu. Aku balas secepatnya, biasanya di hari yang sama.',
+    hints: { whatsapp: 'Paling cepat', email: 'Buat detail proyek', linkedin: 'Profil kerja', github: 'Lihat kodenya' },
+    chat: {
+      status: 'biasanya balas < 1 jam',
+      more: 'Opsi lainnya',
+      messages: [
+        { from: 'visitor', text: 'Halo Hafidz, aku lagi cari developer buat bikin dashboard internal. Bisa ngobrol minggu ini?', time: '09.12' },
+        { from: 'hafidz', text: 'Halo! Bisa banget. Ceritain dulu kebutuhannya, nanti aku bantu pikirin alurnya juga 🙌', time: '09.14' },
+        { from: 'visitor', text: 'Sip! Detail fitur sama deadline-nya aku kirim lewat WA ya.', time: '09.16' },
+      ],
+      templatesLabel: 'Template pesan',
+      templates: ['Bikin website', 'Dashboard internal', 'Tawaran kerja'],
+      messageLabel: 'Pesan',
+      placeholder: 'Ceritain singkat proyekmu di sini…',
+      hint: 'Enter buat kirim · lanjut di WhatsApp',
+      send: 'Kirim',
+    },
+  },
   footer: {
     tagline: 'Full-stack web developer dari Surabaya. Ngoding pakai hati, ngobrol pakai kopi.',
     navigation: 'Navigasi',

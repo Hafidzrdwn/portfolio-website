@@ -35,6 +35,10 @@
   --pf-night-raised: #161616;
   --pf-night-faint: #ffffff80;
   --pf-night-subtle: #ffffff59;
+  --pf-night-fill: #ffffff0d;
+  --pf-night-bubble: #262626;
+  --pf-paper-ink: #111111;
+  --pf-paper-faint: #11111166;
   --pf-window-close: #ff5f57;
   --pf-window-min: #febc2e;
   --pf-window-max: #28c840;
@@ -103,6 +107,10 @@
   --color-night-raised: var(--pf-night-raised);
   --color-night-faint: var(--pf-night-faint);
   --color-night-subtle: var(--pf-night-subtle);
+  --color-night-fill: var(--pf-night-fill);
+  --color-night-bubble: var(--pf-night-bubble);
+  --color-paper-ink: var(--pf-paper-ink);
+  --color-paper-faint: var(--pf-paper-faint);
   --color-window-close: var(--pf-window-close);
   --color-window-min: var(--pf-window-min);
   --color-window-max: var(--pf-window-max);
@@ -182,4 +190,18 @@
   background-size: 128px 128px, 128px 128px, 32px 32px, 32px 32px;
   background-position: left bottom;
   mask-image: radial-gradient(circle at 50% 40%, #000 29px, #0006 261px);
+}
+
+/* Mirrors the design's corner-glow shader: a green halo easing out from the top-right corner into the night surface. */
+@utility corner-glow {
+  background-color: var(--color-surface-night);
+  background-image: linear-gradient(
+    203deg,
+    #14532d 26px,
+    color-mix(in srgb, #14532d 92%, #0d0d0d) 86px,
+    color-mix(in srgb, #14532d 61%, #0d0d0d) 171px,
+    color-mix(in srgb, #14532d 28%, #0d0d0d) 257px,
+    color-mix(in srgb, #14532d 7%, #0d0d0d) 343px,
+    #0d0d0d 506px
+  );
 }

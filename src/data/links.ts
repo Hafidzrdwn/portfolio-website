@@ -22,4 +22,11 @@ export const aboutSocials = [
 	{ name: 'Email', icon: 'lucide:mail', href: links.email },
 ];
 
+export const contactChannels = [
+	{ key: 'whatsapp', name: 'WhatsApp', icon: 'lucide:message-circle', handle: '+62 821-4106-8404', href: links.whatsapp },
+	{ key: 'email', name: 'Email', icon: 'lucide:mail', handle: 'hafidz10032005@gmail.com', href: links.email },
+	{ key: 'linkedin', name: 'LinkedIn', icon: 'lucide:linkedin', handle: 'in/hafidzrdwn', href: links.linkedin },
+	{ key: 'github', name: 'GitHub', icon: 'lucide:github', handle: '@hafidzrdwn', href: links.github },
+] as const;
+
 export const sections = ['stack', 'about', 'experience', 'projects', 'contact'] as const;

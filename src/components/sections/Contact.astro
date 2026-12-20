@@ -1,0 +1,48 @@
+---
+import { Icon } from 'astro-icon/components';
+import { contactChannels } from '../../data/links';
+import { useTranslations } from '../../i18n';
+import ContactChat from './ContactChat.astro';
+
+const t = useTranslations(Astro.currentLocale).contact;
+---
+
+<section id="contact" class="bg-bg px-6 pt-37.5 pb-6">
+	<div class="flex items-end gap-16 rounded-frame px-[max(3.5rem,(100%-80rem)/2)] py-24 corner-glow">
+		<div class="@container flex min-w-0 flex-1 flex-col gap-7">
+			<h2 class="font-display text-[min(6.5rem,17.4cqi)] leading-[0.98] font-semibold tracking-[-0.022em] whitespace-pre-line text-paper">{t.title}</h2>
+			<p class="max-w-130 text-18 leading-[1.6] text-night-muted">{t.lead}</p>
+			<ul class="grid grid-cols-2 gap-3">
+				{
+					contactChannels.map(({ key, name, icon, handle, href }) => {
+						const primary = key === 'whatsapp';
+						return (
+							<li>
+								<a
+									href={href}
+									target={key === 'email' ? undefined : '_blank'}
+									rel="noopener"
+									class:list={[
+										'flex flex-col gap-7 rounded-panel bg-night-fill p-5 inset-ring',
+										primary ? 'inset-ring-[1.5px] inset-ring-success' : 'inset-ring-night-line',
+									]}
+								>
+									<span class="flex justify-between">
+										<Icon name={icon} class={`size-5.5 ${primary ? 'text-success' : 'text-paper'}`} />
+										<Icon name="lucide:arrow-up-right" class="size-4.5 text-night-faint" />
+									</span>
+									<span class="flex flex-col gap-0.5">
+										<span class="text-18 font-semibold text-paper">{name}</span>
+										<span class="font-mono text-13 break-all text-night-faint">{handle}</span>
+										<span class:list={['text-12', primary ? 'text-success' : 'text-night-faint']}>{t.hints[key]}</span>
+									</span>
+								</a>
+							</li>
+						);
+					})
+				}
+			</ul>
+		</div>
+		<ContactChat />
+	</div>
+</section>
