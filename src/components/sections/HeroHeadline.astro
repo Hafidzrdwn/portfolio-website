@@ -6,9 +6,15 @@ import HeroAvatar from './HeroAvatar.astro';
 const [greeting, name, logic, craft] = useTranslations(Astro.currentLocale).hero.headline;
 const swatches = ['bg-ink-strong', 'bg-muted', 'bg-border', 'bg-success'];
 const line = 'flex items-center gap-5 whitespace-nowrap';
+
+// One design pixel, shrunk until the headline (513 incl. avatar overhang), lead and CTA fit the first screen (500px = nav, paddings, hero foot).
+const unit = 'clamp(0.6px, min(100vw / 1440, (100svh - 500px) / 513), 1px)';
 ---
 
-<h1 class="flex flex-col items-center gap-1 font-display text-104 font-semibold tracking-[-2.29px] text-ink-strong">
+<h1
+	class="flex flex-col items-center gap-1 pt-25 font-display font-semibold tracking-[-0.022em] text-ink-strong"
+	style={`--u: ${unit}; --spacing: calc(var(--u) * 4); font-size: calc(var(--u) * 104)`}
+>
 	<span class={line}>
 		{greeting}
 		<HeroAvatar />

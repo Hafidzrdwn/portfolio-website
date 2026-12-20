@@ -4,16 +4,19 @@ import avatar from '../../assets/avatar-head.png';
 import pillSky from '../../assets/pill-sky.svg';
 import StatusLocation from '../StatusLocation.astro';
 
-const figureClip = "path('M-160 -260H360V51H-160Z M50 0H150A50 50 0 0 1 150 100H50A50 50 0 0 1 50 0Z')";
+const figure = 'absolute h-61.75 w-39 max-w-none object-cover';
 ---
 
 <span class="relative block h-25 w-50 shrink-0" aria-hidden="true">
 	<span class="absolute inset-0 overflow-hidden rounded-full bg-[#eef8f2]">
 		<Image src={pillSky} alt="" class="size-full" />
+		<span class="absolute inset-0 rounded-full shadow-[inset_0_3px_8px_#14532d26] inset-ring inset-ring-border"></span>
+		<Image src={avatar} alt="" width={156} height={247} densities={[1, 2]} class:list={[figure, '-top-29.5 left-5.5']} />
 	</span>
-	<span class="absolute inset-0 rounded-full shadow-[inset_0_3px_8px_#14532d26] inset-ring inset-ring-border"></span>
-	<span class="absolute inset-0" style={`clip-path: ${figureClip}`}>
-		<Image src={avatar} alt="" width={156} height={247} densities={[1, 2]} class="absolute top-[-118px] left-5.5 object-cover" />
+	<span class="absolute -top-65 -left-40 h-77.75 w-130 overflow-hidden">
+		<Image src={avatar} alt="" width={156} height={247} densities={[1, 2]} class:list={[figure, 'top-35.5 left-45.5']} />
 	</span>
-	<StatusLocation class="absolute top-[-112px] left-49 font-normal tracking-normal whitespace-nowrap" />
+	<span class="absolute -top-28 left-49">
+		<StatusLocation class="font-normal tracking-normal whitespace-nowrap [--spacing:0.25rem]" />
+	</span>
 </span>
