@@ -11,6 +11,13 @@ interface Role {
 	labelOutside?: 'start' | 'end';
 }
 
+export const toneSwatch: Record<Tone, string> = {
+	now: 'bg-success',
+	intern: 'bg-ink-strong',
+	partTime: 'bg-muted',
+	contract: 'bg-bg inset-ring-[1.5px] inset-ring-ink',
+};
+
 // Months are inclusive, `to` left out means ongoing.
 export const timelineRange = { from: '2021-10', to: '2026-12' };
 

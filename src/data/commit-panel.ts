@@ -25,3 +25,32 @@ export const commitPanel = [
 	'00011112222222222222111100',
 	'00001011111122222211110000',
 ];
+
+// The narrower panel behind the mobile photo tile, also from the design.
+export const commitTile = [
+	'012222210',
+	'122232221',
+	'122333321',
+	'123344321',
+	'1344s4431',
+	'2344s4432',
+	'234ss4432',
+	'234sss432',
+	'2344s4432',
+	'2344s4432',
+	'234444332',
+	'223344322',
+	'123333321',
+	'013233211',
+	'012222210',
+	'001122110',
+];
+
+export const commitLevelFill: Record<string, string> = {
+	'0': 'fill-commit-0',
+	'1': 'fill-commit-1',
+	'2': 'fill-commit-2',
+	'3': 'fill-commit-3',
+	'4': 'fill-commit-4',
+	s: 'fill-success',
+};

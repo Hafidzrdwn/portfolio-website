@@ -53,6 +53,11 @@ export const en: Dictionary = {
     title: 'The person behind\nthe commits.',
     photoAlt: 'Hafidz wearing a batik shirt',
     note: 'that’s me,\nmy go-to batik\nfor every event',
+    noteShort: 'that’s me, my go-to\nbatik for every event',
+    facts: [
+      { label: 'Education', value: 'Information Systems', sub: 'UPN “Veteran” Jatim\n7th semester · GPA 3.87/4' },
+      { label: 'Focus', value: 'Full-stack web', sub: 'now digging into data science, ML, DL and AI' },
+    ],
     paragraphs: [
       'I’m happiest in the parts nobody sees: tidying up data flow, building APIs that are nice to use, then working down to the UI. The habit stuck from when I first learned CodeIgniter in 2021.',
       'When I’m not coding, I’m usually helping vocational students build their first websites, trying out new tools, or talking through project ideas that may never ship.',
@@ -63,6 +68,7 @@ export const en: Dictionary = {
       title: 'Events & volunteering',
       subtitle: 'Where I teach, speak on stage, or judge.',
       hint: 'Hover to peek, click to open',
+      swipeHint: 'Swipe, tap to open',
       items: [
         {
           key: 'mentor',
@@ -117,6 +123,8 @@ export const en: Dictionary = {
     },
     tones: { now: 'Current', intern: 'Internship', partTime: 'Part-time', contract: 'Contract' },
     hint: 'Hover a bar to see what I worked on',
+    pickerHint: 'Tap another logo to switch places',
+    pickerLabel: 'Choose a place',
   },
   projects: {
     eyebrow: '/projects',

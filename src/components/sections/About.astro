@@ -4,20 +4,33 @@ import { aboutSocials } from '../../data/links';
 import { useTranslations } from '../../i18n';
 import AboutEvents from './AboutEvents.astro';
 import AboutPhoto from './AboutPhoto.astro';
+import AboutProfile from './AboutProfile.astro';
 
 const t = useTranslations(Astro.currentLocale).about;
 ---
 
-<section id="about" class="page-x flex flex-col gap-20 border-t border-border bg-bg py-24">
-	<div class="flex items-end gap-20">
-		<AboutPhoto />
-		<div class="flex flex-1 flex-col gap-4.5 pb-6">
-			<p class="font-mono text-14 text-success-text">{t.eyebrow}</p>
-			<h2 class="font-display text-52 leading-[1.02] font-semibold tracking-[-0.83px] whitespace-pre-line text-ink-strong">{t.title}</h2>
-			{t.paragraphs.map((text, index) => <p class:list={["text-18 leading-[1.65] text-muted", index === 0 && "mt-5.5"]}>{text}</p>)}
-			<div class="flex items-center gap-3.5 pt-2.5">
-				<p class="text-14 text-muted">{t.socialsLabel}</p>
-				<ul class="flex gap-2">
+<section id="about" class="page-x flex flex-col gap-7 border-t border-border bg-bg py-16 lg:gap-20 lg:py-24">
+	<div class="flex flex-col max-lg:max-w-xl lg:flex-row lg:items-end lg:gap-20">
+		<AboutPhoto class="max-lg:hidden" />
+		<div class="flex flex-col gap-7 lg:flex-1 lg:gap-4.5 lg:pb-6">
+			<div class="flex flex-col gap-2.5 lg:gap-4.5">
+				<p class="font-mono text-13 text-success-text lg:text-14">{t.eyebrow}</p>
+				<h2 class="font-display text-32 leading-[1.08] font-semibold tracking-[-0.51px] whitespace-pre-line text-ink-strong lg:text-52 lg:leading-[1.02] lg:tracking-[-0.83px]">
+					{t.title}
+				</h2>
+			</div>
+			<AboutProfile class="lg:hidden" />
+			<div class="flex flex-col gap-3.5 max-lg:order-1 lg:mt-5.5 lg:gap-4.5">
+				{t.paragraphs.map((text) => <p class="text-16 leading-[1.6] text-muted lg:text-18 lg:leading-[1.65]">{text}</p>)}
+			</div>
+			<div
+				class="flex items-center justify-between py-3 shadow-[inset_0_1px_0_var(--color-border),inset_0_-1px_0_var(--color-border)] lg:justify-start lg:gap-3.5 lg:py-0 lg:pt-2.5 lg:shadow-none"
+			>
+				<div class="flex flex-col gap-0.5 lg:contents">
+					<p class="text-14 font-medium text-ink-strong lg:font-normal lg:text-muted">{t.socialsLabel}</p>
+					<p class="font-mono text-11 text-faint lg:order-last lg:text-12">{t.handle}</p>
+				</div>
+				<ul class="flex gap-1.5 lg:gap-2">
 					{
 						aboutSocials.map(({ name, icon, href }) => (
 							<li>
@@ -28,7 +41,6 @@ const t = useTranslations(Astro.currentLocale).about;
 						))
 					}
 				</ul>
-				<p class="font-mono text-12 text-faint">{t.handle}</p>
 			</div>
 		</div>
 	</div>

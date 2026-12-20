@@ -13,19 +13,19 @@ const { event, open = false } = Astro.props;
 const roleLine = 'block not-first:-mt-3.5';
 ---
 
-<li class:list={['relative h-105 min-w-0 overflow-hidden rounded-sheet bg-surface-night', open ? 'flex-540' : 'flex-204']}>
+<li class:list={['relative h-105 shrink-0 snap-start overflow-hidden rounded-sheet bg-surface-night lg:min-w-0', open ? 'w-74 lg:flex-540' : 'w-51 lg:flex-204']}>
 	<Image src={eventPhotos[event.key]} alt="" widths={[752, 1376]} sizes="752px" class="absolute inset-0 size-full object-cover" />
 	<span class="absolute inset-0 bg-[linear-gradient(to_bottom,#0d0d0d99,#0d0d0d1a_40%,#0d0d0d33_55%,#0d0d0df0)]"></span>
 	{
 		open ? (
 			<>
-				<p class="absolute top-4.5 right-6 text-right font-display text-64 font-semibold tracking-[-1.41px] text-paper">
+				<p class="absolute -top-7.5 right-6 text-right lg:top-4.5 font-display text-64 font-semibold tracking-[-1.41px] text-paper">
 					<span class:list={[roleLine, 'opacity-25']} aria-hidden="true">{event.role}</span>
 					<span class:list={[roleLine, 'opacity-55']} aria-hidden="true">{event.role}</span>
 					<span class={roleLine}>{event.role}</span>
 				</p>
-				<div class="absolute right-6 bottom-6 left-6 flex flex-col gap-2">
-					<h4 class="font-display text-28 font-semibold tracking-[-0.21px] text-paper">{event.title}</h4>
+				<div class="absolute inset-x-5.5 bottom-6 flex flex-col gap-2 lg:inset-x-6">
+					<h4 class="font-display text-24 leading-[1.1] font-semibold tracking-[-0.21px] text-paper lg:text-28 lg:leading-normal">{event.title}</h4>
 					<span class="h-0.5 bg-success"></span>
 					<p class="text-14 font-medium text-night-ink">{event.meta}</p>
 					<p class="text-14 leading-normal text-night-muted">{event.description}</p>

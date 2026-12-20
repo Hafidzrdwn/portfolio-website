@@ -51,6 +51,11 @@ export const id = {
     title: 'Orang di balik\ncommit-commitnya.',
     photoAlt: 'Hafidz pakai kemeja batik',
     note: 'ini aku,\nbatik andalan\ntiap acara',
+    noteShort: 'ini aku, batik\nandalan tiap acara',
+    facts: [
+      { label: 'Pendidikan', value: 'Sistem Informasi', sub: 'UPN “Veteran” Jatim\nsemester 7 · IPK 3.87/4' },
+      { label: 'Minat', value: 'Full-stack web', sub: 'lagi dalemin data science, ML, DL dan AI' },
+    ],
     paragraphs: [
       'Aku paling betah di bagian yang nggak kelihatan: ngerapiin alur data, bikin API yang enak dipakai, baru turun ke tampilan. Kebiasaan ini kebawa dari awal belajar CodeIgniter di 2021.',
       'Kalau lagi nggak ngoding, biasanya aku nemenin anak SMK yang baru mulai bikin web, nyobain tools baru, atau ngobrolin ide proyek yang belum tentu jadi.',
@@ -61,6 +66,7 @@ export const id = {
       title: 'Acara & volunteer',
       subtitle: 'Tempat aku ngajar, ngomong di depan, atau jadi juri.',
       hint: 'Arahkan buat ngintip, klik buat buka',
+      swipeHint: 'Geser, ketuk buat buka',
       items: [
         {
           key: 'mentor',
@@ -115,6 +121,8 @@ export const id = {
     },
     tones: { now: 'Sekarang', intern: 'Magang', partTime: 'Part-time', contract: 'Kontrak' },
     hint: 'Arahkan ke batang buat lihat yang aku kerjain',
+    pickerHint: 'Ketuk logo lain buat ganti tempat',
+    pickerLabel: 'Pilih tempat',
   },
   projects: {
     eyebrow: '/karya',

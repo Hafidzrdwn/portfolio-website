@@ -26,3 +26,7 @@ export function formatDate(date: Date, lang: Lang) {
     timeZone: 'Asia/Jakarta',
   }).format(date);
 }
+
+export function formatMonth(month: string, lang: Lang) {
+  return new Intl.DateTimeFormat(languages[lang].locale, { month: 'short', year: 'numeric' }).format(new Date(`${month}-01T00:00:00`));
+}
