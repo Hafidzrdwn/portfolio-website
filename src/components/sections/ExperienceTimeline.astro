@@ -1,0 +1,101 @@
+---
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import { experience, timelineRange, type Tone } from '../../data/experience';
+import { places } from '../../data/places';
+import { getLang, languages, useTranslations } from '../../i18n';
+import ExperienceBar from './ExperienceBar.astro';
+
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(Astro.currentLocale).experience;
+
+const lane = 60;
+const monthIndex = (month: string) => {
+	const [year, monthOfYear] = month.split('-').map(Number);
+	return year * 12 + monthOfYear - 1;
+};
+const start = monthIndex(timelineRange.from);
+const span = monthIndex(timelineRange.to) - start + 1;
+const percentAt = (month: string) => ((monthIndex(month) - start) / span) * 100;
+const monthLabel = (month: string) =>
+	new Intl.DateTimeFormat(languages[lang].locale, { month: 'short', year: 'numeric' }).format(new Date(`${month}-01T00:00:00`));
+
+const firstYear = Number(timelineRange.from.slice(0, 4)) + 1;
+const years = Array.from({ length: Number(timelineRange.to.slice(0, 4)) - firstYear + 1 }, (_, i) => firstYear + i);
+
+const tones: Tone[] = ['now', 'intern', 'partTime', 'contract'];
+const swatch: Record<Tone, string> = {
+	now: 'bg-success',
+	intern: 'bg-ink-strong',
+	partTime: 'bg-muted',
+	contract: 'bg-bg inset-ring-[1.5px] inset-ring-ink',
+};
+---
+
+<div class="flex flex-col gap-4.5 rounded-panel bg-bg px-7 pt-6 pb-5 inset-ring inset-ring-border-strong">
+	<div class="flex gap-6">
+		<ul class="w-60 shrink-0">
+			{
+				experience.map(({ place, roles }) => (
+					<li class="flex h-15 items-center gap-3">
+						<Image src={places[place].logo} alt="" width={32} height={32} densities={[1, 2]} class="size-8 rounded-md bg-paper object-contain outline -outline-offset-1 outline-border" />
+						<div class="flex flex-col gap-px">
+							<p class="text-14 font-semibold text-ink-strong">{places[place].fullName}</p>
+							<p class="text-12 text-faint">{(roles.length === 1 ? t.roleCount.one : t.roleCount.other).replace('{count}', String(roles.length))}</p>
+						</div>
+					</li>
+				))
+			}
+		</ul>
+		<div class="relative h-97.5 min-w-0 flex-1" data-timeline>
+			{experience.slice(1).map((_, i) => <span class="absolute inset-x-0 h-px bg-border" style={`top: ${(i + 1) * lane}px`} />)}
+			{
+				years.map((year) => (
+					<>
+						<span class="absolute top-0 h-90 w-px bg-[repeating-linear-gradient(to_bottom,var(--color-border)_0_3px,transparent_3px_7px)]" style={`left: ${percentAt(`${year}-01`)}%`} />
+						<span class="absolute top-92.5 font-mono text-11 text-faint" style={`left: calc(${percentAt(`${year}-01`)}% + 5px)`}>{year}</span>
+					</>
+				))
+			}
+			{
+				experience.map(({ place, roles }, laneIndex) =>
+					roles.map(({ role, tone, from, to, labelOutside }) => (
+						<ExperienceBar
+							label={t.roles[role]}
+							srLabel={`${places[place].fullName}, ${t.roles[role]}, ${monthLabel(from)} – ${to ? monthLabel(to) : t.tones.now}`}
+							tone={tone}
+							lane={laneIndex}
+							left={percentAt(from)}
+							width={to ? percentAt(to) - percentAt(from) + 100 / span : undefined}
+							labelOutside={labelOutside}
+						/>
+					)),
+				)
+			}
+		</div>
+	</div>
+	<div class="flex items-center justify-between pt-3.5 shadow-[inset_0_1px_0_var(--color-border)]">
+		<ul class="flex items-center gap-4.5">
+			{
+				tones.map((tone) => (
+					<li class="flex items-center gap-1.5 text-12 text-muted">
+						<span class:list={['h-2.5 w-4 rounded-2xs', swatch[tone]]} />
+						{t.tones[tone]}
+					</li>
+				))
+			}
+		</ul>
+		<p class="flex items-center gap-1.5 text-12 text-faint">
+			<Icon name="lucide:mouse-pointer-2" class="size-3.25" />
+			{t.hint}
+		</p>
+	</div>
+</div>
+
+<script>
+	import { fitBarLabels } from '../../lib/timeline-labels';
+
+	for (const chart of document.querySelectorAll<HTMLElement>('[data-timeline]')) {
+		new ResizeObserver(() => fitBarLabels(chart)).observe(chart);
+	}
+</script>

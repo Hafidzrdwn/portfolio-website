@@ -4,21 +4,23 @@ import { Icon } from 'astro-icon/components';
 
 interface Props extends HTMLAttributes<'a'> {
 	variant?: 'primary' | 'secondary';
+	size?: 'lg' | 'md';
 	icon?: string;
 }
 
-const { variant = 'primary', icon, class: className, ...attrs } = Astro.props;
+const { variant = 'primary', size = 'lg', icon, class: className, ...attrs } = Astro.props;
 
 const tone = {
 	primary: 'bg-inverse text-on-inverse shadow-[0_1px_2px_#0f234b1f]',
 	secondary: 'bg-bg text-ink inset-ring inset-ring-border-strong',
 };
+const scale = {
+	lg: { box: 'rounded-xl px-5 py-3.5 text-16', icon: 'size-4' },
+	md: { box: 'rounded-lg px-4 py-2.5 text-14', icon: 'size-3.75' },
+};
 ---
 
-<a
-	class:list={['inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-16 font-medium', tone[variant], className]}
-	{...attrs}
->
+<a class:list={['inline-flex items-center justify-center gap-2 font-medium', scale[size].box, tone[variant], className]} {...attrs}>
 	<slot />
-	{icon && <Icon name={icon} class="size-4" />}
+	{icon && <Icon name={icon} class={scale[size].icon} />}
 </a>
