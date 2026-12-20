@@ -10,8 +10,8 @@ export default defineConfig({
   site: 'https://hafidzrdwn.my.id',
   prefetch: true,
   i18n: {
-    defaultLocale: 'id',
-    locales: ['id', 'en'],
+    defaultLocale: 'en',
+    locales: ['en', 'id'],
   },
   fonts: [
     { provider: google, name: 'Geist', cssVariable: '--font-geist', weights: [600, 700], styles: ['normal'] },

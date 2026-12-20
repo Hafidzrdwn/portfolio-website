@@ -11,7 +11,7 @@ export type Lang = keyof typeof languages;
 const dictionaries = { id, en };
 
 export function getLang(currentLocale: string | undefined): Lang {
-  return currentLocale === 'en' ? 'en' : 'id';
+  return currentLocale === 'id' ? 'id' : 'en';
 }
 
 export function useTranslations(currentLocale: string | undefined) {

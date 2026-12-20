@@ -1,11 +1,12 @@
 import { navigate } from 'astro:transitions/client';
 import type { TransitionBeforePreparationEvent, TransitionBeforeSwapEvent } from 'astro:transitions/client';
+import { jumpTo } from './scroll';
 
 const storageKey = 'lang';
 
 type ScrollAnchor = { selector: string; progress: number } | { atBottom: true } | { top: number };
 
-const localeOf = (url: URL) => (url.pathname === '/en' || url.pathname.startsWith('/en/') ? 'en' : 'id');
+const localeOf = (url: URL) => (url.pathname === '/id' || url.pathname.startsWith('/id/') ? 'id' : 'en');
 
 function saveLanguage(lang: string) {
 	try {
@@ -32,7 +33,7 @@ function restoreScrollAnchor(anchor: ScrollAnchor) {
 			top = scrollY + rect.top + anchor.progress * rect.height;
 		}
 	}
-	scrollTo({ top, behavior: 'instant' });
+	jumpTo(top);
 }
 
 // The new page's images are already cached, eager sync decoding gets them into the incoming snapshot instead of popping in after it.
