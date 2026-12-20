@@ -233,11 +233,16 @@
     radial-gradient(50% 45% at 45% 55%, #e6ece8, transparent);
 }
 
-/* The lab is drawn on a 1440 x 900 desktop and scaled down to fit smaller viewports. tan(atan2()) turns the length ratio into a plain number. */
+@utility scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-strong) transparent;
+}
+
+/* The lab is drawn in 1440px-wide design pixels and scaled down with the viewport width only, short screens shrink the windows instead. tan(atan2()) turns the length ratio into a plain number. */
 @utility lab-canvas {
-  --lab-scale: min(1, tan(atan2(100vw, 1440px)), tan(atan2(100svh, 900px)));
+  --lab-scale: min(1, tan(atan2(100vw, 1440px)));
   width: calc(100vw / var(--lab-scale));
-  height: calc(100svh / var(--lab-scale));
+  height: max(600px, calc(100svh / var(--lab-scale)));
   scale: var(--lab-scale);
   transform-origin: top left;
 }

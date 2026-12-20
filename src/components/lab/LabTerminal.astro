@@ -16,7 +16,7 @@ const hints = [
 const prompt = '~/playground ';
 ---
 
-<LabWindow title={t.title} meta={t.meta} tone="dark" class="top-137.5 left-[calc(50%-688px)] h-44 w-155 shadow-[0_18px_44px_#00000033]">
+<LabWindow title={t.title} meta={t.meta} tone="dark" class="top-[min(550px,calc(100%-298px))] left-[calc(50%-688px)] h-44 w-155 shadow-[0_18px_44px_#00000033]">
 	<div class="flex flex-1 flex-col gap-1.5 px-4 pt-3 pb-2.5 font-mono text-13 whitespace-pre">
 		<p><span class="font-medium text-term-live">{prompt}</span><span class="text-night-ink">% open {slug}.app</span></p>
 		<p class="text-night-faint">→ {t.opened} · {stack.slice(0, 2).join(', ')} · {dictionary.playground.status[playgroundApps[slug].status]}</p>

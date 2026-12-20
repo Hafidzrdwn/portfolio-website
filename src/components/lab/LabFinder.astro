@@ -26,9 +26,9 @@ const hidden = playground.total - playground.shelf.length;
 const selected = playground.featured.slug;
 ---
 
-<LabWindow title="~/playground" meta={t.meta.replace('{total}', String(playground.total))} class="top-13.5 left-[calc(50%-688px)] h-120 w-155 shadow-[0_18px_48px_#0000001f]">
+<LabWindow title="~/playground" meta={t.meta.replace('{total}', String(playground.total))} class="top-13.5 left-[calc(50%-688px)] h-[min(480px,calc(100%-368px))] w-155 shadow-[0_18px_48px_#0000001f]">
 	<div class="flex min-h-0 flex-1">
-		<div class="flex w-44.5 shrink-0 flex-col gap-1 bg-bg-subtle px-2.5 py-3.5 shadow-[inset_-1px_0_0_var(--color-border)]">
+		<div class="flex w-44.5 shrink-0 flex-col gap-1 overflow-y-auto bg-bg-subtle scroll-thin px-2.5 py-3.5 shadow-[inset_-1px_0_0_var(--color-border)]">
 			{
 				groups.map(({ heading, items }, index) => (
 					<>
@@ -65,7 +65,7 @@ const selected = playground.featured.slug;
 					<Icon name="lucide:chevron-down" class="size-3.25" />
 				</button>
 			</div>
-			<ul class="grid flex-1 grid-cols-[repeat(4,98px)] content-start justify-between gap-y-1.5 p-3.5">
+			<ul class="grid min-h-0 flex-1 grid-cols-[repeat(4,98px)] overflow-y-auto scroll-thin content-start justify-between gap-y-1.5 p-3.5">
 				{
 					playground.shelf.map((slug) => (
 						<li>
