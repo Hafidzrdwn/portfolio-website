@@ -188,6 +188,18 @@ export const en: Dictionary = {
       'qr-menu': 'QR menu generator for food stalls',
     },
   },
+  activity: {
+    eyebrow: '/activity',
+    title: 'Coding every week,\nnot just when there’s a project.',
+    yearLabel: 'Pick a year',
+    totalLabel: 'contributions in {year}',
+    chartLabel: 'GitHub contribution chart for {year}, {total} contributions in total.',
+    streak: '{days}-day streak',
+    range: '{from} to {to}',
+    peakCount: '{count} contributions',
+    facts: { weekday: 'Most active day', month: 'Busiest month', language: 'Top language', repos: 'Public repos' },
+    scale: { less: 'Quiet', more: 'Busy' },
+  },
   footer: {
     tagline: 'Full-stack web developer from Surabaya. Coding with heart, chatting over coffee.',
     navigation: 'Navigation',

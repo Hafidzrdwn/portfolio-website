@@ -186,6 +186,18 @@ export const id = {
       'qr-menu': 'Generator menu QR buat warung',
     },
   },
+  activity: {
+    eyebrow: '/aktivitas',
+    title: 'Ngoding tiap minggu,\nbukan cuma pas ada proyek.',
+    yearLabel: 'Pilih tahun',
+    totalLabel: 'kontribusi sepanjang {year}',
+    chartLabel: 'Grafik kontribusi GitHub {year}, total {total} kontribusi.',
+    streak: 'Streak {days} hari',
+    range: '{from} sampai {to}',
+    peakCount: '{count} kontribusi',
+    facts: { weekday: 'Hari paling rajin', month: 'Bulan tersibuk', language: 'Bahasa terbanyak', repos: 'Repo publik' },
+    scale: { less: 'Sepi', more: 'Padat' },
+  },
   footer: {
     tagline: 'Full-stack web developer dari Surabaya. Ngoding pakai hati, ngobrol pakai kopi.',
     navigation: 'Navigasi',

@@ -1,0 +1,103 @@
+---
+import { Icon } from 'astro-icon/components';
+import { activity } from '../../data/activity';
+import { getLang, useTranslations } from '../../i18n';
+import { findDay, formatDay, longestStreak, monthStarts, type ActivityDay } from '../../lib/activity';
+
+type Props = { days: ActivityDay[] };
+
+const { days } = Astro.props;
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang).activity;
+
+const stage = { width: 1200, height: 290 };
+const cell = 20;
+const block = cell - 4;
+const unit = 11;
+const origin = { x: 136, y: 130 };
+const shift = { x: 12, y: 16 };
+const depth = { x: shift.x * 0.8, y: shift.y * 0.8 };
+const palette = {
+	top: ['#eceef1', '#bbf7d0', '#86efac', '#4ade80', '#22c55e'],
+	front: ['#e1e4e8', '#9fe5b9', '#62d690', '#2fbf63', '#16a34a'],
+	side: ['#d5d9de', '#86d6a5', '#4bc27d', '#22a653', '#15803d'],
+};
+
+const heightOf = (level: number) => (level ? level * unit : 2);
+const anchor = ({ week, weekday }: ActivityDay) => ({ x: origin.x + week * cell - weekday * shift.x, y: origin.y + weekday * shift.y });
+const path = (points: number[][]) => `M${points.map(([x, y]) => `${+x.toFixed(1)} ${+y.toFixed(1)}`).join(' L')} Z`;
+const blockFaces = (level: number) => {
+	const h = heightOf(level);
+	return {
+		top: path([[0, -h], [block, -h], [block - depth.x, depth.y - h], [-depth.x, depth.y - h]]),
+		front: path([[-depth.x, depth.y - h], [block - depth.x, depth.y - h], [block - depth.x, depth.y], [-depth.x, depth.y]]),
+		side: path([[block, -h], [block, 0], [block - depth.x, depth.y], [block - depth.x, depth.y - h]]),
+	};
+};
+const levels = [0, 1, 2, 3, 4].map((level) => ({ level, ...blockFaces(level) }));
+// Back rows paint first so the rows in front cover them.
+const drawOrder = [...days].sort((a, b) => a.weekday - b.weekday || a.week - b.week);
+
+const peakDay = findDay(days, activity.peak.date);
+const peakTop = anchor(peakDay);
+const peak = { x: peakTop.x + block / 2 - depth.x / 2, y: peakTop.y - heightOf(peakDay.level) + depth.y / 2 - 11 };
+
+const streak = longestStreak(days);
+const bracket = { left: origin.x + streak.from.week * cell - shift.x, right: origin.x + streak.to.week * cell + block };
+const bracketMid = (bracket.left + bracket.right) / 2;
+
+const percentX = (x: number) => `${(x / stage.width) * 100}%`;
+const percentY = (y: number) => `${(y / stage.height) * 100}%`;
+const dayLabels = [0, 2, 4].map((row) => ({ text: formatDay(days[row].date, lang, { weekday: 'short' }), x: origin.x - row * shift.x - 44, y: origin.y + row * shift.y + 2 }));
+const monthLabels = monthStarts(days, activity.year).map((day) => ({ text: formatDay(day.date, lang, { month: 'short' }), x: origin.x - 78 + day.week * cell }));
+
+const streakTitle = t.streak.replace('{days}', String(streak.length));
+const streakRange = t.range.replace('{from}', formatDay(streak.from.date, lang, { day: 'numeric', month: 'short' })).replace('{to}', formatDay(streak.to.date, lang, { day: 'numeric', month: 'short' }));
+const peakDate = formatDay(peakDay.date, lang, { weekday: 'long', day: 'numeric', month: 'short' });
+const peakCount = t.peakCount.replace('{count}', String(activity.peak.count));
+const chartLabel = `${t.chartLabel.replace('{year}', String(activity.year)).replace('{total}', String(activity.total))} ${streakTitle}, ${streakRange}. ${peakDate}, ${peakCount}.`;
+---
+
+<div role="img" aria-label={chartLabel} class="relative aspect-[1200/290] overflow-hidden rounded-2xl bg-bg">
+	<div class="absolute inset-0 fine-grid"></div>
+	<svg viewBox={`0 0 ${stage.width} ${stage.height}`} class="absolute inset-0 size-full">
+		<defs>
+			{
+				levels.map(({ level, top, front, side }) => (
+					<g id={`skyline-block-${level}`}>
+						{level > 0 && <path d={side} fill={palette.side[level]} />}
+						{level > 0 && <path d={front} fill={palette.front[level]} />}
+						<path d={top} fill={palette.top[level]} />
+					</g>
+				))
+			}
+		</defs>
+		{
+			drawOrder.map((day) => {
+				const { x, y } = anchor(day);
+				return <use href={`#skyline-block-${day.level}`} x={x} y={y} />;
+			})
+		}
+		<path d={`M${bracket.left} 93 V85 H${bracket.right} V93`} fill="none" stroke-width="1.5" class="stroke-success" />
+		<rect x={bracketMid} y="71" width="1" height="14" class="fill-success" />
+		<rect x={peak.x - 0.5} y="48" width="1" height={peak.y - 48} class="fill-ink-strong" />
+		<circle cx={peak.x} cy={peak.y} r="3.5" class="fill-ink-strong" />
+	</svg>
+	{dayLabels.map(({ text, x, y }) => <span class="absolute font-mono text-11 text-faint" style={{ left: percentX(x), top: percentY(y) }}>{text}</span>)}
+	{monthLabels.map(({ text, x }) => <span class="absolute font-mono text-11 text-faint" style={{ left: percentX(x), top: percentY(254) }}>{text}</span>)}
+	<p
+		class="absolute flex items-center gap-1.5 rounded-full bg-success-soft px-2.5 py-1 text-12 whitespace-nowrap text-success-text"
+		style={{ right: percentX(stage.width - bracket.right + 6), top: percentY(41) }}
+	>
+		<Icon name="lucide:flame" class="size-3.25" />
+		<span class="font-semibold">{streakTitle}</span>
+		<span class="opacity-75">{streakRange}</span>
+	</p>
+	<p
+		class="absolute flex items-center gap-1.5 rounded-full bg-inverse px-2.5 py-1 text-12 whitespace-nowrap text-on-inverse"
+		style={{ left: percentX(peak.x - 60), top: percentY(22) }}
+	>
+		<span class="font-semibold">{peakDate}</span>
+		<span class="opacity-65">{peakCount}</span>
+	</p>
+</div>

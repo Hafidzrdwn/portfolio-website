@@ -1,0 +1,71 @@
+---
+import { activity } from '../../data/activity';
+import { getLang, useTranslations } from '../../i18n';
+import { busiestBy, formatDay, toDays } from '../../lib/activity';
+import ActivitySkyline from './ActivitySkyline.astro';
+
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang).activity;
+
+const days = toDays(activity.firstDay, activity.levels);
+const yearDays = days.filter((day) => day.date.getUTCFullYear() === activity.year);
+const busiestWeekday = busiestBy(days, (day) => day.weekday);
+const busiestMonth = busiestBy(yearDays, (day) => day.date.getUTCMonth());
+const facts = [
+	{ label: t.facts.weekday, value: formatDay(days[busiestWeekday].date, lang, { weekday: 'long' }) },
+	{ label: t.facts.month, value: formatDay(new Date(Date.UTC(activity.year, busiestMonth, 1)), lang, { month: 'long' }) },
+	{ label: t.facts.language, value: `${activity.topLanguage.name} ${activity.topLanguage.share}%` },
+	{ label: t.facts.repos, value: activity.publicRepos },
+];
+const scale = [
+	'h-1.5 bg-skyline-0',
+	'h-2.5 bg-commit-2',
+	'h-3.5 bg-commit-3',
+	'h-4.5 bg-commit-4',
+	'h-5.5 bg-skyline-4',
+];
+---
+
+<section id="activity" class="page-x flex flex-col gap-8 border-t border-border bg-bg pt-20 pb-24">
+	<div class="flex items-end justify-between gap-10">
+		<div class="flex flex-col gap-3">
+			<p class="font-mono text-14 text-success-text">{t.eyebrow}</p>
+			<h2 class="font-display text-52 leading-[1.02] font-semibold tracking-[-0.83px] whitespace-pre-line text-ink-strong">{t.title}</h2>
+		</div>
+		<div class="flex shrink-0 flex-col items-end gap-1.5">
+			<div class="flex gap-0.5 rounded-md p-0.5 inset-ring inset-ring-border-strong" role="group" aria-label={t.yearLabel}>
+				{
+					activity.years.map((year) => (
+						<button
+							type="button"
+							aria-pressed={year === activity.year ? 'true' : 'false'}
+							class="rounded-sm px-2 py-1 font-mono text-12 font-medium text-muted aria-pressed:bg-inverse aria-pressed:text-on-inverse"
+						>
+							{year}
+						</button>
+					))
+				}
+			</div>
+			<p class="font-display text-104 leading-none font-semibold tracking-[-2.46px] text-ink-strong">{activity.total}</p>
+			<p class="text-14 text-muted">{t.totalLabel.replace('{year}', String(activity.year))}</p>
+		</div>
+	</div>
+	<ActivitySkyline days={days} />
+	<div class="flex items-center justify-between gap-6 pt-6">
+		<dl class="flex items-center">
+			{
+				facts.map(({ label, value }) => (
+					<div class="flex items-center gap-2.5 px-6 text-14 first:pl-0 not-first:shadow-[inset_1px_0_0_var(--color-border-strong)]">
+						<dt class="text-muted">{label}</dt>
+						<dd class="font-semibold text-ink-strong">{value}</dd>
+					</div>
+				))
+			}
+		</dl>
+		<p class="flex items-center gap-1.5 text-12 text-faint">
+			{t.scale.less}
+			{scale.map((bar) => <span class:list={['w-2.5 rounded-2xs', bar]} aria-hidden="true" />)}
+			{t.scale.more}
+		</p>
+	</div>
+</section>

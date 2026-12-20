@@ -18,6 +18,9 @@
   --pf-success-text: #15803d;
   --pf-success-strong: #16a34a;
   --pf-on-success: #052e16;
+  --pf-success-soft: #22c55e1f;
+  --pf-skyline-0: #e1e4e8;
+  --pf-skyline-4: #16a34a;
   --pf-commit-0: #f0f1f4;
   --pf-commit-1: #dcfce7;
   --pf-commit-2: #bbf7d0;
@@ -62,6 +65,8 @@
   --pf-commit-2: #006d32;
   --pf-commit-3: #26a641;
   --pf-commit-4: #39d353;
+  --pf-success-soft: #22c55e26;
+  --pf-skyline-0: #1d1d1d;
 }
 
 @theme inline {
@@ -86,6 +91,9 @@
   --color-commit-2: var(--pf-commit-2);
   --color-commit-3: var(--pf-commit-3);
   --color-commit-4: var(--pf-commit-4);
+  --color-success-soft: var(--pf-success-soft);
+  --color-skyline-0: var(--pf-skyline-0);
+  --color-skyline-4: var(--pf-skyline-4);
   --color-paper: var(--pf-paper);
   --color-flag-red: var(--pf-flag-red);
   --color-surface-night: var(--pf-surface-night);
@@ -160,4 +168,18 @@
   :focus-visible {
     @apply rounded-xs outline-2 outline-offset-2 outline-ink-strong;
   }
+}
+
+/* Mirrors the design's fine-grid shader: faint 32px cells, stronger every 4th line, fading out from the upper middle. */
+@utility fine-grid {
+  --grid-major: color-mix(in srgb, var(--color-border) 35%, transparent);
+  --grid-minor: color-mix(in srgb, var(--color-border) 16%, transparent);
+  background-image:
+    linear-gradient(to right, var(--grid-major) 2px, transparent 2px),
+    linear-gradient(to top, var(--grid-major) 2px, transparent 2px),
+    linear-gradient(to right, var(--grid-minor) 1px, transparent 1px),
+    linear-gradient(to top, var(--grid-minor) 1px, transparent 1px);
+  background-size: 128px 128px, 128px 128px, 32px 32px, 32px 32px;
+  background-position: left bottom;
+  mask-image: radial-gradient(circle at 50% 40%, #000 29px, #0006 261px);
 }
