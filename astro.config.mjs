@@ -1,15 +1,32 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
-
+import { defineConfig, fontProviders } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
-
 import vue from '@astrojs/vue';
+import icon from 'astro-icon';
 
-// https://astro.build/config
+const google = fontProviders.google();
+
 export default defineConfig({
-  vite: {
-    plugins: [tailwindcss()]
+  site: 'https://hafidzrdwn.my.id',
+  i18n: {
+    defaultLocale: 'id',
+    locales: ['id', 'en'],
   },
-
-  integrations: [vue()]
+  fonts: [
+    { provider: google, name: 'Geist', cssVariable: '--font-geist', weights: [600], styles: ['normal'] },
+    { provider: google, name: 'Inter', cssVariable: '--font-inter', weights: [400, 500, 600], styles: ['normal'] },
+    {
+      provider: google,
+      name: 'JetBrains Mono',
+      cssVariable: '--font-jetbrains',
+      weights: [400, 500, 700],
+      styles: ['normal'],
+      fallbacks: ['monospace'],
+    },
+    { provider: google, name: 'Caveat', cssVariable: '--font-caveat', weights: [400], styles: ['normal'], fallbacks: ['cursive'] },
+  ],
+  vite: {
+    plugins: [tailwindcss()],
+  },
+  integrations: [vue(), icon()],
 });

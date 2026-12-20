@@ -1,28 +1,27 @@
 ---
+import { Font } from 'astro:assets';
+import { getLang, useTranslations } from '../i18n';
 import '../styles/global.css';
 
-interface Props {
-	title?: string;
-	description?: string;
-}
-
-const {
-	title = 'Hafidz Ridwan Cahya | Web Developer',
-	description = 'Portfolio Hafidz Ridwan Cahya, web developer dari Indonesia.',
-} = Astro.props;
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
 ---
 
 <!doctype html>
-<html lang="id">
+<html lang={lang} data-theme="light">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="description" content={description} />
+		<meta name="description" content={t.meta.description} />
 		<meta name="author" content="Hafidz Ridwan Cahya" />
-		<meta name="generator" content={Astro.generator} />
-		<title>{title}</title>
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<Font cssVariable="--font-geist" preload />
+		<Font cssVariable="--font-inter" preload />
+		<Font cssVariable="--font-jetbrains" />
+		<Font cssVariable="--font-caveat" />
+		<title>{t.meta.title}</title>
 	</head>
-	<body class="min-h-dvh antialiased">
+	<body id="top">
 		<slot />
 	</body>
 </html>

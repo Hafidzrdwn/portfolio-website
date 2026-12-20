@@ -1,0 +1,25 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { getLang, languages, useTranslations, type Lang } from '../i18n';
+
+const current = getLang(Astro.currentLocale);
+const t = useTranslations(current);
+const options = Object.keys(languages) as Lang[];
+---
+
+<div role="group" aria-label={t.controls.language} class="flex items-center">
+	{
+		options.map((lang) => (
+			<a
+				href={getRelativeLocaleUrl(lang)}
+				hreflang={lang}
+				lang={lang}
+				title={languages[lang].label}
+				aria-current={lang === current ? 'page' : undefined}
+				class="rounded-full px-2.5 py-1.5 font-mono text-12 font-medium text-faint uppercase hover:bg-bg-subtle hover:text-ink aria-[current]:bg-bg-muted aria-[current]:font-bold aria-[current]:text-ink-strong"
+			>
+				{lang}
+			</a>
+		))
+	}
+</div>

@@ -1,0 +1,19 @@
+---
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+	href: string;
+	external?: boolean;
+}
+
+const { href, external = false } = Astro.props;
+---
+
+<a
+	href={href}
+	class="flex items-center gap-1.5 text-15 font-medium text-ink"
+	{...external && { target: '_blank', rel: 'noopener' }}
+>
+	<slot />
+	{external && <Icon name="lucide:arrow-up-right" class="size-3.25 text-faint" />}
+</a>

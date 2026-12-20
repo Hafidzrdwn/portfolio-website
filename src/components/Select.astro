@@ -1,0 +1,20 @@
+---
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+	icon: string;
+	label: string;
+}
+
+const { icon, label } = Astro.props;
+---
+
+<button
+	type="button"
+	aria-haspopup="listbox"
+	class="flex w-full items-center gap-2 rounded-md px-3 py-2 inset-ring inset-ring-border-strong text-left"
+>
+	<Icon name={icon} class="size-3.75 text-muted" />
+	<span class="flex-1 text-14 font-medium text-ink">{label}</span>
+	<Icon name="lucide:chevrons-up-down" class="size-3.5 text-faint" />
+</button>

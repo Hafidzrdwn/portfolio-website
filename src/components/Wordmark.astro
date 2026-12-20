@@ -1,0 +1,13 @@
+---
+interface Props {
+	class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<span class:list={['flex items-end font-display font-semibold', className]}>
+	<span class="text-ink-strong">hafidz</span>
+	<span class="text-faint">rdwn</span>
+	<slot />
+</span>

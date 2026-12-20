@@ -1,0 +1,44 @@
+---
+import { Icon } from 'astro-icon/components';
+import { sections, cvUrl } from '../data/links';
+import { useTranslations } from '../i18n';
+import LangSwitch from './LangSwitch.astro';
+import Wordmark from './Wordmark.astro';
+
+const t = useTranslations(Astro.currentLocale);
+---
+
+<header class="page-x flex items-center justify-between bg-bg py-5">
+	<a href="#top" aria-label="hafidzrdwn">
+		<Wordmark class="text-24 tracking-[-0.18px]">
+			<span class="pb-2 pl-0.5"><span class="block size-2 rounded-2xs bg-success"></span></span>
+		</Wordmark>
+	</a>
+
+	<nav class="flex items-center gap-8">
+		{
+			sections.map((id) => (
+				<a href={`#${id}`} class="text-14 font-medium text-muted">
+					{t.nav[id]}
+				</a>
+			))
+		}
+	</nav>
+
+	<div class="flex items-center gap-1 rounded-full bg-bg p-1 inset-ring inset-ring-border-strong">
+		<LangSwitch />
+		<span class="h-4.5 w-px bg-border"></span>
+		<button type="button" aria-label={t.controls.theme} class="grid size-8 place-items-center rounded-full text-ink">
+			<Icon name="lucide:moon" class="size-4" />
+		</button>
+		<span class="h-4.5 w-px bg-border"></span>
+		<a
+			href={cvUrl}
+			download
+			class="flex items-center gap-1.5 rounded-full bg-ink-strong px-3.5 py-1.5 text-13 font-semibold text-bg"
+		>
+			{t.controls.cv}
+			<Icon name="lucide:arrow-down-to-line" class="size-3.5" />
+		</a>
+	</div>
+</header>

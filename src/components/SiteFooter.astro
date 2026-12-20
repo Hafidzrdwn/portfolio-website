@@ -1,0 +1,54 @@
+---
+import { Icon } from 'astro-icon/components';
+import { sections, socials } from '../data/links';
+import { getLang, languages, useTranslations } from '../i18n';
+import CommitWatermark from './CommitWatermark.astro';
+import FooterLink from './FooterLink.astro';
+import LogoMark from './LogoMark.astro';
+import Select from './Select.astro';
+import StatusActivity from './StatusActivity.astro';
+import Wordmark from './Wordmark.astro';
+
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+const columnTitle = 'text-13 font-semibold text-faint';
+---
+
+<footer class="overflow-hidden border-t border-border bg-bg">
+	<div class="page-x flex gap-12 pt-16 pb-12">
+		<div class="flex flex-1 flex-col gap-3.5">
+			<div class="flex items-center gap-2.5">
+				<LogoMark />
+				<Wordmark class="text-28 tracking-[-0.21px]" />
+			</div>
+			<p class="w-80 text-15 leading-[1.6] text-muted">{t.footer.tagline}</p>
+			<StatusActivity />
+		</div>
+
+		<nav class="flex w-45 flex-col gap-3" aria-label={t.footer.navigation}>
+			<h2 class={columnTitle}>{t.footer.navigation}</h2>
+			{sections.map((id) => <FooterLink href={`#${id}`}>{t.nav[id]}</FooterLink>)}
+		</nav>
+
+		<div class="flex w-45 flex-col gap-3">
+			<h2 class={columnTitle}>{t.footer.social}</h2>
+			{socials.map(({ name, href }) => <FooterLink href={href} external>{name}</FooterLink>)}
+		</div>
+
+		<div class="flex w-50 flex-col gap-3">
+			<h2 class={columnTitle}>{t.footer.preferences}</h2>
+			<Select icon="lucide:languages" label={languages[lang].label} />
+			<Select icon="lucide:sun" label={t.footer.themeLight} />
+		</div>
+	</div>
+
+	<div class="page-x flex items-center justify-between border-t border-border py-5 text-13 text-muted">
+		<p>© {new Date().getFullYear()} Hafidz Ridwan Cahya. {t.footer.madeWith}</p>
+		<a href="#top" class="flex items-center gap-1.5 font-medium">
+			{t.footer.backToTop}
+			<Icon name="lucide:rocket" class="size-3.5 -rotate-45 text-ink" />
+		</a>
+	</div>
+
+	<CommitWatermark />
+</footer>
