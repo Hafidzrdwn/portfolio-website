@@ -29,6 +29,19 @@
   --pf-night-ink: #ffffffe6;
   --pf-night-muted: #ffffffb3;
   --pf-night-line: #ffffff1a;
+  --pf-night-raised: #161616;
+  --pf-night-faint: #ffffff80;
+  --pf-night-subtle: #ffffff59;
+  --pf-window-close: #ff5f57;
+  --pf-window-min: #febc2e;
+  --pf-window-max: #28c840;
+  --pf-term-dir: #93c5fd;
+  --pf-term-live: #4ade80;
+  --pf-term-live-bg: #22c55e26;
+  --pf-term-oss: #a5b4fc;
+  --pf-term-oss-bg: #818cf826;
+  --pf-term-archived: #a1a1aa;
+  --pf-term-archived-bg: #a1a1aa26;
 }
 
 [data-theme="dark"] {
@@ -79,6 +92,19 @@
   --color-night-ink: var(--pf-night-ink);
   --color-night-muted: var(--pf-night-muted);
   --color-night-line: var(--pf-night-line);
+  --color-night-raised: var(--pf-night-raised);
+  --color-night-faint: var(--pf-night-faint);
+  --color-night-subtle: var(--pf-night-subtle);
+  --color-window-close: var(--pf-window-close);
+  --color-window-min: var(--pf-window-min);
+  --color-window-max: var(--pf-window-max);
+  --color-term-dir: var(--pf-term-dir);
+  --color-term-live: var(--pf-term-live);
+  --color-term-live-bg: var(--pf-term-live-bg);
+  --color-term-oss: var(--pf-term-oss);
+  --color-term-oss-bg: var(--pf-term-oss-bg);
+  --color-term-archived: var(--pf-term-archived);
+  --color-term-archived-bg: var(--pf-term-archived-bg);
 
   --font-display: var(--font-geist);
   --font-sans: var(--font-inter);
