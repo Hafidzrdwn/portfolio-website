@@ -1,0 +1,20 @@
+---
+import { stack } from '../../data/stack';
+
+const slabs = stack.map(({ category, tools }, index) => ({ label: `${category.toLowerCase()} · ${tools.length}`, top: 14 + index * 21 })).reverse();
+---
+
+<svg viewBox="0 0 320 162" class="h-40.5 w-80 overflow-visible" aria-hidden="true">
+	{
+		slabs.map(({ label, top }) => (
+			<g class="stroke-border-strong" stroke-linejoin="round">
+				<path d={`M0 ${top + 24}l104 24v8L0 ${top + 32}z`} class="fill-bg-muted" />
+				<path d={`M104 ${top + 48}l104-24v8l-104 24z`} class="fill-border" />
+				<path d={`M104 ${top}l104 24-104 24L0 ${top + 24}z`} class="fill-bg" />
+				<text x="220" y={top + 31} class="fill-muted stroke-none font-mono text-11">
+					{label}
+				</text>
+			</g>
+		))
+	}
+</svg>

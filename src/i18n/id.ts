@@ -36,6 +36,11 @@ export const id = {
     socials: 'Kamu bisa cari aku di {github}, {linkedin} dan {instagram}, atau kirim {email} aja.',
     email: 'email',
   },
+  stack: {
+    eyebrow: '/stack',
+    title: 'Alat yang aku\npakai tiap hari.',
+    description: 'Bukan daftar semua yang pernah dicoba. Ini yang beneran dipakai di proyek dan kerjaan.',
+  },
   footer: {
     tagline: 'Full-stack web developer dari Surabaya. Ngoding pakai hati, ngobrol pakai kopi.',
     navigation: 'Navigasi',

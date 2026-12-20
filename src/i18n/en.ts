@@ -38,6 +38,11 @@ export const en: Dictionary = {
     socials: 'You can find me on {github}, {linkedin} and {instagram}, or just send an {email}.',
     email: 'email',
   },
+  stack: {
+    eyebrow: '/stack',
+    title: 'Tools I use\nevery day.',
+    description: 'Not a list of everything I’ve tried. These are the ones I actually use in projects and at work.',
+  },
   footer: {
     tagline: 'Full-stack web developer from Surabaya. Coding with heart, chatting over coffee.',
     navigation: 'Navigation',

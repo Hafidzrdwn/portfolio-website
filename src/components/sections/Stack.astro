@@ -1,0 +1,37 @@
+---
+import { Icon } from 'astro-icon/components';
+import { stack } from '../../data/stack';
+import { useTranslations } from '../../i18n';
+import StackSlabs from './StackSlabs.astro';
+
+const t = useTranslations(Astro.currentLocale).stack;
+---
+
+<section id="stack" class="page-x flex gap-16 border-t border-border py-24">
+	<div class="flex w-80 shrink-0 flex-col gap-3">
+		<p class="font-mono text-14 text-success-text">{t.eyebrow}</p>
+		<h2 class="font-display text-44 leading-[1.05] font-semibold tracking-[-0.7px] whitespace-pre-line text-ink-strong">{t.title}</h2>
+		<p class="text-16 leading-[1.6] text-muted">{t.description}</p>
+		<div class="mt-8">
+			<StackSlabs />
+		</div>
+	</div>
+
+	<dl class="flex flex-1 flex-col">
+		{
+			stack.map(({ category, tools }) => (
+				<div class="flex items-center gap-6 px-4 py-6 not-first:shadow-[inset_0_1px_0_var(--color-border)]">
+					<dt class="w-30 shrink-0 font-mono text-13 text-faint">{category}</dt>
+					<dd class="flex flex-wrap gap-4.5">
+						{tools.map(({ name, icon }) => (
+							<span class="flex items-center gap-2 text-14 font-medium text-ink">
+								<Icon name={icon} class="size-4 text-ink-strong" />
+								{name}
+							</span>
+						))}
+					</dd>
+				</div>
+			))
+		}
+	</dl>
+</section>
