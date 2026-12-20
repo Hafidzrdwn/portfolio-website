@@ -8,6 +8,7 @@ const google = fontProviders.google();
 
 export default defineConfig({
   site: 'https://hafidzrdwn.my.id',
+  prefetch: true,
   i18n: {
     defaultLocale: 'id',
     locales: ['id', 'en'],

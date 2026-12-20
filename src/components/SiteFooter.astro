@@ -1,11 +1,11 @@
 ---
 import { Icon } from 'astro-icon/components';
 import { footerSocials, sections } from '../data/links';
-import { getLang, languages, useTranslations } from '../i18n';
+import { getLang, useTranslations } from '../i18n';
 import CommitWatermark from './CommitWatermark.astro';
 import FooterLink from './FooterLink.astro';
+import LanguageSelect from './LanguageSelect.astro';
 import LogoMark from './LogoMark.astro';
-import Select from './Select.astro';
 import StatusActivity from './StatusActivity.astro';
 import ThemeSelect from './ThemeSelect.astro';
 import Wordmark from './Wordmark.astro';
@@ -38,7 +38,7 @@ const columnTitle = 'text-13 font-semibold text-faint';
 
 		<div class="flex w-50 flex-col gap-3">
 			<h2 class={columnTitle}>{t.footer.preferences}</h2>
-			<Select icon="lucide:languages" label={languages[lang].label} />
+			<LanguageSelect />
 			<ThemeSelect />
 		</div>
 	</div>

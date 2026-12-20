@@ -13,6 +13,7 @@ const options = Object.keys(languages) as Lang[];
 			<a
 				href={getRelativeLocaleUrl(lang)}
 				hreflang={lang}
+				data-astro-prefetch
 				lang={lang}
 				title={languages[lang].label}
 				aria-current={lang === current ? 'page' : undefined}

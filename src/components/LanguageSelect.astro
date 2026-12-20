@@ -1,0 +1,19 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { Icon } from 'astro-icon/components';
+import { getLang, languages, useTranslations, type Lang } from '../i18n';
+import FooterSelect from './FooterSelect.vue';
+
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+const options = (Object.keys(languages) as Lang[]).map((value) => ({
+	value,
+	label: languages[value].label,
+	code: value.toUpperCase(),
+	href: getRelativeLocaleUrl(value),
+}));
+---
+
+<FooterSelect client:visible name="language" label={t.controls.language} options={options} value={lang}>
+	<Icon slot="icon" name="lucide:languages" class="size-3.75" />
+</FooterSelect>

@@ -71,7 +71,6 @@ export function initTheme() {
 	}
 
 	function syncControls() {
-		document.querySelectorAll<HTMLSelectElement>('[data-theme-select]').forEach((select) => (select.value = preference));
 		document.querySelectorAll('[data-theme-toggle]').forEach((button) => button.setAttribute('aria-pressed', String(target === 'dark')));
 	}
 
@@ -91,9 +90,10 @@ export function initTheme() {
 		if (toggle) choose(target === 'dark' ? 'light' : 'dark', toggle);
 	});
 
-	document.addEventListener('change', (event) => {
-		const select = event.target as HTMLSelectElement;
-		if (select.matches('[data-theme-select]') && isPreference(select.value)) choose(select.value, select);
+	document.addEventListener('select-change', (event) => {
+		const { value } = (event as CustomEvent<{ value: string }>).detail;
+		const select = event.target as Element;
+		if (select.matches('[data-select="theme"]') && isPreference(value)) choose(value, select);
 	});
 
 	systemDark.addEventListener('change', () => {

@@ -277,7 +277,8 @@
 }
 
 /* The theme switch draws its own circular reveal on the root snapshot. Astro's transition:animate renames <html>, so the switch takes the root name back, skips the default cross-fade and lets clicks reach the toggle mid-reveal. */
-html[data-theme-switching] {
+html[data-theme-switching],
+html[data-lang-switching] {
   view-transition-name: root;
 }
 

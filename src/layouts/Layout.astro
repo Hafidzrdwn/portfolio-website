@@ -27,12 +27,18 @@ const { title = t.meta.title } = Astro.props;
 		<Font cssVariable="--font-caveat" />
 		<title>{title}</title>
 		<script is:inline>
-			// Runs before the first paint so a saved dark theme never flashes light. Mirrors resolveTheme in lib/theme.ts.
+			// Runs before the first paint so a saved dark theme never flashes light and a saved English choice opens in English. Mirrors lib/theme.ts and lib/lang.ts.
 			(() => {
 				let pref = 'light';
+				let lang = 'id';
 				try {
 					pref = localStorage.getItem('theme') || 'light';
+					lang = localStorage.getItem('lang') || 'id';
 				} catch {}
+				if (lang === 'en' && document.documentElement.lang === 'id') {
+					location.replace('/en' + location.pathname + location.search + location.hash);
+					return;
+				}
 				if (!['light', 'dark', 'system'].includes(pref)) pref = 'light';
 				const dark = pref === 'dark' || (pref === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
 				document.documentElement.dataset.theme = dark ? 'dark' : 'light';
@@ -44,8 +50,10 @@ const { title = t.meta.title } = Astro.props;
 	<body id="top">
 		<slot />
 		<script>
+			import { initLanguage } from '../lib/lang';
 			import { initTheme } from '../lib/theme';
 			initTheme();
+			initLanguage();
 		</script>
 	</body>
 </html>
