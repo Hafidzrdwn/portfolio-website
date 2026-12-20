@@ -1,0 +1,19 @@
+---
+import { Image } from 'astro:assets';
+import avatar from '../../assets/avatar-head.png';
+import pillSky from '../../assets/pill-sky.svg';
+import StatusLocation from '../StatusLocation.astro';
+
+const figureClip = "path('M-160 -260H360V51H-160Z M50 0H150A50 50 0 0 1 150 100H50A50 50 0 0 1 50 0Z')";
+---
+
+<span class="relative block h-25 w-50 shrink-0" aria-hidden="true">
+	<span class="absolute inset-0 overflow-hidden rounded-full bg-[#eef8f2]">
+		<Image src={pillSky} alt="" class="size-full" />
+	</span>
+	<span class="absolute inset-0 rounded-full shadow-[inset_0_3px_8px_#14532d26] inset-ring inset-ring-border"></span>
+	<span class="absolute inset-0" style={`clip-path: ${figureClip}`}>
+		<Image src={avatar} alt="" width={156} height={247} densities={[1, 2]} class="absolute top-[-118px] left-5.5 object-cover" />
+	</span>
+	<StatusLocation class="absolute top-[-112px] left-49 font-normal tracking-normal whitespace-nowrap" />
+</span>

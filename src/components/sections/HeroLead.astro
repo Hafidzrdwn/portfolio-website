@@ -1,0 +1,38 @@
+---
+import type { PlaceKey } from '../../data/places';
+import { useTranslations } from '../../i18n';
+import { splitTemplate } from '../../lib/template';
+import EntityLink from '../EntityLink.astro';
+
+const { role, lead } = useTranslations(Astro.currentLocale).hero;
+const body = 'text-20 leading-[1.6] text-muted';
+---
+
+<div class="flex flex-col items-center gap-2 whitespace-pre">
+	<p class:list={['flex items-end pb-1.5', body]}>
+		{role.before}
+		<span class="relative pb-1 text-faint">
+			<s class="no-underline">{role.struck}</s>
+			<svg viewBox="0 0 89 14" class="absolute top-2.25 -left-1 h-3.5 w-22.5 fill-none stroke-ink-strong stroke-2" stroke-linecap="round" aria-hidden="true">
+				<path d="M1 9c11-5 19 3 31-2s20-4 30 1 18 3 26-3" />
+			</svg>
+		</span>
+		<span class="px-2.5 pb-1.5">
+			<span class="inline-block origin-top-left rotate-3 font-hand text-28 leading-normal text-success-text">{role.aside}</span>
+		</span>
+		{role.after}
+		<span class="relative pb-1 pl-1.5">
+			<strong class="font-display text-44 leading-none font-semibold tracking-[-0.77px] text-ink-strong">{role.highlight}</strong>
+			<svg viewBox="0 0 200 10" preserveAspectRatio="none" class="absolute top-12 left-2 h-2.5 w-55 fill-none stroke-success stroke-3" stroke-linecap="round" aria-hidden="true">
+				<path d="M2 7c48-5 118-6 196-2" />
+			</svg>
+		</span>
+	</p>
+	{
+		lead.map((sentence) => (
+			<p class:list={['flex items-center', body]}>
+				{splitTemplate(sentence).map((part) => ('key' in part ? <EntityLink place={part.key as PlaceKey} /> : part.text))}
+			</p>
+		))
+	}
+</div>

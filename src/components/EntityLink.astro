@@ -1,0 +1,17 @@
+---
+import { Image } from 'astro:assets';
+import { places, type PlaceKey } from '../data/places';
+
+interface Props {
+	place: PlaceKey;
+}
+
+const { name, logo, href } = places[Astro.props.place];
+---
+
+<a href={href} target="_blank" rel="noopener" class="flex items-center gap-1.5">
+	<span class="size-5.5 overflow-hidden rounded-sm bg-paper outline -outline-offset-1 outline-border">
+		<Image src={logo} alt="" width={22} height={22} densities={[1, 2]} class="size-full object-contain" />
+	</span>
+	<span class="border-b border-border-strong pb-px leading-[1.45] text-ink-strong">{name}</span>
+</a>

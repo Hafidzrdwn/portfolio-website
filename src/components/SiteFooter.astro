@@ -1,6 +1,6 @@
 ---
 import { Icon } from 'astro-icon/components';
-import { sections, socials } from '../data/links';
+import { footerSocials, sections } from '../data/links';
 import { getLang, languages, useTranslations } from '../i18n';
 import CommitWatermark from './CommitWatermark.astro';
 import FooterLink from './FooterLink.astro';
@@ -32,7 +32,7 @@ const columnTitle = 'text-13 font-semibold text-faint';
 
 		<div class="flex w-45 flex-col gap-3">
 			<h2 class={columnTitle}>{t.footer.social}</h2>
-			{socials.map(({ name, href }) => <FooterLink href={href} external>{name}</FooterLink>)}
+			{footerSocials.map(({ name, href }) => <FooterLink href={href} external>{name}</FooterLink>)}
 		</div>
 
 		<div class="flex w-50 flex-col gap-3">

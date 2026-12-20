@@ -12,13 +12,18 @@
   --pf-ink-strong: #111111;
   --pf-text-muted: #565a63;
   --pf-text-faint: #71757f;
+  --pf-inverse: #242424;
+  --pf-on-inverse: #ffffff;
   --pf-success: #22c55e;
+  --pf-success-text: #15803d;
   --pf-success-strong: #16a34a;
   --pf-commit-0: #f0f1f4;
   --pf-commit-1: #dcfce7;
   --pf-commit-2: #bbf7d0;
   --pf-commit-3: #86efac;
   --pf-commit-4: #4ade80;
+  --pf-paper: #ffffff;
+  --pf-flag-red: #e70011;
 }
 
 [data-theme="dark"] {
@@ -31,6 +36,9 @@
   --pf-ink-strong: #ffffff;
   --pf-text-muted: #c2c2c9;
   --pf-text-faint: #9a9aa3;
+  --pf-inverse: #ffffff;
+  --pf-on-inverse: #111111;
+  --pf-success-text: #4ade80;
   --pf-commit-0: #161b22;
   --pf-commit-1: #0e4429;
   --pf-commit-2: #006d32;
@@ -49,13 +57,18 @@
   --color-ink-strong: var(--pf-ink-strong);
   --color-muted: var(--pf-text-muted);
   --color-faint: var(--pf-text-faint);
+  --color-inverse: var(--pf-inverse);
+  --color-on-inverse: var(--pf-on-inverse);
   --color-success: var(--pf-success);
+  --color-success-text: var(--pf-success-text);
   --color-success-strong: var(--pf-success-strong);
   --color-commit-0: var(--pf-commit-0);
   --color-commit-1: var(--pf-commit-1);
   --color-commit-2: var(--pf-commit-2);
   --color-commit-3: var(--pf-commit-3);
   --color-commit-4: var(--pf-commit-4);
+  --color-paper: var(--pf-paper);
+  --color-flag-red: var(--pf-flag-red);
 
   --font-display: var(--font-geist);
   --font-sans: var(--font-inter);

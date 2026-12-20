@@ -17,6 +17,27 @@ export const en: Dictionary = {
     theme: 'Toggle theme',
     cv: 'Download CV',
   },
+  hero: {
+    headline: ['Hi, I’m', 'Hafidz.', 'I build the logic', 'all the way to the UI'],
+    status: { time: '17:45 WIB', activity: 'coding' },
+    role: {
+      before: 'I started out ',
+      struck: 'frontend',
+      aside: 'eh, sometimes backend,',
+      after: 'so yeah, ',
+      highlight: 'full-stack.',
+    },
+    lead: [
+      'Studying at {upn} while interning at {cesgs}.',
+      'Before that I built the web with {inosoft}, {flyhigh} and {gmp}.',
+      'In between, I teach {smk1} students to build their first website.',
+    ],
+    ask: 'Wanna {work} first, or just {chat}',
+    work: 'see my work',
+    chat: 'let’s talk',
+    socials: 'You can find me on {github}, {linkedin} and {instagram}, or just send an {email}.',
+    email: 'email',
+  },
   footer: {
     tagline: 'Full-stack web developer from Surabaya. Coding with heart, chatting over coffee.',
     navigation: 'Navigation',

@@ -1,0 +1,31 @@
+---
+import { Icon } from 'astro-icon/components';
+import { useTranslations } from '../../i18n';
+import HeroAvatar from './HeroAvatar.astro';
+
+const [greeting, name, logic, craft] = useTranslations(Astro.currentLocale).hero.headline;
+const swatches = ['bg-ink-strong', 'bg-muted', 'bg-border', 'bg-success'];
+const line = 'flex items-center gap-5 whitespace-nowrap';
+---
+
+<h1 class="flex flex-col items-center gap-1 font-display text-104 font-semibold tracking-[-2.29px] text-ink-strong">
+	<span class={line}>
+		{greeting}
+		<HeroAvatar />
+		{name}
+	</span>
+	<span class={line}>
+		{logic}
+		<span class="flex h-21 w-37.5 items-center justify-end rounded-full bg-inverse p-2" aria-hidden="true">
+			<span class="grid size-17 place-items-center rounded-full bg-bg text-ink-strong">
+				<Icon name="lucide:braces" class="size-7" />
+			</span>
+		</span>
+	</span>
+	<span class={line}>
+		{craft}
+		<span class="flex" aria-hidden="true">
+			{swatches.map((color) => <span class:list={['size-18 rounded-full inset-ring-4 inset-ring-bg not-first:-ml-4.5', color]} />)}
+		</span>
+	</span>
+</h1>

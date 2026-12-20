@@ -1,0 +1,49 @@
+---
+import { links } from '../../data/links';
+import { useTranslations } from '../../i18n';
+import { splitTemplate } from '../../lib/template';
+import Button from '../Button.astro';
+import HeroHeadline from './HeroHeadline.astro';
+import HeroLead from './HeroLead.astro';
+
+const t = useTranslations(Astro.currentLocale).hero;
+
+const socialLabels: Record<string, string> = {
+	github: 'GitHub',
+	linkedin: 'LinkedIn',
+	instagram: 'Instagram',
+	email: t.email,
+};
+---
+
+<section class="page-x flex flex-col items-center gap-10 pt-50 pb-24">
+	<HeroHeadline />
+
+	<div class="flex flex-col items-center gap-7">
+		<HeroLead />
+
+		<p class="flex items-center gap-3.5 font-display text-32 font-semibold tracking-[-0.48px] text-ink-strong">
+			{
+				splitTemplate(t.ask).map((part) => {
+					if ('text' in part) return part.text.trim();
+					if (part.key === 'work') return <Button href="#projects" icon="lucide:arrow-down" class="font-sans tracking-normal">{t.work}</Button>;
+					return <Button href="#contact" variant="secondary" icon="lucide:arrow-up-right" class="font-sans tracking-normal">{t.chat}</Button>;
+				})
+			}
+		</p>
+
+		<p class="flex items-end text-16 leading-[1.6] whitespace-pre text-muted">
+			{
+				splitTemplate(t.socials).map((part) =>
+					'text' in part ? (
+						part.text
+					) : (
+						<a href={links[part.key as keyof typeof links]} target={part.key === 'email' ? undefined : '_blank'} rel="noopener" class="border-b border-border-strong pb-px leading-[1.45] text-ink-strong">
+							{socialLabels[part.key]}
+						</a>
+					),
+				)
+			}
+		</p>
+	</div>
+</section>

@@ -15,6 +15,27 @@ export const id = {
     theme: 'Ganti tema',
     cv: 'Unduh CV',
   },
+  hero: {
+    headline: ['Halo, aku', 'Hafidz.', 'Aku bangun logikanya', 'sampai tampilannya'],
+    status: { time: '17.45 WIB', activity: 'lagi ngoding' },
+    role: {
+      before: 'Aku developer ',
+      struck: 'frontend',
+      aside: 'eh, kadang backend,',
+      after: 'jadi ya ',
+      highlight: 'full-stack.',
+    },
+    lead: [
+      'Kuliah di {upn} sambil magang di {cesgs}.',
+      'Sebelumnya bangun web bareng {inosoft}, {flyhigh} dan {gmp}.',
+      'Di sela-selanya, aku ngajar anak {smk1} bikin web pertama mereka.',
+    ],
+    ask: 'Mau {work} dulu, atau langsung {chat}',
+    work: 'lihat karyaku',
+    chat: 'ngobrol',
+    socials: 'Kamu bisa cari aku di {github}, {linkedin} dan {instagram}, atau kirim {email} aja.',
+    email: 'email',
+  },
   footer: {
     tagline: 'Full-stack web developer dari Surabaya. Ngoding pakai hati, ngobrol pakai kopi.',
     navigation: 'Navigasi',
