@@ -9,7 +9,8 @@ export function fitBarLabels(chart: HTMLElement) {
 	for (const bar of bars) {
 		bar.dataset.side = 'inside';
 		const box = bar.firstElementChild as HTMLElement;
-		if (box.scrollWidth <= box.clientWidth) continue;
+		const text = box.firstElementChild as HTMLElement;
+		if (text.getBoundingClientRect().right <= box.getBoundingClientRect().right - gap) continue;
 
 		const neighbours = all.filter((other) => other !== bar && other.dataset.lane === bar.dataset.lane).map((other) => other.getBoundingClientRect());
 		const fits = (side: 'end' | 'start') => {

@@ -119,7 +119,7 @@
 }
 
 @utility page-x {
-  padding-inline: max(7.5rem, (100% - 75rem) / 2);
+  padding-inline: max(5rem, (100% - 80rem) / 2);
 }
 
 @layer base {
