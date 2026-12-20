@@ -1,0 +1,49 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { Icon } from 'astro-icon/components';
+import { cvUrl, links } from '../../data/links';
+import { playground } from '../../data/playground';
+import { getLang, useTranslations } from '../../i18n';
+
+type DockItem = { label: string; icon: string; href?: string; download?: boolean; active?: boolean; badge?: number };
+
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang).lab.dock;
+const items: (DockItem | 'separator')[] = [
+	{ label: t.home, icon: 'lucide:house', href: getRelativeLocaleUrl(lang) },
+	'separator',
+	{ label: t.projects, icon: 'lucide:folder-open', active: true, badge: playground.total },
+	{ label: t.terminal, icon: 'lucide:square-terminal', active: true },
+	{ label: t.readme, icon: 'lucide:file-text' },
+	'separator',
+	{ label: t.github, icon: 'lucide:github', href: links.github },
+	{ label: t.cv, icon: 'lucide:file-down', href: cvUrl, download: true },
+];
+---
+
+<nav
+	aria-label={t.label}
+	class="absolute bottom-4 left-1/2 flex -translate-x-1/2 items-start gap-1.5 rounded-sheet bg-glass px-3.5 pt-3 pb-1.5 shadow-[0_12px_40px_#0000001f] inset-ring inset-ring-paper/70 backdrop-blur-[14px]"
+>
+	{
+		items.map((item) => {
+			if (item === 'separator') return <span class="h-12 w-px bg-glass-sep" aria-hidden="true" />;
+			const { label, icon, href, download, active, badge } = item;
+			const Tag = href ? 'a' : 'button';
+			return (
+				<Tag href={href} download={download} type={href ? undefined : 'button'} class="flex w-16 flex-col items-center gap-1">
+					<span class:list={['relative grid size-12 place-items-center rounded-xl inset-ring inset-ring-border', active ? 'bg-ink-strong text-bg' : 'bg-bg text-ink']}>
+						<Icon name={icon} class="size-5.5" />
+						{badge && (
+							<span class="absolute -top-1.5 left-8 flex h-5 items-center rounded-lg bg-success px-1.5 font-mono text-11 font-semibold text-on-success inset-ring-2 inset-ring-bg">
+								{badge}
+							</span>
+						)}
+					</span>
+					<span class:list={['text-11', active ? 'font-semibold text-ink-strong' : 'font-medium text-muted']}>{label}</span>
+					<span class:list={['h-0.75 w-3.5 rounded-full', active && 'bg-success']} aria-hidden="true" />
+				</Tag>
+			);
+		})
+	}
+</nav>

@@ -39,6 +39,12 @@
   --pf-night-bubble: #262626;
   --pf-paper-ink: #111111;
   --pf-paper-faint: #11111166;
+  --pf-info: #6366f1;
+  --pf-archived: #9ca3af;
+  --pf-glass: #ffffffb3;
+  --pf-glass-line: #0000000f;
+  --pf-glass-sep: #0000001a;
+  --pf-wallpaper-mark: #ffffffb3;
   --pf-window-close: #ff5f57;
   --pf-window-min: #febc2e;
   --pf-window-max: #28c840;
@@ -71,6 +77,12 @@
   --pf-commit-4: #39d353;
   --pf-success-soft: #22c55e26;
   --pf-skyline-0: #1d1d1d;
+  --pf-info: #818cf8;
+  --pf-archived: #6b7280;
+  --pf-glass: #161616c2;
+  --pf-glass-line: #ffffff14;
+  --pf-glass-sep: #ffffff1a;
+  --pf-wallpaper-mark: #ffffff0f;
 }
 
 @theme inline {
@@ -111,6 +123,12 @@
   --color-night-bubble: var(--pf-night-bubble);
   --color-paper-ink: var(--pf-paper-ink);
   --color-paper-faint: var(--pf-paper-faint);
+  --color-info: var(--pf-info);
+  --color-archived: var(--pf-archived);
+  --color-glass: var(--pf-glass);
+  --color-glass-line: var(--pf-glass-line);
+  --color-glass-sep: var(--pf-glass-sep);
+  --color-wallpaper-mark: var(--pf-wallpaper-mark);
   --color-window-close: var(--pf-window-close);
   --color-window-min: var(--pf-window-min);
   --color-window-max: var(--pf-window-max);
@@ -204,4 +222,22 @@
     color-mix(in srgb, #14532d 7%, #0d0d0d) 343px,
     #0d0d0d 506px
   );
+}
+
+/* Mirrors the design's color-field shader: soft green and grey clouds on a pale wallpaper. */
+@utility color-field {
+  background-color: #f4f7f5;
+  background-image:
+    radial-gradient(60% 55% at 88% 8%, #bfeccf, transparent),
+    radial-gradient(45% 50% at 8% 92%, #bfeccf, transparent),
+    radial-gradient(50% 45% at 45% 55%, #e6ece8, transparent);
+}
+
+/* The lab is drawn on a 1440 x 900 desktop and scaled down to fit smaller viewports. tan(atan2()) turns the length ratio into a plain number. */
+@utility lab-canvas {
+  --lab-scale: min(1, tan(atan2(100vw, 1440px)), tan(atan2(100svh, 900px)));
+  width: calc(100vw / var(--lab-scale));
+  height: calc(100svh / var(--lab-scale));
+  scale: var(--lab-scale);
+  transform-origin: top left;
 }

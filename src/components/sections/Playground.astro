@@ -6,6 +6,7 @@ import Button from '../Button.astro';
 import PlaygroundTerminal from './PlaygroundTerminal.astro';
 
 const t = useTranslations(Astro.currentLocale).playground;
+const counts = [...playground.categories, { label: 'OSS', count: playground.statuses.oss }];
 const playgroundUrl = getRelativeLocaleUrl(getLang(Astro.currentLocale), 'playground');
 ---
 
@@ -20,7 +21,7 @@ const playgroundUrl = getRelativeLocaleUrl(getLang(Astro.currentLocale), 'playgr
 			<Button href={playgroundUrl} icon="lucide:arrow-right">{t.open}</Button>
 			<ul class="flex gap-1.5" aria-label={t.countsLabel}>
 				{
-					playground.counts.map(({ label, count }) => (
+					counts.map(({ label, count }) => (
 						<li class="flex items-center gap-1.5 rounded-full px-3 py-1.5 inset-ring inset-ring-border">
 							<span class="text-13 font-medium text-ink">{label}</span>
 							<span class="font-mono text-12 text-faint">{count}</span>

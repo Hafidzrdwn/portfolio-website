@@ -13,8 +13,8 @@ export default defineConfig({
     locales: ['id', 'en'],
   },
   fonts: [
-    { provider: google, name: 'Geist', cssVariable: '--font-geist', weights: [600], styles: ['normal'] },
-    { provider: google, name: 'Inter', cssVariable: '--font-inter', weights: [400, 500, 600], styles: ['normal'] },
+    { provider: google, name: 'Geist', cssVariable: '--font-geist', weights: [600, 700], styles: ['normal'] },
+    { provider: google, name: 'Inter', cssVariable: '--font-inter', weights: [400, 500, 600, 700], styles: ['normal'] },
     {
       provider: google,
       name: 'JetBrains Mono',

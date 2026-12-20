@@ -1,0 +1,84 @@
+---
+import { Icon } from 'astro-icon/components';
+import { playground, playgroundApps, type PlaygroundStatus } from '../../data/playground';
+import { useTranslations } from '../../i18n';
+import { statusFill } from '../../lib/lab';
+import LabAppIcon from './LabAppIcon.astro';
+import LabKey from './LabKey.astro';
+import LabWindow from './LabWindow.astro';
+
+const t = useTranslations(Astro.currentLocale).lab.finder;
+const statuses = Object.keys(playground.statuses) as PlaygroundStatus[];
+const groups = [
+	{
+		heading: t.categoriesLabel,
+		items: [
+			{ label: t.all, icon: 'lucide:layout-grid', count: playground.total, active: true },
+			...playground.categories.map(({ label, icon, count }) => ({ label, icon, count, active: false })),
+		],
+	},
+	{
+		heading: t.statusLabel,
+		items: statuses.map((status) => ({ label: t.statuses[status], square: statusFill[status], count: playground.statuses[status], active: false })),
+	},
+];
+const hidden = playground.total - playground.shelf.length;
+const selected = playground.featured.slug;
+---
+
+<LabWindow title="~/playground" meta={t.meta.replace('{total}', String(playground.total))} class="top-13.5 left-[calc(50%-688px)] h-120 w-155 shadow-[0_18px_48px_#0000001f]">
+	<div class="flex min-h-0 flex-1">
+		<div class="flex w-44.5 shrink-0 flex-col gap-1 bg-bg-subtle px-2.5 py-3.5 shadow-[inset_-1px_0_0_var(--color-border)]">
+			{
+				groups.map(({ heading, items }, index) => (
+					<>
+						<p class:list={['px-2 pb-1 font-mono text-11 font-medium text-faint uppercase', index > 0 && 'pt-3']}>{heading}</p>
+						{items.map((item) => (
+							<button
+								type="button"
+								aria-pressed={item.active ? 'true' : 'false'}
+								class:list={['flex items-center gap-2 rounded-md px-2 py-1.5 text-left text-13', item.active && 'bg-bg-muted']}
+							>
+								{'icon' in item ? (
+									<Icon name={item.icon} class:list={['size-3.75', item.active ? 'text-ink-strong' : 'text-muted']} />
+								) : (
+									<span class:list={['size-2.25 rounded-2xs', item.square]} />
+								)}
+								<span class:list={['flex-1', item.active ? 'font-semibold text-ink-strong' : 'font-medium text-ink']}>{item.label}</span>
+								<span class="font-mono text-11 text-faint">{item.count}</span>
+							</button>
+						))}
+					</>
+				))
+			}
+		</div>
+		<div class="flex min-w-0 flex-1 flex-col">
+			<div class="flex items-center gap-2.5 px-4.5 py-3 shadow-[inset_0_-1px_0_var(--color-border)]">
+				<h2 class="flex-1 text-15 font-semibold text-ink-strong">{t.heading}</h2>
+				<label class="flex w-47.5 items-center gap-1.5 rounded-md bg-bg-subtle px-2.5 py-1.5 inset-ring inset-ring-border">
+					<Icon name="lucide:search" class="size-3.5 shrink-0 text-faint" />
+					<input type="search" placeholder={t.search} aria-label={t.search} class="min-w-0 flex-1 bg-transparent text-13 text-ink outline-none placeholder:text-faint [&::-webkit-search-cancel-button]:hidden" />
+					<LabKey>⌘K</LabKey>
+				</label>
+				<button type="button" class="flex items-center gap-1 text-13 font-medium text-ink">
+					{t.sort}
+					<Icon name="lucide:chevron-down" class="size-3.25" />
+				</button>
+			</div>
+			<ul class="grid flex-1 grid-cols-[repeat(4,98px)] content-start justify-between gap-y-1.5 p-3.5">
+				{
+					playground.shelf.map((slug) => (
+						<li>
+							<LabAppIcon name={slug} {...playgroundApps[slug]} selected={slug === selected} />
+						</li>
+					))
+				}
+				<li><LabAppIcon name={t.more.replace('{count}', String(hidden))} icon="lucide:folder" tile="folder" /></li>
+				<li><LabAppIcon name="README.md" icon="lucide:file-text" tile="file" /></li>
+			</ul>
+			<p class="bg-bg-subtle px-4.5 py-2 font-mono text-11 text-faint shadow-[inset_0_1px_0_var(--color-border)]">
+				{t.selection.replace('{name}', selected).replace('{count}', String(hidden))}
+			</p>
+		</div>
+	</div>
+</LabWindow>

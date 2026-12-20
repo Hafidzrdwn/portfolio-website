@@ -1,0 +1,37 @@
+---
+import { playground, playgroundApps } from '../../data/playground';
+import { useTranslations } from '../../i18n';
+import LabKey from './LabKey.astro';
+import LabWindow from './LabWindow.astro';
+
+const dictionary = useTranslations(Astro.currentLocale);
+const t = dictionary.lab.terminal;
+const { slug, stack } = playground.featured;
+const hints = [
+	{ keys: ['↑', '↓'], label: t.hints.move },
+	{ keys: ['↵'], label: t.hints.open },
+	{ keys: ['G'], label: t.hints.code },
+	{ keys: ['esc'], label: t.hints.exit },
+];
+const prompt = '~/playground ';
+---
+
+<LabWindow title={t.title} meta={t.meta} tone="dark" class="top-137.5 left-[calc(50%-688px)] h-44 w-155 shadow-[0_18px_44px_#00000033]">
+	<div class="flex flex-1 flex-col gap-1.5 px-4 pt-3 pb-2.5 font-mono text-13 whitespace-pre">
+		<p><span class="font-medium text-term-live">{prompt}</span><span class="text-night-ink">% open {slug}.app</span></p>
+		<p class="text-night-faint">→ {t.opened} · {stack.slice(0, 2).join(', ')} · {dictionary.playground.status[playgroundApps[slug].status]}</p>
+		<p class="flex items-center">
+			<span class="font-medium text-term-live">{prompt}</span><span class="text-night-ink">% </span><span class="h-3.75 w-2 bg-term-live" aria-hidden="true"></span>
+		</p>
+		<ul class="mt-auto flex items-center gap-4 pt-2 font-sans whitespace-normal shadow-[inset_0_1px_0_var(--color-night-line)]">
+			{
+				hints.map(({ keys, label }) => (
+					<li class="flex items-center gap-1">
+						{keys.map((key) => <LabKey>{key}</LabKey>)}
+						<span class="text-12 text-night-faint">{label}</span>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</LabWindow>

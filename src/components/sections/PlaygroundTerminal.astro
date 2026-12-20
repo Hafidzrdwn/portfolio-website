@@ -1,5 +1,5 @@
 ---
-import { playground, type PlaygroundStatus } from '../../data/playground';
+import { playground, playgroundApps, type PlaygroundStatus } from '../../data/playground';
 import { useTranslations } from '../../i18n';
 
 const t = useTranslations(Astro.currentLocale).playground;
@@ -23,11 +23,11 @@ const lights = ['bg-window-close', 'bg-window-min', 'bg-window-max'];
 		</p>
 		<ul class="contents">
 			{
-				playground.recent.map(({ slug, status }) => (
+				playground.recent.map((slug) => (
 					<li class="flex items-center gap-3">
 						<span class="w-42.5 shrink-0 font-medium text-term-dir">{slug}/</span>
 						<span class="min-w-0 flex-1 font-sans text-night-muted">{t.items[slug]}</span>
-						<span class:list={['rounded-xs px-1.5 py-px text-11', statusTone[status]]}>{t.status[status]}</span>
+						<span class:list={['rounded-xs px-1.5 py-px text-11', statusTone[playgroundApps[slug].status]]}>{t.status[playgroundApps[slug].status]}</span>
 					</li>
 				))
 			}

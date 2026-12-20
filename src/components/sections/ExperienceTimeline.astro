@@ -95,7 +95,10 @@ const swatch: Record<Tone, string> = {
 <script>
 	import { fitBarLabels } from '../../lib/timeline-labels';
 
-	for (const chart of document.querySelectorAll<HTMLElement>('[data-timeline]')) {
-		new ResizeObserver(() => fitBarLabels(chart)).observe(chart);
-	}
+	// ClientRouter swaps pages without reloading, so the observers are set up again after every navigation.
+	document.addEventListener('astro:page-load', () => {
+		for (const chart of document.querySelectorAll<HTMLElement>('[data-timeline]')) {
+			new ResizeObserver(() => fitBarLabels(chart)).observe(chart);
+		}
+	});
 </script>
