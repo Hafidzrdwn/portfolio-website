@@ -1,0 +1,21 @@
+---
+import { Icon } from 'astro-icon/components';
+import { useTranslations } from '../i18n';
+import { themePreferences } from '../lib/theme';
+
+const t = useTranslations(Astro.currentLocale).footer;
+const icons = { light: 'lucide:sun', dark: 'lucide:moon', system: 'lucide:monitor' };
+const shownFor = { light: 'pref-light:block', dark: 'pref-dark:block', system: 'pref-system:block' };
+---
+
+<div class="relative">
+	{themePreferences.map((pref) => <Icon name={icons[pref]} class:list={['pointer-events-none absolute top-1/2 left-3 hidden size-3.75 -translate-y-1/2 text-muted', shownFor[pref]]} />)}
+	<select
+		data-theme-select
+		aria-label={t.theme}
+		class="w-full appearance-none rounded-md bg-transparent py-2 pr-8.5 pl-8.75 text-14 font-medium text-ink inset-ring inset-ring-border-strong"
+	>
+		{themePreferences.map((pref) => <option value={pref} selected={pref === 'light'}>{t.themes[pref]}</option>)}
+	</select>
+	<Icon name="lucide:chevrons-up-down" class="pointer-events-none absolute top-1/2 right-3 size-3.5 -translate-y-1/2 text-faint" />
+</div>

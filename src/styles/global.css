@@ -1,6 +1,9 @@
 @import "tailwindcss";
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+@custom-variant pref-light (&:where([data-theme-pref="light"] *));
+@custom-variant pref-dark (&:where([data-theme-pref="dark"] *));
+@custom-variant pref-system (&:where([data-theme-pref="system"] *));
 
 :root {
   --pf-bg: #ffffff;
@@ -45,6 +48,14 @@
   --pf-glass-line: #0000000f;
   --pf-glass-sep: #0000001a;
   --pf-wallpaper-mark: #ffffffb3;
+  --pf-glass-rim: #ffffff;
+  --pf-grid-line: #e5e7eb;
+  --pf-field-base: #f4f7f5;
+  --pf-field-glow: #bfeccf;
+  --pf-field-shade: #e6ece8;
+  --pf-watermark-cell: #e5e7eb;
+  --pf-watermark-low: #bbf7d0;
+  --pf-watermark-high: #16a34a;
   --pf-window-close: #ff5f57;
   --pf-window-min: #febc2e;
   --pf-window-max: #28c840;
@@ -83,6 +94,14 @@
   --pf-glass-line: #ffffff14;
   --pf-glass-sep: #ffffff1a;
   --pf-wallpaper-mark: #ffffff0f;
+  --pf-glass-rim: #ffffff1a;
+  --pf-grid-line: #1f1f1f;
+  --pf-field-base: #171a18;
+  --pf-field-glow: #134e2a;
+  --pf-field-shade: #0b0d0c;
+  --pf-watermark-cell: #33383f;
+  --pf-watermark-low: #196c2e;
+  --pf-watermark-high: #3fdc5f;
 }
 
 @theme inline {
@@ -129,6 +148,11 @@
   --color-glass-line: var(--pf-glass-line);
   --color-glass-sep: var(--pf-glass-sep);
   --color-wallpaper-mark: var(--pf-wallpaper-mark);
+  --color-glass-rim: var(--pf-glass-rim);
+  --color-grid-line: var(--pf-grid-line);
+  --color-watermark-cell: var(--pf-watermark-cell);
+  --color-watermark-low: var(--pf-watermark-low);
+  --color-watermark-high: var(--pf-watermark-high);
   --color-window-close: var(--pf-window-close);
   --color-window-min: var(--pf-window-min);
   --color-window-max: var(--pf-window-max);
@@ -185,6 +209,11 @@
 @layer base {
   html {
     line-height: normal;
+    color-scheme: light;
+  }
+
+  [data-theme="dark"] {
+    color-scheme: dark;
   }
 
   body {
@@ -198,8 +227,8 @@
 
 /* Mirrors the design's fine-grid shader: faint 32px cells, stronger every 4th line, fading out from the upper middle. */
 @utility fine-grid {
-  --grid-major: color-mix(in srgb, var(--color-border) 35%, transparent);
-  --grid-minor: color-mix(in srgb, var(--color-border) 16%, transparent);
+  --grid-major: color-mix(in srgb, var(--color-grid-line) 35%, transparent);
+  --grid-minor: color-mix(in srgb, var(--color-grid-line) 16%, transparent);
   background-image:
     linear-gradient(to right, var(--grid-major) 2px, transparent 2px),
     linear-gradient(to top, var(--grid-major) 2px, transparent 2px),
@@ -226,11 +255,11 @@
 
 /* Mirrors the design's color-field shader: soft green and grey clouds on a pale wallpaper. */
 @utility color-field {
-  background-color: #f4f7f5;
+  background-color: var(--pf-field-base);
   background-image:
-    radial-gradient(60% 55% at 88% 8%, #bfeccf, transparent),
-    radial-gradient(45% 50% at 8% 92%, #bfeccf, transparent),
-    radial-gradient(50% 45% at 45% 55%, #e6ece8, transparent);
+    radial-gradient(60% 55% at 88% 8%, var(--pf-field-glow), transparent),
+    radial-gradient(45% 50% at 8% 92%, var(--pf-field-glow), transparent),
+    radial-gradient(50% 45% at 45% 55%, var(--pf-field-shade), transparent);
 }
 
 @utility scroll-thin {
@@ -245,4 +274,19 @@
   height: max(600px, calc(100svh / var(--lab-scale)));
   scale: var(--lab-scale);
   transform-origin: top left;
+}
+
+/* The theme switch draws its own circular reveal on the root snapshot. Astro's transition:animate renames <html>, so the switch takes the root name back, skips the default cross-fade and lets clicks reach the toggle mid-reveal. */
+html[data-theme-switching] {
+  view-transition-name: root;
+}
+
+html[data-theme-switching]::view-transition-old(root),
+html[data-theme-switching]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html[data-theme-switching]::view-transition {
+  pointer-events: none;
 }

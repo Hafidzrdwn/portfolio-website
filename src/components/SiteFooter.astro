@@ -7,6 +7,7 @@ import FooterLink from './FooterLink.astro';
 import LogoMark from './LogoMark.astro';
 import Select from './Select.astro';
 import StatusActivity from './StatusActivity.astro';
+import ThemeSelect from './ThemeSelect.astro';
 import Wordmark from './Wordmark.astro';
 
 const lang = getLang(Astro.currentLocale);
@@ -38,7 +39,7 @@ const columnTitle = 'text-13 font-semibold text-faint';
 		<div class="flex w-50 flex-col gap-3">
 			<h2 class={columnTitle}>{t.footer.preferences}</h2>
 			<Select icon="lucide:languages" label={languages[lang].label} />
-			<Select icon="lucide:sun" label={t.footer.themeLight} />
+			<ThemeSelect />
 		</div>
 	</div>
 

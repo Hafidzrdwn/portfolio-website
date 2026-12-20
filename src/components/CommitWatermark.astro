@@ -3,7 +3,7 @@ const cell = 10;
 const step = 12.5;
 const width = 1440;
 const height = 232;
-const density = 0.08;
+const density = { light: 0.08, dark: 0.14 };
 const waveX = 0.71 * width;
 
 function random(seed: number) {
@@ -16,16 +16,24 @@ function smoothstep(edge0: number, edge1: number, x: number) {
 	return t * t * (3 - 2 * t);
 }
 
-const lit: { x: number; y: number; level: number }[] = [];
+type Cell = { x: number; y: number; level: number; only?: 'light' | 'dark' };
+const lit: Cell[] = [];
 
 for (let col = 0; col < width / step; col++) {
 	for (let row = 0; row < height / step; row++) {
 		const seed = col * 1000 + row;
-		const commit = random(seed) < density ? random(seed + 0.73) * 0.75 + 0.25 : 0;
+		const commitAt = (limit: number) => (random(seed) < limit ? random(seed + 0.73) * 0.75 + 0.25 : 0);
 		const centerX = (col + 0.5) * step;
 		const wave = (1 - smoothstep(step * 0.5, step * 2.5, Math.abs(centerX - waveX))) * (0.45 + 0.4 * random(seed + 0.97));
-		const level = Math.max(commit, wave);
-		if (level > 0) lit.push({ x: col * step, y: row * step, level: Math.round(level * 100) });
+		const light = Math.round(Math.max(commitAt(density.light), wave) * 100);
+		const dark = Math.round(Math.max(commitAt(density.dark), wave) * 100);
+		const at = { x: col * step, y: row * step };
+		if (light === dark) {
+			if (light > 0) lit.push({ ...at, level: light });
+			continue;
+		}
+		if (light > 0) lit.push({ ...at, level: light, only: 'light' });
+		lit.push({ ...at, level: dark, only: 'dark' });
 	}
 }
 ---
@@ -34,7 +42,7 @@ for (let col = 0; col < width / step; col++) {
 	<svg viewBox={`0 0 ${width} ${height}`} class="block h-auto w-full">
 		<defs>
 			<pattern id="commit-cell" width={step} height={step} patternUnits="userSpaceOnUse">
-				<rect width={cell} height={cell} rx="2" class="fill-border" />
+				<rect width={cell} height={cell} rx="2" class="fill-watermark-cell" />
 			</pattern>
 			<linearGradient id="commit-fade" x1="0" y1="1" x2="0" y2="0">
 				<stop offset="0.12" stop-opacity="0.3" class="[stop-color:var(--color-bg)]" />
@@ -54,14 +62,15 @@ for (let col = 0; col < width / step; col++) {
 		<g mask="url(#commit-text)">
 			<rect width="100%" height="100%" fill="url(#commit-cell)" />
 			{
-				lit.map(({ x, y, level }) => (
+				lit.map(({ x, y, level, only }) => (
 					<rect
 						x={x}
 						y={y}
 						width={cell}
 						height={cell}
 						rx="2"
-						style={`fill: color-mix(in srgb, var(--color-success-strong) ${level}%, var(--color-commit-2))`}
+						class:list={[only === 'light' && 'dark:hidden', only === 'dark' && 'hidden dark:inline']}
+						style={`fill: color-mix(in srgb, var(--color-watermark-high) ${level}%, var(--color-watermark-low))`}
 					/>
 				))
 			}

@@ -17,10 +17,11 @@ const unit = 11;
 const origin = { x: 136, y: 130 };
 const shift = { x: 12, y: 16 };
 const depth = { x: shift.x * 0.8, y: shift.y * 0.8 };
+// <use> clones never match dark: selectors, but they inherit color-scheme, so light-dark() follows the theme.
 const palette = {
-	top: ['#eceef1', '#bbf7d0', '#86efac', '#4ade80', '#22c55e'],
-	front: ['#e1e4e8', '#9fe5b9', '#62d690', '#2fbf63', '#16a34a'],
-	side: ['#d5d9de', '#86d6a5', '#4bc27d', '#22a653', '#15803d'],
+	top: ['light-dark(#eceef1, #1d1d1d)', 'light-dark(#bbf7d0, #14532d)', 'light-dark(#86efac, #15803d)', 'light-dark(#4ade80, #22c55e)', 'light-dark(#22c55e, #86efac)'],
+	front: ['light-dark(#e1e4e8, #171717)', 'light-dark(#9fe5b9, #0e3a20)', 'light-dark(#62d690, #105e2e)', 'light-dark(#2fbf63, #16a34a)', 'light-dark(#16a34a, #22c55e)'],
+	side: ['light-dark(#d5d9de, #131313)', 'light-dark(#86d6a5, #0a2b18)', 'light-dark(#4bc27d, #0b4a25)', 'light-dark(#22a653, #11803c)', 'light-dark(#15803d, #16a34a)'],
 };
 
 const heightOf = (level: number) => (level ? level * unit : 2);
@@ -65,9 +66,9 @@ const chartLabel = `${t.chartLabel.replace('{year}', String(activity.year)).repl
 			{
 				levels.map(({ level, top, front, side }) => (
 					<g id={`skyline-block-${level}`}>
-						{level > 0 && <path d={side} fill={palette.side[level]} />}
-						{level > 0 && <path d={front} fill={palette.front[level]} />}
-						<path d={top} fill={palette.top[level]} />
+						{level > 0 && <path d={side} style={`fill: ${palette.side[level]}`} />}
+						{level > 0 && <path d={front} style={`fill: ${palette.front[level]}`} />}
+						<path d={top} style={`fill: ${palette.top[level]}`} />
 					</g>
 				))
 			}

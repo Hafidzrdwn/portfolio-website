@@ -14,7 +14,7 @@ const { title = t.meta.title } = Astro.props;
 ---
 
 <!doctype html>
-<html lang={lang} data-theme="light" transition:animate="none">
+<html lang={lang} data-theme="light" data-theme-pref="light" transition:animate="none">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -26,9 +26,26 @@ const { title = t.meta.title } = Astro.props;
 		<Font cssVariable="--font-jetbrains" />
 		<Font cssVariable="--font-caveat" />
 		<title>{title}</title>
+		<script is:inline>
+			// Runs before the first paint so a saved dark theme never flashes light. Mirrors resolveTheme in lib/theme.ts.
+			(() => {
+				let pref = 'light';
+				try {
+					pref = localStorage.getItem('theme') || 'light';
+				} catch {}
+				if (!['light', 'dark', 'system'].includes(pref)) pref = 'light';
+				const dark = pref === 'dark' || (pref === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+				document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+				document.documentElement.dataset.themePref = pref;
+			})();
+		</script>
 		<ClientRouter />
 	</head>
 	<body id="top">
 		<slot />
+		<script>
+			import { initTheme } from '../lib/theme';
+			initTheme();
+		</script>
 	</body>
 </html>
