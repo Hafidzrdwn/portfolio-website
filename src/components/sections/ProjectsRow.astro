@@ -1,0 +1,53 @@
+---
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import type { projects } from '../../data/projects';
+import { useTranslations } from '../../i18n';
+import ProjectsCase from './ProjectsCase.astro';
+
+interface Props {
+	project: (typeof projects)[number];
+	index: number;
+	open?: boolean;
+}
+
+const { project, index, open = false } = Astro.props;
+const t = useTranslations(Astro.currentLocale).projects;
+const copy = t.items[project.key];
+const caseId = `project-${project.key}`;
+---
+
+<li class:list={['flex flex-col gap-7 px-6 shadow-[inset_0_-1px_0_var(--color-border)]', open ? 'pt-6 pb-8' : 'py-4.5']}>
+	<div class="flex items-center gap-6">
+		<span class:list={['font-mono text-13', open ? 'text-success-text' : 'text-faint']}>{String(index + 1).padStart(2, '0')}</span>
+		<Image
+			src={project.image}
+			alt=""
+			width={96}
+			height={54}
+			densities={[1, 2]}
+			class:list={['h-13.5 w-24 shrink-0 rounded-sm object-cover outline', open ? '-outline-offset-2 outline-2 outline-success' : '-outline-offset-1 outline-border']}
+		/>
+		<div class="flex min-w-0 flex-1 flex-col gap-1">
+			<div class="flex items-center gap-2.5">
+				<h3 class="text-20 font-semibold tracking-[-0.2px] text-ink-strong">{project.name}</h3>
+				<span class="rounded-sm bg-bg-muted px-2.5 py-1 text-12 font-medium text-muted">{project.role}</span>
+			</div>
+			<p class="text-14 text-muted">{open ? copy.summary : copy.hook}</p>
+		</div>
+		<p class="w-60 shrink-0 font-mono text-13 text-muted">{project.stack.slice(0, 3).join(' · ')}</p>
+		<button
+			type="button"
+			aria-expanded={open ? 'true' : 'false'}
+			aria-controls={caseId}
+			aria-label={t.toggle.replace('{name}', project.name)}
+			class:list={[
+				'grid size-9 shrink-0 place-items-center rounded-full',
+				open ? 'bg-success text-on-success' : 'bg-bg text-ink inset-ring inset-ring-border-strong',
+			]}
+		>
+			<Icon name={open ? 'lucide:minus' : 'lucide:plus'} class="size-4" />
+		</button>
+	</div>
+	{open && <ProjectsCase project={project} id={caseId} />}
+</li>

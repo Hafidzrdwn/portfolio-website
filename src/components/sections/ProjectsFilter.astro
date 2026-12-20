@@ -1,0 +1,30 @@
+---
+import { projects, type ProjectCategory } from '../../data/projects';
+import { useTranslations } from '../../i18n';
+
+const t = useTranslations(Astro.currentLocale).projects;
+const categories: ProjectCategory[] = ['web', 'mobile'];
+const filters = [
+	{ label: t.filters.all, count: projects.length, active: true },
+	...categories.map((category) => ({
+		label: t.filters[category],
+		count: projects.filter((project) => project.category === category).length,
+		active: false,
+	})),
+];
+---
+
+<div class="flex gap-1 rounded-lg bg-bg-muted p-1" role="group" aria-label={t.filterLabel}>
+	{
+		filters.map(({ label, count, active }) => (
+			<button
+				type="button"
+				aria-pressed={active ? 'true' : 'false'}
+				class:list={['flex items-center gap-1.5 rounded-md px-3 py-1.5', active && 'bg-bg shadow-[0_1px_2px_#0f234b1f]']}
+			>
+				<span class:list={['text-13 font-medium', active ? 'text-ink-strong' : 'text-muted']}>{label}</span>
+				<span class="font-mono text-12 text-faint">{count}</span>
+			</button>
+		))
+	}
+</div>
