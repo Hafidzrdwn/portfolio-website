@@ -1,0 +1,53 @@
+---
+import { Icon } from 'astro-icon/components';
+import { playground } from '../../data/playground';
+import { useTranslations } from '../../i18n';
+import Button from '../Button.astro';
+import LabAppInfo from './LabAppInfo.astro';
+
+const t = useTranslations(Astro.currentLocale).lab;
+const { slug, site, code } = playground.featured;
+const position = `${playground.shelf.indexOf(slug) + 1}/${playground.total}`;
+---
+
+<dialog
+	data-lab-app
+	aria-labelledby="lab-app-title"
+	class="m-0 size-full max-h-none max-w-none flex-col bg-bg text-ink opacity-0 transition-[opacity,scale,display,overlay] transition-discrete duration-250 ease-out open:flex open:opacity-100 motion-reduce:transition-none starting:open:scale-[0.98] starting:open:opacity-0 lg:hidden"
+>
+	<div class="bg-bg-subtle pt-2.5 shadow-[inset_0_-1px_0_var(--color-border)]">
+		<div class="flex h-10 items-center px-3.5">
+			<button type="button" data-close class="flex items-center gap-1 rounded-lg bg-bg py-1.5 pr-2.5 pl-1.5 text-13 leading-4 font-semibold text-ink-strong inset-ring inset-ring-border">
+				<Icon name="lucide:chevron-left" class="size-4" />
+				{t.phone.back}
+			</button>
+			<p class="flex-1 text-center font-mono text-12 font-medium text-muted">{slug}.app</p>
+			<p class="font-mono text-11 text-faint">{position}</p>
+		</div>
+	</div>
+	<div data-lenis-prevent class="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto overscroll-contain px-5 pt-5 pb-4">
+		<LabAppInfo titleId="lab-app-title" />
+	</div>
+	<div class="flex gap-2.5 px-5 pt-3 pb-7 shadow-[inset_0_1px_0_var(--color-border)]">
+		<Button href={`https://${site}`} target="_blank" rel="noopener" size="touch" icon="lucide:arrow-up-right" class="flex-1">{t.detail.visit}</Button>
+		<Button href={code} target="_blank" rel="noopener" variant="secondary" size="touch" leadingIcon="lucide:github">{t.detail.codeShort}</Button>
+	</div>
+</dialog>
+
+<script>
+	import { setScrollLocked } from '../../lib/scroll';
+
+	// ClientRouter swaps pages without reloading, so the app screen is wired again after every navigation.
+	document.addEventListener('astro:page-load', () => {
+		const app = document.querySelector<HTMLDialogElement>('[data-lab-app]');
+		if (!app) return;
+		for (const trigger of document.querySelectorAll('[data-open-app]')) {
+			trigger.addEventListener('click', () => {
+				app.showModal();
+				setScrollLocked(true);
+			});
+		}
+		app.querySelector('[data-close]')!.addEventListener('click', () => app.close());
+		app.addEventListener('close', () => setScrollLocked(false));
+	});
+</script>

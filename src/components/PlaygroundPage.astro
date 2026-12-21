@@ -5,13 +5,15 @@ import LabDetail from './lab/LabDetail.astro';
 import LabDock from './lab/LabDock.astro';
 import LabFinder from './lab/LabFinder.astro';
 import LabMenuBar from './lab/LabMenuBar.astro';
+import LabPhone from './lab/LabPhone.astro';
 import LabTerminal from './lab/LabTerminal.astro';
 
 const t = useTranslations(Astro.currentLocale).lab;
 ---
 
 <Layout title={t.title}>
-	<div class="fixed inset-0 overflow-hidden color-field">
+	<h1 class="sr-only">Playground</h1>
+	<div class="fixed inset-0 overflow-hidden color-field max-lg:hidden">
 		<div class="relative lab-canvas">
 			<p
 				class="absolute -bottom-3.25 left-7 font-display text-[190px] leading-[0.9] font-semibold tracking-[-7.6px] text-wallpaper-mark select-none"
@@ -21,7 +23,6 @@ const t = useTranslations(Astro.currentLocale).lab;
 			</p>
 			<LabMenuBar />
 			<main>
-				<h1 class="sr-only">Playground</h1>
 				<LabFinder />
 				<LabDetail />
 				<LabTerminal />
@@ -29,4 +30,5 @@ const t = useTranslations(Astro.currentLocale).lab;
 			<LabDock />
 		</div>
 	</div>
+	<LabPhone />
 </Layout>

@@ -260,9 +260,11 @@ export const id = {
       specs: { stack: 'Stack', made: 'Dibuat', learned: 'Yang aku pelajari' },
       visit: 'Kunjungi situs',
       code: 'Lihat kode',
+      codeShort: 'Kode',
     },
     apps: {
       'kurs-cepat': {
+        summary: 'Konverter kurs yang tetap jalan offline',
         description: 'Aku bikin ini karena aplikasi kurs biasanya butuh sinyal, padahal sering dipakai pas di bandara atau di luar negeri. Kurs terakhir disimpan di HP, jadi tetap bisa ngecek tanpa internet.',
         features: ['Konversi rupiah ke 30 mata uang', 'Tetap jalan offline pakai kurs terakhir', 'Bisa dipasang di layar utama HP'],
         made: 'Maret 2025, sekitar dua minggu',
@@ -274,6 +276,13 @@ export const id = {
       meta: 'lab',
       opened: 'dibuka di jendela kanan',
       hints: { move: 'pindah', open: 'buka', code: 'kode', exit: 'keluar lab' },
+    },
+    phone: {
+      search: 'Cari proyek atau stack',
+      hint: 'ketuk ikon buat buka · tahan buat lihat kode',
+      recent: 'Baru dibuka',
+      open: 'Buka',
+      back: 'Lab',
     },
     dock: { label: 'Dock', home: 'Beranda', projects: 'Proyek', terminal: 'Terminal', readme: 'README', github: 'GitHub', cv: 'CV' },
   },

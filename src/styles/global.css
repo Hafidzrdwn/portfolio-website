@@ -42,6 +42,7 @@
   --pf-night-subtle: #ffffff59;
   --pf-night-fill: #ffffff0d;
   --pf-night-bubble: #262626;
+  --pf-night-edge: #00000000;
   --pf-paper-ink: #111111;
   --pf-brand-linkedin: #0a66c2;
   --pf-brand-github: #1f2328;
@@ -49,6 +50,7 @@
   --pf-info: #6366f1;
   --pf-archived: #9ca3af;
   --pf-glass: #ffffffb3;
+  --pf-glass-strong: #ffffffd9;
   --pf-glass-line: #0000000f;
   --pf-glass-sep: #0000001a;
   --pf-wallpaper-mark: #ffffffb3;
@@ -95,6 +97,8 @@
   --pf-info: #818cf8;
   --pf-archived: #6b7280;
   --pf-glass: #161616c2;
+  --pf-glass-strong: #1a1a1ad9;
+  --pf-night-edge: #ffffff14;
   --pf-glass-line: #ffffff14;
   --pf-glass-sep: #ffffff1a;
   --pf-wallpaper-mark: #ffffff0f;
@@ -147,6 +151,7 @@
   --color-night-subtle: var(--pf-night-subtle);
   --color-night-fill: var(--pf-night-fill);
   --color-night-bubble: var(--pf-night-bubble);
+  --color-night-edge: var(--pf-night-edge);
   --color-paper-ink: var(--pf-paper-ink);
   --color-brand-linkedin: var(--pf-brand-linkedin);
   --color-brand-github: var(--pf-brand-github);
@@ -154,6 +159,7 @@
   --color-info: var(--pf-info);
   --color-archived: var(--pf-archived);
   --color-glass: var(--pf-glass);
+  --color-glass-strong: var(--pf-glass-strong);
   --color-glass-line: var(--pf-glass-line);
   --color-glass-sep: var(--pf-glass-sep);
   --color-wallpaper-mark: var(--pf-wallpaper-mark);

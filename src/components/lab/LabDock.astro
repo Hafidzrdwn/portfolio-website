@@ -5,25 +5,34 @@ import { cvUrl, links } from '../../data/links';
 import { playground } from '../../data/playground';
 import { getLang, useTranslations } from '../../i18n';
 
+interface Props {
+	phone?: boolean;
+}
+
 type DockItem = { label: string; icon: string; href?: string; download?: boolean; active?: boolean; badge?: number };
 
+const { phone } = Astro.props;
 const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang).lab.dock;
-const items: (DockItem | 'separator')[] = [
-	{ label: t.home, icon: 'lucide:house', href: getRelativeLocaleUrl(lang) },
-	'separator',
-	{ label: t.projects, icon: 'lucide:folder-open', active: true, badge: playground.total },
-	{ label: t.terminal, icon: 'lucide:square-terminal', active: true },
-	{ label: t.readme, icon: 'lucide:file-text' },
-	'separator',
-	{ label: t.github, icon: 'lucide:github', href: links.github },
-	{ label: t.cv, icon: 'lucide:file-down', href: cvUrl, download: true },
-];
+const home: DockItem = { label: t.home, icon: 'lucide:house', href: getRelativeLocaleUrl(lang) };
+const projects: DockItem = { label: t.projects, icon: 'lucide:folder-open', active: true, badge: playground.total };
+const terminal: DockItem = { label: t.terminal, icon: 'lucide:square-terminal', active: true };
+const readme: DockItem = { label: t.readme, icon: 'lucide:file-text' };
+const github: DockItem = { label: t.github, icon: 'lucide:github', href: links.github };
+const cv: DockItem = { label: t.cv, icon: 'lucide:file-down', href: cvUrl, download: true };
+const items: (DockItem | 'separator')[] = phone
+	? [home, projects, readme, github, cv]
+	: [home, 'separator', projects, terminal, readme, 'separator', github, cv];
 ---
 
 <nav
 	aria-label={t.label}
-	class="absolute bottom-4 left-1/2 flex -translate-x-1/2 items-start gap-1.5 rounded-sheet bg-glass px-3.5 pt-3 pb-1.5 shadow-[0_12px_40px_#0000001f] inset-ring inset-ring-glass-rim/70 backdrop-blur-[14px]"
+	class:list={[
+		'flex items-start rounded-sheet bg-glass pt-3 pb-1.5 backdrop-blur-[14px]',
+		phone
+			? 'fixed inset-x-3.5 bottom-1.5 mx-auto max-w-90.5 justify-between px-2.5 shadow-[0_10px_30px_#0000001f] inset-ring inset-ring-glass-rim'
+			: 'absolute bottom-4 left-1/2 -translate-x-1/2 gap-1.5 px-3.5 shadow-[0_12px_40px_#0000001f] inset-ring inset-ring-glass-rim/70',
+	]}
 >
 	{
 		items.map((item) => {
@@ -31,7 +40,7 @@ const items: (DockItem | 'separator')[] = [
 			const { label, icon, href, download, active, badge } = item;
 			const Tag = href ? 'a' : 'button';
 			return (
-				<Tag href={href} download={download} type={href ? undefined : 'button'} class="flex w-16 flex-col items-center gap-1">
+				<Tag href={href} download={download} type={href ? undefined : 'button'} class:list={['flex flex-col items-center gap-1', phone ? 'w-13 xs:w-15.5' : 'w-16']}>
 					<span class:list={['relative grid size-12 place-items-center rounded-xl inset-ring inset-ring-border', active ? 'bg-ink-strong text-bg' : 'bg-bg text-ink']}>
 						<Icon name={icon} class="size-5.5" />
 						{badge && (

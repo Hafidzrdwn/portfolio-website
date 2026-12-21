@@ -262,9 +262,11 @@ export const en: Dictionary = {
       specs: { stack: 'Stack', made: 'Built', learned: 'What I learned' },
       visit: 'Visit site',
       code: 'View code',
+      codeShort: 'Code',
     },
     apps: {
       'kurs-cepat': {
+        summary: 'A currency converter that keeps working offline',
         description: 'I built this because exchange rate apps usually need a signal, yet people often use them at airports or abroad. The latest rates stay on the phone, so you can still check them without internet.',
         features: ['Converts rupiah into 30 currencies', 'Keeps working offline with the last rates', 'Installs on the phone home screen'],
         made: 'March 2025, about two weeks',
@@ -276,6 +278,13 @@ export const en: Dictionary = {
       meta: 'lab',
       opened: 'opened in the right window',
       hints: { move: 'move', open: 'open', code: 'code', exit: 'exit lab' },
+    },
+    phone: {
+      search: 'Search projects or stack',
+      hint: 'tap an icon to open · hold to see the code',
+      recent: 'Recently opened',
+      open: 'Open',
+      back: 'Lab',
     },
     dock: { label: 'Dock', home: 'Home', projects: 'Projects', terminal: 'Terminal', readme: 'README', github: 'GitHub', cv: 'CV' },
   },

@@ -1,58 +1,19 @@
 ---
-import { Icon } from 'astro-icon/components';
 import { playground } from '../../data/playground';
 import { useTranslations } from '../../i18n';
 import Button from '../Button.astro';
+import LabAppInfo from './LabAppInfo.astro';
 import LabWindow from './LabWindow.astro';
 
 const t = useTranslations(Astro.currentLocale).lab;
-const { slug, category, year, stack, site, code } = playground.featured;
-const app = t.apps[slug];
+const { slug, category, year, site, code } = playground.featured;
 const categoryLabel = playground.categories.find(({ key }) => key === category)!.label;
-const specs = [
-	{ label: t.detail.specs.stack, value: stack.join(', ') },
-	{ label: t.detail.specs.made, value: app.made },
-	{ label: t.detail.specs.learned, value: app.learned },
-];
 ---
 
 <LabWindow title={`${slug}.app`} meta={`${categoryLabel} · ${year}`} class="top-13.5 left-[calc(50%-48px)] h-[min(612px,calc(100%-176px))] w-184 shadow-[0_28px_70px_#00000033]">
 	<div class="flex min-h-0 flex-1 flex-col gap-5 px-8 pt-6 pb-6.75">
 		<div class="-mx-8 flex min-h-0 flex-col gap-7 overflow-y-auto px-8 scroll-thin">
-			<div class="flex flex-col gap-3">
-				<div class="flex items-center justify-between">
-					<p class="font-mono text-12 text-faint">{category} / {slug}</p>
-					<p class="flex items-center gap-1.5 rounded-full bg-success-soft px-2.5 py-1 text-12 font-semibold text-success-text">
-						<span class="size-1.5 rounded-2xs bg-success" aria-hidden="true"></span>
-						{t.detail.live}
-					</p>
-				</div>
-				<h2 class="font-display text-44 font-semibold tracking-[-0.7px] text-ink-strong">{slug}</h2>
-				<p class="text-16 leading-[1.6] text-muted">{app.description}</p>
-			</div>
-			<div class="flex flex-col gap-2.5">
-				<h3 class="font-mono text-11 tracking-[0.6px] text-faint uppercase">{t.detail.features}</h3>
-				<ul class="flex flex-col gap-2.5">
-					{
-						app.features.map((feature) => (
-							<li class="flex items-center gap-2.5 text-15 text-ink-strong">
-								<Icon name="lucide:check" class="size-3.75 text-success" />
-								{feature}
-							</li>
-						))
-					}
-				</ul>
-			</div>
-			<dl>
-				{
-					specs.map(({ label, value }) => (
-						<div class="flex py-2.5 text-14 shadow-[inset_0_1px_0_var(--color-border)]">
-							<dt class="w-42.5 shrink-0 text-muted">{label}</dt>
-							<dd class="font-medium text-ink-strong">{value}</dd>
-						</div>
-					))
-				}
-			</dl>
+			<LabAppInfo />
 		</div>
 		<div class="mt-auto flex shrink-0 items-center gap-2.5 pt-5 shadow-[inset_0_1px_0_var(--color-border)]">
 			<Button href={`https://${site}`} target="_blank" rel="noopener" size="md" icon="lucide:arrow-up-right">{t.detail.visit}</Button>

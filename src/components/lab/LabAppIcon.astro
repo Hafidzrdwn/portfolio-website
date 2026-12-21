@@ -1,7 +1,7 @@
 ---
 import { Icon } from 'astro-icon/components';
 import type { PlaygroundStatus, TileTone } from '../../data/playground';
-import { statusFill } from '../../lib/lab';
+import { statusFill, tileTone } from '../../lib/lab';
 
 interface Props {
 	name: string;
@@ -9,27 +9,32 @@ interface Props {
 	tile: TileTone | 'folder' | 'file';
 	status?: PlaygroundStatus;
 	selected?: boolean;
+	opensApp?: boolean;
 }
 
-const { name, icon, tile, status, selected } = Astro.props;
-const tileTone: Record<Props['tile'], string> = {
-	success: 'bg-success text-on-success',
-	ink: 'bg-ink-strong text-bg',
-	muted: 'bg-bg-muted text-ink-strong',
-	plain: 'bg-bg text-ink',
-	folder: 'bg-[#dbe4ff] text-[#3b5bdb]',
-	file: 'bg-bg text-muted',
-};
+const { name, icon, tile, status, selected, opensApp } = Astro.props;
 ---
 
-<button type="button" title={name} aria-pressed={selected === undefined ? undefined : selected ? 'true' : 'false'} class="flex w-24.5 flex-col items-center gap-1.5">
+<button
+	type="button"
+	title={name}
+	aria-pressed={selected === undefined ? undefined : selected ? 'true' : 'false'}
+	aria-haspopup={opensApp ? 'dialog' : undefined}
+	data-open-app={opensApp ? '' : undefined}
+	class="flex w-18 flex-col items-center gap-1.5 xs:w-20 lg:w-24.5"
+>
 	<span class:list={['rounded-2xl p-1', selected && 'bg-glass-sep']}>
 		<span class:list={['relative grid size-14.5 place-items-center rounded-panel inset-ring inset-ring-border', tileTone[tile]]}>
 			<Icon name={icon} class="size-6.5" />
 			{status && <span class:list={['absolute -top-0.75 left-11.25 size-3.5 rounded-xs inset-ring-2 inset-ring-bg', statusFill[status]]} />}
 		</span>
 	</span>
-	<span class:list={['max-w-27 truncate rounded-xs px-1.5 py-0.5 font-mono text-12 font-medium', selected ? 'bg-ink-strong text-bg' : 'bg-bg text-ink-strong']}>
+	<span
+		class:list={[
+			'max-w-full truncate rounded-xs px-1.5 py-0.5 font-mono text-11 font-medium max-lg:leading-[15px] lg:max-w-27 lg:text-12',
+			selected ? 'bg-ink-strong text-bg' : 'bg-bg text-ink-strong',
+		]}
+	>
 		{name}
 	</span>
 </button>
