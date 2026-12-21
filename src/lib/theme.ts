@@ -3,9 +3,11 @@ export type ThemePreference = (typeof themePreferences)[number];
 type Theme = 'light' | 'dark';
 
 const storageKey = 'theme';
-const revealMs = 600;
+const revealMs = 400;
 const fadeMs = 200;
-const easeOut = 'cubic-bezier(0.2, 0, 0, 1)';
+
+// The circle's area, not its radius, is what reads as progress. Radius = sqrt(area) keeps the sweep even and eases only the last stretch.
+const revealEasing = `linear(${Array.from({ length: 17 }, (_, step) => Math.sqrt(1 - (1 - step / 16) ** 1.5).toFixed(3)).join(', ')})`;
 
 const isPreference = (value: unknown): value is ThemePreference => themePreferences.includes(value as ThemePreference);
 
@@ -33,16 +35,18 @@ export function initTheme() {
 	let preference = readPreference();
 	let target = resolveTheme(preference);
 	let origin = { x: innerWidth, y: 0 };
-	let switching = false;
+	let running: ViewTransition | undefined;
 
-	async function reveal(theme: Theme) {
+	// A new reveal cuts the running one short, so quick clicks always answer at once and the latest choice wins.
+	async function reveal() {
 		const apply = () => {
-			root.dataset.theme = theme;
+			root.dataset.theme = target;
 		};
 		if (!document.startViewTransition) return apply();
 
 		root.dataset.themeSwitching = '';
 		const transition = document.startViewTransition(apply);
+		running = transition;
 		try {
 			await transition.ready;
 			const { x, y } = origin;
@@ -52,22 +56,20 @@ export function initTheme() {
 				: { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] };
 			root.animate(keyframes, {
 				duration: reducedMotion.matches ? fadeMs : revealMs,
-				easing: easeOut,
+				easing: reducedMotion.matches ? 'ease-out' : revealEasing,
 				pseudoElement: '::view-transition-new(root)',
 			});
 		} catch {
 			// The router's own view transition skipped this one, the theme is already applied.
 		}
-		await transition.finished;
+		await transition.finished.catch(() => {});
+		if (running !== transition) return;
+		running = undefined;
 		delete root.dataset.themeSwitching;
 	}
 
-	// Clicks during a reveal only move the target, so a burst of clicks plays out one reveal at a time instead of cutting each other off.
-	async function settle() {
-		if (switching) return;
-		switching = true;
-		while (shownTheme() !== target) await reveal(target);
-		switching = false;
+	function settle() {
+		if (running || shownTheme() !== target) reveal();
 	}
 
 	function syncControls() {

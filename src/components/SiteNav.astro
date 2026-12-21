@@ -28,7 +28,7 @@ const t = useTranslations(Astro.currentLocale);
 	<div class="flex items-center gap-1 rounded-full bg-bg p-1 inset-ring inset-ring-border-strong">
 		<LangSwitch />
 		<span class="h-4.5 w-px bg-border"></span>
-		<button type="button" data-theme-toggle aria-label={t.controls.theme} aria-pressed="false" class="grid size-8 place-items-center rounded-full text-ink">
+		<button type="button" data-theme-toggle aria-label={t.controls.theme} aria-pressed="false" class="grid size-8 place-items-center rounded-full text-ink cursor-pointer">
 			<Icon name="lucide:moon" class="size-4 dark:hidden" />
 			<Icon name="lucide:sun" class="hidden size-4 dark:block" />
 		</button>
