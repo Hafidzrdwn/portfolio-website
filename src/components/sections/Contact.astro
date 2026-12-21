@@ -10,7 +10,7 @@ import ContactShare from './ContactShare.astro';
 const t = useTranslations(Astro.currentLocale).contact;
 ---
 
-<section id="contact" class="bg-bg px-3 pt-37.5 pb-3 lg:px-6 lg:pb-6">
+<section id="contact" class="render-lazy bg-bg px-3 pt-37.5 pb-3 lg:px-6 lg:pb-6">
 	<div class="relative mx-auto flex max-w-348 flex-col gap-7 rounded-sheet px-5 pt-8 pb-6 corner-glow-tight max-lg:max-w-xl lg:corner-glow lg:flex-row lg:items-end lg:gap-16 lg:rounded-frame lg:px-14 lg:py-24">
 		<div class="absolute -top-37 right-6 h-37 w-42.5 overflow-hidden lg:hidden" aria-hidden="true">
 			<Image src={contactWave} alt="" widths={[170, 340]} sizes="170px" class="h-auto w-42.5" />

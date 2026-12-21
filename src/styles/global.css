@@ -317,6 +317,12 @@
   transform-origin: top left;
 }
 
+/* Offscreen sections skip style, layout and paint until they come close, which keeps the first paint and the language swap cheap. */
+@utility render-lazy {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
 /* The theme switch draws its own circular reveal on the root snapshot. Astro's transition:animate renames <html>, so the switch takes the root name back, skips the default cross-fade and lets clicks reach the toggle mid-reveal. */
 html[data-theme-switching],
 html[data-lang-switching] {
@@ -327,6 +333,12 @@ html[data-theme-switching]::view-transition-old(root),
 html[data-theme-switching]::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
+}
+
+html[data-lang-switching]::view-transition-old(root),
+html[data-lang-switching]::view-transition-new(root) {
+  animation-duration: 180ms;
+  animation-timing-function: ease-out;
 }
 
 html[data-theme-switching]::view-transition {

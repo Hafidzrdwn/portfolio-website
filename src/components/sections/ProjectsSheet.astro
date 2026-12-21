@@ -35,7 +35,7 @@ const navButton = 'grid size-7.5 place-items-center rounded-md text-ink-strong i
 			</div>
 		</div>
 
-		<div data-sheet-body data-lenis-prevent class="min-h-0 flex-1 overflow-y-auto overscroll-contain [scrollbar-width:none]">
+		<div data-sheet-body class="min-h-0 flex-1 overflow-y-auto overscroll-contain [scrollbar-width:none]">
 			{
 				projects.map((project, index) => (
 					<article data-project-index={index} aria-labelledby={`sheet-${project.key}`} hidden={index !== 0} class="flex flex-col gap-4.5">

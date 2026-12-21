@@ -51,10 +51,10 @@ const { title = t.meta.title } = Astro.props;
 		<slot />
 		<script>
 			import { initLanguage } from '../lib/lang';
-			import { initSmoothScroll } from '../lib/scroll';
+			import { initAnchorScroll } from '../lib/scroll';
 			import { initTheme } from '../lib/theme';
 			initTheme();
-			initSmoothScroll();
+			initAnchorScroll();
 			initLanguage();
 		</script>
 	</body>

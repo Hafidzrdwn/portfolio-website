@@ -26,14 +26,15 @@ function captureScrollAnchor(): ScrollAnchor {
 
 function restoreScrollAnchor(anchor: ScrollAnchor) {
 	let top = 'top' in anchor ? anchor.top : document.documentElement.scrollHeight;
-	if ('selector' in anchor) {
-		const section = document.querySelector(anchor.selector);
-		if (section) {
-			const rect = section.getBoundingClientRect();
-			top = scrollY + rect.top + anchor.progress * rect.height;
-		}
+	const section = 'selector' in anchor ? document.querySelector<HTMLElement>(anchor.selector) : null;
+	if (section && 'progress' in anchor) {
+		// An offscreen section only holds a placeholder height until it renders, so it renders now to be measured.
+		section.style.contentVisibility = 'visible';
+		const rect = section.getBoundingClientRect();
+		top = scrollY + rect.top + anchor.progress * rect.height;
 	}
 	jumpTo(top);
+	section?.style.removeProperty('content-visibility');
 }
 
 // The new page's images are already cached, eager sync decoding gets them into the incoming snapshot instead of popping in after it.
@@ -55,10 +56,32 @@ function focusTwin(focused: Element | null) {
 	if (focused instanceof HTMLAnchorElement && focused.hreflang) return `a[hreflang="${focused.hreflang}"]`;
 }
 
+let warmed: { href: string; page: Promise<Document | undefined> } | undefined;
+
+async function loadPage(href: string) {
+	try {
+		const response = await fetch(href);
+		if (!response.ok) return;
+		const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+		for (const element of page.querySelectorAll('noscript')) element.remove();
+		return page;
+	} catch {}
+}
+
+// The other language is fetched and parsed as soon as a pointer or focus reaches a language control, so choosing it swaps at once.
+function warmOtherLanguage(event: Event) {
+	if (!(event.target as Element).closest?.('a[hreflang], [data-select="language"]')) return;
+	const other = document.querySelector<HTMLAnchorElement>('a[hreflang]:not([aria-current])');
+	if (other && warmed?.href !== other.href) warmed = { href: other.href, page: loadPage(other.href) };
+}
+
 export function initLanguage() {
 	const root = document.documentElement;
 	let anchor: ScrollAnchor | undefined;
 	let refocus: string | undefined;
+
+	document.addEventListener('pointerover', warmOtherLanguage, { passive: true });
+	document.addEventListener('focusin', warmOtherLanguage);
 
 	document.addEventListener('click', (event) => {
 		const link = (event.target as Element).closest<HTMLAnchorElement>('a[hreflang]');
@@ -73,8 +96,19 @@ export function initLanguage() {
 	});
 
 	document.addEventListener('astro:before-preparation', (event) => {
-		const { from, to } = event as TransitionBeforePreparationEvent;
+		const preparation = event as TransitionBeforePreparationEvent;
+		const { from, to } = preparation;
 		if (localeOf(from) === localeOf(to)) return;
+		const ready = warmed?.href === to.href ? warmed.page : undefined;
+		warmed = undefined;
+		if (ready) {
+			const fetchPage = preparation.loader;
+			preparation.loader = async () => {
+				const page = await ready;
+				if (page) preparation.newDocument = page;
+				else await fetchPage();
+			};
+		}
 		anchor = captureScrollAnchor();
 		refocus = focusTwin(document.activeElement);
 		root.dataset.langSwitching = '';
