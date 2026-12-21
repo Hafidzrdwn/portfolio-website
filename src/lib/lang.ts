@@ -1,8 +1,10 @@
 import { navigate } from 'astro:transitions/client';
 import type { TransitionBeforePreparationEvent, TransitionBeforeSwapEvent } from 'astro:transitions/client';
-import { jumpTo } from './scroll';
+import { isPlainClick, jumpTo } from './scroll';
 
 const storageKey = 'lang';
+// The switch slides its pill to the choice before the page swaps, so the swap finds it already settled.
+const slideMs = 220;
 
 type ScrollAnchor = { selector: string; progress: number } | { atBottom: true } | { top: number };
 
@@ -75,6 +77,20 @@ function warmOtherLanguage(event: Event) {
 	if (other && warmed?.href !== other.href) warmed = { href: other.href, page: loadPage(other.href) };
 }
 
+// Marks the choice on the header switch. Animated when the switch itself was clicked, instant when the footer select chose.
+function showChoice(lang: string, animate: boolean) {
+	const group = document.querySelector<HTMLElement>('[data-lang-switch]');
+	if (!group) return;
+	if (!animate) group.dataset.instant = '';
+	const links = [...group.querySelectorAll<HTMLAnchorElement>('a[hreflang]')];
+	for (const link of links) {
+		if (link.hreflang === lang) link.setAttribute('aria-current', 'page');
+		else link.removeAttribute('aria-current');
+	}
+	const pill = group.querySelector<HTMLElement>('[data-lang-pill]');
+	if (pill) pill.style.translate = `${links.findIndex((link) => link.hreflang === lang) * 100}% 0`;
+}
+
 export function initLanguage() {
 	const root = document.documentElement;
 	let anchor: ScrollAnchor | undefined;
@@ -83,15 +99,25 @@ export function initLanguage() {
 	document.addEventListener('pointerover', warmOtherLanguage, { passive: true });
 	document.addEventListener('focusin', warmOtherLanguage);
 
-	document.addEventListener('click', (event) => {
-		const link = (event.target as Element).closest<HTMLAnchorElement>('a[hreflang]');
-		if (link) saveLanguage(link.hreflang);
-	});
+	document.addEventListener(
+		'click',
+		(event) => {
+			const link = (event.target as Element).closest<HTMLAnchorElement>('a[hreflang]');
+			if (!link || !isPlainClick(event)) return;
+			event.preventDefault();
+			if (link.hasAttribute('aria-current')) return;
+			saveLanguage(link.hreflang);
+			showChoice(link.hreflang, true);
+			setTimeout(() => navigate(link.href), slideMs);
+		},
+		{ capture: true },
+	);
 
 	document.addEventListener('select-change', (event) => {
 		const { value, href } = (event as CustomEvent<{ value: string; href?: string }>).detail;
 		if (!(event.target as Element).matches('[data-select="language"]') || !href) return;
 		saveLanguage(value);
+		showChoice(value, false);
 		navigate(href);
 	});
 

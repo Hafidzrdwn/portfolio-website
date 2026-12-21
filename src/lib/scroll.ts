@@ -33,7 +33,7 @@ function glideTo(target: HTMLElement) {
 	glide = requestAnimationFrame(step);
 }
 
-const isPlainClick = (event: MouseEvent) => event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
+export const isPlainClick = (event: MouseEvent) => event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
 
 function samePageTarget(link: HTMLAnchorElement) {
 	const url = new URL(link.href);
