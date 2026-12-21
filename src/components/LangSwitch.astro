@@ -7,7 +7,12 @@ const t = useTranslations(current);
 const options = Object.keys(languages) as Lang[];
 ---
 
-<div role="group" aria-label={t.controls.language} class="flex items-center">
+<div role="group" aria-label={t.controls.language} class="relative grid grid-cols-2 items-center">
+	<span
+		data-lang-pill
+		class:list={['absolute inset-y-0 left-0 w-1/2 rounded-full bg-bg-muted', options.indexOf(current) === 1 && 'translate-x-full']}
+		aria-hidden="true"
+	></span>
 	{
 		options.map((lang) => (
 			<a
@@ -17,9 +22,9 @@ const options = Object.keys(languages) as Lang[];
 				lang={lang}
 				title={languages[lang].label}
 				aria-current={lang === current ? 'page' : undefined}
-				class="rounded-full px-2.5 py-1.5 font-mono text-12 font-medium text-faint uppercase hover:bg-bg-subtle hover:text-ink aria-[current]:bg-bg-muted aria-[current]:font-bold aria-[current]:text-ink-strong"
+				class="relative rounded-full px-2.5 py-1.5 text-center font-mono text-12 font-medium text-faint uppercase transition-[color,scale] duration-150 ease-out not-aria-[current]:hover:text-ink active:scale-[0.96] aria-[current]:font-bold aria-[current]:text-ink-strong"
 			>
-				{lang}
+				<span data-lang-label={lang} class="inline-block">{lang}</span>
 			</a>
 		))
 	}

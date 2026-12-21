@@ -1,0 +1,115 @@
+import { isGliding } from './scroll';
+
+// The header floats once the page leaves its top, and the chrome may hide only after the hero is behind the reader.
+const floatAfter = 24;
+const hideAfter = 320;
+const scrollNoise = 6;
+// A section becomes active when its top passes this share of the viewport height.
+const spyLine = 0.35;
+const cvDoneMs = 1800;
+
+type Spy = { root: HTMLElement; pill: HTMLElement; links: HTMLAnchorElement[]; hovered?: HTMLAnchorElement };
+
+let header: HTMLElement | null = null;
+let dock: HTMLElement | null = null;
+let spies: Spy[] = [];
+let sections: HTMLElement[] = [];
+let hidden = false;
+let lastY = 0;
+let frame = 0;
+
+function placePill({ pill, links, hovered }: Spy, active: string | undefined) {
+	const target = hovered ?? links.find((link) => link.hash === `#${active}`);
+	for (const link of links) link.toggleAttribute('aria-current', link.hash === `#${active}`);
+	if (!target) {
+		pill.style.opacity = '0';
+		return;
+	}
+	// A pill that was hidden appears in place, sliding from its last spot would cross the whole nav.
+	if (pill.style.opacity !== '1') {
+		pill.style.transitionProperty = 'opacity';
+		requestAnimationFrame(() => pill.style.removeProperty('transition-property'));
+	}
+	pill.style.translate = `${target.offsetLeft}px 0`;
+	pill.style.width = `${target.offsetWidth}px`;
+	pill.style.opacity = '1';
+}
+
+function activeSection() {
+	const line = innerHeight * spyLine;
+	return sections.findLast((section) => section.getBoundingClientRect().top <= line)?.id;
+}
+
+const chromeHasFocus = () => !!(header?.contains(document.activeElement) || dock?.contains(document.activeElement));
+
+function update() {
+	const y = scrollY;
+	const delta = y - lastY;
+	if (Math.abs(delta) > scrollNoise) {
+		if (!isGliding()) hidden = delta > 0 && y > hideAfter && !chromeHasFocus();
+		lastY = y;
+	}
+	if (y <= floatAfter || chromeHasFocus()) hidden = false;
+	header?.toggleAttribute('data-floating', y > floatAfter);
+	header?.toggleAttribute('data-hidden', hidden);
+	dock?.toggleAttribute('data-hidden', hidden);
+	const active = activeSection();
+	for (const spy of spies) placePill(spy, active);
+}
+
+function requestUpdate() {
+	if (!frame) frame = requestAnimationFrame(() => {
+		frame = 0;
+		update();
+	});
+}
+
+function connect() {
+	header = document.querySelector('[data-site-nav]');
+	dock = document.querySelector('[data-site-dock]');
+	spies = [...document.querySelectorAll<HTMLElement>('[data-spy]')].map((root) => ({
+		root,
+		pill: root.querySelector<HTMLElement>('[data-spy-pill]')!,
+		links: [...root.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')],
+	}));
+	sections = [...new Set(spies.flatMap(({ links }) => links.map((link) => document.getElementById(link.hash.slice(1)))))].filter(
+		(section): section is HTMLElement => !!section,
+	);
+	for (const spy of spies) {
+		spy.root.addEventListener('pointerover', (event) => {
+			const link = (event.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
+			if (!link || event.pointerType === 'touch') return;
+			spy.hovered = link;
+			placePill(spy, activeSection());
+		});
+		spy.root.addEventListener('pointerleave', () => {
+			spy.hovered = undefined;
+			placePill(spy, activeSection());
+		});
+	}
+
+	// The restored state lands without animating, then transitions come back for what the reader does next.
+	const chrome = [header, dock].filter((element): element is HTMLElement => !!element);
+	for (const element of chrome) element.dataset.instant = '';
+	lastY = scrollY;
+	update();
+	requestAnimationFrame(() => requestAnimationFrame(() => chrome.forEach((element) => delete element.dataset.instant)));
+}
+
+function confirmDownload(event: Event) {
+	const button = (event.target as Element).closest<HTMLElement>('[data-cv]');
+	if (!button) return;
+	button.dataset.done = '';
+	setTimeout(() => delete button.dataset.done, cvDoneMs);
+}
+
+export function initNav() {
+	addEventListener('scroll', requestUpdate, { passive: true });
+	addEventListener('resize', requestUpdate, { passive: true });
+	document.addEventListener('focusin', requestUpdate);
+	document.addEventListener('click', confirmDownload);
+	document.fonts.ready.then(requestUpdate);
+	// After a swap the new header has to match the restored scroll before its snapshot is taken.
+	document.addEventListener('astro:after-swap', connect);
+	connect();
+}

@@ -335,6 +335,30 @@ html[data-theme-switching]::view-transition-new(root) {
   mix-blend-mode: normal;
 }
 
+/* During a language swap the pill slides between the two options and the labels ride above it. Only then, so the theme reveal keeps them inside the root snapshot. */
+html[data-lang-switching] [data-lang-pill] {
+  view-transition-name: lang-pill;
+}
+
+html[data-lang-switching] [data-lang-label="id"] {
+  view-transition-name: lang-label-id;
+}
+
+html[data-lang-switching] [data-lang-label="en"] {
+  view-transition-name: lang-label-en;
+}
+
+html[data-lang-switching]::view-transition-group(lang-pill) {
+  animation-duration: 280ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Restored state (after a swap or on load) snaps into place instead of animating there. */
+[data-instant],
+[data-instant] * {
+  transition: none !important;
+}
+
 html[data-lang-switching]::view-transition-old(root),
 html[data-lang-switching]::view-transition-new(root) {
   animation-duration: 180ms;

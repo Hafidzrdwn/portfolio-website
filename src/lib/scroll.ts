@@ -10,6 +10,8 @@ function stopGlide() {
 	glide = 0;
 }
 
+export const isGliding = () => glide !== 0;
+
 export function jumpTo(top: number) {
 	stopGlide();
 	scrollTo({ top, behavior: 'instant' });
