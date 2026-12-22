@@ -1,0 +1,73 @@
+---
+interface Props {
+	tag: string;
+	order: number;
+	mark?: boolean;
+}
+
+const { tag, order, mark = false } = Astro.props;
+---
+
+<span class:list={['piece relative', { mark }]} data-tag={`<${tag} />`} style={`--order:${order}`}><slot /></span>
+
+<style>
+	/* The toggle beside "the logic" shows the headline as the components it is built from. */
+	.piece {
+		transition: color 250ms ease-out;
+	}
+
+	.piece::before,
+	.piece::after {
+		position: absolute;
+		pointer-events: none;
+		opacity: 0;
+		transition:
+			opacity 150ms ease-out,
+			scale 150ms ease-out;
+	}
+
+	.piece::before {
+		content: '';
+		inset: 0 -0.04em;
+		border: 1px dashed var(--color-success);
+		border-radius: 6px;
+		scale: 0.97;
+	}
+
+	.piece::after {
+		content: attr(data-tag);
+		content: attr(data-tag) / '';
+		top: 0;
+		left: 0.06em;
+		translate: 0 -50%;
+		padding-inline: 4px;
+		border-radius: 4px;
+		background: var(--color-bg);
+		color: var(--color-success-text);
+		font: 500 clamp(9px, 0.11em, 12px) / 1.3 var(--font-mono);
+		letter-spacing: 0;
+		white-space: nowrap;
+	}
+
+	/* A drawn mark keeps its label at its feet, so no face or knob gets covered. */
+	.mark::before {
+		inset: -0.06em;
+	}
+
+	.mark::after {
+		top: calc(100% + 0.06em);
+		translate: 0 -20%;
+	}
+
+	:global([data-blueprint]) .piece {
+		color: var(--color-faint);
+	}
+
+	:global([data-blueprint]) .piece::before,
+	:global([data-blueprint]) .piece::after {
+		opacity: 1;
+		scale: 1;
+		transition-duration: 250ms;
+		transition-delay: calc(var(--order) * 45ms);
+	}
+</style>

@@ -1,10 +1,14 @@
 // The hero avatar rests as a head, waves by itself every few seconds and holds the wave while the cursor is on the pill.
 const restMs = 3000;
 const waveMs = 2300;
+// The opening (html[data-intro], set in Layout.astro) waves as soon as the headline has risen.
+const introWaveMs = 450;
+const introMs = 1700;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 let headline: HTMLElement | null = null;
 let onScreen = false;
+let greeted = reducedMotion.matches;
 let timer = 0;
 
 const canWave = () => onScreen && !document.hidden && !reducedMotion.matches;
@@ -15,9 +19,14 @@ function rest() {
 	if (canWave()) timer = window.setTimeout(waveOnce, restMs);
 }
 
+const keepUnderline = () => greeted && document.querySelector('[data-greeting]')?.setAttribute('data-greeted', '');
+
 function wave() {
 	clearTimeout(timer);
-	if (headline && canWave()) headline.dataset.waving = '';
+	if (!headline || !canWave()) return;
+	greeted = true;
+	headline.dataset.waving = '';
+	keepUnderline();
 }
 
 function waveOnce() {
@@ -27,13 +36,17 @@ function waveOnce() {
 
 const observer = new IntersectionObserver((entries) => {
 	onScreen = entries.at(-1)!.isIntersecting;
-	rest();
+	if (greeted || !('intro' in document.documentElement.dataset)) return rest();
+	clearTimeout(timer);
+	timer = window.setTimeout(waveOnce, introWaveMs);
 });
 
 function connect() {
 	observer.disconnect();
 	onScreen = false;
 	headline = document.querySelector('[data-greeting]');
+	setTimeout(() => delete document.documentElement.dataset.intro, introMs);
+	keepUnderline();
 	rest();
 	if (!headline) return;
 	observer.observe(headline);
@@ -48,6 +61,7 @@ function connect() {
 
 export function initGreeting() {
 	document.addEventListener('astro:page-load', connect);
+	document.addEventListener('astro:after-swap', keepUnderline);
 	document.addEventListener('visibilitychange', rest);
 	reducedMotion.addEventListener('change', rest);
 }

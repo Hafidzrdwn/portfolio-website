@@ -19,21 +19,22 @@ const [first, ...rest] = text.split(' ');
 </span>
 
 <style>
-	/* Drawn from the left, faded out whole. The dash only rewinds once the line is invisible. */
+	/* Drawn from the left at the first wave, then it stays. */
 	path {
 		opacity: 0;
 		stroke-dasharray: 1;
 		stroke-dashoffset: 1;
-		transition:
-			opacity 200ms ease-out,
-			stroke-dashoffset 0s 200ms;
 	}
 
-	:global([data-waving]) path {
+	:global([data-greeted]) path {
 		opacity: 1;
 		stroke-dashoffset: 0;
 		transition:
 			opacity 1ms var(--delay),
 			stroke-dashoffset 400ms ease-out var(--delay);
+
+		@media (prefers-reduced-motion: reduce) {
+			transition: none;
+		}
 	}
 </style>

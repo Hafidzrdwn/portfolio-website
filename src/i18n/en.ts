@@ -22,7 +22,8 @@ export const en: Dictionary = {
   hero: {
     headline: { greeting: 'Hi, I’m', name: 'Hafidz.', build: 'I build', logic: 'the logic', reach: 'all the way', craft: 'to the UI' },
     bubble: 'Hi! Nice to meet you',
-    status: { time: '17:45', activity: 'coding' },
+    blueprint: 'Show the components behind this headline',
+    status: { time: '17:45', activities: { asleep: 'asleep', coffee: 'on coffee', coding: 'coding', lunch: 'at lunch', resting: 'on a break', sideProject: 'side project' } },
     role: {
       before: 'I started out ',
       struck: 'frontend',

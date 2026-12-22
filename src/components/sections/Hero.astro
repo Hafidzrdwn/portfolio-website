@@ -20,12 +20,12 @@ const socialLabels: Record<string, string> = {
 const ask = 'font-display font-semibold text-ink-strong';
 ---
 
-<section class="page-x flex flex-col items-center gap-4.5 pt-7 pb-10 lg:gap-10 lg:pt-12 lg:pb-24">
-	<StatusLocation class="whitespace-nowrap max-xs:text-11 lg:hidden" />
+<section class="page-x flex flex-col items-center gap-4.5 pt-4 pb-10 sm:pt-7 lg:gap-10 lg:pt-12 lg:pb-24">
+	<StatusLocation class="intro whitespace-nowrap max-xs:text-11 lg:hidden" />
 	<HeroHeadline />
-	<HeroProof class="lg:hidden" />
+	<HeroProof class="intro [--delay:400ms] lg:hidden" />
 
-	<div class="flex flex-col items-center gap-3.5 pt-3 lg:hidden">
+	<div class="intro flex flex-col items-center gap-3.5 pt-3 [--delay:480ms] lg:hidden">
 		<p class:list={['flex items-center gap-2.5 text-24 tracking-[-0.19px] max-xs:gap-2 max-xs:text-20', ask]}>
 			{
 				splitTemplate(t.askShort).map((part) =>
@@ -39,7 +39,7 @@ const ask = 'font-display font-semibold text-ink-strong';
 		</a>
 	</div>
 
-	<div class="flex flex-col items-center gap-7 max-lg:hidden">
+	<div class="intro flex flex-col items-center gap-7 [--delay:300ms] max-lg:hidden">
 		<HeroLead />
 
 		<p class:list={['flex items-center gap-3.5 text-32 tracking-[-0.48px]', ask]}>

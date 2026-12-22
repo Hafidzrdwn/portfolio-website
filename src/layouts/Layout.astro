@@ -27,7 +27,7 @@ const { title = t.meta.title } = Astro.props;
 		<Font cssVariable="--font-caveat" />
 		<title>{title}</title>
 		<script is:inline>
-			// Runs before the first paint so a saved dark theme never flashes light and a saved Indonesian choice opens in Indonesian. The hero sky starts at the right hour too. Mirrors lib/theme.ts, lib/lang.ts and lib/clock.ts.
+			// Runs before the first paint so a saved dark theme never flashes light and a saved Indonesian choice opens in Indonesian. The hero sky starts at the right hour, and the hero opening only plays on a full load. Mirrors lib/theme.ts, lib/lang.ts and lib/clock.ts.
 			(() => {
 				let pref = 'light';
 				let lang = 'en';
@@ -45,6 +45,7 @@ const { title = t.meta.title } = Astro.props;
 				document.documentElement.dataset.themePref = pref;
 				const hour = (new Date().getUTCHours() + 7) % 24;
 				document.documentElement.dataset.sky = hour < 5 || hour >= 18 ? 'night' : hour < 10 ? 'morning' : hour < 15 ? 'noon' : 'dusk';
+				if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.dataset.intro = '';
 			})();
 		</script>
 		<ClientRouter />

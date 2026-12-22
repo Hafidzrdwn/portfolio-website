@@ -7,13 +7,12 @@ import HeroWaveLines from './HeroWaveLines.astro';
 
 interface Props {
 	size: 'sm' | 'lg';
-	class?: string;
 }
 
-const { size, class: className } = Astro.props;
+const { size } = Astro.props;
 ---
 
-<span class:list={['relative block h-25 w-50 shrink-0 [--swing:320ms]', className]} aria-hidden="true">
+<span class:list={['relative block h-25 w-50 shrink-0 [--swing:320ms]', size === 'sm' && '[--spacing:calc(var(--m)*1.68)]']} aria-hidden="true">
 	<span data-avatar-pill class="absolute inset-0 overflow-hidden rounded-full">
 		<HeroSky />
 		<span class="absolute inset-0 rounded-full shadow-[inset_0_3px_8px_#14532d26] inset-ring inset-ring-border"></span>
@@ -24,7 +23,7 @@ const { size, class: className } = Astro.props;
 		size === 'lg' && (
 			<>
 				<HeroWaveLines />
-				<span class="absolute -top-28 left-49 transition-opacity delay-200 duration-200 ease-out group-data-waving/greeting:opacity-0 group-data-waving/greeting:delay-0">
+				<span class="absolute -top-28 left-49 transition-opacity delay-200 duration-200 ease-out group-data-waving/greeting:opacity-0 group-data-waving/greeting:delay-0 in-data-intro:opacity-0 in-data-intro:transition-none">
 					<StatusLocation class="font-normal tracking-normal whitespace-nowrap [--spacing:0.25rem]" />
 				</span>
 			</>

@@ -20,7 +20,8 @@ export const id = {
   hero: {
     headline: { greeting: 'Halo, aku', name: 'Hafidz.', build: 'Aku bangun', logic: 'logikanya', reach: 'sampai', craft: 'tampilannya' },
     bubble: 'Halo! Salam kenal ya',
-    status: { time: '17.45', activity: 'lagi ngoding' },
+    blueprint: 'Lihat komponen di balik headline ini',
+    status: { time: '17.45', activities: { asleep: 'lagi tidur', coffee: 'ngopi dulu', coding: 'lagi ngoding', lunch: 'makan siang', resting: 'rehat dulu', sideProject: 'side project' } },
     role: {
       before: 'Aku developer ',
       struck: 'frontend',

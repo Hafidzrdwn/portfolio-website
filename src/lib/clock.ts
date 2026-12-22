@@ -1,4 +1,4 @@
-// Every [data-clock] shows the time in Surabaya, and the root carries the matching sky and clock hands.
+// Every [data-clock] shows the time in Surabaya, every [data-activity] what that hour usually looks like, and the root carries the matching sky and clock hands.
 const timeZone = 'Asia/Jakarta';
 const minuteMs = 60_000;
 
@@ -8,6 +8,14 @@ export const formatTime = (date: Date, zone?: string) =>
 // Mirrored by the inline script in Layout.astro.
 const skyAt = (hour: number) => (hour < 5 || hour >= 18 ? 'night' : hour < 10 ? 'morning' : hour < 15 ? 'noon' : 'dusk');
 
+const activityAt = (hour: number) => {
+	if (hour < 5 || hour >= 23) return 'asleep';
+	if (hour < 8) return 'coffee';
+	if (hour === 12) return 'lunch';
+	if (hour < 17) return 'coding';
+	return hour < 19 ? 'resting' : 'sideProject';
+};
+
 function show() {
 	const now = new Date();
 	const [hour, minute] = now.toLocaleTimeString('en-GB', { timeZone }).split(':').map(Number);
@@ -16,6 +24,11 @@ function show() {
 	root.style.setProperty('--hour-hand', `${hour * 30 + minute / 2}deg`);
 	root.style.setProperty('--minute-hand', `${minute * 6}deg`);
 	for (const clock of document.querySelectorAll('[data-clock]')) clock.textContent = formatTime(now, timeZone);
+	const activity = activityAt(hour);
+	for (const label of document.querySelectorAll<HTMLElement>('[data-activity]')) {
+		label.textContent = JSON.parse(label.dataset.activity!)[activity];
+		label.toggleAttribute('data-asleep', activity === 'asleep');
+	}
 }
 
 function tick() {

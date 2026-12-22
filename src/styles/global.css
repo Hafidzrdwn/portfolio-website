@@ -315,6 +315,20 @@
   }
 }
 
+/* The hero opening: rises in on a full page load, while html[data-intro] is set. */
+@utility intro {
+  [data-intro] & {
+    animation: intro 700ms cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0ms) backwards;
+  }
+}
+
+@keyframes intro {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+}
+
 /* Handwriting shows once, left to right, when its data-reveal block scrolls into view. */
 @utility write-in {
   clip-path: inset(-20%);
