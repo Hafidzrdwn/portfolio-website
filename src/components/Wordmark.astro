@@ -12,11 +12,12 @@ const fold = island
 	? 'inline-grid grid-cols-[1fr] transition-[grid-template-columns,opacity] duration-500 ease-[cubic-bezier(0.2,0,0,1)] group-data-floating/nav:grid-cols-[0fr] group-data-floating/nav:opacity-0 motion-reduce:transition-none'
 	: undefined;
 // On hover "rdwn" stretches into "ridwan". The margin gives back what the letters take, so nothing beside the wordmark moves.
+const giveBack = compact ? 'lg:hover:-mr-[0.83em] lg:group-data-floating/nav:hover:mr-0' : 'hover:-mr-[0.83em]';
 const stretch = 'transition-[width,margin,opacity] duration-300 ease-[cubic-bezier(0.2,0,0,1)] motion-reduce:transition-none';
 const letter = `inline-block w-0 overflow-hidden align-bottom opacity-0 group-hover/wordmark:opacity-100 ${stretch}`;
 ---
 
-<span class:list={['group/wordmark flex items-end font-display font-semibold hover:-mr-[0.83em]', stretch, className]}>
+<span class:list={['group/wordmark flex items-end font-display font-semibold whitespace-nowrap', giveBack, stretch, className]}>
 	<span class="text-ink-strong">h<span class:list={[tail, fold]}><span class={island ? 'min-w-0 overflow-hidden' : undefined}>afidz</span></span></span>
 	<span class="text-faint">r<span class:list={[tail, fold]}><span class={island ? 'min-w-0 overflow-hidden' : undefined}><span class:list={[letter, 'group-hover/wordmark:w-[0.26em]']} aria-hidden="true">i</span>dw<span class:list={[letter, 'group-hover/wordmark:w-[0.57em]']} aria-hidden="true">a</span>n</span></span></span>
 	<slot />

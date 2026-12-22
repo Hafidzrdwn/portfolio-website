@@ -5,16 +5,16 @@ import avatarWave from '../../assets/avatar-wave.png';
 
 const swap = 'absolute transition-[opacity,translate] duration-200 ease-out';
 const head = { src: avatarHead, alt: '', width: 156, height: 247 };
+const halfBody = [swap, 'bottom-0 -left-2.5 h-73.25 w-55 translate-y-6 opacity-0 group-data-waving/greeting:translate-y-0 group-data-waving/greeting:opacity-100'];
 const wave = { src: avatarWave, alt: '', width: 220, height: 293 };
 ---
 
-<span class="pointer-events-none absolute inset-0 [clip-path:url(#hero-window)]">
-	<Image {...head} densities={[1, 2]} class:list={[swap, '-top-29.5 left-5.5 h-61.75 w-39 max-w-none object-cover group-data-waving/greeting:-translate-y-6 group-data-waving/greeting:opacity-0']} />
-	<span class:list={[swap, '-top-48.25 -left-2.5 h-73.25 w-55 translate-y-6 opacity-0 group-data-waving/greeting:translate-y-0 group-data-waving/greeting:opacity-100']}>
-		<Image {...wave} densities={[1, 2]} class="body size-full max-w-none object-cover" />
-		<Image {...wave} densities={[1, 2]} class="hand absolute inset-0 size-full max-w-none object-cover" />
-	</span>
+<!-- Open above the pill, round like the pill below. The hand stays outside, since it swings past the sides. -->
+<span class="pointer-events-none absolute inset-x-0 -top-60 bottom-0 overflow-hidden rounded-b-[calc(var(--spacing)*12.5)]">
+	<Image {...head} densities={[1, 2]} class:list={[swap, '-bottom-7.25 left-5.5 h-61.75 w-39 max-w-none object-cover group-data-waving/greeting:-translate-y-6 group-data-waving/greeting:opacity-0']} />
+	<span class:list={halfBody}><Image {...wave} densities={[1, 2]} class="body size-full max-w-none object-cover" /></span>
 </span>
+<span class:list={['pointer-events-none', halfBody]}><Image {...wave} densities={[1, 2]} class="hand size-full max-w-none object-cover" /></span>
 
 <style>
 	/* One picture in two layers, split at the shirt cuff. The body keeps a stub of wrist so the turning hand leaves no gap. */

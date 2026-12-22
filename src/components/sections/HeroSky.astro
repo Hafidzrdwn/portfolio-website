@@ -1,7 +1,6 @@
 ---
-// Commit levels 0 to 4 row by row from the pen, at rest and while the avatar waves.
-const rest = '20010044210211010313031020211002202021000102014120110011101101211020010';
-const waving = '31121244321322122444143432322113343232123433224334321122222344444332121';
+// Commit levels 0 to 4 row by row from the pen.
+const levels = '20010044210211010313031020211002202021000102014120110011101101211020010';
 const rows = [
 	{ y: 48.6, first: 6, count: 5 },
 	{ y: 60.2, first: 1, count: 15 },
@@ -9,17 +8,10 @@ const rows = [
 	{ y: 83.4, first: 0, count: 17 },
 	{ y: 95, first: 0, count: 17 },
 ];
-const avatar = { x: 100, y: 70 };
-const msPerPixel = 4;
 
 const cells = rows
 	.flatMap(({ y, first, count }) => Array.from({ length: count }, (_, index) => ({ x: 2.7 + (first + index) * 11.6, y })))
-	.map(({ x, y }, index) => ({
-		x: x.toFixed(1),
-		y,
-		class: `from-${rest[index]} to-${waving[index]}`,
-		delay: Math.round(Math.hypot(x + 4.5 - avatar.x, y + 4.5 - avatar.y) * msPerPixel),
-	}));
+	.map(({ x, y }, index) => ({ x: x.toFixed(1), y, level: `level-${levels[index]}` }));
 
 const stars = [
 	[45, 23], [81, 10.5], [162.4, 31.1, 1], [60.6, 13.1], [177.6, 29.5], [86.4, 23.1], [145.2, 5.2],
@@ -33,7 +25,7 @@ const hill = 'M0 65l10-3.6 10-3.2 10-2.9 10-2.5 10-2 10-1.8 10-1.3 10-.9 10-.6 1
 	<svg viewBox="0 0 200 100" class="absolute inset-0 size-full">
 		<g class="stars">{stars.map(([cx, cy, r = 0.65]) => <circle cx={cx} cy={cy} r={r} />)}</g>
 		<path d={`${hill}v35h-200z`} class="ground" />
-		{cells.map(({ x, y, class: level, delay }) => <rect x={x} y={y} width="9" height="9" rx="2" class={level} style={`--delay:${delay}ms`} />)}
+		{cells.map(({ x, y, level }) => <rect x={x} y={y} width="9" height="9" rx="2" class={level} />)}
 		<path d={hill} class="horizon" />
 	</svg>
 </span>
@@ -135,28 +127,17 @@ const hill = 'M0 65l10-3.6 10-3.2 10-2.9 10-2.5 10-2 10-1.8 10-1.3 10-.9 10-.6 1
 		stroke-width: 1.2;
 	}
 
-	/* The green spreads outward from the avatar, and settles back all at once. */
-	rect {
-		fill: var(--level);
-		stroke: var(--glow, transparent);
+	.level-0 { fill: var(--level-0); }
+	.level-1 { fill: var(--level-1); }
+	.level-2 { fill: var(--level-2); }
+	.level-3 { fill: var(--level-3); }
+	.level-4 { fill: var(--level-4); }
+
+	/* The busiest days light up like city lamps at night. */
+	.level-3,
+	.level-4 {
+		stroke: var(--lamp);
 		stroke-width: 2.5;
 		paint-order: stroke;
-		transition:
-			fill 300ms ease-out,
-			stroke 300ms ease-out;
 	}
-
-	:global([data-waving]) rect {
-		transition-delay: var(--delay);
-	}
-
-	.from-0 { --level: var(--level-0); }
-	.from-1 { --level: var(--level-1); }
-	.from-2 { --level: var(--level-2); }
-	.from-3 { --level: var(--level-3); --glow: var(--lamp); }
-	.from-4 { --level: var(--level-4); --glow: var(--lamp); }
-	:global([data-waving]) .to-1 { --level: var(--level-1); }
-	:global([data-waving]) .to-2 { --level: var(--level-2); }
-	:global([data-waving]) .to-3 { --level: var(--level-3); --glow: var(--lamp); }
-	:global([data-waving]) .to-4 { --level: var(--level-4); --glow: var(--lamp); }
 </style>
