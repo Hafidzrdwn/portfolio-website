@@ -6,7 +6,7 @@ import AboutEventCard from './AboutEventCard.astro';
 const t = useTranslations(Astro.currentLocale).about.events;
 ---
 
-<div class="flex flex-col gap-4.5 lg:gap-6">
+<div data-events class="flex flex-col gap-4.5 lg:gap-6">
 	<div class="flex items-end justify-between">
 		<div class="flex flex-col gap-1 lg:gap-1.5">
 			<h3 class="font-display text-24 font-semibold tracking-[-0.19px] text-ink-strong lg:text-32 lg:tracking-[-0.48px]">{t.title}</h3>
@@ -17,12 +17,24 @@ const t = useTranslations(Astro.currentLocale).about.events;
 			{t.hint}
 		</p>
 	</div>
-	<ul tabindex="0" aria-label={t.title} class="flex snap-x snap-mandatory gap-3 overflow-x-auto [scrollbar-width:none] lg:items-center lg:gap-4 lg:overflow-visible">
+	<ul
+		data-gallery
+		aria-label={t.title}
+		class="@container flex snap-x snap-mandatory gap-3 overflow-x-auto [--open-width:calc((100cqw-3rem)*540/1152)] [scrollbar-width:none] lg:items-center lg:gap-4 lg:overflow-visible"
+	>
 		{t.items.map((event, index) => <AboutEventCard event={event} open={index === 0} />)}
 	</ul>
 	<div class="flex items-center justify-between lg:hidden">
 		<span class="flex items-center gap-1" aria-hidden="true">
-			{t.items.map((_, index) => <span class:list={['h-1.5 rounded-full', index === 0 ? 'w-4.5 bg-ink-strong' : 'w-1.5 bg-border-strong']} />)}
+			{
+				t.items.map((_, index) => (
+					<span
+						data-dot
+						data-active={index === 0 ? '' : undefined}
+						class="h-1.5 w-1.5 rounded-full bg-border-strong transition-[width,background-color] duration-180 ease-out data-active:w-4.5 data-active:bg-ink-strong motion-reduce:transition-none"
+					/>
+				))
+			}
 		</span>
 		<p class="flex items-center gap-1.5 text-13 text-faint">
 			<Icon name="lucide:move-horizontal" class="size-3.5" />
@@ -30,3 +42,12 @@ const t = useTranslations(Astro.currentLocale).about.events;
 		</p>
 	</div>
 </div>
+
+<script>
+	import { initEvents } from '../../lib/events';
+
+	document.addEventListener('astro:page-load', () => {
+		const root = document.querySelector<HTMLElement>('[data-events]');
+		if (root) initEvents(root);
+	});
+</script>

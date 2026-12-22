@@ -74,7 +74,7 @@ export const en: Dictionary = {
         {
           key: 'mentor',
           role: 'MENTOR',
-          date: 'Nov 2023',
+          date: 'Apr 2024',
           title: 'LKS Web Technology coaching',
           meta: 'SMK Negeri 1 Surabaya · Nov 2023 – Apr 2024',
           description: 'Coached students through regular practice for LKS Web Technology, from Laravel tasks to timed competition runs.',
@@ -91,9 +91,9 @@ export const en: Dictionary = {
           key: 'speaker',
           role: 'SPEAKER',
           date: 'May 2025',
-          title: 'Laravel sharing session',
-          meta: 'UPN “Veteran” Jatim · May 2025',
-          description: 'Talked through structuring a clean Laravel project, from the first commit to a deploy-ready app.',
+          title: 'Laravel for beginners',
+          meta: 'HIMATIFA UPN “Veteran” Jatim · May 2025',
+          description: 'Shared how to get started with Laravel, for students who are new to backend.',
         },
         {
           key: 'judge',
@@ -153,6 +153,7 @@ export const en: Dictionary = {
     code: 'Source code',
     private: 'The repo and demo are private.',
     toggle: 'Open {name} details',
+    peekHint: 'click to open',
     sheet: { position: '{n} of {total}', previous: 'Previous project', next: 'Next project', close: 'Close' },
     items: {
       sintesis: {

@@ -1,0 +1,33 @@
+---
+import { Image } from 'astro:assets';
+import { projects } from '../../data/projects';
+import { useTranslations } from '../../i18n';
+
+const t = useTranslations(Astro.currentLocale).projects;
+---
+
+<div data-peek class="group/peek pointer-events-none absolute top-0 left-0 z-10 -mt-18 -ml-32 h-36 w-64 max-lg:hidden" aria-hidden="true">
+	<div
+		class="relative size-full scale-[0.375] opacity-0 transition-[scale,rotate,opacity] duration-180 ease-out group-data-shown/peek:scale-100 group-data-shown/peek:rotate-4 group-data-shown/peek:opacity-100"
+	>
+		<div class="relative size-full overflow-hidden rounded-xl border-4 border-paper bg-bg-muted shadow-[0_18px_36px_#0d0d0d33]">
+			{
+				projects.map(({ key, image }) => (
+					<Image
+						data-peek-image={key}
+						src={image}
+						alt=""
+						width={256}
+						height={144}
+						densities={[1, 2]}
+						class="absolute inset-0 size-full object-cover opacity-0 transition-opacity duration-180 ease-out data-active:opacity-100"
+					/>
+				))
+			}
+		</div>
+		<p class="absolute -top-5.5 -right-8 flex items-center gap-1.5 rounded-full bg-surface-night px-2.5 py-1.25 font-mono text-11 leading-[15px] whitespace-nowrap text-paper">
+			<span class="size-1.5 rounded-full bg-success"></span>
+			{t.peekHint}
+		</p>
+	</div>
+</div>

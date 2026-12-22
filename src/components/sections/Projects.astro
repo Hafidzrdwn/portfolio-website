@@ -2,6 +2,7 @@
 import { projects } from '../../data/projects';
 import { useTranslations } from '../../i18n';
 import ProjectsFilter from './ProjectsFilter.astro';
+import ProjectsPeek from './ProjectsPeek.astro';
 import ProjectsRow from './ProjectsRow.astro';
 import ProjectsSheet from './ProjectsSheet.astro';
 
@@ -18,8 +19,24 @@ const t = useTranslations(Astro.currentLocale).projects;
 		</div>
 		<ProjectsFilter />
 	</div>
-	<ul class="flex flex-col overflow-hidden rounded-panel bg-bg outline -outline-offset-1 outline-border-strong">
-		{projects.map((project, index) => <ProjectsRow project={project} index={index} open={index === 0} />)}
-	</ul>
+	<div class="relative">
+		<ul data-project-list class="[overflow-anchor:none] flex flex-col overflow-hidden rounded-panel bg-bg outline -outline-offset-1 outline-border-strong">
+			{projects.map((project, index) => <ProjectsRow project={project} index={index} open={index === 0} />)}
+		</ul>
+		<ProjectsPeek />
+	</div>
 	<ProjectsSheet />
 </section>
+
+<script>
+	import { initProjectPeek } from '../../lib/project-peek';
+	import { initProjectFilter, initProjectRows } from '../../lib/project-rows';
+
+	document.addEventListener('astro:page-load', () => {
+		const list = document.querySelector<HTMLElement>('[data-project-list]');
+		if (!list) return;
+		initProjectRows(list);
+		initProjectFilter(document.querySelector<HTMLElement>('[data-project-filter]')!, list);
+		initProjectPeek(list, document.querySelector<HTMLElement>('[data-peek]')!);
+	});
+</script>

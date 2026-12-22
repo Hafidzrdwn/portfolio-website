@@ -12,16 +12,27 @@ interface Props {
 const { project, id } = Astro.props;
 ---
 
-<div id={id} class="flex gap-10 pl-12 max-lg:hidden">
-	<Image
-		src={project.image}
-		alt=""
-		widths={[560, 1120]}
-		sizes="560px"
-		class="aspect-[560/315] h-auto w-140 max-w-[55%] shrink-0 self-start rounded-xl object-cover outline -outline-offset-1 outline-border"
-	/>
-	<div class="flex min-w-0 flex-1 flex-col">
-		<ProjectsStory project={project} />
-		<ProjectsActions project={project} class="pt-5" />
+<div
+	id={id}
+	data-case
+	class="relative grid grid-rows-[0fr] transition-[grid-template-rows] duration-420 ease-[ease-out] group-data-open/row:grid-rows-[1fr] motion-reduce:transition-none max-lg:hidden"
+>
+	<div class="invisible min-h-0 overflow-hidden transition-[visibility] duration-420 group-data-open/row:visible motion-reduce:transition-none">
+		<div class="flex gap-10 pt-2.5 pr-6 pb-8 pl-18">
+			<Image
+				data-preview
+				src={project.image}
+				alt=""
+				widths={[560, 1120]}
+				sizes="560px"
+				class="aspect-[560/315] h-auto w-140 max-w-[55%] shrink-0 self-start rounded-xl object-cover outline -outline-offset-1 outline-border group-data-flying/row:opacity-0"
+			/>
+			<div class="flex min-w-0 flex-1 flex-col">
+				<ProjectsStory project={project} />
+				<div class="case-rise" style="--delay: 360ms">
+					<ProjectsActions project={project} class="pt-5" />
+				</div>
+			</div>
+		</div>
 	</div>
 </div>

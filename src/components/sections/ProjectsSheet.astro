@@ -90,26 +90,30 @@ const navButton = 'grid size-7.5 place-items-center rounded-md text-ink-strong i
 		const label = sheet.querySelector<HTMLElement>('[data-position-label]')!;
 		const steps = sheet.querySelectorAll<HTMLButtonElement>('[data-step]');
 		const parts = [...sheet.querySelectorAll<HTMLElement>('[data-project-index]')];
-		const total = parts.length / 2;
-		let current = 0;
+		const openers = [...document.querySelectorAll<HTMLButtonElement>('[data-open-project]')];
+		// The arrows walk only the projects the filter lets through.
+		let order: number[] = [];
+		let position = 0;
 
-		const show = (index: number) => {
-			current = index;
+		const show = (next: number) => {
+			position = next;
+			const index = order[position];
 			for (const part of parts) part.hidden = Number(part.dataset.projectIndex) !== index;
 			body.scrollTop = 0;
-			label.textContent = sheet.dataset.position!.replace('{n}', String(index + 1)).replace('{total}', String(total));
-			steps[0].disabled = index === 0;
-			steps[1].disabled = index === total - 1;
+			label.textContent = sheet.dataset.position!.replace('{n}', String(position + 1)).replace('{total}', String(order.length));
+			steps[0].disabled = position === 0;
+			steps[1].disabled = position === order.length - 1;
 		};
 
-		for (const button of document.querySelectorAll<HTMLButtonElement>('[data-open-project]')) {
+		for (const button of openers) {
 			button.addEventListener('click', () => {
-				show(Number(button.dataset.openProject));
+				order = openers.filter((opener) => !opener.closest('[hidden]')).map((opener) => Number(opener.dataset.openProject));
+				show(order.indexOf(Number(button.dataset.openProject)));
 				sheet.showModal();
 				setScrollLocked(true);
 			});
 		}
-		for (const step of steps) step.addEventListener('click', () => show(current + Number(step.dataset.step)));
+		for (const step of steps) step.addEventListener('click', () => show(position + Number(step.dataset.step)));
 		sheet.querySelector('[data-close]')!.addEventListener('click', () => sheet.close());
 		// A click that lands on the dialog itself came through the backdrop, because the content fills the whole sheet.
 		sheet.addEventListener('click', (event) => event.target === sheet && sheet.close());

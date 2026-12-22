@@ -72,7 +72,7 @@ export const id = {
         {
           key: 'mentor',
           role: 'MENTOR',
-          date: 'Nov 2023',
+          date: 'Apr 2024',
           title: 'Pembinaan LKS Web Technology',
           meta: 'SMK Negeri 1 Surabaya · Nov 2023 – Apr 2024',
           description: 'Nemenin siswa latihan rutin buat LKS Web Technology, dari soal Laravel sampai simulasi waktu lomba.',
@@ -89,9 +89,9 @@ export const id = {
           key: 'speaker',
           role: 'SPEAKER',
           date: 'Mei 2025',
-          title: 'Sharing Session Laravel',
-          meta: 'UPN “Veteran” Jatim · Mei 2025',
-          description: 'Ngobrolin cara nyusun proyek Laravel yang rapi dari awal sampai siap deploy.',
+          title: 'Sharing Session Laravel buat Pemula',
+          meta: 'HIMATIFA UPN “Veteran” Jatim · Mei 2025',
+          description: 'Berbagi cara mulai Laravel buat mahasiswa yang baru kenal backend.',
         },
         {
           key: 'judge',
@@ -151,6 +151,7 @@ export const id = {
     code: 'Source code',
     private: 'Repo dan demo-nya privat.',
     toggle: 'Buka detail {name}',
+    peekHint: 'klik buat buka',
     sheet: { position: '{n} dari {total}', previous: 'Proyek sebelumnya', next: 'Proyek berikutnya', close: 'Tutup' },
     items: {
       sintesis: {

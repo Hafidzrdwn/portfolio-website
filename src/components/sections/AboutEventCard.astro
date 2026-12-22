@@ -10,38 +10,66 @@ interface Props {
 }
 
 const { event, open = false } = Astro.props;
-const roleLine = 'block not-first:-mt-3.5';
+const flag = open ? '' : undefined;
+// The stacked role has to fit the phone card too.
+const roleSize = event.role.length > 8 ? 'text-44 lg:text-64' : event.role.length > 6 ? 'text-52 lg:text-64' : 'text-64';
+const roleEchoes = ['group-data-open/event:opacity-25', 'group-data-open/event:opacity-55', 'group-data-open/event:opacity-100'];
+const fade = 'transition-[opacity,visibility] duration-150 ease-out motion-reduce:transition-none';
 ---
 
-<li class:list={['relative h-105 shrink-0 snap-start overflow-hidden rounded-sheet bg-surface-night lg:min-w-0', open ? 'w-74 lg:flex-540' : 'w-51 lg:flex-204']}>
+<li
+	data-event
+	data-open={flag}
+	data-selected={flag}
+	class="group/event relative h-105 w-51 shrink-0 snap-start overflow-hidden rounded-sheet bg-surface-night transition-[width,flex-grow,rotate,box-shadow] duration-260 ease-out data-open:w-74 motion-reduce:transition-none lg:min-w-0 lg:flex-204 lg:data-open:z-1 lg:data-open:flex-540 lg:data-open:not-data-selected:shadow-[0_18px_36px_#0a0a0a40] lg:motion-safe:data-open:not-data-selected:rotate-[-1.2deg]"
+>
 	<Image src={eventPhotos[event.key]} alt="" widths={[752, 1376]} sizes="752px" class="absolute inset-0 size-full object-cover" />
 	<span class="absolute inset-0 bg-[linear-gradient(to_bottom,#0d0d0d99,#0d0d0d1a_40%,#0d0d0d33_55%,#0d0d0df0)]"></span>
-	{
-		open ? (
-			<>
-				<p class="absolute -top-7.5 right-6 text-right lg:top-4.5 font-display text-64 font-semibold tracking-[-1.41px] text-paper">
-					<span class:list={[roleLine, 'opacity-25']} aria-hidden="true">{event.role}</span>
-					<span class:list={[roleLine, 'opacity-55']} aria-hidden="true">{event.role}</span>
-					<span class={roleLine}>{event.role}</span>
-				</p>
-				<div class="absolute inset-x-5.5 bottom-6 flex flex-col gap-2 lg:inset-x-6">
-					<h4 class="font-display text-24 leading-[1.1] font-semibold tracking-[-0.21px] text-paper lg:text-28 lg:leading-normal">{event.title}</h4>
-					<span class="h-0.5 bg-success"></span>
-					<p class="text-14 font-medium text-night-ink">{event.meta}</p>
-					<p class="text-14 leading-normal text-night-muted">{event.description}</p>
-				</div>
-			</>
-		) : (
-			<>
-				<p class="absolute top-6 left-6 font-mono text-11 text-night-ink">{event.date}</p>
-				<p class="absolute top-98 left-6.5 origin-top-left -rotate-90 font-display text-44 font-semibold tracking-[-0.7px] whitespace-nowrap text-paper">
-					{event.role}
-				</p>
-				<h4 class="sr-only">{event.title}</h4>
-				<span class="absolute right-5 bottom-5 grid size-8.5 place-items-center rounded-full bg-night-line text-paper inset-ring inset-ring-night-line">
-					<Icon name="lucide:plus" class="size-4" />
-				</span>
-			</>
-		)
-	}
+
+	<div class:list={['absolute inset-0 group-data-open/event:invisible group-data-open/event:opacity-0', fade]} aria-hidden="true">
+		<p class="absolute top-6 left-6 font-mono text-11 text-night-ink">{event.date}</p>
+		<p class="absolute top-98 left-6.5 origin-top-left -rotate-90 font-display text-44 font-semibold tracking-[-0.7px] whitespace-nowrap text-paper">
+			{event.role}
+		</p>
+		<span class="absolute right-5 bottom-5 grid size-8.5 place-items-center rounded-full bg-night-line text-paper inset-ring inset-ring-night-line">
+			<Icon name="lucide:plus" class="size-4" />
+		</span>
+	</div>
+
+	<div
+		id={`event-${event.key}`}
+		class:list={['invisible absolute inset-y-0 left-0 w-74 opacity-0 group-data-open/event:visible group-data-open/event:opacity-100 group-data-open/event:duration-260 lg:w-(--open-width)', fade]}
+	>
+		<p class:list={['absolute -top-7.5 right-6 text-right font-display font-semibold tracking-[-1.41px] text-paper lg:top-4.5', roleSize]}>
+			{
+				roleEchoes.map((echo, index) => (
+					<span
+						aria-hidden={index < roleEchoes.length - 1 ? 'true' : undefined}
+						style={`--delay: ${index * 60}ms`}
+						class:list={['block translate-y-3 opacity-0 not-first:-mt-3.5 group-data-open/event:translate-y-0 group-data-open/event:transition-[opacity,translate] group-data-open/event:delay-(--delay) group-data-open/event:duration-260 group-data-open/event:ease-out motion-reduce:transition-none!', echo]}
+					>
+						{event.role}
+					</span>
+				))
+			}
+		</p>
+		<div class="absolute inset-x-5.5 bottom-6 flex flex-col gap-2 lg:inset-x-6">
+			<p class="font-display text-24 leading-[1.1] font-semibold tracking-[-0.21px] text-paper min-[90rem]:text-28 min-[90rem]:leading-normal" aria-hidden="true">{event.title}</p>
+			<span class="h-0.5 bg-night-muted transition-colors duration-180 group-data-selected/event:bg-success"></span>
+			<p class="text-14 font-medium text-night-ink">{event.meta}</p>
+			<p class="text-14 leading-normal text-night-muted">{event.description}</p>
+		</div>
+	</div>
+
+	<span class="absolute inset-0 rounded-sheet inset-ring inset-ring-success opacity-0 transition-opacity duration-180 group-data-open/event:group-data-selected/event:opacity-100"></span>
+	<h4 class="absolute inset-0">
+		<button
+			type="button"
+			aria-expanded={open ? 'true' : 'false'}
+			aria-controls={`event-${event.key}`}
+			class="size-full cursor-pointer rounded-sheet focus-visible:rounded-sheet focus-visible:-outline-offset-6 focus-visible:outline-paper"
+		>
+			<span class="sr-only">{event.title}</span>
+		</button>
+	</h4>
 </li>

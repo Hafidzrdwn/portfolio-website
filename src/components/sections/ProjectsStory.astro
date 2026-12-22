@@ -21,7 +21,7 @@ const steps = [
 		steps.map(({ label, text }, index) => {
 			const last = index === steps.length - 1;
 			return (
-				<li class="flex gap-4">
+				<li class="case-rise flex gap-4" style={`--delay: ${index * 90}ms`}>
 					<div class="flex flex-col items-center">
 						<span
 							class:list={[
@@ -42,7 +42,7 @@ const steps = [
 		})
 	}
 </ol>
-<dl class="grid grid-cols-2 gap-3 pt-5 shadow-[inset_0_1px_0_var(--color-border)]">
+<dl style="--delay: 270ms" class="case-rise grid grid-cols-2 gap-3 border-t border-border pt-4.75">
 	<div class="flex flex-col gap-0.5">
 		<dt class="text-12 text-faint">{t.meta.role}</dt>
 		<dd class="text-14 font-medium text-ink">{project.role}</dd>

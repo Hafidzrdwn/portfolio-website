@@ -303,6 +303,34 @@
     radial-gradient(50% 45% at 45% 55%, var(--pf-field-shade), transparent);
 }
 
+/* Handwriting shows once, left to right, when its data-reveal block scrolls into view. */
+@utility write-in {
+  clip-path: inset(-20%);
+
+  [data-reveal-state="pending"] & {
+    clip-path: inset(-20% 120% -20% -20%);
+  }
+
+  [data-reveal-state="in"] & {
+    transition: clip-path 200ms ease-out var(--delay, 0ms);
+  }
+}
+
+/* The parts of an unfolding project row rise in one after another. The phone sheet shows the same parts outside a row, where they just stand. */
+@utility case-rise {
+  transition: opacity 200ms ease-out var(--delay, 0ms), translate 200ms ease-out var(--delay, 0ms);
+
+  [data-row]:not([data-open]) & {
+    opacity: 0;
+    translate: 0 8px;
+    transition-delay: 0ms;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
 @utility scroll-thin {
   scrollbar-width: thin;
   scrollbar-color: var(--color-border-strong) transparent;

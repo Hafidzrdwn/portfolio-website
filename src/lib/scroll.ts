@@ -33,6 +33,18 @@ function glideTo(target: HTMLElement) {
 	glide = requestAnimationFrame(step);
 }
 
+// Keeps an element where the reader sees it while something above it changes height.
+export function holdInPlace(target: HTMLElement, ms: number) {
+	stopGlide();
+	const { top } = target.getBoundingClientRect();
+	const start = performance.now();
+	const step = (now: number) => {
+		scrollBy({ top: target.getBoundingClientRect().top - top, behavior: 'instant' });
+		glide = now - start < ms ? requestAnimationFrame(step) : 0;
+	};
+	glide = requestAnimationFrame(step);
+}
+
 export const isPlainClick = (event: MouseEvent) => event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
 
 function samePageTarget(link: HTMLAnchorElement) {

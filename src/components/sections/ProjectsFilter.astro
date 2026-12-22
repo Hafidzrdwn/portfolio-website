@@ -5,26 +5,29 @@ import { useTranslations } from '../../i18n';
 const t = useTranslations(Astro.currentLocale).projects;
 const categories: ProjectCategory[] = ['web', 'mobile'];
 const filters = [
-	{ label: t.filters.all, count: projects.length, active: true },
-	...categories.map((category) => ({
-		label: t.filters[category],
-		count: projects.filter((project) => project.category === category).length,
-		active: false,
-	})),
+	{ key: 'all' as const, count: projects.length },
+	...categories.map((key) => ({ key, count: projects.filter((project) => project.category === key).length })),
 ];
 ---
 
-<div class="flex gap-1 rounded-lg max-lg:self-start bg-bg-muted p-1" role="group" aria-label={t.filterLabel}>
+<div data-project-filter class="isolate flex gap-1 rounded-lg max-lg:self-start bg-bg-muted p-1" role="group" aria-label={t.filterLabel}>
 	{
-		filters.map(({ label, count, active }) => (
-			<button
-				type="button"
-				aria-pressed={active ? 'true' : 'false'}
-				class:list={['flex items-center gap-1.5 rounded-md px-3 py-1.5', active && 'bg-bg shadow-[0_1px_2px_#0f234b1f]']}
-			>
-				<span class:list={['text-13 font-medium', active ? 'text-ink-strong' : 'text-muted']}>{label}</span>
-				<span class="font-mono text-12 text-faint">{count}</span>
-			</button>
-		))
+		filters.map(({ key, count }) => {
+			const active = key === 'all';
+			return (
+				<button
+					type="button"
+					data-filter={key}
+					aria-pressed={active ? 'true' : 'false'}
+					class="group/filter relative flex cursor-pointer items-center gap-1.5 rounded-md px-3 py-1.5"
+				>
+					{active && <span data-filter-pill class="absolute inset-0 -z-1 rounded-md bg-bg shadow-[0_1px_2px_#0f234b1f]" />}
+					<span class="text-13 font-medium text-muted transition-colors duration-180 group-hover/filter:text-ink-strong group-aria-pressed/filter:text-ink-strong">
+						{t.filters[key]}
+					</span>
+					<span class="font-mono text-12 text-faint">{count}</span>
+				</button>
+			);
+		})
 	}
 </div>
