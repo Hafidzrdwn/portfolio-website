@@ -268,17 +268,17 @@
   mask-image: radial-gradient(circle at 50% 40%, #000 29px, #0006 261px);
 }
 
-/* Mirrors the design's corner-glow shader: a green halo easing out from the top-right corner into the night surface. */
+/* Mirrors the design's corner-glow shader: a green halo easing out from the top-right corner into the night surface. A surface that overhangs its frame sets --glow-shift so the halo still starts at the visible corner. */
 @utility corner-glow {
   background-color: var(--color-surface-night);
   background-image: linear-gradient(
     203deg,
-    #14532d 26px,
-    color-mix(in srgb, #14532d 92%, #0d0d0d) 86px,
-    color-mix(in srgb, #14532d 61%, #0d0d0d) 171px,
-    color-mix(in srgb, #14532d 28%, #0d0d0d) 257px,
-    color-mix(in srgb, #14532d 7%, #0d0d0d) 343px,
-    #0d0d0d 506px
+    #14532d calc(26px + var(--glow-shift, 0px)),
+    color-mix(in srgb, #14532d 92%, #0d0d0d) calc(86px + var(--glow-shift, 0px)),
+    color-mix(in srgb, #14532d 61%, #0d0d0d) calc(171px + var(--glow-shift, 0px)),
+    color-mix(in srgb, #14532d 28%, #0d0d0d) calc(257px + var(--glow-shift, 0px)),
+    color-mix(in srgb, #14532d 7%, #0d0d0d) calc(343px + var(--glow-shift, 0px)),
+    #0d0d0d calc(506px + var(--glow-shift, 0px))
   );
 }
 
@@ -301,6 +301,18 @@
     radial-gradient(60% 55% at 88% 8%, var(--pf-field-glow), transparent),
     radial-gradient(45% 50% at 8% 92%, var(--pf-field-glow), transparent),
     radial-gradient(50% 45% at 45% 55%, var(--pf-field-shade), transparent);
+}
+
+/* Content of a data-reveal block slides in from --enter-from once its --delay is up. */
+@utility enter {
+  [data-reveal-state="pending"] & {
+    opacity: 0;
+    translate: var(--enter-from, 0 12px);
+  }
+
+  [data-reveal-state="in"] & {
+    transition: opacity 300ms ease-out var(--delay, 0ms), translate 500ms cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0ms);
+  }
 }
 
 /* Handwriting shows once, left to right, when its data-reveal block scrolls into view. */
