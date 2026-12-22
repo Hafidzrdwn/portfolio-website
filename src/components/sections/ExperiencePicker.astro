@@ -4,6 +4,7 @@ import { Icon } from 'astro-icon/components';
 import { experience, toneSwatch } from '../../data/experience';
 import { places } from '../../data/places';
 import { formatMonth, getLang, useTranslations } from '../../i18n';
+import ExperienceRoleInfo from './ExperienceRoleInfo.astro';
 
 interface Props {
 	class?: string;
@@ -52,12 +53,18 @@ const period = (roles: (typeof experience)[number]['roles']) => {
 							</p>
 						</div>
 						<ul>
-							{roles.map(({ role, tone, from, to }) => (
-								<li class="flex items-center gap-2.5 py-2 not-first:shadow-[inset_0_1px_0_var(--color-border)]">
-									<span class:list={['size-2 shrink-0 rounded-2xs', toneSwatch[tone]]} />
-									<span class="sr-only">{t.tones[tone]}</span>
-									<span class="flex-1 text-14 font-medium text-ink-strong">{t.roles[role]}</span>
-									<span class="font-mono text-12 text-faint">{years(from, to)}</span>
+							{roles.map((role) => (
+								<li class="not-first:shadow-[inset_0_1px_0_var(--color-border)]">
+									<details name={`roles-${place}`} class="group/role">
+										<summary class="flex cursor-pointer list-none items-center gap-2.5 py-2 [&::-webkit-details-marker]:hidden">
+											<span class:list={['size-2 shrink-0 rounded-2xs', toneSwatch[role.tone]]} />
+											<span class="sr-only">{t.tones[role.tone]}</span>
+											<span class="flex-1 text-14 font-medium text-ink-strong">{t.roles[role.role]}</span>
+											<span class="font-mono text-12 text-faint">{years(role.from, role.to)}</span>
+											<Icon name="lucide:chevron-down" class="size-4 shrink-0 text-faint transition-transform duration-250 ease-out group-open/role:rotate-180 motion-reduce:transition-none" />
+										</summary>
+										<ExperienceRoleInfo role={role} class="pb-3 pl-4.5" />
+									</details>
 								</li>
 							))}
 						</ul>
@@ -73,6 +80,28 @@ const period = (roles: (typeof experience)[number]['roles']) => {
 </div>
 
 <style>
+	details {
+		interpolate-size: allow-keywords;
+	}
+
+	details::details-content {
+		block-size: 0;
+		overflow: clip;
+		transition:
+			block-size 250ms cubic-bezier(0.2, 0, 0, 1),
+			content-visibility 250ms allow-discrete;
+	}
+
+	details[open]::details-content {
+		block-size: auto;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		details::details-content {
+			transition: none;
+		}
+	}
+
 	.coin:not(:first-child) {
 		margin-left: -12px;
 	}

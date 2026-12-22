@@ -1,17 +1,19 @@
 ---
-import type { Tone } from '../../data/experience';
+import type { RoleId, Tone } from '../../data/experience';
 
 interface Props {
+	id: RoleId;
 	label: string;
 	srLabel: string;
 	tone: Tone;
 	lane: number;
+	order: number;
 	left: number;
 	width?: number;
 	labelOutside?: 'start' | 'end';
 }
 
-const { label, srLabel, tone, lane, left, width, labelOutside } = Astro.props;
+const { id, label, srLabel, tone, lane, order, left, width, labelOutside } = Astro.props;
 
 const toneClass: Record<Tone, string> = {
 	now: 'bg-success text-on-success',
@@ -21,22 +23,38 @@ const toneClass: Record<Tone, string> = {
 };
 // Bars sit 0.86px in from their month edges, like the design.
 const box = width === undefined ? `left: calc(${left}% + 0.86px); right: 0` : `left: calc(${left}% + 0.86px); width: calc(${width}% - 1.71px)`;
+const growDelay = `--delay: ${order * 60}ms`;
+const reveal =
+	'group-data-[reveal-state=in]/reveal:delay-(--delay) group-data-[reveal-state=in]/reveal:duration-400 group-data-[reveal-state=in]/reveal:ease-[cubic-bezier(0.2,0,0,1)]';
 ---
 
 <div
-	class="group absolute h-7.5 text-12 font-semibold whitespace-nowrap"
-	style={`top: ${lane * 60 + 15}px; ${box}`}
+	tabindex="0"
+	aria-describedby={`tip-${id}`}
+	class="group absolute h-7.5 rounded-md text-12 font-semibold whitespace-nowrap outline-offset-2 outline-success-strong transition-[opacity] duration-140 ease-out group-data-spot/timeline:not-data-lit:opacity-40 hover:outline-2 focus-visible:outline-2"
+	style={`top: ${lane * 60 + 15}px; ${box}; ${growDelay}`}
 	data-bar
 	data-lane={lane}
 	data-side={labelOutside ?? 'inside'}
 	data-fixed={labelOutside ? '' : undefined}
+	data-spot-key={`lane-${lane} ${id}`}
+	data-spot-on={id}
 >
-	<div class:list={['flex size-full items-center overflow-hidden rounded-md px-2.5', toneClass[tone]]}>
+	<div
+		class:list={[
+			'flex size-full items-center overflow-hidden rounded-md px-2.5 transition-[clip-path] [clip-path:inset(0)] group-data-[reveal-state=pending]/reveal:[clip-path:inset(0_100%_0_0)] group-data-[reveal-state=pending]/reveal:transition-none',
+			toneClass[tone],
+			reveal,
+		]}
+	>
 		<span class="group-data-[side=end]:hidden group-data-[side=start]:hidden" aria-hidden="true">{label}</span>
 		<span class="sr-only">{srLabel}</span>
 	</div>
 	<span
-		class="absolute top-0 hidden h-full items-center text-muted group-data-[side=end]:left-[calc(100%+5px)] group-data-[side=end]:flex group-data-[side=start]:right-[calc(100%+5px)] group-data-[side=start]:flex"
+		class:list={[
+			'absolute top-0 hidden h-full items-center text-muted transition-opacity group-data-[reveal-state=pending]/reveal:opacity-0 group-data-[reveal-state=pending]/reveal:transition-none group-data-[side=end]:left-[calc(100%+5px)] group-data-[side=end]:flex group-data-[side=start]:right-[calc(100%+5px)] group-data-[side=start]:flex',
+			reveal,
+		]}
 		aria-hidden="true"
 	>
 		{label}

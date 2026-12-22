@@ -52,6 +52,7 @@ const { title = t.meta.title } = Astro.props;
 		<script>
 			import { initLanguage } from '../lib/lang';
 			import { initNav } from '../lib/nav';
+			import { initReveal } from '../lib/reveal';
 			import { initAnchorScroll } from '../lib/scroll';
 			import { initTheme } from '../lib/theme';
 			initTheme();
@@ -59,6 +60,7 @@ const { title = t.meta.title } = Astro.props;
 			initLanguage();
 			// After initLanguage, so on a swap the nav reads the scroll position the language switch restored.
 			initNav();
+			initReveal();
 		</script>
 	</body>
 </html>

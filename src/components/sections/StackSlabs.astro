@@ -1,20 +1,38 @@
 ---
 import { stack } from '../../data/stack';
 
-const slabs = stack.map(({ category, tools }, index) => ({ label: `${category.toLowerCase()} · ${tools.length}`, top: 14 + index * 21 })).reverse();
+const fallMs = 320;
+const fallGapMs = 80;
+// Drawn bottom up, so workflow lands first as the foundation and frontend tops the pile.
+const slabs = stack
+	.map(({ category, tools }, index) => ({ key: `layer-${index}`, label: `${category.toLowerCase()} · ${tools.length}`, top: 14 + index * 21 }))
+	.reverse();
+const face = 'transition-[fill] duration-180 ease-out';
 ---
 
-<svg viewBox="0 0 320 162" class="h-40.5 w-80 overflow-visible" aria-hidden="true">
-	{
-		slabs.map(({ label, top }) => (
-			<g class="stroke-border-strong" stroke-linejoin="round">
-				<path d={`M0 ${top + 24}l104 24v8L0 ${top + 32}z`} class="fill-bg-muted" />
-				<path d={`M104 ${top + 48}l104-24v8l-104 24z`} class="fill-border" />
-				<path d={`M104 ${top}l104 24-104 24L0 ${top + 24}z`} class="fill-bg" />
-				<text x="220" y={top + 31} class="fill-muted stroke-none font-mono text-11">
-					{label}
-				</text>
-			</g>
-		))
-	}
-</svg>
+<div data-reveal="stack-slabs" data-reveal-ms={(slabs.length - 1) * fallGapMs + fallMs} style={`--fall: ${fallMs}ms`} class="group/reveal">
+	<svg viewBox="0 0 320 162" class="h-40.5 w-80 overflow-visible" aria-hidden="true">
+		{
+			slabs.map(({ key, label, top }, order) => (
+				<g
+					data-spot-key={key}
+					data-spot-on={key}
+					style={`--delay: ${order * fallGapMs}ms`}
+					class="group/slab transition-[translate,opacity] duration-180 ease-out group-data-spot/stack:not-data-lit:opacity-35 group-data-[reveal-state=in]/reveal:delay-(--delay) group-data-[reveal-state=in]/reveal:duration-(--fall) group-data-[reveal-state=in]/reveal:ease-[cubic-bezier(0.2,0,0,1)] group-data-[reveal-state=pending]/reveal:-translate-y-5 group-data-[reveal-state=pending]/reveal:opacity-0 group-data-[reveal-state=pending]/reveal:transition-none motion-reduce:transition-none"
+				>
+					<g
+						stroke-linejoin="round"
+						class="stroke-border-strong transition-[translate,stroke] duration-180 ease-out group-data-lit/slab:-translate-y-3 group-data-lit/slab:stroke-success-strong motion-reduce:group-data-lit/slab:translate-none"
+					>
+						<path d={`M0 ${top + 24}l104 24v8L0 ${top + 32}z`} class:list={['fill-bg-muted group-data-lit/slab:fill-success-strong', face]} />
+						<path d={`M104 ${top + 48}l104-24v8l-104 24z`} class:list={['fill-border group-data-lit/slab:fill-success-strong', face]} />
+						<path d={`M104 ${top}l104 24-104 24L0 ${top + 24}z`} class:list={['fill-bg group-data-lit/slab:fill-success', face]} />
+					</g>
+					<text data-slab-label x="220" y={top + 31} class="fill-muted stroke-none font-mono text-11 transition-[fill] duration-180 group-data-lit/slab:fill-ink-strong group-data-lit/slab:font-semibold">
+						{label}
+					</text>
+				</g>
+			))
+		}
+	</svg>
+</div>

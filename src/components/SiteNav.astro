@@ -32,7 +32,7 @@ const swapIcon = 'col-start-1 row-start-1 transition-[opacity,scale,filter,rotat
 			</Wordmark>
 		</a>
 
-		<nav data-spy class="relative flex items-center gap-2 max-lg:hidden">
+		<nav data-spy="hover" class="relative flex items-center gap-2 max-lg:hidden">
 			<span
 				data-spy-pill
 				class="absolute inset-y-0 left-0 rounded-full bg-bg-muted opacity-0 transition-[translate,width,opacity] duration-300 ease-[cubic-bezier(0.2,0,0,1)] motion-reduce:transition-none"
@@ -40,7 +40,7 @@ const swapIcon = 'col-start-1 row-start-1 transition-[opacity,scale,filter,rotat
 			></span>
 			{
 				sections.map((id) => (
-					<a href={`#${id}`} class="relative rounded-full px-3 py-1.5 text-14 font-medium text-muted transition-colors duration-150 hover:text-ink-strong aria-[current]:text-ink-strong">
+					<a href={`#${id}`} class="relative rounded-full px-3 py-1.5 text-14 font-medium text-muted transition-colors duration-150 after:absolute after:bottom-0 after:left-1/2 after:size-1 after:-translate-x-1/2 after:scale-0 after:rounded-full after:bg-success after:transition-[scale] after:duration-200 after:ease-out hover:text-ink-strong aria-[current]:text-ink-strong aria-[current]:after:scale-100 motion-reduce:after:transition-none">
 						{t.nav[id]}
 					</a>
 				))

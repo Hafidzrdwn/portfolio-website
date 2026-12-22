@@ -1,0 +1,39 @@
+---
+import type { Role } from '../../data/experience';
+import { getLang } from '../../i18n';
+import { roleDuration } from '../../lib/roles';
+import ExperienceRoleInfo from './ExperienceRoleInfo.astro';
+
+interface Props {
+	role: Role;
+	lane: number;
+	left: number;
+}
+
+const { role, lane, left } = Astro.props;
+const lang = getLang(Astro.currentLocale);
+
+// Must follow its bar in the DOM: the bar right before it shows it.
+const barTop = lane * 60 + 15;
+const chartHeight = 390;
+const below = lane < 3;
+const x = `left: clamp(0px, calc(${left}% + 0.86px), calc(100% - 340px))`;
+const y = below ? `top: ${barTop + 30 + 8}px` : `bottom: ${chartHeight - barTop + 8}px`;
+---
+
+<div
+	id={`tip-${role.id}`}
+	role="tooltip"
+	style={`${x}; ${y}`}
+	class:list={[
+		'pointer-events-none absolute z-20 flex w-85 flex-col gap-2 rounded-2xl bg-bg p-4 opacity-0 shadow-[0_12px_32px_#0f172a1f] inset-ring inset-ring-border',
+		'transition-[opacity,translate] duration-140 ease-out [[data-bar]:hover+&]:translate-y-0 [[data-bar]:hover+&]:opacity-100 [[data-bar]:focus-visible+&]:translate-y-0 [[data-bar]:focus-visible+&]:opacity-100 motion-reduce:translate-y-0',
+		below ? '-translate-y-1' : 'translate-y-1',
+	]}
+>
+	<div class="flex items-baseline justify-between gap-3">
+		<p class="text-16 font-semibold text-ink-strong">{role.title}</p>
+		<p class="shrink-0 font-mono text-12 text-faint">{roleDuration(role, lang)}</p>
+	</div>
+	<ExperienceRoleInfo role={role} />
+</div>

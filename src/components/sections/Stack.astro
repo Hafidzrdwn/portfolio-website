@@ -7,7 +7,7 @@ import StackSlabs from './StackSlabs.astro';
 const t = useTranslations(Astro.currentLocale).stack;
 ---
 
-<section id="stack" class="render-lazy page-x flex flex-col gap-7 border-t border-border py-14 lg:flex-row lg:gap-16 lg:py-24">
+<section id="stack" data-stack class="group/stack render-lazy page-x relative flex flex-col gap-7 border-t border-border py-14 lg:flex-row lg:gap-16 lg:py-24">
 	<div class="flex flex-col gap-3 lg:w-80 lg:shrink-0">
 		<p class="font-mono text-14 text-success-text">{t.eyebrow}</p>
 		<h2 class="font-display text-32 leading-[1.05] font-semibold tracking-[-0.54px] whitespace-pre-line text-ink-strong lg:text-44 lg:tracking-[-0.7px]">{t.title}</h2>
@@ -19,13 +19,22 @@ const t = useTranslations(Astro.currentLocale).stack;
 
 	<dl class="flex flex-1 flex-col">
 		{
-			stack.map(({ category, tools }) => (
-				<div class="flex flex-col gap-3 py-4 not-first:shadow-[inset_0_1px_0_var(--color-border)] md:flex-row md:items-center md:gap-6 md:px-4 md:py-6">
-					<dt class="font-mono text-13 text-faint md:w-30 md:shrink-0">{category}</dt>
+			stack.map(({ category, tools }, index) => (
+				<div
+					data-stack-row
+					data-spot-key={`layer-${index}`}
+					data-spot-on={`layer-${index}`}
+					class="group/row flex flex-col gap-3 py-4 transition-[background-color,box-shadow] duration-180 ease-out not-first:shadow-[inset_0_1px_0_var(--color-border)] data-lit:bg-success-soft data-lit:shadow-[inset_2px_0_0_var(--color-success)] md:flex-row md:items-center md:gap-6 md:px-4 md:py-6"
+				>
+					<dt class="font-mono text-13 text-faint transition-colors duration-180 group-data-lit/row:font-semibold group-data-lit/row:text-ink-strong md:w-30 md:shrink-0">{category}</dt>
 					<dd class="flex flex-wrap gap-4 md:gap-4.5">
-						{tools.map(({ name, icon }) => (
+						{tools.map(({ name, icon, brand }) => (
 							<span class="flex items-center gap-2 text-14 font-medium text-ink">
-								<Icon name={icon} class="size-4 text-ink-strong" />
+								<Icon
+									name={icon}
+									style={brand && `--brand: ${brand}`}
+									class="size-4 text-ink-strong transition-colors duration-180 group-data-lit/row:text-[var(--brand,var(--color-ink-strong))]"
+								/>
 								{name}
 							</span>
 						))}
@@ -34,4 +43,32 @@ const t = useTranslations(Astro.currentLocale).stack;
 			))
 		}
 	</dl>
+
+	<svg data-stack-link class="pointer-events-none absolute inset-0 size-full overflow-visible opacity-0 transition-opacity duration-180 group-data-spot/stack:opacity-100 max-lg:hidden" aria-hidden="true">
+		<path class="fill-none stroke-success-strong" stroke-width="1.5" stroke-dasharray="4 4" />
+		<circle r="3.5" class="fill-success" />
+	</svg>
 </section>
+
+<script>
+	import { spotlight } from '../../lib/spotlight';
+
+	// Draws the dashed link from a slab's label to its row, so the eye can follow which layer is which.
+	function linkLayer(section: HTMLElement, key: string | undefined) {
+		const label = section.querySelector(`[data-spot-key="${key}"] [data-slab-label]`);
+		const row = section.querySelector(`[data-stack-row][data-spot-key="${key}"]`);
+		if (!label || !row) return;
+		const base = section.getBoundingClientRect();
+		const from = label.getBoundingClientRect();
+		const to = row.getBoundingClientRect();
+		const [x1, y1] = [from.right - base.left + 8, from.top + from.height / 2 - base.top];
+		const [x2, y2] = [to.left - base.left, to.top + to.height / 2 - base.top];
+		const bend = (x1 + x2) / 2;
+		section.querySelector('[data-stack-link] path')!.setAttribute('d', `M${x1} ${y1}H${bend}V${y2}H${x2}`);
+		section.querySelector('[data-stack-link] circle')!.setAttribute('transform', `translate(${x2} ${y2})`);
+	}
+
+	document.addEventListener('astro:page-load', () => {
+		for (const section of document.querySelectorAll<HTMLElement>('[data-stack]')) spotlight(section, (key) => linkLayer(section, key));
+	});
+</script>

@@ -32,3 +32,6 @@ AGENTS.md
 CLAUDE.md
 GEMINI.md
 contexts/
+
+# Design exports, local reference only
+design/

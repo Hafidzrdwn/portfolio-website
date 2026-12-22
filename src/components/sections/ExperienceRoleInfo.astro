@@ -1,0 +1,22 @@
+---
+import type { Role } from '../../data/experience';
+import { getLang, useTranslations } from '../../i18n';
+import { rolePeriod } from '../../lib/roles';
+
+interface Props {
+	role: Role;
+	class?: string;
+}
+
+const { role, class: className } = Astro.props;
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang).experience;
+---
+
+<div class:list={['flex flex-col gap-2', className]}>
+	<p class="font-mono text-12 text-muted">{[rolePeriod(role, lang), t.tones[role.kind], t.modes[role.mode]].join(' · ')}</p>
+	<p class="text-14 leading-[1.45] text-ink">{t.details[role.id]}</p>
+	<ul class="flex flex-wrap gap-1.5">
+		{role.tools.map((tool) => <li class="rounded-md bg-bg-muted px-1.75 py-0.75 font-mono text-12 text-ink">{tool}</li>)}
+	</ul>
+</div>

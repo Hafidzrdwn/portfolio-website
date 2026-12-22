@@ -8,7 +8,8 @@ const scrollNoise = 6;
 const spyLine = 0.35;
 const cvDoneMs = 1800;
 
-type Spy = { root: HTMLElement; pill: HTMLElement; links: HTMLAnchorElement[]; hovered?: HTMLAnchorElement };
+// A hover spy moves its pill only under the pointer and marks the active link some other way, the dock's pill follows the active section.
+type Spy = { root: HTMLElement; pill: HTMLElement; links: HTMLAnchorElement[]; hoverOnly: boolean; hovered?: HTMLAnchorElement };
 
 let header: HTMLElement | null = null;
 let dock: HTMLElement | null = null;
@@ -18,8 +19,8 @@ let hidden = false;
 let lastY = 0;
 let frame = 0;
 
-function placePill({ pill, links, hovered }: Spy, active: string | undefined) {
-	const target = hovered ?? links.find((link) => link.hash === `#${active}`);
+function placePill({ pill, links, hoverOnly, hovered }: Spy, active: string | undefined) {
+	const target = hovered ?? (hoverOnly ? undefined : links.find((link) => link.hash === `#${active}`));
 	for (const link of links) link.toggleAttribute('aria-current', link.hash === `#${active}`);
 	if (!target) {
 		pill.style.opacity = '0';
@@ -71,6 +72,7 @@ function connect() {
 		root,
 		pill: root.querySelector<HTMLElement>('[data-spy-pill]')!,
 		links: [...root.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')],
+		hoverOnly: root.dataset.spy === 'hover',
 	}));
 	sections = [...new Set(spies.flatMap(({ links }) => links.map((link) => document.getElementById(link.hash.slice(1)))))].filter(
 		(section): section is HTMLElement => !!section,
