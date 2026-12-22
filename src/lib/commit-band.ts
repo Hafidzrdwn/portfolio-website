@@ -1,6 +1,6 @@
-import { distanceToSegment, near, random, readShades, shades, type Point } from './commit-cells';
+import { cellsOf, distanceToSegment, near, readShades, reroll, shades, type Point } from './commit-cells';
 
-// The footer wordmark is a year of commits: it fills once from the left, a "today" column passes every few seconds, and the pointer paints cells. Mirrors the design's commit-type shader.
+// The footer wordmark is a year of commits: it fills once from the left, a "today" column passes every few seconds and leaves a new random pattern behind, and the pointer paints cells. Mirrors the design's commit-type shader.
 export type CommitBand = {
 	width: number;
 	height: number;
@@ -28,17 +28,13 @@ function mount(host: HTMLElement) {
 	const { width, height, cell, step, radius, brush, density }: CommitBand = JSON.parse(host.dataset.commitBand!);
 	const canvas = host.querySelector('canvas')!;
 	const context = canvas.getContext('2d')!;
-	const rows = Math.ceil(height / step);
-	const cells = Array.from({ length: Math.ceil(width / step) * rows }, (_, index) => {
-		const [column, row] = [Math.floor(index / rows), index % rows];
-		const seed = column * 1000 + row;
-		return { x: (column + 0.5) * step, y: (row + 0.5) * step, rarity: random(seed), level: random(seed + 0.73) * 0.75 + 0.25, grain: random(seed + 0.97), heat: 0 };
-	});
+	const cells = cellsOf(width, height, step);
 
 	let colors: string[] = [];
 	let commits = density.light;
 	let fillStart = 0;
 	let waveStart = 0;
+	let lastWaveX = -Infinity;
 	let pointer: Point | undefined;
 	let lastPointer: Point | undefined;
 	let frame = 0;
@@ -58,6 +54,10 @@ function mount(host: HTMLElement) {
 		context.clearRect(0, 0, width, height);
 		for (const spot of cells) {
 			spot.heat = Math.max(0, spot.heat - cooled);
+			if (waveX !== undefined && spot.x > lastWaveX && spot.x <= waveX) {
+				if (spot.rarity < commits) spot.heat = Math.max(spot.heat, spot.level);
+				reroll(spot);
+			}
 			const wave = waveX === undefined ? 0 : near(step * 0.5, step * 2.5, Math.abs(spot.x - waveX)) * (0.45 + 0.4 * spot.grain);
 			const tip = filling ? near(0, step * 4, Math.abs(spot.x - front)) * (0.6 + 0.4 * spot.grain) : 0;
 			const painted = pointer ? near(brush * 0.35, brush, distanceToSegment(spot, lastPointer ?? pointer, pointer)) * (0.55 + 0.45 * spot.grain) : 0;
@@ -76,6 +76,7 @@ function mount(host: HTMLElement) {
 		}
 
 		lastPointer = pointer;
+		lastWaveX = waveX ?? -Infinity;
 		if (filling && now - fillStart >= revealMs) {
 			filled = true;
 			fillStart = 0;
