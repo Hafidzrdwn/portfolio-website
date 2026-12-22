@@ -3,6 +3,7 @@ import { getRelativeLocaleUrl } from 'astro:i18n';
 import { playground } from '../../data/playground';
 import { getLang, useTranslations } from '../../i18n';
 import Button from '../Button.astro';
+import PlaygroundLogin from './PlaygroundLogin.astro';
 import PlaygroundTerminal from './PlaygroundTerminal.astro';
 
 const t = useTranslations(Astro.currentLocale).playground;
@@ -32,4 +33,5 @@ const playgroundUrl = getRelativeLocaleUrl(getLang(Astro.currentLocale), 'playgr
 		</div>
 	</div>
 	<PlaygroundTerminal />
+	<PlaygroundLogin />
 </section>

@@ -427,46 +427,22 @@ html[data-lab-trip="fade"]::view-transition-new(root) {
   animation-timing-function: ease-out;
 }
 
+/* On the way home paint covers the screen, so the pages trade places without any animation. */
 html:is([data-lab-trip="lab"], [data-lab-trip="home"]) {
-  /* Shows through where the blur softens the edges of the lab. */
   &::view-transition {
     background: var(--color-bg);
   }
 
   &::view-transition-old(root),
-  &::view-transition-new(root),
-  &::view-transition-group(lab-teaser),
-  &::view-transition-old(lab-teaser),
-  &::view-transition-new(lab-teaser) {
+  &::view-transition-new(root) {
     animation: none;
     mix-blend-mode: normal;
-    transform-origin: 0 0;
   }
 }
 
-html[data-lab-trip="home"]::view-transition-old(root) {
+/* The login screen lies on top, so it can fade out over the lab. */
+html[data-lab-trip="lab"]::view-transition-old(root) {
   z-index: 1;
-}
-
-/* The site's own bars float above the terminal, so they fade out before it opens and back in as it lands. */
-html:is([data-lab-trip="lab"], [data-lab-trip="home"]) {
-  & [data-site-nav] {
-    view-transition-name: site-nav;
-  }
-
-  & [data-site-dock] {
-    view-transition-name: site-dock;
-  }
-
-  &::view-transition-group(site-nav),
-  &::view-transition-group(site-dock) {
-    animation-duration: 160ms;
-  }
-}
-
-html[data-lab-trip="home"]::view-transition-group(site-nav),
-html[data-lab-trip="home"]::view-transition-group(site-dock) {
-  animation-delay: 440ms;
 }
 
 html[data-theme-switching]::view-transition {

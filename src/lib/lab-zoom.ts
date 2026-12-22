@@ -1,6 +1,8 @@
 import { navigate } from 'astro:transitions/client';
 import type { TransitionBeforePreparationEvent, TransitionBeforeSwapEvent } from 'astro:transitions/client';
-import { clearZoom, enterLab, leaveLab, press } from './lab-zoom-motion';
+import { closeLogin, playLogin } from './lab-login';
+import { carryPaintOver, drainPaint, pourPaint, removePaint } from './lab-melt';
+import { clearMotion, enterLab } from './lab-zoom-motion';
 import { jumpTo } from './scroll';
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -20,15 +22,10 @@ function isOnScreen(element: HTMLElement) {
 	return bottom > 0 && top < innerHeight;
 }
 
-function nameTeaser() {
-	const teaser = findTeaser();
-	if (teaser && isOnScreen(teaser)) teaser.style.viewTransitionName = 'lab-teaser';
-}
-
 function scrollToTeaser() {
 	const teaser = findTeaser();
 	if (!teaser) return;
-	// A lazy section is an empty box of a guessed height until it comes close, which would move the page mid-zoom. So all of them render now, and stay rendered because Firefox scrolls away when they turn lazy again. The containment is the one lazy sections have.
+	// A lazy section is an empty box of a guessed height until it comes close, which would move the page after the scroll. So all of them render now, and stay rendered because Firefox scrolls away when they turn lazy again. The containment is the one lazy sections have.
 	for (const section of document.querySelectorAll<HTMLElement>('.render-lazy')) Object.assign(section.style, { contentVisibility: 'visible', contain: 'content' });
 	const { top, height } = teaser.getBoundingClientRect();
 	jumpTo(scrollY + top - (teaserTop ?? (innerHeight - height) / 2));
@@ -36,9 +33,10 @@ function scrollToTeaser() {
 
 function endTrip() {
 	trip = undefined;
-	clearZoom();
+	clearMotion();
+	closeLogin();
+	removePaint();
 	delete document.documentElement.dataset.labTrip;
-	findTeaser()?.style.removeProperty('view-transition-name');
 }
 
 function focusArrival(to: Trip['to']) {
@@ -70,14 +68,19 @@ export function initLabZoom() {
 		signal.addEventListener('abort', () => trip === started && endTrip());
 		if (started.to === 'lab') {
 			const teaser = findTeaser();
-			teaserTop = teaser && isOnScreen(teaser) ? teaser.getBoundingClientRect().top : undefined;
-			if (teaser && started.style === 'lab') {
-				nameTeaser();
-				const pressed = press(teaser);
+			const visible = teaser && isOnScreen(teaser);
+			teaserTop = visible ? teaser.getBoundingClientRect().top : undefined;
+			// The forward button goes straight in, the login belongs to the click.
+			if (visible && started.style === 'lab' && navigationType !== 'traverse') {
 				preparation.loader = async () => {
-					await Promise.all([loader(), pressed]);
+					await Promise.all([loader(), playLogin(teaser)]);
 				};
 			}
+		}
+		if (started.style === 'home') {
+			preparation.loader = async () => {
+				await Promise.all([loader(), pourPaint()]);
+			};
 		}
 		root.dataset.labTrip = started.style;
 	});
@@ -87,19 +90,20 @@ export function initLabZoom() {
 		const current = trip;
 		const { newDocument, viewTransition } = event as TransitionBeforeSwapEvent;
 		newDocument.documentElement.dataset.labTrip = current.style;
-		if (current.style !== 'fade' && 'startViewTransition' in document) viewTransition.ready.then(current.to === 'lab' ? enterLab : leaveLab).catch(() => {});
+		if (current.style === 'lab' && 'startViewTransition' in document) viewTransition.ready.then(enterLab).catch(() => {});
 		viewTransition.finished
 			.catch(() => {})
-			.then(() => {
+			.then(async () => {
 				if (trip !== current) return;
-				endTrip();
 				focusArrival(current.to);
+				if (current.style === 'home') await drainPaint();
+				if (trip === current) endTrip();
 			});
 	});
 
 	document.addEventListener('astro:after-swap', () => {
 		if (trip?.to !== 'home') return;
+		carryPaintOver();
 		scrollToTeaser();
-		if (trip.style === 'home') nameTeaser();
 	});
 }
