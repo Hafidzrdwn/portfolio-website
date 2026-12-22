@@ -16,29 +16,31 @@ const columnTitle = 'text-13 font-semibold text-faint';
 ---
 
 <footer class="overflow-hidden border-t border-border bg-bg">
-	<div class="page-x flex flex-col gap-8 pt-12 pb-8 lg:flex-row lg:gap-12 lg:pt-16 lg:pb-12">
+	<div class="page-x flex flex-col gap-8 pt-12 pb-8 lg:flex-row lg:gap-8 lg:pt-16 xl:gap-12 lg:pb-12">
 		<div class="flex flex-col gap-3.5 lg:flex-1">
 			<div class="flex items-center gap-2.5">
 				<LogoMark />
-				<Wordmark class="text-28 tracking-[-0.21px]" />
+				<Wordmark class="text-28 tracking-[-0.21px]">
+					<span class="pb-2.5 pl-0.5"><span class="block size-2 rounded-2xs bg-success motion-safe:animate-pulse"></span></span>
+				</Wordmark>
 			</div>
 			<p class="text-15 leading-[1.6] text-muted max-lg:max-w-xl lg:w-80">{t.footer.tagline}</p>
 			<StatusActivity />
 		</div>
 
 		<div class="grid grid-cols-2 gap-4 max-lg:max-w-xl lg:contents">
-			<nav class="flex flex-col gap-3 lg:w-45" aria-label={t.footer.navigation}>
+			<nav class="flex flex-col gap-3 lg:w-32 xl:w-45" aria-label={t.footer.navigation}>
 				<h2 class={columnTitle}>{t.footer.navigation}</h2>
 				{sections.map((id) => <FooterLink href={`#${id}`}>{t.nav[id]}</FooterLink>)}
 			</nav>
 
-			<div class="flex flex-col gap-3 lg:w-45">
+			<div class="flex flex-col gap-3 lg:w-32 xl:w-45">
 				<h2 class={columnTitle}>{t.footer.social}</h2>
 				{footerSocials.map(({ name, href }) => <FooterLink href={href} external>{name}</FooterLink>)}
 			</div>
 		</div>
 
-		<div class="flex flex-col gap-3 max-lg:max-w-xl lg:w-50">
+		<div class="flex flex-col gap-3 max-lg:max-w-xl lg:w-50 lg:shrink-0">
 			<h2 class={columnTitle}>{t.footer.preferences}</h2>
 			<LanguageSelect />
 			<ThemeSelect />
@@ -60,3 +62,9 @@ const columnTitle = 'text-13 font-semibold text-faint';
 	<CommitWatermark compact class="lg:hidden" />
 	<CommitWatermark class="max-lg:hidden" />
 </footer>
+
+<script>
+	import { initCommitBand } from '../lib/commit-band';
+
+	initCommitBand();
+</script>

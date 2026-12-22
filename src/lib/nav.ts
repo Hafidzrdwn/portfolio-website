@@ -4,6 +4,8 @@ import { isGliding } from './scroll';
 const floatAfter = 24;
 const hideAfter = 320;
 const scrollNoise = 6;
+// The dock always leaves the end of the page to the footer's commit band, which it would cover.
+const dockFreeEnd = 60;
 // A section becomes active when its top passes this share of the viewport height.
 const spyLine = 0.35;
 const cvDoneMs = 1800;
@@ -53,7 +55,8 @@ function update() {
 	if (y <= floatAfter || chromeHasFocus()) hidden = false;
 	header?.toggleAttribute('data-floating', y > floatAfter);
 	header?.toggleAttribute('data-hidden', hidden);
-	dock?.toggleAttribute('data-hidden', hidden);
+	const atEnd = document.documentElement.scrollHeight - innerHeight - y < dockFreeEnd;
+	dock?.toggleAttribute('data-hidden', hidden || (atEnd && !chromeHasFocus()));
 	const active = activeSection();
 	for (const spy of spies) placePill(spy, active);
 }
