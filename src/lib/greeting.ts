@@ -1,6 +1,6 @@
 // The hero avatar rests as a head, waves by itself every few seconds and holds the wave while the cursor is on the pill.
 const restMs = 3000;
-const waveMs = 1600;
+const waveMs = 2300;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 let headline: HTMLElement | null = null;

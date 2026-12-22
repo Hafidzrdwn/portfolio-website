@@ -1,0 +1,39 @@
+---
+interface Props {
+	text: string;
+	delay: string;
+}
+
+const { text, delay } = Astro.props;
+const [first, ...rest] = text.split(' ');
+---
+
+<span>
+	<span class="relative inline-block">
+		{first}
+		<svg viewBox="0 0 236 16" preserveAspectRatio="none" class="absolute top-[calc(50%+0.428em)] left-0 h-[0.154em] w-full overflow-visible fill-none stroke-success stroke-6" stroke-linecap="round" aria-hidden="true">
+			<path d="M2 10c38-8 68 4 108-2 40-6 80 6 124-2" pathLength="1" style={`--delay:${delay}`}></path>
+		</svg>
+	</span>
+	{rest.length > 0 && ` ${rest.join(' ')}`}
+</span>
+
+<style>
+	/* Drawn from the left, faded out whole. The dash only rewinds once the line is invisible. */
+	path {
+		opacity: 0;
+		stroke-dasharray: 1;
+		stroke-dashoffset: 1;
+		transition:
+			opacity 200ms ease-out,
+			stroke-dashoffset 0s 200ms;
+	}
+
+	:global([data-waving]) path {
+		opacity: 1;
+		stroke-dashoffset: 0;
+		transition:
+			opacity 1ms var(--delay),
+			stroke-dashoffset 400ms ease-out var(--delay);
+	}
+</style>
