@@ -55,9 +55,9 @@ const selected = playground.featured.slug;
 		<div class="flex min-w-0 flex-1 flex-col">
 			<div class="flex items-center gap-2.5 px-4.5 py-3 shadow-[inset_0_-1px_0_var(--color-border)]">
 				<h2 class="flex-1 text-15 font-semibold text-ink-strong">{t.heading}</h2>
-				<label class="flex w-47.5 items-center gap-1.5 rounded-md bg-bg-subtle px-2.5 py-1.5 inset-ring inset-ring-border">
+				<label class="flex w-47.5 items-center gap-1.5 rounded-md bg-bg-subtle px-2.5 py-1.5 inset-ring inset-ring-border focus-within:inset-ring-success">
 					<Icon name="lucide:search" class="size-3.5 shrink-0 text-faint" />
-					<input type="search" placeholder={t.search} aria-label={t.search} class="min-w-0 flex-1 bg-transparent text-13 text-ink outline-none placeholder:text-faint [&::-webkit-search-cancel-button]:hidden" />
+					<input data-lab-search type="search" placeholder={t.search} aria-label={t.search} class="min-w-0 flex-1 bg-transparent text-13 text-ink outline-none placeholder:text-faint [&::-webkit-search-cancel-button]:hidden" />
 					<LabKey>⌘K</LabKey>
 				</label>
 				<button type="button" class="flex items-center gap-1 text-13 font-medium text-ink">

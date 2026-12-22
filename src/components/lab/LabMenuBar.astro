@@ -13,7 +13,7 @@ const summary = t.summary.replace('{total}', String(playground.total)).replace('
 
 <header class="absolute inset-x-0 top-0 flex h-9.5 items-center justify-between bg-glass pr-2.5 pl-2 shadow-[inset_0_-1px_0_var(--color-glass-line)] backdrop-blur-[14px]">
 	<div class="flex items-center gap-4.5 text-13">
-		<a href={getRelativeLocaleUrl(lang)} class="flex items-center gap-1.5 rounded-md bg-ink-strong py-1 pr-3 pl-2 font-semibold text-bg">
+		<a data-lab-home data-astro-prefetch="load" href={getRelativeLocaleUrl(lang)} class="flex items-center gap-1.5 rounded-md bg-ink-strong py-1 pr-3 pl-2 font-semibold text-bg">
 			<Icon name="lucide:arrow-left" class="size-3.5" />
 			{t.back}
 		</a>

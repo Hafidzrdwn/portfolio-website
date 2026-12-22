@@ -11,7 +11,7 @@ const statusTone: Record<PlaygroundStatus, string> = {
 const lights = ['bg-window-close', 'bg-window-min', 'bg-window-max'];
 ---
 
-<div class="w-full shrink-0 overflow-hidden lg:w-140 lg:max-w-[50%] rounded-panel bg-surface-night shadow-[0_20px_40px_#0f234b29]">
+<div data-lab-teaser class="w-full shrink-0 overflow-hidden lg:w-140 lg:max-w-[50%] rounded-panel bg-surface-night shadow-[0_20px_40px_#0f234b29]">
 	<div class="flex items-center gap-2 bg-night-raised px-4 py-3" aria-hidden="true">
 		{lights.map((light) => <span class:list={['size-2.75 rounded-full', light]} />)}
 		<p class="flex-1 text-center font-mono text-12 text-night-faint">hafidz@surabaya: ~/playground</p>

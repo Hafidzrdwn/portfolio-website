@@ -329,6 +329,19 @@
   }
 }
 
+/* A lab opened straight from its link only fades in. */
+@utility lab-intro {
+  [data-intro] & {
+    animation: lab-intro 200ms ease-out backwards;
+  }
+}
+
+@keyframes lab-intro {
+  from {
+    opacity: 0;
+  }
+}
+
 /* Handwriting shows once, left to right, when its data-reveal block scrolls into view. */
 @utility write-in {
   clip-path: inset(-20%);
@@ -379,7 +392,8 @@
 
 /* The theme switch draws its own circular reveal on the root snapshot. Astro's transition:animate renames <html>, so the switch takes the root name back, skips the default cross-fade and lets clicks reach the toggle mid-reveal. */
 html[data-theme-switching],
-html[data-lang-switching] {
+html[data-lang-switching],
+html[data-lab-trip] {
   view-transition-name: root;
 }
 
@@ -404,6 +418,39 @@ html[data-lang-switching]::view-transition-old(root),
 html[data-lang-switching]::view-transition-new(root) {
   animation-duration: 180ms;
   animation-timing-function: ease-out;
+}
+
+/* The trip to the lab and back is a window zoom drawn by lib/lab-zoom.ts, the lab always on top of a dimmed home page. With reduced motion it is a crossfade. */
+html[data-lab-trip="fade"]::view-transition-old(root),
+html[data-lab-trip="fade"]::view-transition-new(root) {
+  animation-duration: 160ms;
+  animation-timing-function: ease-out;
+}
+
+html:is([data-lab-trip="lab"], [data-lab-trip="home"]) {
+  &::view-transition {
+    background: #0f0f0f;
+  }
+
+  &::view-transition-old(root),
+  &::view-transition-new(root),
+  &::view-transition-group(lab-teaser),
+  &::view-transition-old(lab-teaser),
+  &::view-transition-new(lab-teaser) {
+    animation: none;
+    mix-blend-mode: normal;
+    transform-origin: 0 0;
+  }
+
+  /* Sized by its group, so the terminal always fills the window it turns into. */
+  &::view-transition-old(lab-teaser),
+  &::view-transition-new(lab-teaser) {
+    height: 100%;
+  }
+}
+
+html[data-lab-trip="home"]::view-transition-old(root) {
+  z-index: 1;
 }
 
 html[data-theme-switching]::view-transition {
