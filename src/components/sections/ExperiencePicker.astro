@@ -35,7 +35,7 @@ const period = (roles: (typeof experience)[number]['roles']) => {
 					<label class="coin group relative row-start-1 cursor-pointer" style={`grid-column: ${index + 2}`}>
 						<input type="radio" name="experience-place" value={place} checked={index === 0} class="peer sr-only" />
 						<span class="block size-11 rounded-full bg-bg p-0.5 group-has-checked:size-14 group-has-checked:bg-success peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink-strong">
-							<span class="grid size-full place-items-center rounded-full bg-paper p-1.5 inset-ring inset-ring-border group-has-checked:p-2 group-has-checked:inset-ring-0">
+							<span class="grid size-full place-items-center rounded-full bg-paper p-1.5 rim rim-border group-has-checked:p-2 group-has-checked:rim-[0px]">
 								<Image src={places[place].logo} alt="" width={36} height={36} densities={[1, 2]} class="size-full object-contain" />
 							</span>
 						</span>
@@ -45,7 +45,7 @@ const period = (roles: (typeof experience)[number]['roles']) => {
 							<path d="M0 11 10 1l10 10" class="fill-none stroke-border" />
 						</svg>
 					</label>
-					<div class="col-span-full row-start-2 hidden flex-col gap-3.5 rounded-panel bg-bg px-4 pt-4 pb-3.5 inset-ring inset-ring-border [label:has(:checked)+&]:flex">
+					<div class="col-span-full row-start-2 hidden flex-col gap-3.5 rounded-panel bg-bg px-4 pt-4 pb-3.5 rim rim-border [label:has(:checked)+&]:flex">
 						<div class="flex flex-col gap-0.5">
 							<p class="font-display text-20 font-semibold tracking-[-0.15px] text-ink-strong">{places[place].fullName}</p>
 							<p class="text-13 text-muted">

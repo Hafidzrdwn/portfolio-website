@@ -26,7 +26,7 @@ const y = below ? `top: ${barTop + 30 + 8}px` : `bottom: ${chartHeight - barTop 
 	role="tooltip"
 	style={`${x}; ${y}`}
 	class:list={[
-		'pointer-events-none absolute z-20 flex w-85 flex-col gap-2 rounded-2xl bg-bg p-4 opacity-0 shadow-[0_12px_32px_#0f172a1f] inset-ring inset-ring-border',
+		'pointer-events-none absolute z-20 flex w-85 flex-col gap-2 rounded-2xl bg-bg p-4 opacity-0 shadow-[0_12px_32px_#0f172a1f] rim rim-border',
 		'transition-[opacity,translate] duration-140 ease-out [[data-bar]:hover+&]:translate-y-0 [[data-bar]:hover+&]:opacity-100 [[data-bar]:focus-visible+&]:translate-y-0 [[data-bar]:focus-visible+&]:opacity-100 motion-reduce:translate-y-0',
 		below ? '-translate-y-1' : 'translate-y-1',
 	]}

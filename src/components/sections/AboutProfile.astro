@@ -12,7 +12,7 @@ const { facts, noteShort, photoAlt } = useTranslations(Astro.currentLocale).abou
 ---
 
 <div data-reveal="about-note-short" data-reveal-ms="400" class:list={['flex gap-4', Astro.props.class]}>
-	<div class="relative w-34 shrink-0 overflow-hidden rounded-panel bg-bg-subtle inset-ring inset-ring-border">
+	<div class="relative w-34 shrink-0 overflow-hidden rounded-panel bg-bg-subtle rim rim-border">
 		<svg viewBox="0 0 136 238" class="absolute inset-x-0 top-0 w-34" aria-hidden="true">
 			{commitTile.map((row, y) => [...row].map((level, x) => <rect x={x * 15 + 4} y={y * 15 + 4} width="12" height="12" rx="2" class={commitLevelFill[level]} />))}
 		</svg>

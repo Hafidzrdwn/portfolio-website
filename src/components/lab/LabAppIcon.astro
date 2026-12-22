@@ -24,7 +24,7 @@ const { name, icon, tile, status, selected, opensApp } = Astro.props;
 	class="flex w-18 flex-col items-center gap-1.5 xs:w-20 lg:w-24.5"
 >
 	<span class:list={['rounded-2xl p-1', selected && 'bg-glass-sep']}>
-		<span class:list={['relative grid size-14.5 place-items-center rounded-panel inset-ring inset-ring-border', tileTone[tile]]}>
+		<span class:list={['relative grid size-14.5 place-items-center rounded-panel rim rim-border', tileTone[tile]]}>
 			<Icon name={icon} class="size-6.5" />
 			{status && <span class:list={['absolute -top-0.75 left-11.25 size-3.5 rounded-xs inset-ring-2 inset-ring-bg', statusFill[status]]} />}
 		</span>

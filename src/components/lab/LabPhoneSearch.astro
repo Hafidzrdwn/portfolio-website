@@ -10,7 +10,7 @@ const filters = [
 ];
 ---
 
-<label class="flex h-11 items-center gap-2 rounded-panel bg-glass-strong pr-3 pl-3.5 inset-ring inset-ring-glass-line backdrop-blur-[10px]">
+<label class="flex h-11 items-center gap-2 rounded-panel bg-glass-strong pr-3 pl-3.5 rim rim-glass-line backdrop-blur-[10px]">
 	<Icon name="lucide:search" class="size-4 shrink-0 text-faint" />
 	<input type="search" placeholder={t.phone.search} aria-label={t.phone.search} class="min-w-0 flex-1 bg-transparent text-14 text-ink outline-none placeholder:text-faint [&::-webkit-search-cancel-button]:hidden" />
 	<span class="font-mono text-12 text-faint">{playground.total}</span>
@@ -22,8 +22,8 @@ const filters = [
 				type="button"
 				aria-pressed={active ? 'true' : 'false'}
 				class:list={[
-					'flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 leading-4 inset-ring',
-					active ? 'bg-inverse text-on-inverse inset-ring-inverse' : 'inset-ring-border',
+					'flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 leading-4 rim',
+					active ? 'bg-inverse text-on-inverse rim-inverse' : 'rim-border',
 				]}
 			>
 				<span class:list={['text-13 font-medium', !active && 'text-ink']}>{label}</span>

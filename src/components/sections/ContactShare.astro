@@ -14,7 +14,7 @@ const appTone: Record<(typeof contactChannels)[number]['key'], string> = {
 };
 ---
 
-<div data-theme="dark" class:list={['flex flex-col gap-3.5 rounded-2xl bg-night-fill px-2.5 pt-3.5 pb-4 inset-ring inset-ring-night-line', className]}>
+<div data-theme="dark" class:list={['flex flex-col gap-3.5 rounded-2xl bg-night-fill px-2.5 pt-3.5 pb-4 rim rim-night-line', className]}>
 	<div class="flex items-center justify-between px-1.5">
 		<p class="text-13 text-muted">{t.shareTitle}</p>
 		<span class="h-1 w-7 rounded-full bg-night-line" aria-hidden="true"></span>
@@ -24,7 +24,7 @@ const appTone: Record<(typeof contactChannels)[number]['key'], string> = {
 			contactChannels.map(({ key, name, icon, href }) => (
 				<li>
 					<a href={href} target={key === 'email' ? undefined : '_blank'} rel="noopener" class="flex flex-col items-center gap-1.5">
-						<span class:list={['grid size-13.5 place-items-center rounded-panel inset-ring inset-ring-night-line', appTone[key]]}>
+						<span class:list={['grid size-13.5 place-items-center rounded-panel rim rim-night-line', appTone[key]]}>
 							<Icon name={icon} class="size-6" />
 						</span>
 						<span class="text-12 font-medium text-ink-strong">{name}</span>

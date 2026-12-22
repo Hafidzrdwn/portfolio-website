@@ -1,65 +1,32 @@
 ---
 import { activity } from '../../data/activity';
-import { getLang, useTranslations } from '../../i18n';
-import { busiestBy, formatDay, toDays } from '../../lib/activity';
-import ActivityQuarter from './ActivityQuarter.astro';
-import ActivityScale from './ActivityScale.astro';
-import ActivitySkyline from './ActivitySkyline.astro';
+import { getLang, languages, useTranslations } from '../../i18n';
+import type { DateNames } from '../../lib/activity';
+import ActivityBoard from './ActivityBoard.vue';
 
 const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang).activity;
 
-const days = toDays(activity.firstDay, activity.levels);
-const yearDays = days.filter((day) => day.date.getUTCFullYear() === activity.year);
-const busiestWeekday = busiestBy(days, (day) => day.weekday);
-const busiestMonth = busiestBy(yearDays, (day) => day.date.getUTCMonth());
-const facts = [
-	{ label: t.facts.weekday, value: formatDay(days[busiestWeekday].date, lang, { weekday: 'long' }) },
-	{ label: t.facts.month, value: formatDay(new Date(Date.UTC(activity.year, busiestMonth, 1)), lang, { month: 'long' }) },
-	{ label: t.facts.language, value: `${activity.topLanguage.name} ${activity.topLanguage.share}%` },
-	{ label: t.facts.repos, value: activity.publicRepos },
-];
+const namesOf = (count: number, dateOf: (index: number) => number, options: Intl.DateTimeFormatOptions) => {
+	const format = new Intl.DateTimeFormat(languages[lang].locale, { ...options, timeZone: 'UTC' });
+	return Array.from({ length: count }, (_, index) => format.format(dateOf(index)));
+};
+const aMonday = (index: number) => Date.UTC(2024, 0, 1 + index);
+const monthOf = (index: number) => Date.UTC(2024, index);
+const names: DateNames = {
+	weekdays: namesOf(7, aMonday, { weekday: 'long' }),
+	weekdaysShort: namesOf(7, aMonday, { weekday: 'short' }),
+	months: namesOf(12, monthOf, { month: 'long' }),
+	monthsShort: namesOf(12, monthOf, { month: 'short' }),
+};
 ---
 
 <section id="activity" class="render-lazy page-x flex flex-col gap-6 border-t border-border bg-bg py-14 lg:gap-8 lg:pt-20 lg:pb-24">
-	<div class="flex flex-col gap-6 max-lg:max-w-xl lg:flex-row lg:items-end lg:justify-between lg:gap-10">
+	{/* Awake before it scrolls into view, so starting up never steals frames from the blocks rising. */}
+	<ActivityBoard client:visible={{ rootMargin: '600px' }} years={activity.years} publicRepos={activity.publicRepos} copy={t} names={names}>
 		<div class="flex flex-col gap-3">
 			<p class="font-mono text-14 text-success-text">{t.eyebrow}</p>
 			<h2 class="font-display text-32 leading-[1.02] font-semibold tracking-[-0.54px] whitespace-pre-line text-ink-strong lg:text-52 lg:tracking-[-0.83px]">{t.title}</h2>
 		</div>
-		<div class="flex items-end justify-between lg:shrink-0 lg:flex-col lg:gap-1.5">
-			<div class="flex gap-0.5 rounded-md p-0.5 inset-ring inset-ring-border-strong max-lg:order-last" role="group" aria-label={t.yearLabel}>
-				{
-					activity.years.map((year) => (
-						<button
-							type="button"
-							aria-pressed={year === activity.year ? 'true' : 'false'}
-							class="rounded-sm px-2 py-1 font-mono text-12 font-medium text-muted aria-pressed:bg-inverse aria-pressed:text-on-inverse"
-						>
-							{year}
-						</button>
-					))
-				}
-			</div>
-			<div class="flex flex-col gap-0.5 lg:contents">
-				<p class="font-display text-64 leading-none font-semibold tracking-[-1.41px] text-ink-strong lg:text-104 lg:tracking-[-2.46px]">{activity.total}</p>
-				<p class="text-13 text-muted lg:text-14">{t.totalLabel.replace('{year}', String(activity.year))}</p>
-			</div>
-		</div>
-	</div>
-	<ActivitySkyline days={days} class="max-lg:hidden" />
-	<ActivityQuarter days={days} class="max-lg:max-w-xl lg:hidden" />
-	<div class="max-lg:max-w-xl lg:flex lg:items-center lg:justify-between lg:gap-6 lg:pt-6">
-		<dl class="grid grid-cols-2 gap-x-4 lg:flex lg:items-center">
-			{
-				facts.map(({ label, value }) => (
-					<div class="flex flex-col gap-0.5 border-t border-border py-3.5 even:-ml-4 even:pl-4 lg:flex-row lg:items-center lg:gap-2.5 lg:border-0 lg:px-6 lg:py-0 lg:even:ml-0 lg:even:pl-6 lg:first:pl-0 lg:not-first:shadow-[inset_1px_0_0_var(--color-border-strong)]">
-						<dt class="text-12 text-muted lg:text-14">{label}</dt>
-						<dd class="text-15 font-semibold text-ink-strong lg:text-14">{value}</dd>
-					</div>
-				))
-			}
-		</dl>
-		<ActivityScale class="max-lg:hidden" />
-	</div>
+	</ActivityBoard>
 </section>

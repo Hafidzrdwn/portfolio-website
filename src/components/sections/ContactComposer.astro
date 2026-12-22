@@ -19,7 +19,7 @@ const t = useTranslations(Astro.currentLocale).contact.chat;
 					type="button"
 					data-template={message}
 					aria-pressed="false"
-					class="shrink-0 cursor-pointer rounded-full bg-night-fill px-2.5 py-1.5 text-13 font-medium text-night-muted inset-ring inset-ring-night-line transition-[background-color,color,scale] duration-150 ease-out hover:text-paper active:scale-[0.96] aria-pressed:bg-success aria-pressed:text-on-success"
+					class="shrink-0 cursor-pointer rounded-full bg-night-fill px-2.5 py-1.5 text-13 font-medium text-night-muted rim rim-night-line transition-[background-color,color,scale] duration-150 ease-out hover:text-paper active:scale-[0.96] aria-pressed:bg-success aria-pressed:text-on-success"
 				>
 					{label}
 				</button>
@@ -27,7 +27,7 @@ const t = useTranslations(Astro.currentLocale).contact.chat;
 		}
 	</div>
 	<div
-		class="flex flex-col justify-between rounded-panel bg-night-fill pt-3.5 pr-3.5 pb-3 pl-4 inset-ring inset-ring-night-line transition-[box-shadow] duration-180 group-data-[state=ready]/composer:inset-ring-success/50 focus-within:inset-ring-success/50 lg:h-29"
+		class="flex flex-col justify-between rounded-panel bg-night-fill pt-3.5 pr-3.5 pb-3 pl-4 rim rim-night-line transition-[outline-color] duration-180 group-data-[state=ready]/composer:rim-success/50 focus-within:rim-success/50 lg:h-29"
 	>
 		<textarea
 			data-message

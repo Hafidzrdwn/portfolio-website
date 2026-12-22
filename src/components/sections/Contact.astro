@@ -45,8 +45,8 @@ const t = useTranslations(Astro.currentLocale).contact;
 									target={key === 'email' ? undefined : '_blank'}
 									rel="noopener"
 									class:list={[
-										'flex flex-col gap-7 rounded-panel bg-night-fill p-5 inset-ring transition-[box-shadow] duration-180 ease-out',
-										primary ? 'inset-ring-[1.5px] inset-ring-success' : 'inset-ring-night-line hover:inset-ring-success',
+										'flex flex-col gap-7 rounded-panel bg-night-fill p-5 rim transition-[outline-color] duration-180 ease-out',
+										primary ? 'rim-[1.5px] rim-success' : 'rim-night-line hover:rim-success',
 									]}
 								>
 									<span class="flex justify-between">

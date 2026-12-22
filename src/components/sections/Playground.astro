@@ -23,7 +23,7 @@ const playgroundUrl = getRelativeLocaleUrl(getLang(Astro.currentLocale), 'playgr
 			<ul class="flex flex-wrap gap-1.5" aria-label={t.countsLabel}>
 				{
 					counts.map(({ label, count }) => (
-						<li class="flex items-center gap-1.5 rounded-full px-3 py-1.5 inset-ring inset-ring-border">
+						<li class="flex items-center gap-1.5 rounded-full px-3 py-1.5 rim rim-border">
 							<span class="text-13 font-medium text-ink">{label}</span>
 							<span class="font-mono text-12 text-faint">{count}</span>
 						</li>

@@ -15,7 +15,7 @@ const { size } = Astro.props;
 <span class:list={['relative block h-25 w-50 shrink-0 [--swing:320ms]', size === 'sm' && '[--spacing:calc(var(--m)*1.68)]']} aria-hidden="true">
 	<span data-avatar-pill class="absolute inset-0 overflow-hidden rounded-full">
 		<HeroSky />
-		<span class="absolute inset-0 rounded-full shadow-[inset_0_3px_8px_#14532d26] inset-ring inset-ring-border"></span>
+		<span class="absolute inset-0 rounded-full shadow-[inset_0_3px_8px_#14532d26] rim rim-border"></span>
 	</span>
 	<HeroFigure />
 	<HeroBubble size={size} />

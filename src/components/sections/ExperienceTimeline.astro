@@ -26,7 +26,7 @@ const bars = experience.flatMap(({ place, roles }, laneIndex) => roles.map((role
 const growMs = 400 + (bars.length - 1) * 60;
 ---
 
-<div data-timeline-panel data-reveal="experience-bars" data-reveal-ms={growMs} class="group/timeline group/reveal flex flex-col gap-4.5 rounded-panel bg-bg px-7 pt-6 pb-5 inset-ring inset-ring-border-strong max-lg:hidden">
+<div data-timeline-panel data-reveal="experience-bars" data-reveal-ms={growMs} class="group/timeline group/reveal flex flex-col gap-4.5 rounded-panel bg-bg px-7 pt-6 pb-5 rim rim-border-strong max-lg:hidden">
 	<div class="flex gap-6">
 		<ul class="w-60 shrink-0">
 			{

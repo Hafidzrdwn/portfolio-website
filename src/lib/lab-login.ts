@@ -51,5 +51,7 @@ export async function playLogin(teaser: HTMLElement) {
 	if (!layer.isConnected) return;
 	screen?.animate({ opacity: [1, 0] }, { duration: clearMs, fill: 'forwards' });
 	layer.append(template.content.cloneNode(true));
-	await Promise.allSettled(layer.getAnimations({ subtree: true }).map((animation) => animation.finished));
+	// Only the login itself, the cursor in the copied terminal blinks forever.
+	const login = layer.lastElementChild!;
+	await Promise.allSettled(login.getAnimations({ subtree: true }).map((animation) => animation.finished));
 }

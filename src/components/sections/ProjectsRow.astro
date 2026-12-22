@@ -59,7 +59,7 @@ const toggleIcon = 'col-start-1 row-start-1 size-4 transition-[opacity,scale] du
 			aria-expanded={open ? 'true' : 'false'}
 			aria-controls={caseId}
 			aria-label={t.toggle.replace('{name}', project.name)}
-			class="grid size-9 shrink-0 cursor-pointer place-items-center rounded-full bg-bg text-ink inset-ring inset-ring-border-strong transition-[background-color,color,box-shadow] duration-180 group-hover/row:bg-success group-hover/row:text-on-success group-hover/row:inset-ring-success group-data-open/row:bg-success group-data-open/row:text-on-success group-data-open/row:inset-ring-success after:absolute after:inset-0 max-lg:hidden"
+			class="grid size-9 shrink-0 cursor-pointer place-items-center rounded-full bg-bg text-ink rim rim-border-strong transition-[background-color,color,outline-color] duration-180 group-hover/row:bg-success group-hover/row:text-on-success group-hover/row:rim-success group-data-open/row:bg-success group-data-open/row:text-on-success group-data-open/row:rim-success after:absolute after:inset-0 max-lg:hidden"
 		>
 			<Icon name="lucide:plus" class={`${toggleIcon} group-data-open/row:scale-25 group-data-open/row:opacity-0`} />
 			<Icon name="lucide:minus" class={`${toggleIcon} group-not-data-open/row:scale-25 group-not-data-open/row:opacity-0`} />
@@ -69,7 +69,7 @@ const toggleIcon = 'col-start-1 row-start-1 size-4 transition-[opacity,scale] du
 			data-open-project={index}
 			aria-haspopup="dialog"
 			aria-label={t.toggle.replace('{name}', project.name)}
-			class="grid size-8 shrink-0 place-items-center rounded-full bg-bg text-ink inset-ring inset-ring-border-strong after:absolute after:inset-0 lg:hidden"
+			class="grid size-8 shrink-0 place-items-center rounded-full bg-bg text-ink rim rim-border-strong after:absolute after:inset-0 lg:hidden"
 		>
 			<Icon name="lucide:chevron-right" class="size-4" />
 		</button>

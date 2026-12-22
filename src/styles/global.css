@@ -303,6 +303,30 @@
     radial-gradient(50% 45% at 45% 55%, var(--pf-field-shade), transparent);
 }
 
+/* A 1px line along the inside of a box, without taking up space. It is an outline because Firefox rounds an inset shadow away on one side when the screen is scaled to 125% or 150%. Keyboard focus takes the outline over. */
+@property --rim-color {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --rim-width {
+  syntax: "*";
+  inherits: false;
+}
+
+@utility rim {
+  &:not(:focus-visible) {
+    outline: var(--rim-width, 1px) solid var(--rim-color, currentcolor);
+    outline-offset: calc(var(--rim-width, 1px) * -1);
+  }
+}
+
+@utility rim-* {
+  --rim-width: --value([length]);
+  --rim-color: --value(--color-*);
+  --rim-color: --alpha(--value(--color-*) / calc(--modifier(integer) * 1%));
+}
+
 /* Content of a data-reveal block slides in from --enter-from once its --delay is up. */
 @utility enter {
   [data-reveal-state="pending"] & {

@@ -10,7 +10,7 @@ const recent = playground.featured.slug;
 const { icon, tile } = playgroundApps[recent];
 ---
 
-<section aria-label={t.terminal.title} class="flex flex-col gap-2 rounded-panel bg-surface-night px-4 py-3.5 font-mono text-12 leading-4 inset-ring inset-ring-night-edge">
+<section aria-label={t.terminal.title} class="flex flex-col gap-2 rounded-panel bg-surface-night px-4 py-3.5 font-mono text-12 leading-4 rim rim-night-edge">
 	<p class="whitespace-pre"><span class="font-medium text-term-live">~/playground </span><span class="text-night-ink">% ls --status</span></p>
 	<ul class="flex flex-wrap gap-x-5.5 gap-y-1 text-night-muted">
 		{
@@ -25,7 +25,7 @@ const { icon, tile } = playgroundApps[recent];
 	<p class="text-night-faint">{t.phone.hint}</p>
 </section>
 
-<section aria-labelledby="lab-recent" class="flex flex-col gap-2.5 rounded-panel bg-glass-strong px-3.5 pt-3 pb-3.5 inset-ring inset-ring-glass-line backdrop-blur-[10px]">
+<section aria-labelledby="lab-recent" class="flex flex-col gap-2.5 rounded-panel bg-glass-strong px-3.5 pt-3 pb-3.5 rim rim-glass-line backdrop-blur-[10px]">
 	<h2 id="lab-recent" class="font-mono text-11 leading-[15px] font-medium text-faint uppercase">{t.phone.recent}</h2>
 	<div class="flex items-center gap-3">
 		<span class:list={['grid size-11 shrink-0 place-items-center rounded-xl', tileTone[tile]]} aria-hidden="true">

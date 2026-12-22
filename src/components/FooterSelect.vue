@@ -101,7 +101,7 @@ onBeforeUnmount(() => {
 			:aria-expanded="open"
 			:aria-controls="`${id}-list`"
 			:aria-label="label"
-			:class="['flex w-full items-center gap-2 rounded-md px-3 py-2 text-left inset-ring', open ? 'inset-ring-ink' : 'inset-ring-border-strong']"
+			:class="['flex w-full items-center gap-2 rounded-md px-3 py-2 text-left rim', open ? 'rim-ink' : 'rim-border-strong']"
 			@click="open ? close(true) : show()"
 			@keydown="onTriggerKey"
 		>
@@ -127,7 +127,7 @@ onBeforeUnmount(() => {
 				tabindex="-1"
 				:aria-label="label"
 				:aria-activedescendant="`${id}-${active}`"
-				class="absolute inset-x-0 top-[calc(100%+6px)] z-10 flex origin-top flex-col rounded-lg bg-bg p-1 shadow-[0_4px_12px_#0f234b12] inset-ring inset-ring-border-strong outline-none"
+				class="absolute inset-x-0 top-[calc(100%+6px)] z-10 flex origin-top flex-col rounded-lg border border-border-strong bg-bg p-0.75 shadow-[0_4px_12px_#0f234b12] outline-none"
 				@keydown="onListKey"
 				@focusout="(event) => !root?.contains(event.relatedTarget as Node) && close(false)"
 			>

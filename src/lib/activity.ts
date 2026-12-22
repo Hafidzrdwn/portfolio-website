@@ -1,60 +1,55 @@
-import { activity } from '../data/activity';
-import { languages, useTranslations, type Lang } from '../i18n';
+import type { ActivityYear } from '../data/activity';
+import type { useTranslations } from '../i18n';
 
-export type ActivityDay = { date: Date; week: number; weekday: number; level: number };
+export type ActivityDay = { date: Date; week: number; weekday: number; count: number; level: number };
+export type ActivityCopy = ReturnType<typeof useTranslations>['activity'];
+// Written out on the server, because browsers disagree on how to shorten a month.
+export type DateNames = Record<'weekdays' | 'weekdaysShort' | 'months' | 'monthsShort', string[]>;
 
 const dayMs = 86_400_000;
+// The fewest contributions a day needs for level 1, 2, 3 and 4.
+const levelSteps = [1, 4, 7, 13];
 
-export function toDays(firstDay: string, levels: string): ActivityDay[] {
-	const start = Date.parse(`${firstDay}T00:00:00Z`);
-	return [...levels].map((level, index) => ({
-		date: new Date(start + index * dayMs),
-		week: Math.floor(index / 7),
-		weekday: index % 7,
-		level: Number(level),
-	}));
-}
-
-export function findDay(days: ActivityDay[], isoDate: string) {
-	const time = Date.parse(`${isoDate}T00:00:00Z`);
-	return days.find((day) => day.date.getTime() === time)!;
+export function toDays({ year, counts }: ActivityYear): ActivityDay[] {
+	const newYear = new Date(Date.UTC(year, 0, 1));
+	const monday = newYear.getTime() - ((newYear.getUTCDay() + 6) % 7) * dayMs;
+	return counts.split(' ').map((text, index) => {
+		const count = Number(text);
+		return { date: new Date(monday + index * dayMs), week: Math.floor(index / 7), weekday: index % 7, count, level: levelSteps.filter((step) => count >= step).length };
+	});
 }
 
 export function longestStreak(days: ActivityDay[]) {
-	let best = { from: 0, to: -1 };
+	let best = { from: 0, to: 0 };
 	let start = 0;
 	days.forEach((day, index) => {
-		if (!day.level) start = index + 1;
+		if (!day.count) start = index + 1;
 		else if (index - start > best.to - best.from) best = { from: start, to: index };
 	});
 	return { length: best.to - best.from + 1, from: days[best.from], to: days[best.to] };
 }
 
+export const busiestDay = (days: ActivityDay[]) => days.reduce((best, day) => (day.count > best.count ? day : best));
+export const totalOf = (days: ActivityDay[]) => days.reduce((total, { count }) => total + count, 0);
+export const monthStarts = (days: ActivityDay[]) => days.filter(({ date }) => date.getUTCDate() === 1);
+
 export function busiestBy(days: ActivityDay[], groupOf: (day: ActivityDay) => number) {
 	const totals = new Map<number, number>();
-	for (const day of days) totals.set(groupOf(day), (totals.get(groupOf(day)) ?? 0) + day.level);
+	for (const day of days) totals.set(groupOf(day), (totals.get(groupOf(day)) ?? 0) + day.count);
 	return [...totals].reduce((best, entry) => (entry[1] > best[1] ? entry : best))[0];
 }
 
-export function monthStarts(days: ActivityDay[], year: number) {
-	return days.filter((day) => day.date.getUTCFullYear() === year && day.date.getUTCDate() === 1);
+export function fillIn(template: string, values: Record<string, string | number>) {
+	return template.replace(/\{(\w+)\}/g, (_, key) => String(values[key]));
 }
 
-export function formatDay(date: Date, lang: Lang, options: Intl.DateTimeFormatOptions) {
-	return new Intl.DateTimeFormat(languages[lang].locale, { ...options, timeZone: 'UTC' }).format(date);
+export function countText(copy: ActivityCopy, count: number) {
+	return fillIn(count === 0 ? copy.count.none : count === 1 ? copy.count.one : copy.count.many, { count });
 }
 
-// The skyline's annotations and its accessible summary, shared by the full-year and the quarter view.
-export function skylineCopy(days: ActivityDay[], lang: Lang) {
-	const t = useTranslations(lang).activity;
-	const streak = longestStreak(days);
-	const peakDay = findDay(days, activity.peak.date);
-	const title = t.streak.replace('{days}', String(streak.length));
-	const range = t.range
-		.replace('{from}', formatDay(streak.from.date, lang, { day: 'numeric', month: 'short' }))
-		.replace('{to}', formatDay(streak.to.date, lang, { day: 'numeric', month: 'short' }));
-	const peakDate = formatDay(peakDay.date, lang, { weekday: 'long', day: 'numeric', month: 'short' });
-	const peakCount = t.peakCount.replace('{count}', String(activity.peak.count));
-	const chart = `${t.chartLabel.replace('{year}', String(activity.year)).replace('{total}', String(activity.total))} ${title}, ${range}. ${peakDate}, ${peakCount}.`;
-	return { streak, peakDay, streakTitle: title, streakRange: range, peakDate, peakCount, chartLabel: chart };
+const shortDate = (names: DateNames, { date }: ActivityDay) => `${date.getUTCDate()} ${names.monthsShort[date.getUTCMonth()]}`;
+export const longDate = (copy: ActivityCopy, names: DateNames, day: ActivityDay) => fillIn(copy.day, { weekday: names.weekdays[day.weekday], date: shortDate(names, day) });
+
+export function streakText(copy: ActivityCopy, names: DateNames, { length, from, to }: ReturnType<typeof longestStreak>) {
+	return { title: fillIn(copy.streak, { days: length }), range: fillIn(copy.range, { from: shortDate(names, from), to: shortDate(names, to) }) };
 }
