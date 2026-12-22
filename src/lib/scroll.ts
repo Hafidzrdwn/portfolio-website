@@ -1,4 +1,4 @@
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+export const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 let glide = 0;
 
 const easeInOutCubic = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
@@ -21,7 +21,7 @@ export function jumpTo(top: number) {
 function glideTo(target: HTMLElement) {
 	const from = scrollY;
 	const destination = () => Math.min(scrollY + target.getBoundingClientRect().top, document.documentElement.scrollHeight - innerHeight);
-	if (reducedMotion.matches) return jumpTo(destination());
+	if (reducedMotion()) return jumpTo(destination());
 	stopGlide();
 	const duration = glideMs(Math.abs(destination() - from));
 	const start = performance.now();

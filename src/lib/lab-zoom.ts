@@ -47,7 +47,7 @@ function focusArrival(to: Trip['to']) {
 function leaveOnEscape(event: KeyboardEvent) {
 	const home = document.querySelector<HTMLAnchorElement>('[data-lab-home]');
 	if (event.key !== 'Escape' || event.defaultPrevented || event.isComposing || !home || trip) return;
-	if (document.querySelector('dialog[open]') || (event.target instanceof HTMLInputElement && event.target.value)) return;
+	if (document.querySelector('dialog[open], [data-lab-floating]') || (event.target instanceof HTMLInputElement && event.target.value)) return;
 	navigate(home.href);
 }
 

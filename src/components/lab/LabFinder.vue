@@ -1,0 +1,118 @@
+<script setup lang="ts">
+import { computed, nextTick, ref, type ComponentPublicInstance } from 'vue';
+import { playground } from '../../data/playground';
+import { fill } from '../../lib/lab';
+import { findApp, useLab } from '../../lib/lab-session';
+import type { SortKey } from '../../lib/lab-shelf';
+import LabAppIcon from './LabAppIcon.vue';
+import LabEmpty from './LabEmpty.vue';
+import LabFinderSidebar from './LabFinderSidebar.vue';
+import LabIcon from './LabIcon.vue';
+import LabIconGrid from './LabIconGrid.vue';
+import LabKey from './LabKey.vue';
+import LabMenu from './LabMenu.vue';
+import LabWindow from './LabWindow.vue';
+
+defineProps<{ modKey: string }>();
+
+const { apps, copy, shelf, selected, openItem } = useLab();
+const { query, category, status, sort, hiddenCount, items, shown } = shelf;
+const text = copy.finder;
+const grid = ref<ComponentPublicInstance>();
+const sortOpen = ref(false);
+
+const appOf = (item: string) => findApp(apps, item);
+const heading = computed(() => {
+	const parts = [playground.categories.find(({ key }) => key === category.value)?.label, status.value && text.statuses[status.value]];
+	return parts.filter(Boolean).join(' · ') || text.heading;
+});
+const footer = computed(() => {
+	const isShown = shown.value.some(({ slug }) => slug === selected.value);
+	const inFolder = isShown && hiddenCount.value > 0;
+	return fill(inFolder ? text.selection : isShown ? text.selected : text.shown, { name: selected.value, count: inFolder ? hiddenCount.value : shown.value.length });
+});
+const sorts = computed(() => [(Object.keys(text.sorts) as SortKey[]).map((key) => ({ label: text.sorts[key], checked: sort.value === key, run: () => (sort.value = key) }))]);
+
+const steps: Record<string, (columns: number) => number> = {
+	ArrowLeft: () => -1,
+	ArrowRight: () => 1,
+	ArrowUp: (columns) => -columns,
+	ArrowDown: (columns) => columns,
+};
+
+// Moves the selection, and the keyboard focus with it unless the reader is typing in the search field.
+async function move(key: string) {
+	const list = grid.value!.$el as HTMLElement;
+	const columns = getComputedStyle(list).gridTemplateColumns.split(' ').length;
+	const at = items.value.indexOf(selected.value);
+	const last = items.value.length - 1;
+	let next = at < 0 ? 0 : at + steps[key](columns);
+	if (next > last && Math.floor(at / columns) < Math.floor(last / columns)) next = last;
+	if (next < 0 || next > last) return;
+	selected.value = items.value[next];
+	await nextTick();
+	const icon = list.children[next].querySelector('button')!;
+	if (document.activeElement?.matches('[data-lab-search]')) icon.scrollIntoView({ block: 'nearest' });
+	else icon.focus();
+}
+
+function openSelected() {
+	const item = items.value.includes(selected.value) ? selected.value : items.value[0];
+	if (item) openItem(item);
+}
+
+function onSearchKey(event: KeyboardEvent) {
+	const act = { ArrowUp: () => move(event.key), ArrowDown: () => move(event.key), Enter: openSelected, Escape: query.value ? () => (query.value = '') : undefined }[event.key];
+	if (!act || event.isComposing) return;
+	event.preventDefault();
+	act();
+}
+
+defineExpose({ move, openSelected });
+</script>
+
+<template>
+	<LabWindow id="finder" title="~/playground" :meta="fill(text.meta, { total: playground.total })" place="top-13.5 left-[calc(50%-688px)] h-[min(480px,calc(100%-368px))] w-155 shadow-[0_18px_48px_#0000001f]">
+		<div class="flex min-h-0 flex-1">
+			<LabFinderSidebar />
+			<div class="flex min-w-0 flex-1 flex-col">
+				<div class="flex items-center gap-2.5 border-b border-border px-4.5 py-3">
+					<h2 class="min-w-0 flex-1 truncate text-15 font-semibold text-ink-strong">{{ heading }}</h2>
+					<label class="flex w-52 items-center gap-1.5 rounded-md bg-bg-subtle px-2.5 py-1.5 rim rim-border focus-within:rim-success">
+						<LabIcon name="search" class="size-3.5 shrink-0 text-faint" />
+						<input
+							v-model="query"
+							data-lab-search
+							type="search"
+							:placeholder="text.search"
+							:aria-label="text.search"
+							class="min-w-0 flex-1 bg-transparent text-13 text-ink outline-none placeholder:text-faint [&::-webkit-search-cancel-button]:hidden"
+							@keydown="onSearchKey"
+						/>
+						<LabKey>{{ modKey === '⌘' ? '⌘K' : `${modKey} K` }}</LabKey>
+					</label>
+					<LabMenu v-model:open="sortOpen" :label="text.sortLabel" :groups="sorts" align-right>
+						{{ text.sorts[sort] }}
+						<LabIcon name="chevron-down" class="size-3.25" />
+					</LabMenu>
+				</div>
+				<LabEmpty v-if="!items.length" :shelf="shelf" :text="text" />
+				<div v-else class="min-h-0 flex-1 scroll-thin overflow-y-auto">
+					<LabIconGrid ref="grid" :still="Boolean(query)" class="grid grid-cols-[repeat(auto-fill,98px)] justify-between gap-y-1.5 p-3.5">
+						<li v-for="item in items" :key="item">
+							<LabAppIcon
+								:item="item"
+								:app="appOf(item)"
+								:more-label="fill(text.more, { count: hiddenCount })"
+								:statuses="text.statuses"
+								:selected="item === selected"
+								@click="openItem(item)"
+							/>
+						</li>
+					</LabIconGrid>
+				</div>
+				<p class="border-t border-border bg-bg-subtle px-4.5 py-2 font-mono text-11 text-faint" aria-live="polite">{{ footer }}</p>
+			</div>
+		</div>
+	</LabWindow>
+</template>

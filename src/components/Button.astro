@@ -1,30 +1,20 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
 import { Icon } from 'astro-icon/components';
+import { buttonBase, buttonScale, buttonTone, type ButtonSize, type ButtonVariant } from '../lib/button';
 
 interface Props extends HTMLAttributes<'a'> {
-	variant?: 'primary' | 'secondary';
-	size?: 'lg' | 'md' | 'lg-md' | 'touch';
+	variant?: ButtonVariant;
+	size?: ButtonSize;
 	icon?: string;
 	leadingIcon?: string;
 }
 
 const { variant = 'primary', size = 'lg', icon, leadingIcon, class: className, ...attrs } = Astro.props;
-
-const tone = {
-	primary: 'bg-inverse text-on-inverse shadow-[0_1px_2px_#0f234b1f]',
-	secondary: 'bg-bg text-ink rim rim-border-strong',
-};
-const scale = {
-	lg: { box: 'rounded-xl px-5 py-3.5 text-16', icon: 'size-4' },
-	md: { box: 'rounded-lg px-4 py-2.5 text-14', icon: 'size-3.75' },
-	touch: { box: 'rounded-xl px-4 py-3 text-15', icon: 'size-4' },
-	'lg-md': { box: 'rounded-xl px-5 py-3.5 text-16 lg:rounded-lg lg:px-4 lg:py-2.5 lg:text-14', icon: 'size-4 lg:size-3.75' },
-};
 ---
 
-<a class:list={['inline-flex items-center justify-center gap-2 font-medium', scale[size].box, tone[variant], className]} {...attrs}>
-	{leadingIcon && <Icon name={leadingIcon} class={scale[size].icon} />}
+<a class:list={[buttonBase, buttonScale[size].box, buttonTone[variant], className]} {...attrs}>
+	{leadingIcon && <Icon name={leadingIcon} class={buttonScale[size].icon} />}
 	<slot />
-	{icon && <Icon name={icon} class={scale[size].icon} />}
+	{icon && <Icon name={icon} class={buttonScale[size].icon} />}
 </a>
