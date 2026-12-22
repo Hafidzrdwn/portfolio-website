@@ -184,7 +184,7 @@ export const labAppTexts: Record<Lang, Record<PlaygroundSlug, LabAppText>> = {
 		'catatan-md': {
 			summary: 'Catatan Markdown yang tersimpan di browser',
 			description: 'Aplikasi catatan tanpa akun, semuanya tersimpan di perangkatmu. Kuarsipkan waktu sadar aku selalu balik ke file teks biasa.',
-			features: ['Pratinjau Markdown langsung', 'Tanpa akun, tanpa server', 'Bisa diekspor jadi file'],
+			features: ['Live preview Markdown', 'Tanpa akun, tanpa server', 'Bisa diekspor jadi file'],
 			learned: 'Menyimpan data di IndexedDB tanpa hilang',
 		},
 		'pomodoro-mini': {
@@ -201,9 +201,9 @@ export const labAppTexts: Record<Lang, Record<PlaygroundSlug, LabAppText>> = {
 		},
 		'css-batik': {
 			summary: 'Motif batik murni dari CSS',
-			description: 'Latihan main gradasi dan pengulangan. Tiap motif cuma beberapa baris CSS yang bisa kamu salin, perbesar, dan ganti warnanya.',
+			description: 'Latihan main gradient dan pengulangan. Tiap motif cuma beberapa baris CSS yang bisa kamu salin, perbesar, dan ganti warnanya.',
 			features: ['Motif kawung, parang, dan ceplok', 'Warnanya bisa diganti', 'Salin CSS sekali klik'],
-			learned: 'Sejauh mana gradasi bertumpuk bisa dipakai',
+			learned: 'Sejauh mana gradient bertumpuk bisa dipakai',
 		},
 		'tugas-bot': {
 			summary: 'Bot Telegram pengingat deadline kuliah',
@@ -214,7 +214,7 @@ export const labAppTexts: Record<Lang, Record<PlaygroundSlug, LabAppText>> = {
 		'kartu-ucapan': {
 			summary: 'Bikin kartu ucapan yang bisa dikirim sebagai gambar',
 			description: 'Pilih desain, tulis nama dan satu kalimat, lalu unduh kartunya. Paling ramai menjelang Lebaran, waktu semua orang butuh barengan.',
-			features: ['Delapan desain kartu', 'Unduh sebagai gambar', 'Nggak ada yang diunggah'],
+			features: ['Delapan desain kartu', 'Unduh sebagai gambar', 'Nggak ada yang di-upload'],
 			learned: 'Menggambar teks tajam di canvas',
 		},
 		'vue-starter': {
@@ -226,7 +226,7 @@ export const labAppTexts: Record<Lang, Record<PlaygroundSlug, LabAppText>> = {
 		'jam-kota': {
 			summary: 'Jam untuk tiga zona waktu Indonesia',
 			description: 'Tiga jam analog berjajar, buat Jakarta, Makassar, dan Jayapura. Alasan kecil buat menggambar jam pakai SVG.',
-			features: ['WIB, WITA, dan WIT sekaligus', 'Jarum detik yang halus', 'Mode layar penuh'],
+			features: ['WIB, WITA, dan WIT sekaligus', 'Jarum detik yang halus', 'Mode full screen'],
 			learned: 'Memutar bentuk SVG tanpa melenceng',
 		},
 		'express-starter': {

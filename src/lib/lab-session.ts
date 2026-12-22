@@ -1,7 +1,7 @@
 import { inject, nextTick, onBeforeUnmount, onMounted, provide, ref, shallowRef, type InjectionKey } from 'vue';
 import { playground, type PlaygroundSlug } from '../data/playground';
 import { openTab, type LabApp, type LabCopy, type LanguageLink } from './lab';
-import { createDesk } from './lab-desk';
+import { createDesk, type WindowId } from './lab-desk';
 import { createShelf, type ShelfItem } from './lab-shelf';
 import { createShell } from './lab-shell';
 
@@ -92,7 +92,8 @@ function keepAcrossLanguages({ apps, lang }: LabProps, { opened, selected, desk 
 		if (kept && kept.lang !== lang) {
 			opened.value = findApp(apps, kept.slug);
 			selected.value = kept.slug;
-			Object.assign(desk.windows, kept.windows);
+			// Written into the existing windows, since each LabWindow holds on to its own.
+			for (const [id, state] of Object.entries(kept.windows)) Object.assign(desk.windows[id as WindowId], state);
 		}
 		kept = undefined;
 	});
