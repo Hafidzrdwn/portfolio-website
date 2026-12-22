@@ -1,12 +1,10 @@
 import { navigate } from 'astro:transitions/client';
 import type { TransitionBeforePreparationEvent, TransitionBeforeSwapEvent } from 'astro:transitions/client';
-import { clearZoom, zoomLab } from './lab-zoom-motion';
-import { holdInPlace, jumpTo } from './scroll';
+import { clearZoom, enterLab, leaveLab, press } from './lab-zoom-motion';
+import { jumpTo } from './scroll';
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const typingDevice = matchMedia('(width >= 64rem) and (pointer: fine)');
-// Sections above the teaser can still change height in the first frames after a swap.
-const settleMs = 300;
 const isLab = (url: URL) => /^(\/id)?\/playground\/?$/.test(url.pathname);
 const findTeaser = () => document.querySelector<HTMLElement>('[data-lab-teaser]');
 
@@ -17,22 +15,23 @@ let trip: Trip | undefined;
 let teaserTop: number | undefined;
 let swipedByBrowser = false;
 
+function isOnScreen(element: HTMLElement) {
+	const { top, bottom } = element.getBoundingClientRect();
+	return bottom > 0 && top < innerHeight;
+}
+
 function nameTeaser() {
 	const teaser = findTeaser();
-	if (!teaser) return;
-	const { top, bottom } = teaser.getBoundingClientRect();
-	if (bottom > 0 && top < innerHeight) teaser.style.viewTransitionName = 'lab-teaser';
+	if (teaser && isOnScreen(teaser)) teaser.style.viewTransitionName = 'lab-teaser';
 }
 
 function scrollToTeaser() {
 	const teaser = findTeaser();
-	const section = teaser?.closest('section');
-	if (!teaser || !section) return;
-	// Offscreen sections only hold a placeholder height, so the ones around the teaser render now. They stay rendered, Firefox scrolls away when they turn lazy again.
-	for (const element of [section.previousElementSibling, section, section.nextElementSibling]) if (element instanceof HTMLElement) element.style.contentVisibility = 'visible';
+	if (!teaser) return;
+	// A lazy section is an empty box of a guessed height until it comes close, which would move the page mid-zoom. So all of them render now, and stay rendered because Firefox scrolls away when they turn lazy again. The containment is the one lazy sections have.
+	for (const section of document.querySelectorAll<HTMLElement>('.render-lazy')) Object.assign(section.style, { contentVisibility: 'visible', contain: 'content' });
 	const { top, height } = teaser.getBoundingClientRect();
 	jumpTo(scrollY + top - (teaserTop ?? (innerHeight - height) / 2));
-	holdInPlace(teaser, settleMs);
 }
 
 function endTrip() {
@@ -60,7 +59,8 @@ export function initLabZoom() {
 	document.addEventListener('keydown', leaveOnEscape);
 
 	document.addEventListener('astro:before-preparation', (event) => {
-		const { from, to, navigationType, signal } = event as TransitionBeforePreparationEvent;
+		const preparation = event as TransitionBeforePreparationEvent;
+		const { from, to, navigationType, signal, loader } = preparation;
 		endTrip();
 		if (isLab(from) === isLab(to)) return;
 		const started: Trip = { to: isLab(to) ? 'lab' : 'home', style: isLab(to) ? 'lab' : 'home' };
@@ -69,8 +69,15 @@ export function initLabZoom() {
 		trip = started;
 		signal.addEventListener('abort', () => trip === started && endTrip());
 		if (started.to === 'lab') {
-			teaserTop = findTeaser()?.getBoundingClientRect().top;
-			if (started.style === 'lab') nameTeaser();
+			const teaser = findTeaser();
+			teaserTop = teaser && isOnScreen(teaser) ? teaser.getBoundingClientRect().top : undefined;
+			if (teaser && started.style === 'lab') {
+				nameTeaser();
+				const pressed = press(teaser);
+				preparation.loader = async () => {
+					await Promise.all([loader(), pressed]);
+				};
+			}
 		}
 		root.dataset.labTrip = started.style;
 	});
@@ -80,7 +87,7 @@ export function initLabZoom() {
 		const current = trip;
 		const { newDocument, viewTransition } = event as TransitionBeforeSwapEvent;
 		newDocument.documentElement.dataset.labTrip = current.style;
-		if (current.style !== 'fade' && 'startViewTransition' in document) viewTransition.ready.then(() => zoomLab(current.to)).catch(() => {});
+		if (current.style !== 'fade' && 'startViewTransition' in document) viewTransition.ready.then(current.to === 'lab' ? enterLab : leaveLab).catch(() => {});
 		viewTransition.finished
 			.catch(() => {})
 			.then(() => {
