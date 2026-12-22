@@ -1,7 +1,7 @@
 import { navigate } from 'astro:transitions/client';
 import type { TransitionBeforePreparationEvent, TransitionBeforeSwapEvent } from 'astro:transitions/client';
 import { closeLogin, playLogin } from './lab-login';
-import { carryPaintOver, drainPaint, pourPaint, removePaint } from './lab-melt';
+import { meltLab } from './lab-melt';
 import { clearMotion, enterLab } from './lab-zoom-motion';
 import { jumpTo } from './scroll';
 
@@ -35,7 +35,7 @@ function endTrip() {
 	trip = undefined;
 	clearMotion();
 	closeLogin();
-	removePaint();
+	document.documentElement.style.removeProperty('view-transition-name');
 	delete document.documentElement.dataset.labTrip;
 }
 
@@ -77,11 +77,8 @@ export function initLabZoom() {
 				};
 			}
 		}
-		if (started.style === 'home') {
-			preparation.loader = async () => {
-				await Promise.all([loader(), pourPaint()]);
-			};
-		}
+		// A name of its own keeps the lab apart from the home page, so it can melt over it.
+		if (started.style === 'home') root.style.viewTransitionName = 'lab-page';
 		root.dataset.labTrip = started.style;
 	});
 
@@ -90,20 +87,18 @@ export function initLabZoom() {
 		const current = trip;
 		const { newDocument, viewTransition } = event as TransitionBeforeSwapEvent;
 		newDocument.documentElement.dataset.labTrip = current.style;
-		if (current.style === 'lab' && 'startViewTransition' in document) viewTransition.ready.then(enterLab).catch(() => {});
+		if (current.style !== 'fade' && 'startViewTransition' in document) viewTransition.ready.then(current.to === 'lab' ? enterLab : meltLab).catch(() => {});
 		viewTransition.finished
 			.catch(() => {})
-			.then(async () => {
+			.then(() => {
 				if (trip !== current) return;
+				endTrip();
 				focusArrival(current.to);
-				if (current.style === 'home') await drainPaint();
-				if (trip === current) endTrip();
 			});
 	});
 
 	document.addEventListener('astro:after-swap', () => {
 		if (trip?.to !== 'home') return;
-		carryPaintOver();
 		scrollToTeaser();
 	});
 }

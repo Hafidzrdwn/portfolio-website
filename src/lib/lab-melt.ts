@@ -1,65 +1,69 @@
-// The way home: wet paint runs down over the lab, the pages trade places while it covers the screen, and it drips off the home page. The paint is drawn once and only slides, reshaping it every frame made Firefox drop frames.
-const pourMs = 520;
-const drainMs = 620;
-// Lets go slowly and picks up speed, then leaves at the speed it had.
-const pourCurve = 'cubic-bezier(0.4, 0.1, 0.75, 0.85)';
-const drainCurve = 'cubic-bezier(0.2, 0.25, 0.7, 1)';
+import { draw } from './lab-zoom-motion';
+
+type Strand = { centre: number; width: number; length: number };
+
+// The way home: the lab itself runs down the screen like wet paint and leaves strands behind. Its dripping edge is drawn once and only slides, reshaping it every frame made Firefox drop frames.
+const meltMs = 1150;
+// Lets go slowly, then gravity has it.
+const meltCurve = 'cubic-bezier(0.45, 0.05, 0.75, 0.75)';
 
 const pointGap = 6;
-const dripGap = 95;
-// Shares of the screen height: the strands trailing above the paint, the paint itself, the drips running ahead of it.
-const tail = 0.22;
-const body = 1.06;
-const drips = 0.4;
-const paintHeight = tail + body + drips;
-
-let paint: HTMLElement | undefined;
+const strandGap = 105;
+// The longest strand, as a share of the screen height.
+const strandReach = 0.55;
+// The green paint showing around the page, thicker on the tips than on the sides.
+const rimSide = 7;
+const rimTip = 16;
+// The page sags slower than its edge runs, and stretches while it does.
+const sag = 0.4;
+const stretch = 1.35;
 
 const between = (least: number, most: number) => least + Math.random() * (most - least);
 
-// Steep sides and a round tip read as a drip, a sine would read as a wave.
-function dripEdge(longest: number) {
-	const count = Math.max(6, Math.round(innerWidth / dripGap));
-	const hanging = Array.from({ length: count }, (_, index) => ({
+function createStrands(longest: number): Strand[] {
+	const count = Math.max(5, Math.round(innerWidth / strandGap));
+	return Array.from({ length: count }, (_, index) => ({
 		centre: ((index + between(0, 1)) / count) * innerWidth,
-		width: between(0.2, 0.6) * dripGap,
-		// Most drips stay short and a few run far ahead.
-		length: between(0.3, 1) ** 2.5 * longest,
+		width: between(0.25, 0.65) * strandGap,
+		// Most stay short and a few hang on for long.
+		length: between(0.3, 1) ** 2 * longest,
 	}));
-	const xs = Array.from({ length: Math.ceil(innerWidth / pointGap) + 1 }, (_, index) => index * pointGap);
-	return xs.map((x) => ({ x, reach: Math.max(...hanging.map(({ centre, width, length }) => length * Math.exp(-(Math.abs((x - centre) / width) ** 3)))) }));
 }
 
-function paintCoat(colour: string, share: number) {
-	const top = dripEdge(tail * share * innerHeight).map(({ x, reach }) => `${x} ${Math.round(tail * innerHeight - reach)}`);
-	const bottom = dripEdge(drips * share * innerHeight).map(({ x, reach }) => `${x} ${Math.round((tail + body) * innerHeight + reach)}`);
-	return `<path fill="var(${colour})" d="M${[...top, ...bottom.reverse()].join('L')}Z"/>`;
+// Steep sides and a round tip read as a strand of paint, a sine would read as a wave.
+function strandEdge(strands: Strand[], longest: number, side = 0, tip = 0) {
+	return Array.from({ length: Math.ceil(innerWidth / pointGap) + 1 }, (_, index) => {
+		const x = index * pointGap;
+		const reach = Math.max(...strands.map(({ centre, width, length }) => length * Math.exp(-(Math.abs((x - centre) / (width - side)) ** 3))));
+		return [x, Math.round(longest - reach + tip)];
+	});
 }
 
-const slide = (screens: number, stretch = 1) => `translateY(${Math.round(screens * innerHeight)}px) scaleY(${stretch})`;
-const covering = slide(-tail - 0.03);
-
-export async function pourPaint() {
-	const layer = document.createElement('div');
-	layer.className = 'pointer-events-none fixed inset-x-0 top-0 z-60 origin-top will-change-transform';
-	layer.ariaHidden = 'true';
-	layer.style.height = `${paintHeight * innerHeight}px`;
-	layer.innerHTML = `<svg class="size-full">${paintCoat('--color-success-strong', 1)}${paintCoat('--color-commit-4', 0.7)}</svg>`;
-	document.body.append(layer);
-	paint = layer;
-	// The drips grow longer on the way down.
-	await layer.animate({ transform: [slide(-paintHeight * 0.75, 0.75), covering] }, { duration: pourMs, easing: pourCurve, fill: 'forwards' }).finished.catch(() => {});
+function pageShape(edge: number[][]) {
+	const bottom = innerHeight * 3;
+	return `polygon(${edge.map(([x, y]) => `${x}px ${y}px`).join(', ')}, ${innerWidth + pointGap}px ${bottom}px, 0px ${bottom}px)`;
 }
 
-export function carryPaintOver() {
-	if (paint) document.body.append(paint);
+// A picture instead of a second clip, which doubled the work per frame in Firefox.
+function paintPicture(edge: number[][], height: number) {
+	const theme = getComputedStyle(document.documentElement);
+	const [light, deep] = ['--color-commit-4', '--color-success-strong'].map((name) => theme.getPropertyValue(name).trim());
+	const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${innerWidth}" height="${height}"><linearGradient id="g" x2="0" y2="1"><stop stop-color="${light}"/><stop offset="1" stop-color="${deep}"/></linearGradient><path fill="url(#g)" d="M${edge.map((point) => point.join(' ')).join('L')}V${height}H0Z"/></svg>`;
+	return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
 }
 
-export async function drainPaint() {
-	await paint?.animate({ transform: [covering, slide(1.02)] }, { duration: drainMs, easing: drainCurve, fill: 'forwards' }).finished.catch(() => {});
-}
-
-export function removePaint() {
-	paint?.remove();
-	paint = undefined;
+export function meltLab() {
+	const longest = innerHeight * strandReach;
+	const strands = createStrands(longest);
+	const paint = paintPicture(strandEdge(strands, longest), Math.ceil(longest + rimTip));
+	const page = pageShape(strandEdge(strands, longest, rimSide, rimTip));
+	const [start, end] = [-longest - rimTip, innerHeight + 8];
+	const timing = { duration: meltMs, easing: meltCurve };
+	draw('group(lab-page)', { backgroundImage: [paint, paint] }, timing);
+	draw('group(lab-page)', { transform: [`translateY(${start}px)`, `translateY(${end}px)`] }, timing);
+	draw('image-pair(lab-page)', { clipPath: [page, page] }, timing);
+	// Moves against the edge it sits in, which leaves the page itself sagging down at its own pace.
+	draw('old(lab-page)', { transform: [`translateY(${-start}px) scaleY(1)`, `translateY(${innerHeight * sag - end}px) scaleY(${stretch})`] }, timing);
+	// The home page waits in the shade of the lab.
+	draw('new(root)', { opacity: [0.45, 1] }, { ...timing, easing: 'ease-in' });
 }

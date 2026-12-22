@@ -427,7 +427,6 @@ html[data-lab-trip="fade"]::view-transition-new(root) {
   animation-timing-function: ease-out;
 }
 
-/* On the way home paint covers the screen, so the pages trade places without any animation. */
 html:is([data-lab-trip="lab"], [data-lab-trip="home"]) {
   &::view-transition {
     background: var(--color-bg);
@@ -443,6 +442,25 @@ html:is([data-lab-trip="lab"], [data-lab-trip="home"]) {
 /* The login screen lies on top, so it can fade out over the lab. */
 html[data-lab-trip="lab"]::view-transition-old(root) {
   z-index: 1;
+}
+
+/* The melting lab, on a coat of green paint that shows along its edge. */
+html[data-lab-trip="home"] {
+  &::view-transition {
+    background: var(--color-surface-night);
+  }
+
+  &::view-transition-group(lab-page) {
+    z-index: 1;
+    animation: none;
+    background-repeat: no-repeat;
+  }
+
+  &::view-transition-old(lab-page) {
+    animation: none;
+    mix-blend-mode: normal;
+    transform-origin: top;
+  }
 }
 
 html[data-theme-switching]::view-transition {
