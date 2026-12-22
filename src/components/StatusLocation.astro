@@ -17,9 +17,10 @@ const t = useTranslations(Astro.currentLocale);
 	<span class="text-faint" aria-hidden="true">·</span>
 	<svg viewBox="0 0 13 13" class="size-3.25 fill-none stroke-current stroke-[1.2]" stroke-linecap="round" aria-hidden="true">
 		<circle cx="6.5" cy="6.5" r="5.9" />
-		<path d="M6.5 6.5l.46 3.1m-.46-3.1l-4.1 0" />
+		<path d="M6.5 6.5V3.4" class="origin-center [rotate:var(--hour-hand,172deg)]" />
+		<path d="M6.5 6.5V2.4" class="origin-center [rotate:var(--minute-hand,270deg)]" />
 	</svg>
-	{t.hero.status.time}
+	<span><time data-clock>{t.hero.status.time}</time> WIB</span>
 	<span class="text-faint" aria-hidden="true">·</span>
 	<span class="flex items-center gap-0.5">
 		{t.hero.status.activity}

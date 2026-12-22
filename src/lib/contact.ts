@@ -1,3 +1,5 @@
+import { formatTime } from './clock';
+
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
 const flightMs = 240;
@@ -61,10 +63,7 @@ function initComposer(card: HTMLElement) {
 		const bubble = (template.content.cloneNode(true) as DocumentFragment).firstElementChild as HTMLElement;
 		bubble.querySelector('[data-bubble-text]')!.textContent = text;
 		bubble.querySelector<HTMLAnchorElement>('[data-bubble-link]')!.href = url;
-		bubble.querySelector('time')!.textContent = new Date().toLocaleTimeString(document.documentElement.lang === 'id' ? 'id-ID' : 'en-GB', {
-			hour: '2-digit',
-			minute: '2-digit',
-		});
+		bubble.querySelector('time')!.textContent = formatTime(new Date());
 		pushBubble(list, bubble, field.getBoundingClientRect());
 		// The button is about to be disabled, which would drop a keyboard user's focus.
 		if (send.matches(':focus-visible')) field.focus();

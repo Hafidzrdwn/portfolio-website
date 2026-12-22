@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets';
+import avatarHead from '../../assets/avatar-head.png';
+import avatarWave from '../../assets/avatar-wave.png';
+
+const swap = 'absolute transition-[opacity,translate] duration-200 ease-out';
+const head = { src: avatarHead, alt: '', width: 156, height: 247 };
+const wave = { src: avatarWave, alt: '', width: 220, height: 293 };
+---
+
+<span class="pointer-events-none absolute inset-0 [clip-path:url(#hero-window)]">
+	<Image {...head} densities={[1, 2]} class:list={[swap, '-top-29.5 left-5.5 h-61.75 w-39 max-w-none object-cover group-data-waving/greeting:-translate-y-6 group-data-waving/greeting:opacity-0']} />
+	<span class:list={[swap, '-top-48.25 -left-2.5 h-73.25 w-55 translate-y-6 opacity-0 group-data-waving/greeting:translate-y-0 group-data-waving/greeting:opacity-100']}>
+		<Image {...wave} densities={[1, 2]} class="body size-full max-w-none object-cover" />
+		<Image {...wave} densities={[1, 2]} class="hand absolute inset-0 size-full max-w-none object-cover" />
+	</span>
+</span>
+
+<style>
+	/* One picture in two layers, split at the shirt cuff. The body keeps a stub of wrist so the turning hand leaves no gap. */
+	.body {
+		clip-path: polygon(33.5% 0, 100% 0, 100% 100%, 0 100%, 0 62.4%, 11.6% 62.4%, 15% 61.5%, 20% 61.5%, 23.4% 62.9%, 33.5% 61.5%);
+	}
+
+	.hand {
+		clip-path: polygon(0 38%, 33.5% 38%, 33.5% 61.5%, 23.6% 62.7%, 21.6% 64.8%, 17.2% 65.25%, 13.3% 64.3%, 11.7% 62.5%, 0 61.5%);
+		transform-origin: 17.6% 64%;
+	}
+
+	:global([data-waving]) .hand {
+		animation: greet 1.3s ease-in-out 150ms;
+	}
+
+	@keyframes greet {
+		10%,
+		42%,
+		75% {
+			rotate: 12deg;
+		}
+		25%,
+		58%,
+		90% {
+			rotate: -12deg;
+		}
+	}
+</style>

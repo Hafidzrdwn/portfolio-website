@@ -1,0 +1,19 @@
+---
+import { useTranslations } from '../../i18n';
+
+const [hello, ...rest] = useTranslations(Astro.currentLocale).hero.headline.greeting.split(' ');
+---
+
+<span>
+	<span class="relative inline-block">
+		{hello}
+		<svg viewBox="0 0 236 16" preserveAspectRatio="none" class="absolute top-[calc(50%+0.428em)] left-0 h-[0.154em] w-full overflow-visible fill-none stroke-success stroke-6" stroke-linecap="round" aria-hidden="true">
+			<path
+				d="M2 10c38-8 68 4 108-2 40-6 80 6 124-2"
+				pathLength="1"
+				class="opacity-0 transition-opacity duration-200 ease-out [stroke-dasharray:1] [stroke-dashoffset:1] group-data-waving/greeting:opacity-100 group-data-waving/greeting:transition-[stroke-dashoffset] group-data-waving/greeting:duration-400 group-data-waving/greeting:[stroke-dashoffset:0]"
+			></path>
+		</svg>
+	</span>
+	{` ${rest.join(' ')}`}
+</span>

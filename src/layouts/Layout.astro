@@ -27,7 +27,7 @@ const { title = t.meta.title } = Astro.props;
 		<Font cssVariable="--font-caveat" />
 		<title>{title}</title>
 		<script is:inline>
-			// Runs before the first paint so a saved dark theme never flashes light and a saved Indonesian choice opens in Indonesian. Mirrors lib/theme.ts and lib/lang.ts.
+			// Runs before the first paint so a saved dark theme never flashes light and a saved Indonesian choice opens in Indonesian. The hero sky starts at the right hour too. Mirrors lib/theme.ts, lib/lang.ts and lib/clock.ts.
 			(() => {
 				let pref = 'light';
 				let lang = 'en';
@@ -43,6 +43,8 @@ const { title = t.meta.title } = Astro.props;
 				const dark = pref === 'dark' || (pref === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
 				document.documentElement.dataset.theme = dark ? 'dark' : 'light';
 				document.documentElement.dataset.themePref = pref;
+				const hour = (new Date().getUTCHours() + 7) % 24;
+				document.documentElement.dataset.sky = hour < 5 || hour >= 18 ? 'night' : hour < 10 ? 'morning' : hour < 15 ? 'noon' : 'dusk';
 			})();
 		</script>
 		<ClientRouter />
@@ -50,12 +52,14 @@ const { title = t.meta.title } = Astro.props;
 	<body id="top">
 		<slot />
 		<script>
+			import { initClock } from '../lib/clock';
 			import { initLanguage } from '../lib/lang';
 			import { initNav } from '../lib/nav';
 			import { initReveal } from '../lib/reveal';
 			import { initAnchorScroll } from '../lib/scroll';
 			import { initTheme } from '../lib/theme';
 			initTheme();
+			initClock();
 			initAnchorScroll();
 			initLanguage();
 			// After initLanguage, so on a swap the nav reads the scroll position the language switch restored.

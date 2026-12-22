@@ -21,7 +21,8 @@ export const en: Dictionary = {
   },
   hero: {
     headline: { greeting: 'Hi, I’m', name: 'Hafidz.', build: 'I build', logic: 'the logic', reach: 'all the way', craft: 'to the UI' },
-    status: { time: '17:45 WIB', activity: 'coding' },
+    bubble: 'Hi! Nice to meet you',
+    status: { time: '17:45', activity: 'coding' },
     role: {
       before: 'I started out ',
       struck: 'frontend',

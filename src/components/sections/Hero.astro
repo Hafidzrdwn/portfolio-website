@@ -58,7 +58,7 @@ const ask = 'font-display font-semibold text-ink-strong';
 					'text' in part ? (
 						part.text
 					) : (
-						<a href={links[part.key as keyof typeof links]} target={part.key === 'email' ? undefined : '_blank'} rel="noopener" class="border-b border-border-strong pb-px leading-[1.45] text-ink-strong">
+						<a href={links[part.key as keyof typeof links]} target={part.key === 'email' ? undefined : '_blank'} rel="noopener" class="border-b border-border-strong pb-px leading-[1.45] text-ink-strong transition-colors duration-150 hover:border-ink-strong">
 							{socialLabels[part.key]}
 						</a>
 					),

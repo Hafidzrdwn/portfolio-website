@@ -19,7 +19,8 @@ export const id = {
   },
   hero: {
     headline: { greeting: 'Halo, aku', name: 'Hafidz.', build: 'Aku bangun', logic: 'logikanya', reach: 'sampai', craft: 'tampilannya' },
-    status: { time: '17.45 WIB', activity: 'lagi ngoding' },
+    bubble: 'Halo! Salam kenal ya',
+    status: { time: '17.45', activity: 'lagi ngoding' },
     role: {
       before: 'Aku developer ',
       struck: 'frontend',
