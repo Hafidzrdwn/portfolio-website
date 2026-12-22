@@ -1,11 +1,14 @@
 ---
 import { stack } from '../../data/stack';
+import { useTranslations } from '../../i18n';
+
+const { categories } = useTranslations(Astro.currentLocale).stack;
 
 const fallMs = 320;
 const fallGapMs = 80;
-// Drawn bottom up, so workflow lands first as the foundation and frontend tops the pile.
+// Drawn bottom up, so tools land first as the foundation and frontend tops the pile.
 const slabs = stack
-	.map(({ category, tools }, index) => ({ key: `layer-${index}`, label: `${category.toLowerCase()} · ${tools.length}`, top: 14 + index * 21 }))
+	.map(({ category, tools }, index) => ({ key: `layer-${index}`, label: `${categories[category].toLowerCase()} · ${tools.length}`, top: 14 + index * 21 }))
 	.reverse();
 const face = 'transition-[fill] duration-180 ease-out';
 ---

@@ -45,6 +45,7 @@ export const id = {
     eyebrow: '/stack',
     title: 'Alat yang aku\npakai tiap hari.',
     description: 'Bukan daftar semua yang pernah dicoba. Ini yang beneran dipakai di proyek dan kerjaan.',
+    categories: { frontend: 'Frontend', backend: 'Backend', database: 'Database', languages: 'Bahasa', tools: 'Tools' },
   },
   about: {
     eyebrow: '/tentang',

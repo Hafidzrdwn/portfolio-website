@@ -1,38 +1,74 @@
-// The brand color shows when its row is hovered. Brands that are near black keep the ink color, so they stay visible in dark mode.
-const tool = (name: string, icon: string, brand?: string) => ({ name, icon: `stack/${icon}`, brand });
+interface Tool {
+	name: string;
+	href: string;
+	icon: string;
+	// Shown when the row is hovered. Left out for near-black brands, which keep the ink color to stay visible in dark mode.
+	brand?: string;
+}
 
+const tool = (name: string, href: string, icon: string, brand?: string): Tool => ({ name, href, icon: `stack/${icon}`, brand });
+
+// The union of the CV's skills and the v1 site's tech stack. Frontend sits on top of the pile, tools are its base.
 export const stack = [
 	{
-		category: 'Frontend',
+		category: 'frontend',
 		tools: [
-			tool('Vue 3', 'vuedotjs', '#4fc08d'),
-			tool('Inertia.js', 'inertia', '#9553e9'),
-			tool('Livewire', 'livewire', '#fb70a9'),
-			tool('Alpine.js', 'alpinedotjs', '#8bc0d0'),
-			tool('Tailwind CSS', 'tailwindcss', '#06b6d4'),
-			tool('Bootstrap', 'bootstrap', '#7952b3'),
+			tool('Vue.js', 'https://vuejs.org', 'vuedotjs', '#4fc08d'),
+			tool('React', 'https://react.dev', 'react', '#61dafb'),
+			tool('Redux', 'https://redux.js.org', 'redux', '#764abc'),
+			tool('Astro', 'https://astro.build', 'astro', '#bc52ee'),
+			tool('Inertia.js', 'https://inertiajs.com', 'inertia', '#9553e9'),
+			tool('Livewire', 'https://livewire.laravel.com', 'livewire', '#fb70a9'),
+			tool('Alpine.js', 'https://alpinejs.dev', 'alpinedotjs', '#8bc0d0'),
+			tool('Tailwind CSS', 'https://tailwindcss.com', 'tailwindcss', '#06b6d4'),
+			tool('Bootstrap', 'https://getbootstrap.com', 'bootstrap', '#7952b3'),
+			tool('jQuery', 'https://jquery.com', 'jquery', '#0769ad'),
+			tool('SCSS', 'https://sass-lang.com', 'sass', '#cc6699'),
 		],
 	},
 	{
-		category: 'Backend',
+		category: 'backend',
 		tools: [
-			tool('Laravel', 'laravel', '#ff2d20'),
-			tool('PHP', 'php', '#777bb4'),
-			tool('Node.js', 'nodedotjs', '#5fa04e'),
-			tool('Express', 'express'),
-			tool('CodeIgniter', 'codeigniter', '#ef4223'),
+			tool('Laravel', 'https://laravel.com', 'laravel', '#ff2d20'),
+			tool('CodeIgniter', 'https://codeigniter.com', 'codeigniter', '#ef4223'),
+			tool('Node.js', 'https://nodejs.org', 'nodedotjs', '#5fa04e'),
+			tool('Express', 'https://expressjs.com', 'express'),
 		],
 	},
 	{
-		category: 'Database',
-		tools: [tool('MySQL', 'mysql', '#4479a1'), tool('PostgreSQL', 'postgresql', '#4169e1'), tool('MongoDB', 'mongodb', '#47a248'), tool('Prisma', 'prisma')],
+		category: 'database',
+		tools: [
+			tool('MySQL', 'https://www.mysql.com', 'mysql', '#4479a1'),
+			tool('PostgreSQL', 'https://www.postgresql.org', 'postgresql', '#4169e1'),
+			tool('MongoDB', 'https://www.mongodb.com', 'mongodb', '#47a248'),
+			tool('Supabase', 'https://supabase.com', 'supabase', '#3fcf8e'),
+			tool('SQLite', 'https://www.sqlite.org', 'sqlite'),
+			tool('Prisma', 'https://www.prisma.io', 'prisma'),
+		],
 	},
 	{
-		category: 'Mobile & AI',
-		tools: [tool('Flutter', 'flutter', '#02569b'), tool('Strapi', 'strapi', '#4945ff'), tool('Gemini API', 'googlegemini', '#8e75b2')],
+		category: 'languages',
+		tools: [
+			tool('PHP', 'https://www.php.net', 'php', '#777bb4'),
+			tool('JavaScript', 'https://developer.mozilla.org/en-US/docs/Web/JavaScript', 'javascript', '#f7df1e'),
+			tool('TypeScript', 'https://www.typescriptlang.org', 'typescript', '#3178c6'),
+			tool('Python', 'https://www.python.org', 'python', '#3776ab'),
+			// SQL has neither a logo nor a home page of its own.
+			{ name: 'SQL', href: 'https://en.wikipedia.org/wiki/SQL', icon: 'lucide:database' } as Tool,
+		],
 	},
 	{
-		category: 'Workflow',
-		tools: [tool('Git', 'git', '#f05032'), tool('Docker', 'docker', '#2496ed'), tool('Linux', 'linux'), tool('Jira', 'jira', '#0052cc'), tool('Figma', 'figma', '#f24e1e')],
+		category: 'tools',
+		tools: [
+			tool('Git', 'https://git-scm.com', 'git', '#f05032'),
+			tool('GitHub', 'https://github.com', 'github'),
+			tool('Firebase', 'https://firebase.google.com', 'firebase', '#dd2c00'),
+			tool('Playwright', 'https://playwright.dev', 'playwright', '#2ead33'),
+			tool('Postman', 'https://www.postman.com', 'postman', '#ff6c37'),
+			tool('DBeaver', 'https://dbeaver.io', 'dbeaver'),
+			tool('Figma', 'https://www.figma.com', 'figma', '#f24e1e'),
+			tool('Notion', 'https://www.notion.com', 'notion'),
+			tool('Trello', 'https://trello.com', 'trello', '#0052cc'),
+		],
 	},
-];
+] as const;

@@ -47,6 +47,7 @@ export const en: Dictionary = {
     eyebrow: '/stack',
     title: 'Tools I use\nevery day.',
     description: 'Not a list of everything I’ve tried. These are the ones I actually use in projects and at work.',
+    categories: { frontend: 'Frontend', backend: 'Backend', database: 'Database', languages: 'Languages', tools: 'Tools' },
   },
   about: {
     eyebrow: '/about',

@@ -26,17 +26,22 @@ const t = useTranslations(Astro.currentLocale).stack;
 					data-spot-on={`layer-${index}`}
 					class="group/row flex flex-col gap-3 py-4 transition-[background-color,box-shadow] duration-180 ease-out not-first:shadow-[inset_0_1px_0_var(--color-border)] data-lit:bg-success-soft data-lit:shadow-[inset_2px_0_0_var(--color-success)] md:flex-row md:items-center md:gap-6 md:px-4 md:py-6"
 				>
-					<dt class="font-mono text-13 text-faint transition-colors duration-180 group-data-lit/row:font-semibold group-data-lit/row:text-ink-strong md:w-30 md:shrink-0">{category}</dt>
+					<dt class="font-mono text-13 text-faint transition-colors duration-180 group-data-lit/row:font-semibold group-data-lit/row:text-ink-strong md:w-30 md:shrink-0">{t.categories[category]}</dt>
 					<dd class="flex flex-wrap gap-4 md:gap-4.5">
-						{tools.map(({ name, icon, brand }) => (
-							<span class="flex items-center gap-2 text-14 font-medium text-ink">
+						{tools.map(({ name, href, icon, brand }) => (
+							<a
+								href={href}
+								target="_blank"
+								rel="noopener"
+								class="relative flex items-center gap-2 rounded-2xs text-14 font-medium text-ink underline-offset-4 transition-[scale] duration-150 ease-out after:absolute after:-inset-2 hover:underline active:scale-[0.96]"
+							>
 								<Icon
 									name={icon}
 									style={brand && `--brand: ${brand}`}
 									class="size-4 text-ink-strong transition-colors duration-180 group-data-lit/row:text-[var(--brand,var(--color-ink-strong))]"
 								/>
 								{name}
-							</span>
+							</a>
 						))}
 					</dd>
 				</div>
