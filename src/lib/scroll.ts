@@ -17,6 +17,13 @@ export function jumpTo(top: number) {
 	scrollTo({ top, behavior: 'instant' });
 }
 
+// A lazy section is an empty box of a guessed height until it comes close, which would move the page after a jump. These render now, and stay rendered because Firefox scrolls away when they turn lazy again. The containment is the one lazy sections have.
+export function renderNow(sections: HTMLElement[]) {
+	for (const section of sections) Object.assign(section.style, { contentVisibility: 'visible', contain: 'content' });
+}
+
+export const lazySections = () => [...document.querySelectorAll<HTMLElement>('.render-lazy')];
+
 // The target is measured every frame because offscreen sections render as they come close and shift what lies below them.
 function glideTo(target: HTMLElement) {
 	const from = scrollY;

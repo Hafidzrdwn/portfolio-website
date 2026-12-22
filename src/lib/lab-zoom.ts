@@ -3,7 +3,7 @@ import type { TransitionBeforePreparationEvent, TransitionBeforeSwapEvent } from
 import { closeLogin, playLogin } from './lab-login';
 import { meltLab } from './lab-melt';
 import { clearMotion, enterLab } from './lab-zoom-motion';
-import { jumpTo } from './scroll';
+import { jumpTo, lazySections, renderNow } from './scroll';
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const typingDevice = matchMedia('(width >= 64rem) and (pointer: fine)');
@@ -25,8 +25,7 @@ function isOnScreen(element: HTMLElement) {
 function scrollToTeaser() {
 	const teaser = findTeaser();
 	if (!teaser) return;
-	// A lazy section is an empty box of a guessed height until it comes close, which would move the page after the scroll. So all of them render now, and stay rendered because Firefox scrolls away when they turn lazy again. The containment is the one lazy sections have.
-	for (const section of document.querySelectorAll<HTMLElement>('.render-lazy')) Object.assign(section.style, { contentVisibility: 'visible', contain: 'content' });
+	renderNow(lazySections());
 	const { top, height } = teaser.getBoundingClientRect();
 	jumpTo(scrollY + top - (teaserTop ?? (innerHeight - height) / 2));
 }

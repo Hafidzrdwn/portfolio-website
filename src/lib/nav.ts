@@ -9,6 +9,7 @@ const dockFreeEnd = 60;
 // A section becomes active when its top passes this share of the viewport height.
 const spyLine = 0.35;
 const cvDoneMs = 1800;
+const handheld = '(width < 64rem)';
 
 // A hover spy moves its pill only under the pointer and marks the active link some other way, the dock's pill follows the active section.
 type Spy = { root: HTMLElement; pill: HTMLElement; links: HTMLAnchorElement[]; hoverOnly: boolean; hovered?: HTMLAnchorElement };
@@ -18,6 +19,8 @@ let dock: HTMLElement | null = null;
 let spies: Spy[] = [];
 let sections: HTMLElement[] = [];
 let hidden = false;
+// After a swap the page shifts itself while its sections find their height, only the reader's own scrolling may hide the chrome.
+let readerScrolls = false;
 let lastY = 0;
 let frame = 0;
 
@@ -43,13 +46,14 @@ function activeSection() {
 	return sections.findLast((section) => section.getBoundingClientRect().top <= line)?.id;
 }
 
-const chromeHasFocus = () => !!(header?.contains(document.activeElement) || dock?.contains(document.activeElement));
+// A tapped control keeps focus, only focus from the keyboard has to keep the chrome in view.
+const chromeHasFocus = () => !!(header?.querySelector(':focus-visible') || dock?.querySelector(':focus-visible'));
 
 function update() {
 	const y = scrollY;
 	const delta = y - lastY;
 	if (Math.abs(delta) > scrollNoise) {
-		if (!isGliding()) hidden = delta > 0 && y > hideAfter && !chromeHasFocus();
+		if (readerScrolls && !isGliding()) hidden = delta > 0 && y > hideAfter && !chromeHasFocus();
 		lastY = y;
 	}
 	if (y <= floatAfter || chromeHasFocus()) hidden = false;
@@ -97,6 +101,9 @@ function connect() {
 	const chrome = [header, dock].filter((element): element is HTMLElement => !!element);
 	for (const element of chrome) element.dataset.instant = '';
 	lastY = scrollY;
+	readerScrolls = false;
+	// Chrome on Android draws a sticky header behind its address bar while the language swap fades, so there the chrome leaves with the old page and returns on the next scroll up.
+	if ('langSwitching' in document.documentElement.dataset && matchMedia(handheld).matches) hidden = true;
 	update();
 	requestAnimationFrame(() => requestAnimationFrame(() => chrome.forEach((element) => delete element.dataset.instant)));
 }
@@ -110,6 +117,7 @@ function confirmDownload(event: Event) {
 
 export function initNav() {
 	addEventListener('scroll', requestUpdate, { passive: true });
+	for (const input of ['wheel', 'touchmove', 'keydown', 'pointerdown']) addEventListener(input, () => (readerScrolls = true), { passive: true });
 	addEventListener('resize', requestUpdate, { passive: true });
 	document.addEventListener('focusin', requestUpdate);
 	document.addEventListener('click', confirmDownload);

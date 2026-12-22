@@ -1,6 +1,6 @@
 import { navigate } from 'astro:transitions/client';
 import type { TransitionBeforePreparationEvent, TransitionBeforeSwapEvent } from 'astro:transitions/client';
-import { isPlainClick, jumpTo } from './scroll';
+import { isPlainClick, jumpTo, lazySections, renderNow } from './scroll';
 
 const storageKey = 'lang';
 // The switch slides its pill to the choice before the page swaps, so the swap finds it already settled.
@@ -26,17 +26,22 @@ function captureScrollAnchor(): ScrollAnchor {
 	return { selector: current.id ? `#${current.id}` : 'footer', progress: -top / height };
 }
 
+// Browsers start rendering a lazy section up to about one and a half screens away, so two screens covers all that would still change height.
+function nearbySections() {
+	return lazySections().flatMap((section, index) => {
+		const { top, bottom } = section.getBoundingClientRect();
+		return bottom > -2 * innerHeight && top < 3 * innerHeight ? index : [];
+	});
+}
+
 function restoreScrollAnchor(anchor: ScrollAnchor) {
 	let top = 'top' in anchor ? anchor.top : document.documentElement.scrollHeight;
 	const section = 'selector' in anchor ? document.querySelector<HTMLElement>(anchor.selector) : null;
 	if (section && 'progress' in anchor) {
-		// An offscreen section only holds a placeholder height until it renders, so it renders now to be measured.
-		section.style.contentVisibility = 'visible';
 		const rect = section.getBoundingClientRect();
 		top = scrollY + rect.top + anchor.progress * rect.height;
 	}
 	jumpTo(top);
-	section?.style.removeProperty('content-visibility');
 }
 
 // The new page's images are already cached, eager sync decoding gets them into the incoming snapshot instead of popping in after it.
@@ -94,6 +99,7 @@ function showChoice(lang: string, animate: boolean) {
 export function initLanguage() {
 	const root = document.documentElement;
 	let anchor: ScrollAnchor | undefined;
+	let nearby: number[] = [];
 	let refocus: string | undefined;
 
 	document.addEventListener('pointerover', warmOtherLanguage, { passive: true });
@@ -136,6 +142,7 @@ export function initLanguage() {
 			};
 		}
 		anchor = captureScrollAnchor();
+		nearby = nearbySections();
 		refocus = focusTwin(document.activeElement);
 		root.dataset.langSwitching = '';
 	});
@@ -150,6 +157,7 @@ export function initLanguage() {
 
 	document.addEventListener('astro:after-swap', () => {
 		if (!anchor) return;
+		renderNow(lazySections().filter((_, index) => nearby.includes(index)));
 		restoreScrollAnchor(anchor);
 		if (refocus) document.querySelector<HTMLElement>(refocus)?.focus({ preventScroll: true });
 		anchor = refocus = undefined;
