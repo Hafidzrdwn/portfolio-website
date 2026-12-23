@@ -32,13 +32,23 @@ const { handle } = useTranslations(Astro.currentLocale).about;
 <script>
 	const doneMs = 1600;
 
+	// The clipboard API is missing outside https, such as on a phone that opens the dev server by its IP.
+	function copyFromField(text: string) {
+		const field = Object.assign(document.createElement('textarea'), { value: text, readOnly: true });
+		field.style.cssText = 'position: fixed; top: 0; opacity: 0; font-size: 16px';
+		document.body.append(field);
+		field.focus({ preventScroll: true });
+		field.setSelectionRange(0, text.length);
+		const copied = document.execCommand('copy');
+		field.remove();
+		return copied;
+	}
+
 	async function copy(button: HTMLElement) {
-		try {
-			await navigator.clipboard.writeText(button.dataset.copy!.replace('@', ''));
-		} catch {
-			// No clipboard outside https, so the name gets selected for a manual copy.
-			return getSelection()?.selectAllChildren(button.firstElementChild!);
-		}
+		const name = button.dataset.copy!.replace('@', '');
+		if (navigator.clipboard) await navigator.clipboard.writeText(name);
+		else if (!copyFromField(name)) return;
+		button.focus({ preventScroll: true });
 		const status = button.querySelector<HTMLElement>('[data-copy-status]')!;
 		button.dataset.done = '';
 		status.textContent = status.dataset.copyStatus!;

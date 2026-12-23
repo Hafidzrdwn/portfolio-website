@@ -1,11 +1,10 @@
 ---
-import { Icon } from 'astro-icon/components';
-import { aboutSocials } from '../../data/links';
 import { useTranslations } from '../../i18n';
 import AboutEvents from './AboutEvents.astro';
 import AboutHandle from './AboutHandle.astro';
 import AboutPhoto from './AboutPhoto.astro';
 import AboutProfile from './AboutProfile.astro';
+import AboutSocials from './AboutSocials.astro';
 
 const t = useTranslations(Astro.currentLocale).about;
 ---
@@ -31,17 +30,7 @@ const t = useTranslations(Astro.currentLocale).about;
 					<p class="text-14 font-medium whitespace-nowrap text-ink-strong lg:font-normal lg:text-muted">{t.socialsLabel}</p>
 					<AboutHandle class="lg:order-last" />
 				</div>
-				<ul class="flex gap-1.5 lg:gap-2">
-					{
-						aboutSocials.map(({ name, icon, href }) => (
-							<li>
-								<a href={href} aria-label={name} class="grid size-10 place-items-center rounded-xl bg-bg text-ink transition-[background-color,color,translate,scale] duration-180 ease-out rim rim-border hover:bg-inverse hover:text-on-inverse active:scale-96 motion-safe:hover:-translate-y-0.5">
-									<Icon name={icon} class="size-4.5" />
-								</a>
-							</li>
-						))
-					}
-				</ul>
+				<AboutSocials />
 			</div>
 		</div>
 	</div>
