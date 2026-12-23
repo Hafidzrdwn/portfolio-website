@@ -11,11 +11,13 @@ import Stack from './sections/Stack.astro';
 import SiteDock from './SiteDock.astro';
 import SiteFooter from './SiteFooter.astro';
 import SiteNav from './SiteNav.astro';
+import SkipLink from './SkipLink.astro';
 ---
 
 <Layout>
+	<SkipLink />
 	<SiteNav />
-	<main>
+	<main id="main">
 		<Hero />
 		<Stack />
 		<About />

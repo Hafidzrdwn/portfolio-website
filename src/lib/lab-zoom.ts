@@ -4,6 +4,7 @@ import { closeLogin, playLogin } from './lab-login';
 import { meltLab } from './lab-melt';
 import { clearMotion, enterLab } from './lab-zoom-motion';
 import { jumpTo, lazySections, renderNow } from './scroll';
+import { captureScrollAnchor, restoreScrollAnchor, type ScrollAnchor } from './scroll-anchor';
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const typingDevice = matchMedia('(width >= 64rem) and (pointer: fine)');
@@ -15,6 +16,8 @@ type Trip = { to: 'lab' | 'home'; style: 'lab' | 'home' | 'fade' };
 let trip: Trip | undefined;
 // Where the teaser sat on screen when the reader left, so the way back ends in the same place.
 let teaserTop: number | undefined;
+// Set when the reader left from the nav with the teaser out of sight, the way back then ends where they were reading.
+let leftAt: ScrollAnchor | undefined;
 let swipedByBrowser = false;
 
 function isOnScreen(element: HTMLElement) {
@@ -22,10 +25,11 @@ function isOnScreen(element: HTMLElement) {
 	return bottom > 0 && top < innerHeight;
 }
 
-function scrollToTeaser() {
+function returnToPlace() {
 	const teaser = findTeaser();
 	if (!teaser) return;
 	renderNow(lazySections());
+	if (leftAt) return restoreScrollAnchor(leftAt);
 	const { top, height } = teaser.getBoundingClientRect();
 	jumpTo(scrollY + top - (teaserTop ?? (innerHeight - height) / 2));
 }
@@ -39,7 +43,7 @@ function endTrip() {
 }
 
 function focusArrival(to: Trip['to']) {
-	if (to === 'home') document.querySelector<HTMLElement>('[data-lab-open]')?.focus({ preventScroll: true });
+	if (to === 'home') document.querySelector<HTMLElement>(leftAt ? '[data-spy-link="playground"]' : '[data-lab-open]')?.focus({ preventScroll: true });
 	else if (typingDevice.matches) document.querySelector<HTMLElement>('[data-lab-search]')?.focus({ preventScroll: true });
 }
 
@@ -69,6 +73,7 @@ export function initLabZoom() {
 			const teaser = findTeaser();
 			const visible = teaser && isOnScreen(teaser);
 			teaserTop = visible ? teaser.getBoundingClientRect().top : undefined;
+			leftAt = visible ? undefined : captureScrollAnchor();
 			// The forward button goes straight in, the login belongs to the click.
 			if (visible && started.style === 'lab' && navigationType !== 'traverse') {
 				preparation.loader = async () => {
@@ -98,6 +103,6 @@ export function initLabZoom() {
 
 	document.addEventListener('astro:after-swap', () => {
 		if (trip?.to !== 'home') return;
-		scrollToTeaser();
+		returnToPlace();
 	});
 }

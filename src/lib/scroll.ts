@@ -72,6 +72,11 @@ export function initAnchorScroll() {
 			if (!jump) return;
 			event.preventDefault();
 			glideTo(jump.target);
+			// A link opened from the keyboard takes the focus along, so Tab goes on from the section.
+			if (event.detail === 0) {
+				jump.target.tabIndex = -1;
+				jump.target.focus({ preventScroll: true });
+			}
 			history.replaceState(history.state, '', jump.hash);
 		},
 		{ capture: true },

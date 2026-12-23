@@ -7,7 +7,8 @@ export const id = {
     stack: 'Stack',
     about: 'Tentang',
     experience: 'Pengalaman',
-    projects: 'Karya',
+    projects: 'Proyek',
+    lab: 'Lab',
     contact: 'Kontak',
   },
   controls: {
@@ -16,6 +17,7 @@ export const id = {
     cv: 'Unduh CV',
     cvShort: 'CV',
     dock: 'Navigasi bagian',
+    skip: 'Langsung ke konten',
   },
   hero: {
     headline: { greeting: 'Halo, aku', name: 'Hafidz.', build: 'Aku bangun', logic: 'logikanya', reach: 'sampai', craft: 'tampilannya' },
@@ -141,8 +143,8 @@ export const id = {
     },
   },
   projects: {
-    eyebrow: '/karya',
-    title: 'Karya pilihan.',
+    eyebrow: '/proyek',
+    title: 'Proyek pilihan.',
     description: 'Tiap proyek berawal dari masalah nyata. Klik untuk lihat apa yang aku bangun dan hasilnya.',
     descriptionTouch: 'Tiap proyek berawal dari masalah nyata. Ketuk proyek buat lihat apa yang aku bangun dan hasilnya.',
     filters: { all: 'Semua', web: 'Web', mobile: 'Mobile' },

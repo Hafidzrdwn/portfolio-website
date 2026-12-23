@@ -10,6 +10,8 @@ const dockFreeEnd = 60;
 const spyLine = 0.35;
 const cvDoneMs = 1800;
 const handheld = '(width < 64rem)';
+// Past the projects the reader has seen the work, so the contact link lights up.
+const inviteAfter = 'projects';
 
 // A hover spy moves its pill only under the pointer and marks the active link some other way, the dock's pill follows the active section.
 type Spy = { root: HTMLElement; pill: HTMLElement; links: HTMLAnchorElement[]; hoverOnly: boolean; hovered?: HTMLAnchorElement };
@@ -25,8 +27,11 @@ let lastY = 0;
 let frame = 0;
 
 function placePill({ pill, links, hoverOnly, hovered }: Spy, active: string | undefined) {
-	const target = hovered ?? (hoverOnly ? undefined : links.find((link) => link.hash === `#${active}`));
-	for (const link of links) link.toggleAttribute('aria-current', link.hash === `#${active}`);
+	const target = hovered ?? (hoverOnly ? undefined : links.find((link) => link.dataset.spyLink === active));
+	for (const link of links) {
+		if (link.dataset.spyLink === active) link.setAttribute('aria-current', 'location');
+		else link.removeAttribute('aria-current');
+	}
 	if (!target) {
 		pill.style.opacity = '0';
 		return;
@@ -62,6 +67,9 @@ function update() {
 	const atEnd = document.documentElement.scrollHeight - innerHeight - y < dockFreeEnd;
 	dock?.toggleAttribute('data-hidden', hidden || (atEnd && !chromeHasFocus()));
 	const active = activeSection();
+	const order = sections.map(({ id }) => id);
+	const invites = order.indexOf(active ?? '') > order.indexOf(inviteAfter);
+	for (const element of [header, dock]) element?.toggleAttribute('data-invite', invites);
 	for (const spy of spies) placePill(spy, active);
 }
 
@@ -78,15 +86,13 @@ function connect() {
 	spies = [...document.querySelectorAll<HTMLElement>('[data-spy]')].map((root) => ({
 		root,
 		pill: root.querySelector<HTMLElement>('[data-spy-pill]')!,
-		links: [...root.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')],
+		links: [...root.querySelectorAll<HTMLAnchorElement>('[data-spy-link]')],
 		hoverOnly: root.dataset.spy === 'hover',
 	}));
-	sections = [...new Set(spies.flatMap(({ links }) => links.map((link) => document.getElementById(link.hash.slice(1)))))].filter(
-		(section): section is HTMLElement => !!section,
-	);
+	sections = [...document.querySelectorAll<HTMLElement>('main > section[id]')];
 	for (const spy of spies) {
 		spy.root.addEventListener('pointerover', (event) => {
-			const link = (event.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
+			const link = (event.target as Element).closest<HTMLAnchorElement>('[data-spy-link]');
 			if (!link || event.pointerType === 'touch') return;
 			spy.hovered = link;
 			placePill(spy, activeSection());

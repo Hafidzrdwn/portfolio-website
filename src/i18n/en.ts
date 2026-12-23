@@ -8,8 +8,9 @@ export const en: Dictionary = {
   nav: {
     stack: 'Stack',
     about: 'About',
-    experience: 'Experiences',
+    experience: 'Experience',
     projects: 'Projects',
+    lab: 'Lab',
     contact: 'Contact',
   },
   controls: {
@@ -18,6 +19,7 @@ export const en: Dictionary = {
     cv: 'Download CV',
     cvShort: 'CV',
     dock: 'Jump to section',
+    skip: 'Skip to content',
   },
   hero: {
     headline: { greeting: 'Hi, I’m', name: 'Hafidz.', build: 'I build', logic: 'the logic', reach: 'all the way', craft: 'to the UI' },

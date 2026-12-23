@@ -1,11 +1,16 @@
 ---
+import { getRelativeLocaleUrl } from 'astro:i18n';
 import { Icon } from 'astro-icon/components';
 import { sections, cvUrl } from '../data/links';
-import { useTranslations } from '../i18n';
+import { getLang, useTranslations } from '../i18n';
 import LangSwitch from './LangSwitch.astro';
 import Wordmark from './Wordmark.astro';
 
-const t = useTranslations(Astro.currentLocale);
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+const places = sections.map((id) => ({ id, href: `#${id}`, label: t.nav[id] }));
+// In the order of the page, so the dot under the active link only ever moves one way.
+const links = [...places.slice(0, -1), { id: 'playground', href: getRelativeLocaleUrl(lang, 'playground'), label: t.nav.lab }, ...places.slice(-1)];
 const glide = 'duration-500 ease-[cubic-bezier(0.2,0,0,1)] motion-reduce:transition-none';
 const swapIcon = 'col-start-1 row-start-1 transition-[opacity,scale,filter,rotate,translate] duration-300 ease-[cubic-bezier(0.2,0,0,1)]';
 ---
@@ -22,7 +27,7 @@ const swapIcon = 'col-start-1 row-start-1 transition-[opacity,scale,filter,rotat
 		class:list={[
 			'pointer-events-auto mx-auto flex max-w-full items-center justify-between rounded-[28px] transition-[max-width,padding,background-color,box-shadow,backdrop-filter]',
 			'group-data-floating/nav:max-w-xl group-data-floating/nav:bg-glass-strong group-data-floating/nav:py-1.5 group-data-floating/nav:pr-1.5 group-data-floating/nav:pl-4',
-			'group-data-floating/nav:shadow-[0_10px_30px_#0f172a1f,inset_0_0_0_1px_var(--color-glass-line)] group-data-floating/nav:backdrop-blur-[14px] lg:group-data-floating/nav:max-w-208',
+			'group-data-floating/nav:shadow-[0_10px_30px_#0f172a1f,inset_0_0_0_1px_var(--color-glass-line)] group-data-floating/nav:backdrop-blur-[14px] lg:group-data-floating/nav:max-w-216',
 			glide,
 		]}
 	>
@@ -39,9 +44,17 @@ const swapIcon = 'col-start-1 row-start-1 transition-[opacity,scale,filter,rotat
 				aria-hidden="true"
 			></span>
 			{
-				sections.map((id) => (
-					<a href={`#${id}`} class="relative rounded-full px-3 py-1.5 text-14 font-medium text-muted transition-colors duration-150 after:absolute after:bottom-0 after:left-1/2 after:size-1 after:-translate-x-1/2 after:scale-0 after:rounded-full after:bg-success after:transition-[scale] after:duration-200 after:ease-out hover:text-ink-strong aria-[current]:text-ink-strong aria-[current]:after:scale-100 motion-reduce:after:transition-none">
-						{t.nav[id]}
+				links.map(({ id, href, label }) => (
+					<a
+						href={href}
+						data-spy-link={id}
+						class:list={[
+							'relative flex items-center gap-1.5 rounded-full px-3 py-1.5 text-14 font-medium text-muted transition-colors duration-150 after:absolute after:bottom-0 after:left-1/2 after:size-1 after:-translate-x-1/2 after:scale-0 after:rounded-full after:bg-success after:transition-[scale] after:duration-200 after:ease-out hover:text-ink-strong aria-[current]:text-ink-strong aria-[current]:after:scale-100 motion-reduce:after:transition-none',
+							id === 'contact' && 'duration-300 group-data-invite/nav:text-success-text',
+						]}
+					>
+						{id === 'playground' && <Icon name="lucide:terminal" class="size-3.5" />}
+						{label}
 					</a>
 				))
 			}
@@ -55,7 +68,7 @@ const swapIcon = 'col-start-1 row-start-1 transition-[opacity,scale,filter,rotat
 				data-theme-toggle
 				aria-label={t.controls.theme}
 				aria-pressed="false"
-				class="grid size-8 cursor-pointer place-items-center rounded-full text-ink transition-[scale] duration-150 ease-out active:scale-[0.96]"
+				class="tap-area grid size-8 cursor-pointer place-items-center rounded-full text-ink transition-[scale] duration-150 ease-out active:scale-[0.96]"
 			>
 				<Icon name="lucide:moon" class:list={['size-4 dark:scale-25 dark:-rotate-90 dark:opacity-0 dark:blur-xs', swapIcon]} />
 				<Icon name="lucide:sun" class:list={['size-4 scale-25 rotate-90 opacity-0 blur-xs dark:scale-100 dark:rotate-0 dark:opacity-100 dark:blur-none', swapIcon]} />
@@ -65,7 +78,7 @@ const swapIcon = 'col-start-1 row-start-1 transition-[opacity,scale,filter,rotat
 				href={cvUrl}
 				download
 				data-cv
-				class="group/cv flex items-center gap-1 rounded-full bg-ink-strong px-2.5 py-1.5 text-13 font-semibold text-bg transition-[scale] duration-150 ease-out active:scale-[0.96] lg:gap-1.5 lg:px-3.5"
+				class="group/cv tap-area flex items-center gap-1 rounded-full bg-ink-strong px-2.5 py-1.5 text-13 font-semibold text-bg transition-[scale] duration-150 ease-out active:scale-[0.96] lg:gap-1.5 lg:px-3.5"
 			>
 				<span class="lg:hidden" aria-hidden="true">{t.controls.cvShort}</span>
 				<span class="max-lg:sr-only">{t.controls.cv}</span>

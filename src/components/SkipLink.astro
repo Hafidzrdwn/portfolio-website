@@ -1,0 +1,9 @@
+---
+import { useTranslations } from '../i18n';
+
+const t = useTranslations(Astro.currentLocale);
+---
+
+<a href="#main" class="fixed top-3 left-3 z-60 -translate-y-20 rounded-lg bg-ink-strong px-3.5 py-2.5 text-14 font-semibold text-bg focus-visible:translate-y-0">
+	{t.controls.skip}
+</a>
