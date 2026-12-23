@@ -13,7 +13,7 @@ const { event, open = false } = Astro.props;
 const flag = open ? '' : undefined;
 // The stacked role has to fit the phone card too.
 const roleSize = event.role.length > 8 ? 'text-44 lg:text-64' : event.role.length > 6 ? 'text-52 lg:text-64' : 'text-64';
-const roleEchoes = ['group-data-open/event:opacity-25', 'group-data-open/event:opacity-55', 'group-data-open/event:opacity-100'];
+const roleEchoes = ['opacity-25', 'opacity-55', 'opacity-100'];
 const fade = 'transition-[opacity,visibility] duration-150 ease-out motion-reduce:transition-none';
 ---
 
@@ -21,9 +21,11 @@ const fade = 'transition-[opacity,visibility] duration-150 ease-out motion-reduc
 	data-event
 	data-open={flag}
 	data-selected={flag}
-	class="group/event relative h-105 w-51 shrink-0 snap-start overflow-hidden rounded-sheet bg-surface-night transition-[width,flex-grow,rotate,box-shadow] duration-260 ease-out data-open:w-74 motion-reduce:transition-none lg:min-w-0 lg:flex-204 lg:data-open:z-1 lg:data-open:flex-540 lg:data-open:not-data-selected:shadow-[0_18px_36px_#0a0a0a40] lg:motion-safe:data-open:not-data-selected:rotate-[-1.2deg]"
+	class="group/event relative h-105 w-51 shrink-0 snap-start overflow-hidden rounded-sheet bg-surface-night transition-[width,flex-grow] duration-260 ease-out data-open:w-74 motion-reduce:transition-none lg:min-w-0 lg:flex-204 lg:data-open:flex-540"
 >
-	<Image src={eventPhotos[event.key]} alt="" widths={[752, 1376]} sizes="752px" class="absolute inset-0 size-full object-cover" />
+	<!-- The photo keeps its size while the card widens around it, so nothing is scaled again on every frame. -->
+	<Image src={eventPhotos[event.key]} alt="" widths={[752, 1376]} sizes="752px" class="absolute inset-y-0 left-1/2 h-full w-188 max-w-none -translate-x-1/2 object-cover" />
+	<span class="absolute inset-0 bg-surface-night/45 transition-opacity duration-260 ease-out group-data-open/event:opacity-0 motion-reduce:transition-none"></span>
 	<span class="absolute inset-0 bg-[linear-gradient(to_bottom,#0d0d0d99,#0d0d0d1a_40%,#0d0d0d33_55%,#0d0d0df0)]"></span>
 
 	<div class:list={['absolute inset-0 group-data-open/event:invisible group-data-open/event:opacity-0', fade]} aria-hidden="true">
@@ -45,8 +47,7 @@ const fade = 'transition-[opacity,visibility] duration-150 ease-out motion-reduc
 				roleEchoes.map((echo, index) => (
 					<span
 						aria-hidden={index < roleEchoes.length - 1 ? 'true' : undefined}
-						style={`--delay: ${index * 60}ms`}
-						class:list={['block translate-y-3 opacity-0 not-first:-mt-3.5 group-data-open/event:translate-y-0 group-data-open/event:transition-[opacity,translate] group-data-open/event:delay-(--delay) group-data-open/event:duration-260 group-data-open/event:ease-out motion-reduce:transition-none!', echo]}
+						class:list={['block not-first:-mt-3.5', echo]}
 					>
 						{event.role}
 					</span>

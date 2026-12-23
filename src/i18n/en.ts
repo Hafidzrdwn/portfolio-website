@@ -61,11 +61,12 @@ export const en: Dictionary = {
       { label: 'Focus', value: 'Full-stack web', sub: 'now digging into data science, ML, DL and AI' },
     ],
     paragraphs: [
-      'I’m happiest in the parts nobody sees: tidying up data flow, building APIs that are nice to use, then working down to the UI. The habit stuck from when I first learned CodeIgniter in 2021.',
-      'When I’m not coding, I’m usually helping vocational students build their first websites, trying out new tools, or talking through project ideas that may never ship.',
+      'I’m an Information Systems student who spends most of the day between clean interfaces and solid backend logic. I moved from classroom theory to real projects early, through internships, contracts and freelance work.',
+      'I care less about titles and more about the impact of the code I write. If it makes someone’s life easier or a system run faster, I’m in.',
+      'I also enjoy a good conversation, from system architecture to life in general. Reach out if you want to build something, or just to talk.',
     ],
     socialsLabel: 'Find me on',
-    handle: '@hafidzrdwn everywhere',
+    handle: { name: '@hafidzrdwn', copy: 'Copy username', copied: 'copied' },
     events: {
       title: 'Events & volunteering',
       subtitle: 'Where I teach, speak on stage, or judge.',

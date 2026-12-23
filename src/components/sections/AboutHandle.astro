@@ -1,0 +1,55 @@
+---
+import { Icon } from 'astro-icon/components';
+import { useTranslations } from '../../i18n';
+
+interface Props {
+	class?: string;
+}
+
+const { handle } = useTranslations(Astro.currentLocale).about;
+---
+
+<button
+	type="button"
+	data-copy={handle.name}
+	aria-label={`${handle.copy} ${handle.name}`}
+	class:list={['group/copy tap-area relative inline-grid w-fit cursor-pointer items-center font-mono text-11 text-faint transition-colors duration-150 hover:text-ink-strong lg:text-12', Astro.props.class]}
+>
+	<span class="flex items-center gap-1.5 transition-[opacity,translate] duration-180 ease-out [grid-area:1/1] group-data-done/copy:-translate-y-1 group-data-done/copy:opacity-0 motion-reduce:translate-y-0">
+		{handle.name}
+		<Icon name="lucide:copy" class="size-3" />
+	</span>
+	<span
+		class="flex translate-y-1 items-center gap-1.5 text-success-text opacity-0 transition-[opacity,translate] duration-180 ease-out [grid-area:1/1] group-data-done/copy:translate-y-0 group-data-done/copy:opacity-100 motion-reduce:translate-y-0"
+		aria-hidden="true"
+	>
+		{handle.copied}
+		<Icon name="lucide:check" class="size-3" />
+	</span>
+	<span role="status" class="sr-only" data-copy-status={handle.copied}></span>
+</button>
+
+<script>
+	const doneMs = 1600;
+
+	async function copy(button: HTMLElement) {
+		try {
+			await navigator.clipboard.writeText(button.dataset.copy!.replace('@', ''));
+		} catch {
+			// No clipboard outside https, so the name gets selected for a manual copy.
+			return getSelection()?.selectAllChildren(button.firstElementChild!);
+		}
+		const status = button.querySelector<HTMLElement>('[data-copy-status]')!;
+		button.dataset.done = '';
+		status.textContent = status.dataset.copyStatus!;
+		setTimeout(() => {
+			delete button.dataset.done;
+			status.textContent = '';
+		}, doneMs);
+	}
+
+	document.addEventListener('click', (event) => {
+		const button = (event.target as Element).closest<HTMLElement>('[data-copy]');
+		if (button) copy(button);
+	});
+</script>

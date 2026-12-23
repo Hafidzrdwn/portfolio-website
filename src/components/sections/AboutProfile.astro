@@ -3,6 +3,8 @@ import { Image } from 'astro:assets';
 import photo from '../../assets/about-photo.png';
 import { commitLevelFill, commitTile } from '../../data/commit-panel';
 import { useTranslations } from '../../i18n';
+import AboutCommitWave from './AboutCommitWave.astro';
+import AboutNote from './AboutNote.astro';
 
 interface Props {
 	class?: string;
@@ -11,11 +13,12 @@ interface Props {
 const { facts, noteShort, photoAlt } = useTranslations(Astro.currentLocale).about;
 ---
 
-<div data-reveal="about-note-short" data-reveal-ms="400" class:list={['flex gap-4', Astro.props.class]}>
-	<div class="relative w-34 shrink-0 overflow-hidden rounded-panel bg-bg-subtle rim rim-border">
+<div class:list={['flex gap-4', Astro.props.class]}>
+	<div data-reveal="about-commits-short" data-reveal-ms="1300" class="relative w-34 shrink-0 overflow-hidden rounded-panel bg-bg-subtle rim rim-border">
 		<svg viewBox="0 0 136 238" class="absolute inset-x-0 top-0 w-34" aria-hidden="true">
 			{commitTile.map((row, y) => [...row].map((level, x) => <rect x={x * 15 + 4} y={y * 15 + 4} width="12" height="12" rx="2" class={commitLevelFill[level]} />))}
 		</svg>
+		<AboutCommitWave step={15} cell={12} x={4} y={4} />
 		<Image src={photo} alt={photoAlt} width={196} height={400} densities={[1, 2]} class="absolute top-2 -left-7.5 h-100 w-49 max-w-none object-contain" />
 	</div>
 
@@ -31,11 +34,13 @@ const { facts, noteShort, photoAlt } = useTranslations(Astro.currentLocale).abou
 				))
 			}
 		</dl>
-		<p class="flex items-center gap-2 pt-1.5 text-ink">
-			<svg viewBox="0 0 34 18" style="--delay: 200ms" class="write-in h-4.5 w-8.5 shrink-0 fill-none stroke-current stroke-[1.8]" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-				<path d="M31.5 3.2c-3.5 4.7-8 7-13.5 7.6S7.8 10.6 3.8 8.3M10.3 3.2 3.5 8.2l5.5 6.3" />
-			</svg>
-			<span class="write-in -rotate-3 py-[3px] font-hand text-20 leading-[1.05] whitespace-pre-line">{noteShort}</span>
-		</p>
+		<AboutNote
+			name="about-note-short"
+			text={noteShort}
+			size={20}
+			class="flex items-center gap-2 pt-1.5 text-ink"
+			textClass="-rotate-3"
+			arrow={{ class: 'h-4.5 w-8.5 shrink-0 max-xs:hidden', viewBox: '0 0 34 18', shaft: 'M31.5 3.2c-3.5 4.7-8 7-13.5 7.6S7.8 10.6 3.8 8.3', head: 'M10.3 3.2 3.5 8.2l5.5 6.3' }}
+		/>
 	</div>
 </div>
