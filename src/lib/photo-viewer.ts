@@ -3,37 +3,54 @@ import { reducedMotion, setScrollLocked } from './scroll';
 const closeMs = 150;
 const settleMs = 120;
 
-// Shows the event photos without the text on top. The page follows along, so closing lands on the card seen last.
-export function initEventViewer(root: HTMLElement, selectCard: (index: number) => void) {
-	const viewer = root.querySelector<HTMLDialogElement>('[data-event-viewer]')!;
+interface Options {
+	/** Buttons whose data-view-photo is the number of a photo. */
+	openers: Iterable<HTMLElement>;
+	/** The small image the page already loaded, shown until the large one arrives. */
+	thumb: (photo: number) => HTMLImageElement;
+	isListed?: (photo: number) => boolean;
+	/** The page follows along: closing hands over the photo seen last when it is not the one opened. */
+	onLeave: (photo: number) => void;
+}
+
+export function initPhotoViewer(name: string, { openers, thumb, isListed = () => true, onLeave }: Options) {
+	const viewer = document.querySelector<HTMLDialogElement>(`[data-photo-viewer="${name}"]`)!;
 	const track = viewer.querySelector<HTMLElement>('[data-track]')!;
 	const label = viewer.querySelector<HTMLElement>('[data-position-label]')!;
-	const photos = viewer.querySelectorAll('img');
-	const openers = [...root.querySelectorAll<HTMLElement>('[data-view-photo]')];
-	const total = openers.length;
+	const slides = [...track.children] as HTMLElement[];
+	let listed: number[] = [];
 	let opened = 0;
+	let overDialog = false;
 	let index = 0;
 	let settle = 0;
 
 	const mark = (next: number) => {
 		index = next;
-		label.textContent = viewer.dataset.position!.replace('{n}', String(index + 1)).replace('{total}', String(total));
+		label.textContent = viewer.dataset.position!.replace('{n}', String(index + 1)).replace('{total}', String(listed.length));
 	};
 
 	const show = (next: number, behavior: ScrollBehavior) => {
-		mark((next + total) % total);
+		mark((next + listed.length) % listed.length);
 		track.scrollTo({ left: index * track.clientWidth, behavior });
 	};
 	const step = (by: number) => show(index + by, reducedMotion() ? 'instant' : 'smooth');
 
 	const open = (opener: HTMLElement) => {
 		const { left, top, width, height } = opener.getBoundingClientRect();
-		setScrollLocked(true);
-		// The photo the card already loaded stands in until the large one arrives.
-		openers.forEach((other, i) => (photos[i].style.backgroundImage = `url("${other.closest('[data-event]')!.querySelector('img')!.currentSrc}")`));
+		// A dialog below already locked the page, and unlocks it when it closes.
+		overDialog = !!document.querySelector('dialog:modal');
+		if (!overDialog) setScrollLocked(true);
+		listed = slides.map((_, photo) => photo).filter(isListed);
+		slides.forEach((slide, photo) => {
+			slide.hidden = !listed.includes(photo);
+			const image = slide.querySelector('img')!;
+			const clear = () => (image.style.backgroundImage = '');
+			image.style.backgroundImage = `url("${thumb(photo).currentSrc}")`;
+			image.decode().then(clear, clear);
+		});
 		viewer.showModal();
 		viewer.style.transformOrigin = `${left + width / 2 - viewer.offsetLeft}px ${top + height / 2 - viewer.offsetTop}px`;
-		opened = openers.indexOf(opener);
+		opened = listed.indexOf(Number(opener.dataset.viewPhoto));
 		show(opened, 'instant');
 	};
 
@@ -61,8 +78,8 @@ export function initEventViewer(root: HTMLElement, selectCard: (index: number) =
 	});
 	viewer.addEventListener('close', () => {
 		delete viewer.dataset.closing;
-		setScrollLocked(false);
-		if (index !== opened) selectCard(index);
+		if (!overDialog) setScrollLocked(false);
+		if (index !== opened) onLeave(listed[index]);
 	});
 	track.addEventListener(
 		'scroll',

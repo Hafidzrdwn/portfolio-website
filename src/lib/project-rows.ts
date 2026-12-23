@@ -54,11 +54,21 @@ function setOpen(row: HTMLElement, open: boolean) {
 	row.querySelector('[data-toggle-project]')!.setAttribute('aria-expanded', String(open));
 }
 
+const openedRow = (list: HTMLElement) => list.querySelector<HTMLElement>('[data-row][data-open]');
+
+// Opens a row the reader did not click, so it may be off the screen and is scrolled to once the rows have settled.
+export function openProjectRow(list: HTMLElement, row: HTMLElement) {
+	const opened = openedRow(list);
+	if (opened && opened !== row) setOpen(opened, false);
+	if (opened !== row) setOpen(row, true);
+	setTimeout(() => row.scrollIntoView({ block: 'center', behavior: reducedMotion.matches ? 'instant' : 'smooth' }), flightMs);
+}
+
 export function initProjectRows(list: HTMLElement) {
 	list.addEventListener('click', (event) => {
 		const row = (event.target as Element).closest('[data-toggle-project]')?.closest<HTMLElement>('[data-row]');
 		if (!row) return;
-		const opened = list.querySelector<HTMLElement>('[data-row][data-open]');
+		const opened = openedRow(list);
 		if (opened === row) return setOpen(row, false);
 
 		// A tall case folding above would pull the clicked row off the screen.

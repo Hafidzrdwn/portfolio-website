@@ -179,6 +179,7 @@ export const en: Dictionary = {
     private: 'The repo and demo are private.',
     toggle: 'Open {name} details',
     peekHint: 'click to open',
+    viewer: { label: 'Project images', open: 'Enlarge image' },
     sheet: { position: '{n} of {total}', previous: 'Previous project', next: 'Next project', close: 'Close' },
     items: {
       sintesis: {

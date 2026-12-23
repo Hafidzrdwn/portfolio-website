@@ -1,12 +1,19 @@
 ---
 import { projects } from '../../data/projects';
 import { useTranslations } from '../../i18n';
+import PhotoViewer from '../PhotoViewer.astro';
 import ProjectsFilter from './ProjectsFilter.astro';
 import ProjectsPeek from './ProjectsPeek.astro';
 import ProjectsRow from './ProjectsRow.astro';
 import ProjectsSheet from './ProjectsSheet.astro';
 
 const t = useTranslations(Astro.currentLocale).projects;
+const photos = projects.map(({ key, name, role, stack, image }) => ({
+	src: image,
+	title: name,
+	meta: [role, ...stack.slice(0, 3)].join(' · '),
+	description: t.items[key].summary,
+}));
 ---
 
 <section id="projects" class="render-lazy page-x flex flex-col gap-6 bg-bg py-14 lg:gap-10 lg:py-24">
@@ -26,11 +33,14 @@ const t = useTranslations(Astro.currentLocale).projects;
 		<ProjectsPeek />
 	</div>
 	<ProjectsSheet />
+	<PhotoViewer name="projects" ratio={43 / 24} labels={{ ...t.sheet, ...t.viewer }} photos={photos} />
 </section>
 
 <script>
+	import { initPhotoViewer } from '../../lib/photo-viewer';
 	import { initProjectPeek } from '../../lib/project-peek';
-	import { initProjectFilter, initProjectRows } from '../../lib/project-rows';
+	import { initProjectFilter, initProjectRows, openProjectRow } from '../../lib/project-rows';
+	import { initProjectSheet } from '../../lib/project-sheet';
 
 	document.addEventListener('astro:page-load', () => {
 		const list = document.querySelector<HTMLElement>('[data-project-list]');
@@ -38,5 +48,15 @@ const t = useTranslations(Astro.currentLocale).projects;
 		initProjectRows(list);
 		initProjectFilter(document.querySelector<HTMLElement>('[data-project-filter]')!, list);
 		initProjectPeek(list, document.querySelector<HTMLElement>('[data-peek]')!);
+
+		const sheet = document.querySelector<HTMLDialogElement>('[data-project-sheet]')!;
+		const showInSheet = initProjectSheet(sheet);
+		const rows = [...list.querySelectorAll<HTMLElement>('[data-row]')];
+		initPhotoViewer('projects', {
+			openers: document.querySelectorAll<HTMLElement>('#projects [data-view-photo]'),
+			thumb: (photo) => rows[photo].querySelector<HTMLImageElement>('[data-thumb]')!,
+			isListed: (photo) => !rows[photo].hidden,
+			onLeave: (photo) => (sheet.open ? showInSheet(photo) : openProjectRow(list, rows[photo])),
+		});
 	});
 </script>

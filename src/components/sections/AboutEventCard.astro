@@ -7,10 +7,11 @@ import type { Dictionary } from '../../i18n/id';
 
 interface Props {
 	event: Dictionary['about']['events']['items'][number];
+	index: number;
 	open?: boolean;
 }
 
-const { event, open = false } = Astro.props;
+const { event, index, open = false } = Astro.props;
 const { viewer } = useTranslations(Astro.currentLocale).about.events;
 const photo = eventPhotos[event.key];
 const flag = open ? '' : undefined;
@@ -86,7 +87,7 @@ const fade = 'transition-[opacity,visibility] duration-150 ease-out motion-reduc
 				<p class="text-14 font-medium text-balance text-night-ink">{event.meta}</p>
 				<button
 					type="button"
-					data-view-photo
+					data-view-photo={index}
 					aria-label={`${viewer.open}, ${event.title}`}
 					class="tap-area pointer-events-auto flex h-8.5 min-w-8.5 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full bg-surface-night/60 text-13 font-medium text-paper transition-[background-color,color,scale] duration-150 ease-out rim rim-night-line hover:bg-paper hover:text-surface-night active:scale-96 focus-visible:outline-paper xl:px-3"
 				>

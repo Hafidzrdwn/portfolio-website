@@ -1,8 +1,9 @@
 ---
 import { Icon } from 'astro-icon/components';
+import { eventPhotos } from '../../data/events';
 import { useTranslations } from '../../i18n';
+import PhotoViewer from '../PhotoViewer.astro';
 import AboutEventCard from './AboutEventCard.astro';
-import AboutEventViewer from './AboutEventViewer.astro';
 
 const t = useTranslations(Astro.currentLocale).about.events;
 // One open card and the closed ones share the row 540 to 204, as in the design.
@@ -31,7 +32,7 @@ const steps = [
 		aria-label={t.title}
 		class="@container flex snap-x snap-mandatory gap-3 overflow-x-auto [scrollbar-width:none] lg:items-center lg:gap-4 lg:overflow-visible"
 	>
-		{t.items.map((event, index) => <AboutEventCard event={event} open={index === 0} />)}
+		{t.items.map((event, index) => <AboutEventCard event={event} index={index} open={index === 0} />)}
 	</ul>
 	<div class="flex items-center justify-between lg:hidden">
 		<span class="flex items-center gap-1" aria-hidden="true">
@@ -61,15 +62,21 @@ const steps = [
 			}
 		</div>
 	</div>
-	<AboutEventViewer />
+	<PhotoViewer name="events" ratio={3 / 2} labels={t.viewer} photos={t.items.map((event) => ({ ...event, src: eventPhotos[event.key].src }))} />
 </div>
 
 <script>
-	import { initEventViewer } from '../../lib/event-viewer';
 	import { initEvents } from '../../lib/events';
+	import { initPhotoViewer } from '../../lib/photo-viewer';
 
 	document.addEventListener('astro:page-load', () => {
 		const root = document.querySelector<HTMLElement>('[data-events]');
-		if (root) initEventViewer(root, initEvents(root));
+		if (!root) return;
+		const cards = root.querySelectorAll('[data-event]');
+		initPhotoViewer('events', {
+			openers: root.querySelectorAll<HTMLElement>('[data-view-photo]'),
+			thumb: (photo) => cards[photo].querySelector('img')!,
+			onLeave: initEvents(root),
+		});
 	});
 </script>
