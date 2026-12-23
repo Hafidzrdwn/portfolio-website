@@ -1,13 +1,16 @@
 <script setup lang="ts">
-import { statusFill, tileTone, type LabApp } from '../../lib/lab';
+import { playground } from '../../data/playground';
+import { fill, statusFill, tileTone, type LabApp, type LabCopy } from '../../lib/lab';
 import type { ShelfItem } from '../../lib/lab-shelf';
 import LabIcon from './LabIcon.vue';
 
-const props = defineProps<{ item: ShelfItem; app?: LabApp; moreLabel: string; statuses: Record<LabApp['status'], string>; selected?: boolean }>();
+const props = defineProps<{ item: ShelfItem; app?: LabApp; text: LabCopy['finder']; hiddenCount: number; selected?: boolean }>();
 
-const special = { more: { icon: 'folder', tile: 'folder' }, readme: { icon: 'file-text', tile: 'file' } } as const;
-const look = props.app ?? special[props.item as keyof typeof special];
-const name = () => (props.item === 'more' ? props.moreLabel : props.item === 'readme' ? 'README.md' : props.item);
+const special = { more: { icon: 'folder', tile: 'folder' }, up: { icon: 'folder-up', tile: 'folder' }, readme: { icon: 'file-text', tile: 'file' } } as const;
+const folder = playground.folders.find(({ key }) => key === props.item);
+const look = props.app ?? (folder ? { icon: folder.icon, tile: 'folder' as const } : special[props.item as keyof typeof special]);
+const names: Record<string, () => string> = { more: () => fill(props.text.more, { count: props.hiddenCount }), up: () => '..', readme: () => 'README.md' };
+const name = () => folder?.label ?? names[props.item]?.() ?? props.item;
 </script>
 
 <template>
@@ -25,12 +28,13 @@ const name = () => (props.item === 'more' ? props.moreLabel : props.item === 're
 		</span>
 		<span
 			:class="[
-				'max-w-full truncate rounded-xs px-1.5 py-0.5 font-mono text-11 font-medium max-lg:leading-[15px] lg:max-w-27 lg:text-12',
+				'line-clamp-3 max-w-full rounded-xs px-1.5 text-center max-lg:px-1 max-lg:tracking-[-0.3px] max-xs:px-0.5 max-xs:tracking-[-0.5px] py-0.5 font-mono text-11 font-medium max-lg:leading-[15px] lg:max-w-27 lg:text-12',
 				selected ? 'bg-ink-strong text-bg' : 'bg-bg text-ink-strong',
 			]"
 		>
-			{{ name() }}
+			<template v-for="(part, index) in name().split(/(?<=_)/)" :key="part"><wbr v-if="index" />{{ part }}</template>
 		</span>
-		<span v-if="app" class="sr-only">, {{ statuses[app.status] }}</span>
+		<span v-if="app" class="sr-only">, {{ text.statuses[app.status] }}</span>
+		<span v-else-if="item === 'up'" class="sr-only">{{ text.heading }}</span>
 	</button>
 </template>

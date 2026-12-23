@@ -2,9 +2,9 @@
 import { computed, nextTick, ref, shallowRef } from 'vue';
 import { cvUrl, links } from '../../data/links';
 import { playground } from '../../data/playground';
-import { fill, type LabApp } from '../../lib/lab';
+import type { LabApp } from '../../lib/lab';
 import { findApp, type LabProps } from '../../lib/lab-session';
-import { createShelf, type ShelfItem } from '../../lib/lab-shelf';
+import { createShelf, isApp, type ShelfItem } from '../../lib/lab-shelf';
 import { reducedMotion } from '../../lib/scroll';
 import LabAppIcon from './LabAppIcon.vue';
 import LabAppInfo from './LabAppInfo.vue';
@@ -39,9 +39,10 @@ async function openApp(app: LabApp, from?: Element) {
 const iconOf = (event: Event) => (event.currentTarget as Element).querySelector('span')!;
 
 function press(item: ShelfItem, event: Event) {
-	if (item === 'more') shelf.expanded.value = true;
+	if (isApp(item)) openApp(findApp(props.apps, item), iconOf(event));
 	else if (item === 'readme') readmeScreen.value!.open(iconOf(event));
-	else openApp(findApp(props.apps, item), iconOf(event));
+	else if (item === 'up') shelf.reset();
+	else shelf.enter(item);
 }
 
 const holdMs = 450;
@@ -50,7 +51,7 @@ let justHeld = false;
 
 function startHold(item: ShelfItem, event: PointerEvent) {
 	justHeld = false;
-	if (item === 'more' || item === 'readme' || event.pointerType === 'mouse') return;
+	if (!isApp(item) || event.pointerType === 'mouse') return;
 	const from = iconOf(event).getBoundingClientRect();
 	holdTimer = window.setTimeout(() => {
 		justHeld = true;
@@ -96,8 +97,8 @@ const dock = computed<DockItem[][]>(() => {
 				<LabAppIcon
 					:item="item"
 					:app="findApp(apps, item)"
-					:more-label="fill(copy.finder.more, { count: hiddenCount })"
-					:statuses="copy.finder.statuses"
+					:text="copy.finder"
+					:hidden-count="hiddenCount"
 					class="touch-manipulation select-none [-webkit-touch-callout:none]"
 					@click="press(item, $event)"
 					@pointerdown="startHold(item, $event)"

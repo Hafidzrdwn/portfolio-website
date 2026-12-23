@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { playground, type PlaygroundStatus } from '../../data/playground';
+import { playground } from '../../data/playground';
 import { statusFill, tileTone, type LabApp, type LabCopy } from '../../lib/lab';
 import LabIcon from './LabIcon.vue';
 
 defineProps<{ recent: LabApp; copy: LabCopy }>();
 const emit = defineEmits<{ open: [from: Element] }>();
-const statuses = Object.keys(playground.statuses) as PlaygroundStatus[];
+const statuses = Object.keys(playground.statuses) as (keyof typeof playground.statuses)[];
 </script>
 
 <template>

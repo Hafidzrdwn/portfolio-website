@@ -1,5 +1,5 @@
 import { ref } from 'vue';
-import { playground } from '../data/playground';
+import { playground, type PlaygroundFolder } from '../data/playground';
 import { fill, type LabApp, type LabCopy } from './lab';
 
 export type Line = { id: number; kind: 'command' | 'note' | 'apps'; text: string; apps?: LabApp[] };
@@ -7,6 +7,7 @@ export type Line = { id: number; kind: 'command' | 'note' | 'apps'; text: string
 export interface ShellActions {
 	open: (app: LabApp) => void;
 	code: (app: LabApp) => void;
+	browse: (folder?: PlaygroundFolder) => void;
 	random: () => LabApp;
 	readme: () => void;
 	theme: (theme: string) => void;
@@ -21,8 +22,9 @@ const languages = ['en', 'id'];
 export function createShell(apps: LabApp[], copy: LabCopy['terminal'], actions: ShellActions) {
 	const lines = ref<Line[]>([]);
 	const history: string[] = [];
-	const types = [...playground.categories.map(({ key }) => key), ...Object.keys(playground.statuses)];
+	const types = [...playground.groups.map(({ key }) => key), ...Object.keys(playground.statuses)];
 	const slugs = apps.map(({ slug }) => slug);
+	const folders = playground.folders.map(({ key }) => key);
 	let nextId = 0;
 
 	function print(kind: Line['kind'], text: string, listed?: LabApp[]) {
@@ -50,17 +52,25 @@ export function createShell(apps: LabApp[], copy: LabCopy['terminal'], actions: 
 		describe(app);
 	}
 
+	function openNamed(name: string) {
+		const folder = folders.find((key) => key === name.toLowerCase().replace(/\/$/, ''));
+		if (!folder) return withApp('open', name, open);
+		actions.browse(folder);
+		note(`→ ${folder}/ ${copy.openedFolder}`);
+	}
+
 	const commands: Record<string, (argument: string) => void> = {
 		help: () => {
 			note(Object.keys(commands).filter((name) => !hidden.includes(name)).join('  '));
 			note(copy.help);
 		},
 		ls: (type) => {
-			const wanted = type.replace(/^-\S*\s*/, '').toLowerCase();
+			const wanted = type.replace(/^-\S*\s*|\/$/g, '').toLowerCase();
 			if (wanted && !types.includes(wanted)) return usage(`ls [${types.join('|')}]`);
-			print('apps', '', apps.filter(({ category, status }) => !wanted || category === wanted || status === wanted));
+			print('apps', '', apps.filter(({ category, status }) => (wanted ? category === wanted || status === wanted : !folders.some((key) => key === category))));
+			if (!wanted) note(playground.folders.map(({ label }) => label).join('  '));
 		},
-		open: (name) => withApp('open', name, open),
+		open: openNamed,
 		code: (name) =>
 			withApp('code', name, (app) => {
 				actions.code(app);
@@ -76,9 +86,10 @@ export function createShell(apps: LabApp[], copy: LabCopy['terminal'], actions: 
 		clear: () => (lines.value = []),
 		exit: actions.home,
 		cat: (file) => (/^readme/i.test(file) ? commands.readme('') : usage('cat README.md')),
+		cd: (name) => (/^(\.\.|~)?\/?$/.test(name) ? actions.browse() : openNamed(name)),
 		sudo: () => note(copy.sudo),
 	};
-	const hidden = ['help', 'cat', 'sudo'];
+	const hidden = ['help', 'cat', 'cd', 'sudo'];
 
 	function run(input: string) {
 		const line = input.trim();
@@ -94,7 +105,7 @@ export function createShell(apps: LabApp[], copy: LabCopy['terminal'], actions: 
 	// Fills in as much as all matching words share, the way a shell does on Tab.
 	function complete(input: string) {
 		const [, before, word] = input.match(/^(.*\s)?(\S*)$/)!;
-		const choices: Record<string, string[]> = { open: slugs, code: slugs, ls: types, theme: themes, lang: languages };
+		const choices: Record<string, string[]> = { open: [...slugs, ...folders], cd: folders, code: slugs, ls: types, theme: themes, lang: languages };
 		const pool = before ? (choices[before.trim()] ?? []) : Object.keys(commands);
 		const found = pool.filter((choice) => choice.startsWith(word));
 		if (!word || !found.length) return input;

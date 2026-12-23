@@ -9,7 +9,7 @@ import LabMenu, { type MenuItem } from './LabMenu.vue';
 
 const props = defineProps<{ homeUrl: string; themes: LabProps['themes']; languages: LanguageLink[]; lang: string; modKey: string }>();
 
-const { apps, copy, shelf, desk, shell, opened, openApp, focusSearch, focusTerminal } = useLab();
+const { apps, copy, desk, shell, opened, openApp, showCategory, focusSearch, focusTerminal } = useLab();
 const menu = copy.menu;
 const summary = fill(menu.summary, { total: playground.total, live: playground.statuses.live });
 const openMenu = ref<string>();
@@ -17,12 +17,6 @@ const theme = ref('');
 
 watch(openMenu, () => (theme.value = document.documentElement.dataset.themePref ?? 'light'));
 
-function showCategory(category: typeof shelf.category.value) {
-	shelf.reset();
-	shelf.category.value = category;
-	shelf.expanded.value = true;
-	desk.open('finder');
-}
 
 function showCommands() {
 	focusTerminal();
@@ -38,6 +32,7 @@ const menus = computed<{ name: string; groups: MenuItem[][] }[]>(() => [
 				{ label: copy.finder.heading, icon: 'layout-grid', run: () => showCategory(undefined) },
 				...playground.categories.map(({ key, label, icon }) => ({ label, icon, run: () => showCategory(key) })),
 			],
+			playground.folders.map(({ key, label, icon }) => ({ label, icon, run: () => showCategory(key) })),
 			[{ label: menu.random, icon: 'shuffle', run: () => openApp(randomApp(apps, opened.value).slug) }],
 		],
 	},

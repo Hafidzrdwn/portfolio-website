@@ -20,8 +20,9 @@ export interface LanguageLink {
 
 export const statusFill: Record<PlaygroundStatus, string> = {
 	live: 'bg-success',
-	oss: 'bg-info',
-	archived: 'bg-archived',
+	building: 'bg-building',
+	code: 'bg-info',
+	archived: 'bg-faint',
 };
 
 export const tileTone: Record<TileTone | 'folder' | 'file', string> = {

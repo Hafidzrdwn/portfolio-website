@@ -49,7 +49,7 @@
   --pf-brand-github: #1f2328;
   --pf-paper-faint: #11111166;
   --pf-info: #6366f1;
-  --pf-archived: #9ca3af;
+  --pf-building: #f59e0b;
   --pf-glass: #ffffffb3;
   --pf-glass-strong: #ffffffd9;
   --pf-glass-line: #0000000f;
@@ -69,10 +69,10 @@
   --pf-term-dir: #93c5fd;
   --pf-term-live: #4ade80;
   --pf-term-live-bg: #22c55e26;
-  --pf-term-oss: #a5b4fc;
-  --pf-term-oss-bg: #818cf826;
-  --pf-term-archived: #a1a1aa;
-  --pf-term-archived-bg: #a1a1aa26;
+  --pf-term-code: #a5b4fc;
+  --pf-term-code-bg: #818cf826;
+  --pf-term-building: #fcd34d;
+  --pf-term-building-bg: #fbbf2426;
 }
 
 [data-theme="dark"] {
@@ -97,7 +97,7 @@
   --pf-success-soft: #22c55e26;
   --pf-skyline-0: #1d1d1d;
   --pf-info: #818cf8;
-  --pf-archived: #6b7280;
+  --pf-building: #fbbf24;
   --pf-glass: #161616c2;
   --pf-glass-strong: #1a1a1ad9;
   --pf-night-edge: #ffffff14;
@@ -160,7 +160,7 @@
   --color-brand-github: var(--pf-brand-github);
   --color-paper-faint: var(--pf-paper-faint);
   --color-info: var(--pf-info);
-  --color-archived: var(--pf-archived);
+  --color-building: var(--pf-building);
   --color-glass: var(--pf-glass);
   --color-glass-strong: var(--pf-glass-strong);
   --color-glass-line: var(--pf-glass-line);
@@ -177,10 +177,10 @@
   --color-term-dir: var(--pf-term-dir);
   --color-term-live: var(--pf-term-live);
   --color-term-live-bg: var(--pf-term-live-bg);
-  --color-term-oss: var(--pf-term-oss);
-  --color-term-oss-bg: var(--pf-term-oss-bg);
-  --color-term-archived: var(--pf-term-archived);
-  --color-term-archived-bg: var(--pf-term-archived-bg);
+  --color-term-code: var(--pf-term-code);
+  --color-term-code-bg: var(--pf-term-code-bg);
+  --color-term-building: var(--pf-term-building);
+  --color-term-building-bg: var(--pf-term-building-bg);
 
   --font-display: var(--font-geist);
   --font-sans: var(--font-inter);

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { playground, type PlaygroundStatus } from '../../data/playground';
+import { playground } from '../../data/playground';
 import { statusFill } from '../../lib/lab';
 import { useLab } from '../../lib/lab-session';
 import LabIcon from './LabIcon.vue';
@@ -23,8 +23,12 @@ const groups = computed(() => [
 		],
 	},
 	{
+		heading: text.foldersLabel,
+		items: playground.folders.map(({ key, label, icon, count }) => ({ label, icon, square: '', count, active: category.value === key, pick: () => (category.value = key) })),
+	},
+	{
 		heading: text.statusLabel,
-		items: (Object.keys(playground.statuses) as PlaygroundStatus[]).map((key) => ({
+		items: (Object.keys(playground.statuses) as (keyof typeof playground.statuses)[]).map((key) => ({
 			label: text.statuses[key],
 			icon: '',
 			square: statusFill[key],

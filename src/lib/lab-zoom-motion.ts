@@ -15,7 +15,9 @@ export function clearMotion() {
 }
 
 export function enterLab() {
-	draw('old(root)', { transform: ['scale(1)', 'scale(2.2)'] }, { duration: throughMs, easing: glideCurve });
+	// On a narrow screen a closer camera would push the login text past the edges.
+	const closeUp = matchMedia('(width >= 64rem)').matches ? 2.2 : 1.4;
+	draw('old(root)', { transform: ['scale(1)', `scale(${closeUp})`] }, { duration: throughMs, easing: glideCurve });
 	draw('old(root)', { opacity: [1, 0] }, { duration: throughMs * 0.55, easing: 'ease-out' });
 	draw('new(root)', { transform: ['scale(0.9)', 'scale(1)'] }, { duration: throughMs, easing: glideCurve });
 }

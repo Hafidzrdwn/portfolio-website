@@ -15,7 +15,7 @@ const typing = ref(false);
 // How far back in the history the reader is, 0 is the line being typed.
 const back = ref(0);
 
-const nameTone: Record<PlaygroundStatus, string> = { live: 'text-term-live', oss: 'text-term-oss', archived: 'text-night-muted' };
+const nameTone: Record<PlaygroundStatus, string> = { live: 'text-term-live', building: 'text-term-building', code: 'text-term-code', archived: 'text-night-muted' };
 const hints = computed(() =>
 	typing.value
 		? [

@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, nextTick, ref, watch } from 'vue';
 import { playground } from '../../data/playground';
 import type { LabCopy } from '../../lib/lab';
 import type { Shelf } from '../../lib/lab-shelf';
+import { reducedMotion } from '../../lib/scroll';
 import LabIcon from './LabIcon.vue';
 
 const props = defineProps<{ shelf: Shelf; copy: LabCopy }>();
@@ -10,8 +11,15 @@ const { query, category, results } = props.shelf;
 
 const filters = computed(() => [
 	{ key: undefined, label: props.copy.finder.all, count: playground.total },
-	...playground.categories,
+	...playground.groups,
 ]);
+
+// A folder opened from its icon can have its chip outside the row.
+const chips = ref<HTMLElement>();
+watch(category, async () => {
+	await nextTick();
+	chips.value?.querySelector('[aria-pressed="true"]')?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: reducedMotion() ? 'instant' : 'smooth' });
+});
 </script>
 
 <template>
@@ -30,7 +38,7 @@ const filters = computed(() => [
 		<button v-if="query" type="button" :aria-label="copy.finder.reset" class="-m-2 p-2 text-muted" @click="query = ''"><LabIcon name="x" class="size-4" /></button>
 		<span class="font-mono text-12 text-faint" aria-live="polite">{{ results.length }}</span>
 	</label>
-	<div class="-mx-3.5 flex gap-1.5 overflow-x-auto px-3.5 [scrollbar-width:none]" role="group" :aria-label="copy.finder.categoriesLabel">
+	<div ref="chips" class="-mx-3.5 flex gap-1.5 overflow-x-auto px-3.5 [scrollbar-width:none]" role="group" :aria-label="copy.finder.categoriesLabel">
 		<button
 			v-for="{ key, label, count } in filters"
 			:key="label"

@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, type ComponentPublicInstance } from 'vue';
-import { playground } from '../../data/playground';
+import { isFolder, playground } from '../../data/playground';
 import { fill } from '../../lib/lab';
 import { findApp, useLab } from '../../lib/lab-session';
-import type { SortKey } from '../../lib/lab-shelf';
+import { isApp, type ShelfItem, type SortKey } from '../../lib/lab-shelf';
 import LabAppIcon from './LabAppIcon.vue';
 import LabEmpty from './LabEmpty.vue';
 import LabFinderSidebar from './LabFinderSidebar.vue';
@@ -22,8 +22,12 @@ const grid = ref<ComponentPublicInstance>();
 const sortOpen = ref(false);
 
 const appOf = (item: string) => findApp(apps, item);
+const place = computed(() => {
+	const folder = isFolder(category.value) && playground.folders.find(({ key }) => key === category.value);
+	return folder ? { title: `~/playground/${folder.key}`, total: folder.count } : { title: '~/playground', total: playground.total };
+});
 const heading = computed(() => {
-	const parts = [playground.categories.find(({ key }) => key === category.value)?.label, status.value && text.statuses[status.value]];
+	const parts = [playground.groups.find(({ key }) => key === category.value)?.label, status.value && text.statuses[status.value]];
 	return parts.filter(Boolean).join(' · ') || text.heading;
 });
 const footer = computed(() => {
@@ -56,6 +60,15 @@ async function move(key: string) {
 	else icon.focus();
 }
 
+// Entering or leaving a folder removes the icon that was pressed, so the focus moves to the selected one.
+async function press(item: ShelfItem) {
+	openItem(item);
+	if (isApp(item) || item === 'readme') return;
+	await nextTick();
+	const icons = [...(grid.value!.$el as HTMLElement).querySelectorAll<HTMLElement>('[aria-pressed="true"]')];
+	icons.find(({ offsetParent }) => offsetParent)?.focus();
+}
+
 function openSelected() {
 	const item = items.value.includes(selected.value) ? selected.value : items.value[0];
 	if (item) openItem(item);
@@ -72,7 +85,7 @@ defineExpose({ move, openSelected });
 </script>
 
 <template>
-	<LabWindow id="finder" title="~/playground" :meta="fill(text.meta, { total: playground.total })" place="top-13.5 left-[calc(50%-688px)] h-[min(480px,calc(100%-368px))] w-155 shadow-[0_18px_48px_#0000001f]">
+	<LabWindow id="finder" :title="place.title" :meta="fill(text.meta, { total: place.total })" place="top-13.5 left-[calc(50%-688px)] h-[min(480px,calc(100%-368px))] w-155 shadow-[0_18px_48px_#0000001f]">
 		<div class="flex min-h-0 flex-1">
 			<LabFinderSidebar />
 			<div class="flex min-w-0 flex-1 flex-col">
@@ -103,10 +116,10 @@ defineExpose({ move, openSelected });
 							<LabAppIcon
 								:item="item"
 								:app="appOf(item)"
-								:more-label="fill(text.more, { count: hiddenCount })"
-								:statuses="text.statuses"
+								:text="text"
+								:hidden-count="hiddenCount"
 								:selected="item === selected"
-								@click="openItem(item)"
+								@click="press(item)"
 							/>
 						</li>
 					</LabIconGrid>

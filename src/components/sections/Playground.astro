@@ -7,7 +7,7 @@ import PlaygroundLogin from './PlaygroundLogin.astro';
 import PlaygroundTerminal from './PlaygroundTerminal.astro';
 
 const t = useTranslations(Astro.currentLocale).playground;
-const counts = [...playground.categories, { label: 'OSS', count: playground.statuses.oss }];
+const counts = [...playground.categories, { label: 'Live', count: playground.statuses.live }];
 const playgroundUrl = getRelativeLocaleUrl(getLang(Astro.currentLocale), 'playground');
 ---
 

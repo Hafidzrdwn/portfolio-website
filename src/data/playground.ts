@@ -1,5 +1,8 @@
-export type PlaygroundStatus = 'live' | 'oss' | 'archived';
-export type PlaygroundCategory = 'tool' | 'ui' | 'bot' | 'kit';
+import { folderApps } from './playground-folders';
+
+export type PlaygroundStatus = 'live' | 'building' | 'code' | 'archived';
+export type PlaygroundFolder = 'data-ai' | 'archive';
+export type PlaygroundCategory = 'tool' | 'game' | 'learning' | 'experiment' | PlaygroundFolder;
 export type TileTone = 'success' | 'ink' | 'muted' | 'plain';
 
 export interface PlaygroundApp {
@@ -8,33 +11,32 @@ export interface PlaygroundApp {
 	icon: string;
 	tile: TileTone;
 	made: string;
-	weeks: number;
 	stack: string[];
 	site?: string;
+	repo?: string;
 }
 
-// Placeholder projects, the user swaps in real ones in the final content pass. Their texts live in i18n/lab-apps.ts.
+// Keys are the repository names on GitHub, `made` is the day the repository was created.
 const apps = {
-	'resep-bot': { category: 'bot', status: 'live', icon: 'bot', tile: 'success', made: '2025-05', weeks: 2, stack: ['Node.js', 'Telegram API', 'SQLite'], site: 'resep.hafidzrdwn.my.id' },
-	'kurs-cepat': { category: 'tool', status: 'live', icon: 'arrow-left-right', tile: 'ink', made: '2025-03', weeks: 2, stack: ['Vue 3', 'PWA', 'Service Worker'], site: 'kurs.hafidzrdwn.my.id' },
-	'laravel-starter': { category: 'kit', status: 'oss', icon: 'package', tile: 'muted', made: '2025-01', weeks: 3, stack: ['Laravel', 'Inertia', 'Tailwind CSS'] },
-	'split-bill': { category: 'tool', status: 'live', icon: 'receipt', tile: 'ink', made: '2024-11', weeks: 1, stack: ['Vue 3', 'Tailwind CSS'], site: 'split.hafidzrdwn.my.id' },
-	'qr-menu': { category: 'tool', status: 'oss', icon: 'qr-code', tile: 'ink', made: '2024-09', weeks: 2, stack: ['Laravel', 'MySQL', 'Alpine.js'] },
-	'jadwal-sholat': { category: 'tool', status: 'live', icon: 'moon', tile: 'plain', made: '2024-07', weeks: 1, stack: ['JavaScript', 'PWA'], site: 'sholat.hafidzrdwn.my.id' },
-	'commit-lint-id': { category: 'tool', status: 'oss', icon: 'terminal', tile: 'ink', made: '2024-05', weeks: 1, stack: ['Node.js', 'TypeScript'] },
-	'palette-kit': { category: 'ui', status: 'live', icon: 'palette', tile: 'plain', made: '2024-03', weeks: 2, stack: ['Vue 3', 'Tailwind CSS'], site: 'palette.hafidzrdwn.my.id' },
-	'catatan-md': { category: 'tool', status: 'archived', icon: 'notebook-pen', tile: 'plain', made: '2023-12', weeks: 3, stack: ['Vue 3', 'IndexedDB'] },
-	'pomodoro-mini': { category: 'tool', status: 'archived', icon: 'timer', tile: 'plain', made: '2023-11', weeks: 1, stack: ['JavaScript', 'CSS'] },
-	'ongkir-cek': { category: 'tool', status: 'live', icon: 'truck', tile: 'success', made: '2023-10', weeks: 2, stack: ['Laravel', 'REST API'], site: 'ongkir.hafidzrdwn.my.id' },
-	'css-batik': { category: 'ui', status: 'live', icon: 'flower-2', tile: 'muted', made: '2023-09', weeks: 1, stack: ['CSS', 'SVG'], site: 'batik.hafidzrdwn.my.id' },
-	'tugas-bot': { category: 'bot', status: 'live', icon: 'calendar-clock', tile: 'ink', made: '2023-07', weeks: 2, stack: ['Node.js', 'Telegram API'], site: 'tugas.hafidzrdwn.my.id' },
-	'kartu-ucapan': { category: 'ui', status: 'live', icon: 'gift', tile: 'success', made: '2023-05', weeks: 1, stack: ['Vue 3', 'Canvas'], site: 'kartu.hafidzrdwn.my.id' },
-	'vue-starter': { category: 'kit', status: 'oss', icon: 'blocks', tile: 'plain', made: '2023-03', weeks: 1, stack: ['Vue 3', 'Vite', 'TypeScript'] },
-	'jam-kota': { category: 'ui', status: 'archived', icon: 'clock', tile: 'muted', made: '2023-01', weeks: 1, stack: ['JavaScript', 'SVG'] },
-	'express-starter': { category: 'kit', status: 'oss', icon: 'server', tile: 'ink', made: '2022-11', weeks: 2, stack: ['Express', 'Prisma', 'MySQL'] },
-	'antri-bot': { category: 'bot', status: 'archived', icon: 'ticket', tile: 'plain', made: '2022-09', weeks: 2, stack: ['Node.js', 'WhatsApp API'] },
-	'tombol-lab': { category: 'ui', status: 'archived', icon: 'mouse-pointer-click', tile: 'muted', made: '2022-07', weeks: 1, stack: ['HTML', 'CSS'] },
-	'grid-mainan': { category: 'ui', status: 'archived', icon: 'grid-3x3', tile: 'plain', made: '2022-05', weeks: 1, stack: ['HTML', 'CSS', 'JavaScript'] },
+	'gaspol-suroboyo': { category: 'game', status: 'building', icon: 'motorbike', tile: 'success', made: '2026-12-23', stack: ['Three.js', 'Preact', 'TypeScript'] },
+	coverstamp: { category: 'experiment', status: 'code', icon: 'disc-album', tile: 'ink', made: '2026-12-10', stack: ['Python', 'MediaPipe', 'OpenCV'] },
+	devplay: { category: 'learning', status: 'building', icon: 'book-open', tile: 'plain', made: '2026-10-18', stack: ['Astro', 'React', 'TypeScript'] },
+	'forked-pwa': { category: 'tool', status: 'live', icon: 'git-fork', tile: 'success', made: '2026-10-17', stack: ['Vue 3', 'TypeScript', 'IndexedDB'], site: 'forked.hafidzrdwn.dev' },
+	bolehbeli: { category: 'tool', status: 'live', icon: 'shopping-bag', tile: 'ink', made: '2026-10-13', stack: ['Vue 3', 'TypeScript', 'PWA'], site: 'bolehbeli.hafidzrdwn.dev' },
+	arus: { category: 'tool', status: 'building', icon: 'waves', tile: 'muted', made: '2026-10-12', stack: ['Go'] },
+	cquest: { category: 'game', status: 'code', icon: 'swords', tile: 'plain', made: '2026-10-04', stack: ['React', 'TypeScript', 'WebRTC'] },
+	astrotheter: { category: 'game', status: 'live', icon: 'rocket', tile: 'success', made: '2026-10-03', stack: ['React', 'TypeScript', 'Matter.js'], site: 'astrotheter.hafidzrdwn.dev' },
+	'spk-tools': { category: 'tool', status: 'live', icon: 'scale', tile: 'ink', made: '2026-09-24', stack: ['React', 'TypeScript', 'Gemini API'], site: 'decisigraph.hafidzrdwn.dev' },
+	doc2md: { category: 'tool', status: 'code', icon: 'file-output', tile: 'plain', made: '2026-09-23', stack: ['Python', 'FastAPI'] },
+	snapform: { category: 'tool', status: 'building', icon: 'camera', tile: 'muted', made: '2026-07-06', stack: ['Next.js', 'TypeScript', 'Zustand'] },
+	'katalis-js': { category: 'experiment', status: 'building', icon: 'atom', tile: 'plain', made: '2026-06-30', stack: ['JavaScript', 'Vite'] },
+	grafikuy: { category: 'tool', status: 'live', icon: 'chart-column', tile: 'success', made: '2026-05-09', stack: ['React', 'D3', 'Chart.js'], site: 'grafikuy.hafidzrdwn.dev' },
+	realtime_form: { category: 'tool', status: 'live', icon: 'clipboard-list', tile: 'ink', made: '2026-05-02', stack: ['React', 'Firebase', 'Tailwind CSS'], site: 'form.hafidzrdwn.dev' },
+	mathvista: { category: 'learning', status: 'live', icon: 'square-function', tile: 'muted', made: '2026-03-05', stack: ['JavaScript', 'Math.js', 'Plotly'], site: 'mathvista.hafidzrdwn.dev' },
+	'virus-slayer-game': { category: 'game', status: 'code', icon: 'bug', tile: 'success', made: '2023-02-28', stack: ['JavaScript', 'Canvas'] },
+	'vowels-counter-app': { category: 'experiment', status: 'live', icon: 'case-sensitive', tile: 'plain', made: '2022-03-25', stack: ['JavaScript', 'CSS'], site: 'hafidzrdwn.github.io/vowels-counter-app' },
+	'tip-calculator-app': { category: 'tool', status: 'live', icon: 'calculator', tile: 'ink', made: '2022-03-22', stack: ['JavaScript', 'CSS'], site: 'tipcalculator.hafidzrdwn.dev' },
+	...folderApps,
 } satisfies Record<string, PlaygroundApp>;
 
 export type PlaygroundSlug = keyof typeof apps;
@@ -42,13 +44,23 @@ export type PlaygroundSlug = keyof typeof apps;
 export const playgroundApps: Record<PlaygroundSlug, PlaygroundApp> = apps;
 
 const list = Object.values(playgroundApps);
-const countStatus = (status: PlaygroundStatus) => list.filter((app) => app.status === status).length;
-const category = (key: PlaygroundCategory, label: string, icon: string) => ({ key, label, icon, count: list.filter((app) => app.category === key).length });
+const category = <Key extends PlaygroundCategory>(key: Key, label: string, icon: string) => ({ key, label, icon, count: list.filter((app) => app.category === key).length });
+const categories = [category('tool', 'Tool', 'wrench'), category('game', 'Game', 'gamepad-2'), category('learning', 'Learning', 'graduation-cap'), category('experiment', 'Experiment', 'flask-conical')];
+const folders = [category('data-ai', 'data-ai/', 'folder-kanban'), category('archive', 'archive/', 'folder-archive')];
+
+export const isFolder = (key?: string): key is PlaygroundFolder => folders.some((folder) => folder.key === key);
+
+// The total and the statuses count what lies on the desk, each folder has its own count.
+const onDesk = list.filter((app) => !isFolder(app.category));
+const countStatus = (status: PlaygroundStatus) => onDesk.filter((app) => app.status === status).length;
 
 export const playground = {
-	total: list.length,
-	categories: [category('tool', 'Tool', 'wrench'), category('ui', 'UI', 'panels-top-left'), category('bot', 'Bot', 'bot'), category('kit', 'Kit', 'package')],
-	statuses: { live: countStatus('live'), oss: countStatus('oss'), archived: countStatus('archived') },
-	recent: ['kurs-cepat', 'resep-bot', 'laravel-starter', 'split-bill', 'pomodoro-mini', 'qr-menu'],
-	featured: 'kurs-cepat',
+	total: onDesk.length,
+	categories,
+	folders,
+	groups: [...categories, ...folders],
+	statuses: { live: countStatus('live'), building: countStatus('building'), code: countStatus('code') },
+	// Last pushed first, as `ls -t` in the teaser says.
+	recent: ['gaspol-suroboyo', 'coverstamp', 'spk-tools', 'devplay', 'forked-pwa', 'doc2md'],
+	featured: 'spk-tools',
 } as const satisfies { recent: readonly PlaygroundSlug[]; featured: PlaygroundSlug; [key: string]: unknown };

@@ -8,7 +8,6 @@ const props = defineProps<{ app: LabApp; text: LabCopy['detail']; titleId?: stri
 const specs = computed(() => [
 	{ label: props.text.specs.stack, value: props.app.stack.join(', ') },
 	{ label: props.text.specs.made, value: props.app.made },
-	{ label: props.text.specs.learned, value: props.app.learned },
 ]);
 </script>
 
@@ -24,7 +23,7 @@ const specs = computed(() => [
 		<h2 :id="titleId" class="font-display text-32 font-semibold tracking-[-0.54px] text-ink-strong max-lg:leading-[42px] lg:text-44 lg:tracking-[-0.7px]">{{ app.slug }}</h2>
 		<p class="text-15 leading-[1.6] text-muted lg:text-16">{{ app.description }}</p>
 	</div>
-	<div class="flex flex-col gap-2.5">
+	<div v-if="app.features.length" class="flex flex-col gap-2.5">
 		<h3 class="font-mono text-11 tracking-[0.6px] text-faint uppercase">{{ text.features }}</h3>
 		<ul class="flex flex-col gap-2.5">
 			<li v-for="feature in app.features" :key="feature" class="flex items-center gap-2.5 text-14 text-ink-strong max-lg:leading-[17px] lg:text-15">

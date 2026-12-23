@@ -5,8 +5,8 @@ import { playground, playgroundApps } from '../../data/playground';
 // The Vue islands draw their icons from this sheet, see LabIcon.vue.
 const names = new Set([
 	...Object.values(playgroundApps).map(({ icon }) => icon),
-	...playground.categories.map(({ icon }) => icon),
-	...['app-window', 'arrow-left', 'arrow-up-right', 'check', 'chevron-down', 'chevron-left', 'file-down', 'file-text', 'folder', 'folder-open', 'github', 'house'],
+	...playground.groups.map(({ icon }) => icon),
+	...['app-window', 'arrow-left', 'arrow-up-right', 'check', 'chevron-down', 'chevron-left', 'file-down', 'file-text', 'folder', 'folder-open', 'folder-up', 'github', 'house'],
 	...['keyboard', 'languages', 'layout-grid', 'monitor', 'moon', 'search', 'shuffle', 'square-terminal', 'sun', 'terminal', 'x'],
 ]);
 ---

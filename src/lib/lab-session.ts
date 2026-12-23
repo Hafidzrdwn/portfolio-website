@@ -1,8 +1,8 @@
 import { inject, nextTick, onBeforeUnmount, onMounted, provide, ref, shallowRef, type InjectionKey } from 'vue';
-import { playground, type PlaygroundSlug } from '../data/playground';
+import { isFolder, playground, type PlaygroundCategory, type PlaygroundSlug } from '../data/playground';
 import { openTab, type LabApp, type LabCopy, type LanguageLink } from './lab';
 import { createDesk, type WindowId } from './lab-desk';
-import { createShelf, type ShelfItem } from './lab-shelf';
+import { createShelf, isApp, type ShelfItem } from './lab-shelf';
 import { createShell } from './lab-shell';
 
 export interface LabProps {
@@ -17,7 +17,7 @@ export interface LabProps {
 export const findApp = (apps: LabApp[], slug: string) => apps.find((app) => app.slug === slug)!;
 
 export function randomApp(apps: LabApp[], except: LabApp) {
-	const others = apps.filter((app) => app !== except);
+	const others = apps.filter((app) => app !== except && !isFolder(app.category));
 	return others[Math.floor(Math.random() * others.length)];
 }
 
@@ -36,13 +36,24 @@ function createSession({ apps, copy, languages, lang }: LabProps) {
 		opened.value = app;
 		selected.value = app.slug;
 		// The folder opens for a project that sits inside it.
-		if (!shelf.filtered.value && !shelf.shown.value.includes(app)) shelf.expanded.value = true;
+		if (!shelf.filtered.value && !shelf.shown.value.includes(app)) {
+			if (isFolder(app.category)) shelf.category.value = app.category;
+			else shelf.expanded.value = true;
+		}
 		desk.open('app');
+	}
+
+	function showCategory(category?: PlaygroundCategory) {
+		shelf.reset();
+		shelf.category.value = category;
+		shelf.expanded.value = true;
+		desk.open('finder');
 	}
 
 	const shell = createShell(apps, copy.terminal, {
 		open: show,
 		code: ({ code }) => openTab(code),
+		browse: showCategory,
 		random: () => {
 			show(randomApp(apps, opened.value));
 			return opened.value;
@@ -61,9 +72,15 @@ function createSession({ apps, copy, languages, lang }: LabProps) {
 
 	function openItem(item: ShelfItem) {
 		selected.value = item;
-		if (item === 'readme') desk.open('readme');
-		else if (item === 'more') shelf.expanded.value = true;
-		else openApp(item);
+		if (isApp(item)) openApp(item);
+		else if (item === 'readme') desk.open('readme');
+		else if (item === 'up') {
+			selected.value = shelf.category.value as ShelfItem;
+			shelf.reset();
+		} else {
+			shelf.enter(item);
+			if (isFolder(item)) selected.value = 'up';
+		}
 	}
 
 	async function focusSearch() {
@@ -78,7 +95,7 @@ function createSession({ apps, copy, languages, lang }: LabProps) {
 		document.querySelector<HTMLInputElement>('[data-lab-prompt]')?.focus();
 	}
 
-	return { apps, copy, shelf, desk, shell, opened, selected, openApp, openItem, focusSearch, focusTerminal };
+	return { apps, copy, shelf, desk, shell, opened, selected, openApp, openItem, showCategory, focusSearch, focusTerminal };
 }
 
 export type LabSession = ReturnType<typeof createSession>;
