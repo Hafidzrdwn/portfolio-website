@@ -12,9 +12,10 @@ interface Props {
 
 const { event, open = false } = Astro.props;
 const { viewer } = useTranslations(Astro.currentLocale).about.events;
+const photo = eventPhotos[event.key];
 const flag = open ? '' : undefined;
 // The stacked role has to fit the phone card too.
-const roleSize = event.role.length > 8 ? 'text-44 lg:text-64' : event.role.length > 6 ? 'text-52 lg:text-64' : 'text-64';
+const roleSize = event.role.length > 6 ? 'text-52' : 'text-64 lg:text-52';
 const roleEchoes = ['opacity-25', 'opacity-55', 'opacity-100'];
 const fade = 'transition-[opacity,visibility] duration-150 ease-out motion-reduce:transition-none';
 ---
@@ -26,16 +27,26 @@ const fade = 'transition-[opacity,visibility] duration-150 ease-out motion-reduc
 	class="group/event relative h-105 w-51 shrink-0 snap-start overflow-hidden rounded-sheet bg-surface-night transition-[width,flex-grow] duration-260 ease-out data-open:w-[min(18.5rem,100cqw)] motion-reduce:transition-none lg:min-w-0 lg:flex-204 lg:data-open:flex-540"
 >
 	<!-- The photo keeps its size while the card widens around it, so nothing is scaled again on every frame. -->
-	<Image src={eventPhotos[event.key]} alt="" widths={[752, 1376]} sizes="752px" class="absolute inset-y-0 left-1/2 h-full w-188 max-w-none -translate-x-1/2 object-cover" />
+	<Image
+		src={photo.card ?? photo.src}
+		alt=""
+		widths={[752, 1376]}
+		sizes="630px"
+		style={`object-position: ${photo.position}; left: calc((100% - var(--photo-width)) * ${photo.peek})`}
+		class="absolute inset-y-0 h-full w-(--photo-width) max-w-none object-cover [--photo-width:min(18.5rem,100cqw)] lg:[--photo-width:var(--open-width)]"
+	/>
 	<span class="absolute inset-0 bg-surface-night/45 transition-opacity duration-260 ease-out group-data-open/event:opacity-0 motion-reduce:transition-none"></span>
-	<span class="absolute inset-0 bg-[linear-gradient(to_bottom,#0d0d0d99,#0d0d0d1a_40%,#0d0d0d33_55%,#0d0d0df0)]"></span>
+	<span class="absolute inset-0 bg-[linear-gradient(to_bottom,#0d0d0d99,#0d0d0d40_42%,#0d0d0db3_66%,#0d0d0df2)]"></span>
 
 	<div class:list={['absolute inset-0 group-data-open/event:invisible group-data-open/event:opacity-0', fade]} aria-hidden="true">
-		<p class="absolute top-6 left-6 font-mono text-11 text-night-ink">{event.date}</p>
+		<div class="absolute top-6 right-3 left-6 flex flex-col gap-1.5 text-night-ink">
+			<p class="font-mono text-11">{event.date}</p>
+			<p class="text-14 leading-tight font-medium">{event.title}</p>
+		</div>
 		<p class="absolute top-98 left-6.5 origin-top-left -rotate-90 font-display text-44 font-semibold tracking-[-0.7px] whitespace-nowrap text-paper">
 			{event.role}
 		</p>
-		<span class="absolute right-5 bottom-5 grid size-8.5 place-items-center rounded-full bg-night-line text-paper rim rim-night-line">
+		<span class="absolute right-5 bottom-5 grid size-8.5 lg:max-xl:hidden place-items-center rounded-full bg-night-line text-paper rim rim-night-line">
 			<Icon name="lucide:plus" class="size-4" />
 		</span>
 	</div>
@@ -72,7 +83,7 @@ const fade = 'transition-[opacity,visibility] duration-150 ease-out motion-reduc
 			<p class="font-display text-24 leading-[1.1] font-semibold tracking-[-0.21px] text-paper min-[90rem]:text-28 min-[90rem]:leading-normal" aria-hidden="true">{event.title}</p>
 			<span class="h-0.5 bg-night-muted transition-colors duration-180 group-data-selected/event:bg-success"></span>
 			<div class="flex items-center justify-between gap-3">
-				<p class="text-14 font-medium text-night-ink">{event.meta}</p>
+				<p class="text-14 font-medium text-balance text-night-ink">{event.meta}</p>
 				<button
 					type="button"
 					data-view-photo

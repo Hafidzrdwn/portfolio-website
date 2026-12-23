@@ -13,7 +13,7 @@ const control =
 	data-event-viewer
 	data-position={viewer.position}
 	aria-label={viewer.label}
-	class="m-auto max-h-[calc(100dvh-1.5rem)] w-[min(64rem,100vw-1.5rem,max(20rem,(100dvh-15rem)*16/9))] max-w-none overflow-x-hidden overflow-y-auto overscroll-contain rounded-sheet bg-surface-raised text-ink rim rim-border transition-[opacity,scale] duration-250 ease-[cubic-bezier(0.2,0,0,1)] backdrop:bg-scrim backdrop:transition-opacity backdrop:duration-250 data-closing:opacity-0 data-closing:duration-150 data-closing:backdrop:opacity-0 data-closing:backdrop:duration-150 motion-safe:data-closing:scale-98 starting:open:opacity-0 starting:open:backdrop:opacity-0 motion-safe:starting:open:scale-90"
+	class="m-auto max-h-[calc(100dvh-1.5rem)] w-[min(64rem,100vw-1.5rem,max(20rem,(100dvh-15rem)*3/2))] max-w-none overflow-x-hidden overflow-y-auto overscroll-contain rounded-sheet bg-surface-raised text-ink rim rim-border transition-[opacity,scale] duration-250 ease-[cubic-bezier(0.2,0,0,1)] backdrop:bg-scrim backdrop:transition-opacity backdrop:duration-250 data-closing:opacity-0 data-closing:duration-150 data-closing:backdrop:opacity-0 data-closing:backdrop:duration-150 motion-safe:data-closing:scale-98 starting:open:opacity-0 starting:open:backdrop:opacity-0 motion-safe:starting:open:scale-90"
 >
 	<div class="flex flex-col gap-3 py-3 lg:gap-4 lg:py-4">
 		<div class="flex items-center justify-between px-3 lg:px-4">
@@ -35,11 +35,11 @@ const control =
 				items.map((event) => (
 					<figure class="flex w-full shrink-0 snap-center snap-always flex-col gap-3.5 px-3 lg:gap-4.5 lg:px-4">
 						<Image
-							src={eventPhotos[event.key]}
+							src={eventPhotos[event.key].src}
 							alt={event.title}
-							widths={[752, 1376]}
+							widths={[752, 1376, 1920]}
 							sizes="(min-width: 1048px) 992px, 100vw"
-							class="aspect-video w-full rounded-xl bg-bg-muted bg-contain bg-center bg-no-repeat object-contain"
+							class="aspect-3/2 w-full rounded-xl bg-bg-muted bg-cover bg-center object-cover"
 						/>
 						<figcaption class="flex flex-col gap-1 px-1 pb-1">
 							<p class="font-display text-20 leading-tight font-semibold text-ink-strong lg:text-24">{event.title}</p>
