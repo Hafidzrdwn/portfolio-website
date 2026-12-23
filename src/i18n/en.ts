@@ -71,7 +71,8 @@ export const en: Dictionary = {
       title: 'Events & volunteering',
       subtitle: 'Where I teach, speak on stage, or judge.',
       hint: 'Hover to peek, click to open',
-      swipeHint: 'Swipe, tap to open',
+      pager: { previous: 'Previous event', next: 'Next event' },
+      viewer: { label: 'Event photos', open: 'View photo', position: '{n} of {total}', previous: 'Previous photo', next: 'Next photo', close: 'Close' },
       items: [
         {
           key: 'mentor',

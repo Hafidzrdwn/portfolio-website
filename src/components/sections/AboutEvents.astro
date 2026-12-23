@@ -2,8 +2,13 @@
 import { Icon } from 'astro-icon/components';
 import { useTranslations } from '../../i18n';
 import AboutEventCard from './AboutEventCard.astro';
+import AboutEventViewer from './AboutEventViewer.astro';
 
 const t = useTranslations(Astro.currentLocale).about.events;
+const steps = [
+	{ by: -1, icon: 'lucide:arrow-left', label: t.pager.previous },
+	{ by: 1, icon: 'lucide:arrow-right', label: t.pager.next },
+];
 ---
 
 <div data-events class="flex flex-col gap-4.5 lg:gap-6">
@@ -36,18 +41,31 @@ const t = useTranslations(Astro.currentLocale).about.events;
 				))
 			}
 		</span>
-		<p class="flex items-center gap-1.5 text-13 text-faint">
-			<Icon name="lucide:move-horizontal" class="size-3.5" />
-			{t.swipeHint}
-		</p>
+		<div class="flex gap-2">
+			{
+				steps.map(({ by, icon, label }) => (
+					<button
+						type="button"
+						data-gallery-step={by}
+						aria-label={label}
+						disabled={by < 0}
+						class="tap-area grid size-10 cursor-pointer place-items-center rounded-full bg-bg text-ink-strong transition-[opacity,scale] duration-150 ease-out rim rim-border active:scale-96 disabled:cursor-default disabled:opacity-40"
+					>
+						<Icon name={icon} class="size-4.5" />
+					</button>
+				))
+			}
+		</div>
 	</div>
+	<AboutEventViewer />
 </div>
 
 <script>
+	import { initEventViewer } from '../../lib/event-viewer';
 	import { initEvents } from '../../lib/events';
 
 	document.addEventListener('astro:page-load', () => {
 		const root = document.querySelector<HTMLElement>('[data-events]');
-		if (root) initEvents(root);
+		if (root) initEventViewer(root, initEvents(root));
 	});
 </script>

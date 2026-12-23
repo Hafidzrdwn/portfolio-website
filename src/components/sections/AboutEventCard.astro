@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
 import { eventPhotos } from '../../data/events';
+import { useTranslations } from '../../i18n';
 import type { Dictionary } from '../../i18n/id';
 
 interface Props {
@@ -10,6 +11,7 @@ interface Props {
 }
 
 const { event, open = false } = Astro.props;
+const { viewer } = useTranslations(Astro.currentLocale).about.events;
 const flag = open ? '' : undefined;
 // The stacked role has to fit the phone card too.
 const roleSize = event.role.length > 8 ? 'text-44 lg:text-64' : event.role.length > 6 ? 'text-52 lg:text-64' : 'text-64';
@@ -21,7 +23,7 @@ const fade = 'transition-[opacity,visibility] duration-150 ease-out motion-reduc
 	data-event
 	data-open={flag}
 	data-selected={flag}
-	class="group/event relative h-105 w-51 shrink-0 snap-start overflow-hidden rounded-sheet bg-surface-night transition-[width,flex-grow] duration-260 ease-out data-open:w-74 motion-reduce:transition-none lg:min-w-0 lg:flex-204 lg:data-open:flex-540"
+	class="group/event relative h-105 w-51 shrink-0 snap-start overflow-hidden rounded-sheet bg-surface-night transition-[width,flex-grow] duration-260 ease-out data-open:w-[min(18.5rem,100cqw)] motion-reduce:transition-none lg:min-w-0 lg:flex-204 lg:data-open:flex-540"
 >
 	<!-- The photo keeps its size while the card widens around it, so nothing is scaled again on every frame. -->
 	<Image src={eventPhotos[event.key]} alt="" widths={[752, 1376]} sizes="752px" class="absolute inset-y-0 left-1/2 h-full w-188 max-w-none -translate-x-1/2 object-cover" />
@@ -38,9 +40,21 @@ const fade = 'transition-[opacity,visibility] duration-150 ease-out motion-reduc
 		</span>
 	</div>
 
+	<span class="absolute inset-0 rounded-sheet rim rim-success opacity-0 transition-opacity duration-180 group-data-open/event:group-data-selected/event:opacity-100"></span>
+	<h4 class="absolute inset-0">
+		<button
+			type="button"
+			aria-expanded={open ? 'true' : 'false'}
+			aria-controls={`event-${event.key}`}
+			class="size-full cursor-pointer rounded-sheet focus-visible:rounded-sheet focus-visible:-outline-offset-6 focus-visible:outline-paper"
+		>
+			<span class="sr-only">{event.title}</span>
+		</button>
+	</h4>
+
 	<div
 		id={`event-${event.key}`}
-		class:list={['invisible absolute inset-y-0 left-0 w-74 opacity-0 group-data-open/event:visible group-data-open/event:opacity-100 group-data-open/event:duration-260 lg:w-(--open-width)', fade]}
+		class:list={['pointer-events-none invisible absolute inset-y-0 left-0 w-[min(18.5rem,100cqw)] opacity-0 group-data-open/event:visible group-data-open/event:opacity-100 group-data-open/event:duration-260 lg:w-(--open-width)', fade]}
 	>
 		<p class:list={['absolute -top-7.5 right-6 text-right font-display font-semibold tracking-[-1.41px] text-paper lg:top-4.5', roleSize]}>
 			{
@@ -57,20 +71,19 @@ const fade = 'transition-[opacity,visibility] duration-150 ease-out motion-reduc
 		<div class="absolute inset-x-5.5 bottom-6 flex flex-col gap-2 lg:inset-x-6">
 			<p class="font-display text-24 leading-[1.1] font-semibold tracking-[-0.21px] text-paper min-[90rem]:text-28 min-[90rem]:leading-normal" aria-hidden="true">{event.title}</p>
 			<span class="h-0.5 bg-night-muted transition-colors duration-180 group-data-selected/event:bg-success"></span>
-			<p class="text-14 font-medium text-night-ink">{event.meta}</p>
+			<div class="flex items-center justify-between gap-3">
+				<p class="text-14 font-medium text-night-ink">{event.meta}</p>
+				<button
+					type="button"
+					data-view-photo
+					aria-label={`${viewer.open}, ${event.title}`}
+					class="tap-area pointer-events-auto flex h-8.5 min-w-8.5 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full bg-surface-night/60 text-13 font-medium text-paper transition-[background-color,color,scale] duration-150 ease-out rim rim-night-line hover:bg-paper hover:text-surface-night active:scale-96 focus-visible:outline-paper xl:px-3"
+				>
+					<Icon name="lucide:maximize-2" class="size-3.75" />
+					<span class="max-xl:hidden">{viewer.open}</span>
+				</button>
+			</div>
 			<p class="text-14 leading-normal text-night-muted">{event.description}</p>
 		</div>
 	</div>
-
-	<span class="absolute inset-0 rounded-sheet rim rim-success opacity-0 transition-opacity duration-180 group-data-open/event:group-data-selected/event:opacity-100"></span>
-	<h4 class="absolute inset-0">
-		<button
-			type="button"
-			aria-expanded={open ? 'true' : 'false'}
-			aria-controls={`event-${event.key}`}
-			class="size-full cursor-pointer rounded-sheet focus-visible:rounded-sheet focus-visible:-outline-offset-6 focus-visible:outline-paper"
-		>
-			<span class="sr-only">{event.title}</span>
-		</button>
-	</h4>
 </li>

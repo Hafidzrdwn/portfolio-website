@@ -69,7 +69,8 @@ export const id = {
       title: 'Acara & volunteer',
       subtitle: 'Saat aku mengajar, jadi pembicara, atau jadi juri.',
       hint: 'Arahkan untuk melihat, klik untuk membuka',
-      swipeHint: 'Geser, ketuk untuk membuka',
+      pager: { previous: 'Acara sebelumnya', next: 'Acara berikutnya' },
+      viewer: { label: 'Foto acara', open: 'Lihat foto', position: '{n} dari {total}', previous: 'Foto sebelumnya', next: 'Foto berikutnya', close: 'Tutup' },
       items: [
         {
           key: 'mentor',

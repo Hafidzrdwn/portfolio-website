@@ -8,7 +8,9 @@ export function initEvents(root: HTMLElement) {
 	const gallery = root.querySelector<HTMLElement>('[data-gallery]')!;
 	const cards = [...gallery.querySelectorAll<HTMLElement>('[data-event]')];
 	const dots = [...root.querySelectorAll<HTMLElement>('[data-dot]')];
+	const steps = [...root.querySelectorAll<HTMLButtonElement>('[data-gallery-step]')];
 	let selected = cards[0];
+	let position = 0;
 	let intent = 0;
 	let settle = 0;
 
@@ -22,8 +24,15 @@ export function initEvents(root: HTMLElement) {
 		}
 	};
 
+	const mark = (index: number) => {
+		position = index;
+		dots.forEach((dot, other) => dot.toggleAttribute('data-active', other === index));
+		for (const step of steps) step.disabled = !cards[index + Number(step.dataset.galleryStep)];
+	};
+
 	const select = (card: HTMLElement) => {
 		selected = card;
+		mark(cards.indexOf(card));
 		for (const other of cards) other.toggleAttribute('data-selected', other === card);
 		open(card);
 		// Every card before the opened one ends up closed, so its resting place is known before the widths settle.
@@ -32,10 +41,14 @@ export function initEvents(root: HTMLElement) {
 		// Snapping would aim at where the card sits before the widths settle.
 		gallery.style.scrollSnapType = 'none';
 		clearTimeout(settle);
-		settle = window.setTimeout(() => (gallery.style.scrollSnapType = ''), settleMs);
+		settle = window.setTimeout(() => {
+			gallery.style.scrollSnapType = '';
+			settle = 0;
+		}, settleMs);
 		gallery.scrollTo({ left, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
 	};
 
+	for (const step of steps) step.addEventListener('click', () => select(cards[position + Number(step.dataset.galleryStep)]));
 	gallery.addEventListener('click', (event) => {
 		const card = cardOf(event);
 		if (card) select(card);
@@ -57,10 +70,16 @@ export function initEvents(root: HTMLElement) {
 	gallery.addEventListener(
 		'scroll',
 		() => {
+			// A selected card already marked its place, only a swipe has to be measured.
+			if (settle) return;
 			const travel = gallery.scrollWidth - gallery.clientWidth;
-			const active = travel > 0 ? Math.round((gallery.scrollLeft / travel) * (dots.length - 1)) : 0;
-			dots.forEach((dot, index) => dot.toggleAttribute('data-active', index === active));
+			if (travel > 0) mark(Math.round((gallery.scrollLeft / travel) * (cards.length - 1)));
 		},
 		{ passive: true },
 	);
+
+	return (index: number) => {
+		select(cards[index]);
+		cards[index].querySelector('button')!.focus({ preventScroll: true });
+	};
 }

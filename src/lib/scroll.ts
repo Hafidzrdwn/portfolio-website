@@ -84,8 +84,10 @@ export function initAnchorScroll() {
 	for (const input of ['wheel', 'touchstart', 'keydown']) addEventListener(input, stopGlide, { passive: true });
 }
 
-// A modal sheet freezes the page behind it.
+// A modal sheet freezes the page behind it. Padding stands in for the scrollbar, so the page does not shift.
 export function setScrollLocked(locked: boolean) {
 	if (locked) stopGlide();
-	document.documentElement.style.overflow = locked ? 'hidden' : '';
+	const root = document.documentElement;
+	root.style.paddingRight = locked ? `${innerWidth - root.clientWidth}px` : '';
+	root.style.overflow = locked ? 'hidden' : '';
 }
