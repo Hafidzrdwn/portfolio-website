@@ -6,6 +6,8 @@ const hideAfter = 320;
 const scrollNoise = 6;
 // The dock always leaves the end of the page to the footer's commit band, which it would cover.
 const dockFreeEnd = 60;
+// On short screens it also waits below the edge until the hero's buttons are this far above it.
+const dockGap = 12;
 // A section becomes active when its top passes this share of the viewport height.
 const spyLine = 0.35;
 const cvDoneMs = 1800;
@@ -18,6 +20,7 @@ type Spy = { root: HTMLElement; pill: HTMLElement; links: HTMLAnchorElement[]; h
 
 let header: HTMLElement | null = null;
 let dock: HTMLElement | null = null;
+let dockClear: HTMLElement | null = null;
 let spies: Spy[] = [];
 let sections: HTMLElement[] = [];
 let hidden = false;
@@ -54,6 +57,9 @@ function activeSection() {
 // A tapped control keeps focus, only focus from the keyboard has to keep the chrome in view.
 const chromeHasFocus = () => !!(header?.querySelector(':focus-visible') || dock?.querySelector(':focus-visible'));
 
+// offsetTop is where the dock rests, whether or not it is slid away.
+const coversHero = () => !!dock && !!dockClear && dockClear.getBoundingClientRect().bottom > dock.offsetTop - dockGap;
+
 function update() {
 	const y = scrollY;
 	const delta = y - lastY;
@@ -65,7 +71,7 @@ function update() {
 	header?.toggleAttribute('data-floating', y > floatAfter);
 	header?.toggleAttribute('data-hidden', hidden);
 	const atEnd = document.documentElement.scrollHeight - innerHeight - y < dockFreeEnd;
-	dock?.toggleAttribute('data-hidden', hidden || (atEnd && !chromeHasFocus()));
+	dock?.toggleAttribute('data-hidden', hidden || ((atEnd || coversHero()) && !chromeHasFocus()));
 	const active = activeSection();
 	const order = sections.map(({ id }) => id);
 	const invites = order.indexOf(active ?? '') > order.indexOf(inviteAfter);
@@ -83,6 +89,7 @@ function requestUpdate() {
 function connect() {
 	header = document.querySelector('[data-site-nav]');
 	dock = document.querySelector('[data-site-dock]');
+	dockClear = document.querySelector('[data-dock-clear]');
 	spies = [...document.querySelectorAll<HTMLElement>('[data-spy]')].map((root) => ({
 		root,
 		pill: root.querySelector<HTMLElement>('[data-spy-pill]')!,

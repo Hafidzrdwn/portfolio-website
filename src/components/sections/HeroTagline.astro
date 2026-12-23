@@ -1,0 +1,14 @@
+---
+import { useTranslations } from '../../i18n';
+
+interface Props {
+	class?: string;
+}
+
+const { lead } = useTranslations(Astro.currentLocale).hero;
+---
+
+<!-- Each sentence wraps as a whole, so a narrow screen gets one sentence per line. -->
+<p class:list={['text-center whitespace-normal text-muted', Astro.props.class]}>
+	{lead.map((sentence) => <><span class="inline-block text-balance">{sentence}</span>{' '}</>)}
+</p>

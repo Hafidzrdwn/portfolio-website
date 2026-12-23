@@ -1,0 +1,50 @@
+---
+import { charMs } from '../../lib/hero-timeline';
+
+interface Props {
+	text: string;
+	at: number;
+}
+
+const { text, at } = Astro.props;
+---
+
+<span style={`--char:${charMs}ms`}>{[...text].map((char, index) => <span class="char" style={`--at:${at + index * charMs}ms`}>{char}</span>)}</span>
+
+<style>
+	.char {
+		position: relative;
+	}
+
+	:global([data-intro]) .char {
+		animation: type 1ms var(--at) backwards;
+	}
+
+	/* The caret stands behind the newest letter, and waits a moment behind the last one. */
+	:global([data-intro]) .char::after {
+		content: '';
+		position: absolute;
+		inset: 0.1em auto 0.1em 100%;
+		width: 2px;
+		background: var(--color-success);
+		opacity: 0;
+		animation: caret var(--char) var(--at);
+	}
+
+	:global([data-intro]) .char:last-child::after {
+		animation-duration: 180ms;
+	}
+
+	@keyframes type {
+		from {
+			visibility: hidden;
+		}
+	}
+
+	@keyframes caret {
+		from,
+		to {
+			opacity: 1;
+		}
+	}
+</style>

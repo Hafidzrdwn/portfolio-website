@@ -1,29 +1,38 @@
 ---
 import { useTranslations } from '../../i18n';
+import { charMs, heroTimeline } from '../../lib/hero-timeline';
+import HeroTyped from './HeroTyped.astro';
 
 interface Props {
 	class?: string;
 }
 
 const { before, struck, after, correction, note } = useTranslations(Astro.currentLocale).hero.proof;
+const at = heroTimeline(`${before}${struck}${after}`);
+const stampAt = at.after + 420;
+const struckAt = at.typing + before.length * charMs;
 ---
 
-<div class:list={['flex flex-col items-center px-2 pt-6', Astro.props.class]}>
+<p class="sr-only lg:hidden">{before} {struck} {after} {correction}, {note.before} {note.highlight}.</p>
+<div class:list={['flex flex-col items-center px-2 pt-6', Astro.props.class]} aria-hidden="true">
 	<p class="flex items-end gap-1.5 text-20 leading-[1.3] font-medium text-ink-strong">
-		{before}
+		<HeroTyped text={before} at={at.typing} />
 		<span class="relative font-normal text-faint">
-			<s class="no-underline">{struck}</s>
-			<svg viewBox="0 0 89 14" class="absolute top-1.5 -left-1 h-3.5 w-[89px] fill-none stroke-ink-strong stroke-2" stroke-linecap="round" aria-hidden="true">
-				<path d="M1 9c11-5 19 3 31-2s20-4 30 1 18 3 26-3" />
+			<HeroTyped text={struck} at={struckAt} />
+			<svg viewBox="0 0 89 14" class="absolute top-1.5 -left-1 h-3.5 w-[89px] fill-none stroke-ink-strong stroke-2" stroke-linecap="round">
+				<path d="M1 9c11-5 19 3 31-2s20-4 30 1 18 3 26-3" pathLength="1" class="intro-stroke" style={`--delay:${at.strike}ms`} />
 			</svg>
-			<span class="absolute -top-5.5 -left-1.75 -rotate-4 font-hand leading-[25px] whitespace-nowrap text-success-text">{correction}</span>
+			<span class="intro-write absolute -top-5.5 -left-1.75 -rotate-4 font-hand leading-[25px] whitespace-nowrap text-success-text" style={`--delay:${at.aside}ms`}>{correction}</span>
 		</span>
-		{after}
+		<HeroTyped text={after} at={struckAt + struck.length * charMs} />
 	</p>
-	<p class="flex items-center gap-1 py-1 pl-16 text-success-text">
-		<svg viewBox="0 0 20 16" class="h-4 w-5 fill-none stroke-current stroke-[1.6]" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-			<path d="M3 1.2c-.5 3.5 0 6 2.5 8 3 2.4 7.3 2.8 11.5 2.8M14 8l4 4-4 3" />
+	<p class="intro-jolt flex items-center gap-1 py-1 pl-16 text-success-text" style={`--delay:${stampAt}ms`}>
+		<svg viewBox="0 0 20 16" class="h-4 w-5 fill-none stroke-current stroke-[1.6]" stroke-linecap="round" stroke-linejoin="round">
+			<path d="M3 1.2c-.5 3.5 0 6 2.5 8 3 2.4 7.3 2.8 11.5 2.8M14 8l4 4-4 3" pathLength="1" class="intro-stroke" style={`--delay:${at.after}ms`} />
 		</svg>
-		<span class="-rotate-3 font-hand text-24 leading-[30px] whitespace-nowrap">{note}</span>
+		<span class="-rotate-3 font-hand text-24 leading-[30px] whitespace-nowrap">
+			<span class="intro-write inline-block" style={`--delay:${at.after + 120}ms`}>{note.before}</span>{' '}
+			<span class="intro-stamp" style={`--delay:${stampAt}ms`}>{note.highlight}</span>
+		</span>
 	</p>
 </div>

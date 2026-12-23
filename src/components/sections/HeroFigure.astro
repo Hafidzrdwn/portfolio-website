@@ -3,8 +3,9 @@ import { Image } from 'astro:assets';
 import avatarHead from '../../assets/avatar-head.png';
 import avatarWave from '../../assets/avatar-wave.png';
 
-const head = { src: avatarHead, alt: '', width: 156, height: 247 };
-const wave = { src: avatarWave, alt: '', width: 220, height: 293 };
+const head = { src: avatarHead, alt: '', width: 156, height: 247, loading: 'eager' } as const;
+// The first thing on the page, so it must not wait its turn like other images.
+const wave = { src: avatarWave, alt: '', width: 220, height: 293, loading: 'eager', decoding: 'sync', fetchpriority: 'high' } as const;
 
 // The hand swings past the pill's left side, so its window reaches 60 further out and follows the pill's lower left curve.
 const handWindow = { width: 260, height: 340 };
@@ -51,9 +52,15 @@ const handClip = [[0, 0], [260, 0], [260, 340], ...curve, [0, 290]]
 			scale 190ms ease-in;
 	}
 
-	/* The opening starts with an empty pill, and the waving figure is the first to come out. */
+	/* On a full load the waving figure is already standing there, so the pill is never empty. */
 	:global([data-intro]) .head {
 		translate: 0 100%;
+		transition: none;
+	}
+
+	:global([data-intro]) .half-body {
+		translate: 0 0;
+		scale: 1;
 		transition: none;
 	}
 

@@ -16,6 +16,18 @@ const { tag, order, mark = false } = Astro.props;
 		transition: color 250ms ease-out;
 	}
 
+	/* The opening: the headline comes into focus piece by piece, in reading order. */
+	:global([data-intro]) .piece {
+		animation: focus-in 800ms cubic-bezier(0.22, 0.61, 0.36, 1) calc(var(--order) * 60ms) backwards;
+	}
+
+	@keyframes focus-in {
+		from {
+			opacity: 0;
+			filter: blur(0.16em);
+		}
+	}
+
 	.piece::before,
 	.piece::after {
 		position: absolute;

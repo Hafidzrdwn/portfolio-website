@@ -8,6 +8,7 @@ import StatusLocation from '../StatusLocation.astro';
 import HeroHeadline from './HeroHeadline.astro';
 import HeroLead from './HeroLead.astro';
 import HeroProof from './HeroProof.astro';
+import HeroTagline from './HeroTagline.astro';
 
 const t = useTranslations(Astro.currentLocale).hero;
 
@@ -24,8 +25,9 @@ const ask = 'font-display font-semibold text-ink-strong';
 	<StatusLocation class="intro whitespace-nowrap max-xs:text-11 lg:hidden" />
 	<HeroHeadline />
 	<HeroProof class="intro [--delay:400ms] lg:hidden" />
+	<HeroTagline class="intro -mt-1.5 text-14 leading-[1.6] [--delay:440ms] sm:text-16 lg:hidden" />
 
-	<div class="intro flex flex-col items-center gap-3.5 pt-3 [--delay:480ms] lg:hidden">
+	<div data-dock-clear class="intro flex flex-col items-center gap-3.5 pt-3 [--delay:480ms] lg:hidden">
 		<p class:list={['flex items-center gap-2.5 text-24 tracking-[-0.19px] max-xs:gap-2 max-xs:text-20', ask]}>
 			{
 				splitTemplate(t.askShort).map((part) =>

@@ -1,9 +1,11 @@
 // The hero avatar rests as a head, waves by itself every few seconds and holds the wave while the cursor is on the pill.
 const restMs = 3000;
 const waveMs = 2300;
-// The opening (html[data-intro], set in Layout.astro) waves as soon as the headline has risen.
+// The opening (html[data-intro], set in Layout.astro) waves as soon as the headline is in focus.
 const introWaveMs = 450;
-const introMs = 1700;
+// The first wave stays up until the line below has been stamped.
+const introHoldMs = 2700;
+const introMs = 3000;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 let headline: HTMLElement | null = null;
@@ -29,16 +31,16 @@ function wave() {
 	keepUnderline();
 }
 
-function waveOnce() {
+function waveOnce(ms = waveMs) {
 	wave();
-	timer = window.setTimeout(rest, waveMs);
+	timer = window.setTimeout(rest, ms);
 }
 
 const observer = new IntersectionObserver((entries) => {
 	onScreen = entries.at(-1)!.isIntersecting;
 	if (greeted || !('intro' in document.documentElement.dataset)) return rest();
 	clearTimeout(timer);
-	timer = window.setTimeout(waveOnce, introWaveMs);
+	timer = window.setTimeout(waveOnce, introWaveMs, introHoldMs);
 });
 
 function connect() {

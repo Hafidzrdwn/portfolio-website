@@ -15,8 +15,9 @@ const icons: Record<(typeof sections)[number], string> = {
 
 <nav
 	data-site-dock
+	data-hidden
 	aria-label={t.controls.dock}
-	class="group/dock fixed inset-x-4 bottom-[calc(12px+env(safe-area-inset-bottom))] z-40 mx-auto max-w-112 rounded-sheet bg-inverse p-1.5 shadow-[0_12px_32px_#0f172a40] transition-[translate] duration-500 ease-[cubic-bezier(0.2,0,0,1)] data-hidden:translate-y-[calc(100%+12px+env(safe-area-inset-bottom))] motion-reduce:transition-none lg:hidden"
+	class="group/dock fixed inset-x-4 bottom-[calc(12px+env(safe-area-inset-bottom))] z-40 mx-auto max-w-112 rounded-sheet bg-inverse p-1.5 shadow-[0_12px_32px_#0f172a40] transition-[translate] duration-500 ease-[cubic-bezier(0.2,0,0,1)] data-hidden:translate-y-[calc(100%+36px+env(safe-area-inset-bottom))] motion-reduce:transition-none lg:hidden"
 >
 	<div data-spy class="relative flex gap-0.5">
 		<span
