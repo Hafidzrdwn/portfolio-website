@@ -2,7 +2,7 @@
 import { Icon } from 'astro-icon/components';
 import { activity } from '../data/activity';
 import { formatDate, getLang, useTranslations } from '../i18n';
-import { toDays } from '../lib/activity';
+import { daysOf } from '../lib/activity';
 
 const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);
@@ -12,7 +12,7 @@ const daysShown = 14;
 // The bars are the last two weeks on GitHub, up to the deploy.
 const days = [...activity.years]
 	.reverse()
-	.flatMap((year) => toDays(year).filter(({ date }) => date.getUTCFullYear() === year.year && date <= today))
+	.flatMap((year) => daysOf(year).filter(({ date }) => date <= today))
 	.slice(-daysShown);
 
 const bars = ['h-0.75 bg-commit-0', 'h-1.5 bg-commit-2', 'h-2.5 bg-commit-3', 'h-3.5 bg-commit-4', 'h-4.5 bg-success'];

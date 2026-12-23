@@ -19,6 +19,9 @@ export function toDays({ year, counts }: ActivityYear): ActivityDay[] {
 	});
 }
 
+// The first and last week can hold days of the years around it.
+export const daysOf = (activityYear: ActivityYear) => toDays(activityYear).filter(({ date }) => date.getUTCFullYear() === activityYear.year);
+
 // Nothing when no two days in a row have contributions.
 export function longestStreak(days: ActivityDay[]) {
 	let best = { from: 0, to: 0 };

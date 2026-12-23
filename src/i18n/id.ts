@@ -239,6 +239,7 @@ export const id = {
     eyebrow: '/aktivitas',
     title: 'Yang kukerjakan,\ntercatat di GitHub.',
     yearLabel: 'Pilih tahun',
+    olderYears: 'Tahun sebelumnya',
     totalLabel: 'kontribusi sepanjang {year}',
     chartLabel: 'Grafik kontribusi GitHub {year}, total {total} kontribusi.',
     streak: 'Streak {days} hari',

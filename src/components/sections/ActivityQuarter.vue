@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { fillIn, monthStarts, type ActivityCopy, type ActivityDay, type DateNames } from '../../lib/activity';
 import { quarterLayout } from '../../lib/skyline';
 import ActivityChart from './ActivityChart.vue';
@@ -12,14 +12,16 @@ const span = 3;
 const lastStart = 12 - span;
 
 // Opens on the three months up to the latest contribution.
-const latest = props.days.findLast(({ count }) => count);
-const firstMonth = ref(Math.max(0, (latest?.date.getUTCMonth() ?? 11) - span + 1));
+const latestMonths = () => Math.max(0, (props.days.findLast(({ count }) => count)?.date.getUTCMonth() ?? 11) - span + 1);
+const firstMonth = ref(latestMonths());
 const shown = computed(() => {
 	const lastWeek = props.days.at(-1)!.week;
 	const opening = monthStarts(props.days)[firstMonth.value].week - 1;
 	const firstWeek = firstMonth.value === lastStart ? lastWeek - weeks + 1 : Math.max(0, opening);
 	return props.days.filter(({ week }) => week >= firstWeek && week < firstWeek + weeks);
 });
+// Another year keeps the same months, unless nothing happened in them.
+watch(() => props.days, () => shown.value.some(({ count }) => count) || (firstMonth.value = latestMonths()), { flush: 'sync' });
 const range = computed(() => fillIn(props.copy.range, { from: props.names.months[firstMonth.value], to: props.names.months[firstMonth.value + span - 1] }));
 const step = (months: number) => (firstMonth.value = Math.min(lastStart, Math.max(0, firstMonth.value + months)));
 const pagers = computed(() => [

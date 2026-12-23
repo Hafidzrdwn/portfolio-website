@@ -241,6 +241,7 @@ export const en: Dictionary = {
     eyebrow: '/activity',
     title: 'What I work on,\nlogged on GitHub.',
     yearLabel: 'Pick a year',
+    olderYears: 'Older years',
     totalLabel: 'contributions in {year}',
     chartLabel: 'GitHub contribution chart for {year}, {total} contributions in total.',
     streak: '{days}-day streak',

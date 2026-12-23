@@ -1,7 +1,8 @@
 import type { Activity } from '../data/activity';
 
 const user = 'hafidzrdwn';
-const yearsShown = 3;
+// The account was made in March 2021.
+const firstYear = 2021;
 const dayMs = 86_400_000;
 
 async function get(url: string) {
@@ -25,7 +26,7 @@ async function contributionsIn(year: number) {
 
 async function fetchYears() {
 	const thisYear = Number(new Date().toLocaleDateString('en', { year: 'numeric', timeZone: 'Asia/Jakarta' }));
-	const years = await Promise.all(Array.from({ length: yearsShown }, async (_, back) => ({ year: thisYear - back, counts: await contributionsIn(thisYear - back) })));
+	const years = await Promise.all(Array.from({ length: thisYear - firstYear + 1 }, async (_, back) => ({ year: thisYear - back, counts: await contributionsIn(thisYear - back) })));
 	// A new year only gets its tab with the first contribution.
 	return { years: years.filter(({ counts }) => /[1-9]/.test(counts)) };
 }

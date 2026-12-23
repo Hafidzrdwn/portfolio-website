@@ -1,23 +1,24 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import type { Activity } from '../../data/activity';
-import { busiestBy, busiestDay, countText, fillIn, longDate, longestStreak, streakText, toDays, totalOf, type ActivityCopy, type ActivityDay, type DateNames } from '../../lib/activity';
+import { busiestBy, busiestDay, countText, daysOf, fillIn, longDate, longestStreak, streakText, toDays, totalOf, type ActivityCopy, type ActivityDay, type DateNames } from '../../lib/activity';
 import { useCountTo } from '../../lib/count-to';
 import { useLiveActivity } from '../../lib/live-activity';
 import { yearLayout } from '../../lib/skyline';
 import ActivityChart from './ActivityChart.vue';
 import ActivityQuarter from './ActivityQuarter.vue';
 import ActivityScale from './ActivityScale.vue';
+import ActivityYears from './ActivityYears.vue';
 
 const props = defineProps<{ saved: Activity; copy: ActivityCopy; names: DateNames }>();
 
 const activity = useLiveActivity(props.saved);
 const years = computed(() => activity.value.years);
-const picked = ref(0);
-const current = computed(() => years.value[picked.value]);
+const totals = computed(() => years.value.map((activityYear) => ({ year: activityYear.year, total: totalOf(daysOf(activityYear)) })));
+const picked = ref(years.value[0].year);
+const current = computed(() => years.value.find(({ year }) => year === picked.value) ?? years.value[0]);
 const days = computed(() => toDays(current.value));
-// The first and last week can hold days of the years around it.
-const yearDays = computed(() => days.value.filter(({ date }) => date.getUTCFullYear() === current.value.year));
+const yearDays = computed(() => daysOf(current.value));
 const total = computed(() => totalOf(yearDays.value));
 const { shown: shownTotal, countUp } = useCountTo(() => total.value);
 
@@ -39,29 +40,13 @@ function describe(shown: ActivityDay[]) {
 	const peak = busiestDay(shown);
 	return `${summary} ${streak.title}, ${streak.range}. ${longDate(props.copy, props.names, peak)}, ${countText(props.copy, peak.count)}.`;
 }
-
-const slide = 'duration-200 ease-[cubic-bezier(0.2,0,0,1)] motion-reduce:transition-none';
 </script>
 
 <template>
 	<div class="flex flex-col gap-6 max-lg:max-w-xl lg:flex-row lg:items-end lg:justify-between lg:gap-10">
 		<slot />
-		<div class="flex items-end justify-between lg:shrink-0 lg:flex-col lg:gap-1.5">
-			<div class="rounded-md p-0.5 rim rim-border-strong max-lg:order-last">
-				<div class="relative flex" role="group" :aria-label="copy.yearLabel">
-					<span :class="['absolute inset-y-0 left-0 rounded-sm bg-inverse transition-[translate]', slide]" :style="{ width: `${100 / years.length}%`, translate: `${picked * 100}% 0` }" aria-hidden="true"></span>
-					<button
-						v-for="({ year }, index) in years"
-						:key="year"
-						type="button"
-						:aria-pressed="index === picked"
-						:class="['relative cursor-pointer rounded-sm px-2.25 py-1 font-mono text-12 font-medium transition-colors', slide, index === picked ? 'text-on-inverse' : 'text-muted hover:text-ink-strong']"
-						@click="picked = index"
-					>
-						{{ year }}
-					</button>
-				</div>
-			</div>
+		<div class="flex items-end justify-between max-sm:flex-col max-sm:items-stretch max-sm:gap-4 lg:shrink-0 lg:flex-col lg:gap-1.5">
+			<ActivityYears v-model="picked" class="max-lg:order-last max-sm:w-full" :years="totals" :copy="copy" />
 			<div class="flex flex-col gap-0.5 lg:contents">
 				<p
 					data-reveal="activity-total"

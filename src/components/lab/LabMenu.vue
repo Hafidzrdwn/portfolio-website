@@ -9,7 +9,8 @@ export interface MenuItem {
 </script>
 
 <script setup lang="ts">
-import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
+import { ref } from 'vue';
+import { useMenu } from '../../lib/menu';
 import LabIcon from './LabIcon.vue';
 
 defineProps<{ label: string; groups: MenuItem[][]; alignRight?: boolean }>();
@@ -18,45 +19,13 @@ const open = defineModel<boolean>('open', { default: false });
 const root = ref<HTMLElement>();
 const trigger = ref<HTMLButtonElement>();
 const list = ref<HTMLElement>();
-const entries = () => [...list.value!.querySelectorAll<HTMLElement>('[role^="menuitem"]')];
-
-async function show() {
-	open.value = true;
-	await nextTick();
-	(list.value?.querySelector<HTMLElement>('[aria-checked="true"]') ?? entries()[0]).focus();
-}
-
-function hide() {
-	open.value = false;
-	trigger.value?.focus();
-}
+const { show, hide, onKey } = useMenu({ root, trigger, list, open });
 
 function choose(item: MenuItem) {
 	hide();
 	item.run?.();
 }
 
-function onKey(event: KeyboardEvent) {
-	if (event.key === 'Tab') return void (open.value = false);
-	const all = entries();
-	const at = all.indexOf(document.activeElement as HTMLElement);
-	const moves: Record<string, () => void> = {
-		ArrowDown: () => all[(at + 1) % all.length].focus(),
-		ArrowUp: () => all.at(at - 1)!.focus(),
-		Home: () => all[0].focus(),
-		End: () => all.at(-1)!.focus(),
-		Escape: hide,
-	};
-	if (!moves[event.key]) return;
-	event.preventDefault();
-	moves[event.key]();
-}
-
-const onPointerDown = (event: PointerEvent) => {
-	if (open.value && !root.value?.contains(event.target as Node)) open.value = false;
-};
-onMounted(() => document.addEventListener('pointerdown', onPointerDown));
-onBeforeUnmount(() => document.removeEventListener('pointerdown', onPointerDown));
 defineExpose({ show });
 </script>
 
