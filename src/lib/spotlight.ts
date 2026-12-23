@@ -1,4 +1,4 @@
-// Hovering or focusing a trigger ([data-spot-on]) lights every element in the root whose [data-spot-key] list holds that key, and marks the root so the rest can dim.
+// Hovering or focusing a trigger ([data-spot-on]) lights every element in the root whose [data-spot-key] list holds that key, and marks the root so the rest can dim. Returns the switch, for a page that lights by other means.
 export function spotlight(root: HTMLElement, onChange?: (key: string | undefined) => void) {
 	let current: string | undefined;
 
@@ -23,4 +23,5 @@ export function spotlight(root: HTMLElement, onChange?: (key: string | undefined
 	root.addEventListener('focusout', (event) => {
 		if (!root.contains(event.relatedTarget as Node | null)) light(undefined);
 	});
+	return light;
 }

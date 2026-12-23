@@ -43,8 +43,9 @@ export const id = {
   },
   stack: {
     eyebrow: '/stack',
-    title: 'Alat yang aku\npakai tiap hari.',
-    description: 'Bukan daftar semua yang pernah dicoba. Ini yang beneran dipakai di proyek dan kerjaan.',
+    title: 'Dipilih sesuai\nkebutuhan.',
+    description: 'Fondasiku Laravel dan Vue. Saat ini aku lebih banyak mengeksplorasi React, TypeScript, Node.js dan Express.',
+    usage: { roles: { one: 'pekerjaan', many: 'pekerjaan' }, projects: { one: 'proyek', many: 'proyek' } },
     categories: { frontend: 'Frontend', backend: 'Backend', database: 'Database', languages: 'Bahasa', tools: 'Tools' },
   },
   about: {

@@ -2,10 +2,14 @@
 import { stack } from '../../data/stack';
 import { useTranslations } from '../../i18n';
 
+interface Props {
+	fallMs: number;
+	fallGapMs: number;
+}
+
+const { fallMs, fallGapMs } = Astro.props;
 const { categories } = useTranslations(Astro.currentLocale).stack;
 
-const fallMs = 320;
-const fallGapMs = 80;
 // Drawn bottom up, so tools land first as the foundation and frontend tops the pile.
 const slabs = stack
 	.map(({ category, tools }, index) => ({ key: `layer-${index}`, label: `${categories[category].toLowerCase()} · ${tools.length}`, top: 14 + index * 21 }))

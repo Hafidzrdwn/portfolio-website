@@ -45,8 +45,9 @@ export const en: Dictionary = {
   },
   stack: {
     eyebrow: '/stack',
-    title: 'Tools I use\nevery day.',
-    description: 'Not a list of everything I’ve tried. These are the ones I actually use in projects and at work.',
+    title: 'Chosen to fit\nthe use case.',
+    description: 'Laravel and Vue are my foundation. Lately I’ve been building more with React, TypeScript, Node.js and Express.',
+    usage: { roles: { one: 'role', many: 'roles' }, projects: { one: 'project', many: 'projects' } },
     categories: { frontend: 'Frontend', backend: 'Backend', database: 'Database', languages: 'Languages', tools: 'Tools' },
   },
   about: {
