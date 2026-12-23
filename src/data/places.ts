@@ -1,9 +1,9 @@
-import cesgs from '../assets/logos/cesgs.png';
-import flyhigh from '../assets/logos/flyhigh.png';
-import gmp from '../assets/logos/gmp.png';
-import inosoft from '../assets/logos/inosoft.png';
-import smk1 from '../assets/logos/smk1.png';
-import upn from '../assets/logos/upnvjt.png';
+import cesgs from '../assets/logos/cesgs.webp';
+import flyhigh from '../assets/logos/flyhigh.webp';
+import gmp from '../assets/logos/gmp.webp';
+import inosoft from '../assets/logos/inosoft.webp';
+import smk1 from '../assets/logos/smk1.webp';
+import upn from '../assets/logos/upnvjt.webp';
 
 export const places = {
 	upn: { fullName: 'UPN “Veteran” Jatim', logo: upn },

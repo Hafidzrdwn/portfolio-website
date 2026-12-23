@@ -1,5 +1,4 @@
 ---
-import { experience } from '../../data/experience';
 import { cvUrl, links } from '../../data/links';
 import { useTranslations } from '../../i18n';
 import Button from '../Button.astro';
@@ -7,12 +6,6 @@ import ExperiencePicker from './ExperiencePicker.astro';
 import ExperienceTimeline from './ExperienceTimeline.astro';
 
 const t = useTranslations(Astro.currentLocale).experience;
-const roles = experience.flatMap((lane) => lane.roles);
-const since = Math.min(...roles.map(({ from }) => Number(from.slice(0, 4))));
-const title = t.title
-	.replace('{roles}', String(roles.length))
-	.replace('{places}', String(experience.length))
-	.replace('{since}', String(since));
 ---
 
 <section id="experience" class="render-lazy page-x flex flex-col gap-7 border-y border-border bg-bg-subtle py-16 lg:gap-10 lg:py-24">
@@ -20,9 +13,9 @@ const title = t.title
 		<div class="flex flex-col gap-3 max-lg:max-w-xl">
 			<p class="font-mono text-13 text-success-text lg:text-14">{t.eyebrow}</p>
 			<h2 class="font-display text-36 leading-none font-semibold tracking-[-0.61px] whitespace-pre-line text-ink-strong max-xs:text-32 lg:text-52 lg:leading-[1.02] lg:tracking-[-0.83px]">
-				{title}
+				{t.title}
 			</h2>
-			<p class="text-16 leading-[1.55] text-muted lg:leading-normal">{t.lead}</p>
+			<p class="max-w-xl text-16 leading-[1.55] text-muted lg:leading-normal">{t.lead}</p>
 		</div>
 		<div class="flex gap-2.5 max-lg:order-last max-lg:max-w-xl lg:shrink-0">
 			<Button href={links.linkedin} variant="secondary" size="lg-md" icon="lucide:arrow-up-right" class="max-lg:flex-1">{t.linkedin}</Button>

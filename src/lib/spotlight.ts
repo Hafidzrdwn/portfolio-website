@@ -17,8 +17,8 @@ export function spotlight(root: HTMLElement, onChange?: (key: string | undefined
 	});
 	root.addEventListener('pointerleave', () => light(keyOf(root.querySelector(':focus-visible'))));
 	root.addEventListener('focusin', (event) => {
-		// A clicked link keeps focus behind the tab it opened, coming back must not light its row again.
-		if (!(event.target as Element).matches('a:not(:focus-visible)')) light(keyOf(event.target));
+		// A click leaves the focus behind on a link or button, which must not keep its row lit.
+		if (!(event.target as Element).matches(':is(a, button):not(:focus-visible)')) light(keyOf(event.target));
 	});
 	root.addEventListener('focusout', (event) => {
 		if (!root.contains(event.relatedTarget as Node | null)) light(undefined);

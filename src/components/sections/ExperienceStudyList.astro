@@ -1,0 +1,27 @@
+---
+import { Icon } from 'astro-icon/components';
+import { education } from '../../data/experience';
+import { getLang, useTranslations } from '../../i18n';
+import { roleYears } from '../../lib/roles';
+
+interface Props {
+	class?: string;
+}
+
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang).experience;
+---
+
+<div class:list={['flex gap-3 px-0.5 text-13 text-muted', Astro.props.class]}>
+	<Icon name="lucide:graduation-cap" class="mt-px size-4 shrink-0" />
+	<ul class="flex flex-1 flex-col gap-1.5" aria-label={t.education}>
+		{
+			education.toReversed().map((study) => (
+				<li class="flex justify-between gap-3">
+					{t.studies[study.id]}
+					<span class="shrink-0 font-mono text-12 leading-5 text-faint">{roleYears(study, lang)}</span>
+				</li>
+			))
+		}
+	</ul>
+</div>
