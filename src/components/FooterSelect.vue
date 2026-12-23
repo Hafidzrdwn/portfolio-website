@@ -101,11 +101,11 @@ onBeforeUnmount(() => {
 			:aria-expanded="open"
 			:aria-controls="`${id}-list`"
 			:aria-label="label"
-			:class="['flex w-full items-center gap-2 rounded-md px-3 py-2 text-left rim', open ? 'rim-ink' : 'rim-border-strong']"
+			:class="['group/select flex w-full items-center gap-2 rounded-md px-3 py-2 text-left transition-[background-color,outline-color] duration-150 ease-out rim hover:bg-bg-subtle', open ? 'rim-ink' : 'rim-border-strong hover:rim-faint']"
 			@click="open ? close(true) : show()"
 			@keydown="onTriggerKey"
 		>
-			<span class="grid size-3.75 place-items-center text-muted"><slot name="icon" /></span>
+			<span class="grid size-3.75 place-items-center text-muted transition-colors duration-150 group-hover/select:text-success-text"><slot name="icon" /></span>
 			<span class="flex-1 text-14 font-medium text-ink">{{ current.label }}</span>
 			<svg class="size-3.5 text-faint" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 				<path v-if="open" d="m18 15-6-6-6 6" />

@@ -8,6 +8,7 @@ import { findApp, provideLab, type LabProps } from '../../lib/lab-session';
 import LabDetail from './LabDetail.vue';
 import LabDock, { type DockItem } from './LabDock.vue';
 import LabFinder from './LabFinder.vue';
+import LabGutters from './LabGutters.vue';
 import LabHelp from './LabHelp.vue';
 import LabMenuBar from './LabMenuBar.vue';
 import LabReadme from './LabReadme.vue';
@@ -72,6 +73,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey));
 <template>
 	<LabMenuBar :home-url="homeUrl" :themes="themes" :languages="languages" :lang="lang" :mod-key="modKey"><slot /></LabMenuBar>
 	<main class="absolute inset-0 isolate">
+		<LabGutters />
 		<LabFinder ref="finder" :mod-key="modKey" />
 		<LabDetail />
 		<LabTerminal />

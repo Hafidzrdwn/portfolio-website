@@ -19,7 +19,7 @@ const days = computed(() => toDays(current.value));
 // The first and last week can hold days of the years around it.
 const yearDays = computed(() => days.value.filter(({ date }) => date.getUTCFullYear() === current.value.year));
 const total = computed(() => totalOf(yearDays.value));
-const shownTotal = useCountTo(() => total.value);
+const { shown: shownTotal, countUp } = useCountTo(() => total.value);
 
 const facts = computed(() => {
 	const { facts: labels } = props.copy;
@@ -63,7 +63,14 @@ const slide = 'duration-200 ease-[cubic-bezier(0.2,0,0,1)] motion-reduce:transit
 				</div>
 			</div>
 			<div class="flex flex-col gap-0.5 lg:contents">
-				<p class="font-display text-64 leading-none font-semibold tracking-[-1.41px] text-ink-strong tabular-nums lg:text-104 lg:tracking-[-2.46px]">{{ shownTotal }}</p>
+				<p
+					data-reveal="activity-total"
+					data-reveal-ms="200"
+					class="font-display text-64 leading-none font-semibold tracking-[-1.41px] text-ink-strong tabular-nums data-[reveal-state=in]:transition-opacity data-[reveal-state=in]:duration-200 data-[reveal-state=pending]:opacity-0 lg:text-104 lg:tracking-[-2.46px]"
+					@reveal="countUp"
+				>
+					{{ shownTotal }}
+				</p>
 				<p class="text-13 text-muted lg:text-14">{{ fillIn(copy.totalLabel, { year: current.year }) }}</p>
 			</div>
 		</div>

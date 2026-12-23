@@ -16,26 +16,27 @@ export type SkylineLayout = {
 	origin: Point;
 	months: Point;
 	bracketTop: number;
-	streak: { top: number; lineTop: number };
+	// The streak label has the highest line for itself, so the flag below never touches it.
+	streakTop: number;
 	flag: { top: number; lineTop: number };
 };
 
 export const yearLayout: SkylineLayout = {
-	stage: { width: 1200, height: 290 },
-	origin: { x: 136, y: 130 },
-	months: { x: -78, y: 254 },
-	bracketTop: 85,
-	streak: { top: 41, lineTop: 71 },
-	flag: { top: 22, lineTop: 48 },
+	stage: { width: 1200, height: 304 },
+	origin: { x: 136, y: 144 },
+	months: { x: -78, y: 268 },
+	bracketTop: 99,
+	streakTop: 12,
+	flag: { top: 52, lineTop: 70 },
 };
 
 export const quarterLayout: SkylineLayout = {
-	stage: { width: 350, height: 272 },
-	origin: { x: 82, y: 124 },
-	months: { x: -76, y: 246 },
-	bracketTop: 81,
-	streak: { top: 18, lineTop: 46 },
-	flag: { top: 48, lineTop: 72 },
+	stage: { width: 350, height: 284 },
+	origin: { x: 82, y: 136 },
+	months: { x: -76, y: 258 },
+	bracketTop: 93,
+	streakTop: 13,
+	flag: { top: 53, lineTop: 70 },
 };
 
 export type SkylineView = { origin: Point; firstWeek: number };

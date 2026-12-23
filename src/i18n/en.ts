@@ -140,7 +140,8 @@ export const en: Dictionary = {
     present: 'present',
     education: 'Education',
     studies: { smk: 'SMKN 1 Sby, Software Engineering', upn: 'UPN “Veteran” Jatim, Information Systems' },
-    pickerHint: 'Tap a logo to switch places, tap a role for details',
+    studyShort: 'Information Systems, UPN Jatim',
+    pickerHint: 'Tap a logo to switch places',
     pickerLabel: 'Choose a place',
     modes: { remote: 'Remote', onsite: 'On-site', hybrid: 'Hybrid' },
     duration: { months: '{n} mo', years: '{n} yr' },
@@ -298,7 +299,8 @@ export const en: Dictionary = {
       summary: '{total} projects · {live} live',
       search: 'Search projects',
     },
-    window: { close: 'Close', minimize: 'Minimize', fill: 'Fill the screen', restore: 'Back to normal size' },
+    window: { close: 'Close', minimize: 'Minimize', fill: 'Fill the screen', restore: 'Back to normal size', columns: 'Resize left and right', rows: 'Resize top and bottom' },
+    modes: { label: 'Window mode', tiled: 'Tiled', free: 'Free', hints: { tiled: 'Windows fill the space together', free: 'Move and resize windows as you like' } },
     finder: {
       meta: '{total} projects',
       heading: 'All projects',
@@ -348,7 +350,7 @@ export const en: Dictionary = {
       statuses: { live: 'It’s running, you can try it.', building: 'I’m still working on it.', code: 'No demo, but the code is public.' },
       folders: { 'data-ai': 'Data analysis, machine learning and AI.', archive: 'Older web projects, kept as I left them.' },
       tipsTitle: 'Looking around',
-      tips: ['Click an app to open it.', 'Type in the terminal, start with help.', 'Drag the windows anywhere. View, then Tidy windows puts them back.'],
+      tips: ['Click an app to open it.', 'Type in the terminal, start with help.', 'Drag a window or its edges to set it free. Tiled at the top lines everything up again.'],
       phoneTips: ['Tap an app to open it.', 'Hold an app to jump to its code.', 'Search finds names and stacks, like Vue.'],
     },
     help: {

@@ -85,23 +85,27 @@ defineExpose({ move, openSelected });
 </script>
 
 <template>
-	<LabWindow id="finder" :title="place.title" :meta="fill(text.meta, { total: place.total })" place="top-13.5 left-[calc(50%-688px)] h-[min(480px,calc(100%-368px))] w-155 shadow-[0_18px_48px_#0000001f]">
+	<LabWindow id="finder" :title="place.title" :meta="fill(text.meta, { total: place.total })" frame="shadow-[0_18px_48px_#0000001f]">
 		<div class="flex min-h-0 flex-1">
 			<LabFinderSidebar />
 			<div class="flex min-w-0 flex-1 flex-col">
 				<div class="flex items-center gap-2.5 border-b border-border px-4.5 py-3">
 					<h2 class="min-w-0 flex-1 truncate text-15 font-semibold text-ink-strong">{{ heading }}</h2>
-					<label class="flex w-52 items-center gap-1.5 rounded-md bg-bg-subtle px-2.5 py-1.5 rim rim-border focus-within:rim-success">
+					<label class="group/search flex w-52 cursor-text items-center gap-1.5 rounded-md bg-bg-subtle px-2.5 py-1.5 rim rim-border focus-within:rim-success">
 						<LabIcon name="search" class="size-3.5 shrink-0 text-faint" />
-						<input
-							v-model="query"
-							data-lab-search
-							type="search"
-							:placeholder="text.search"
-							:aria-label="text.search"
-							class="min-w-0 flex-1 bg-transparent text-13 text-ink outline-none placeholder:text-faint [&::-webkit-search-cancel-button]:hidden"
-							@keydown="onSearchKey"
-						/>
+						<span class="relative flex min-w-0 flex-1 items-center">
+							<!-- The browser's own hairline gets lost in the scaled lab, right against the placeholder. -->
+							<span class="pointer-events-none absolute -left-0.75 hidden h-4 w-0.5 caret-blink rounded-full bg-success-strong group-has-[input:focus:placeholder-shown]/search:block" aria-hidden="true"></span>
+							<input
+								v-model="query"
+								data-lab-search
+								type="search"
+								:placeholder="text.search"
+								:aria-label="text.search"
+								class="min-w-0 flex-1 bg-transparent text-13 text-ink caret-success-strong outline-none placeholder:text-faint placeholder-shown:caret-transparent [&::-webkit-search-cancel-button]:hidden"
+								@keydown="onSearchKey"
+							/>
+						</span>
 						<LabKey>{{ modKey === '⌘' ? '⌘K' : `${modKey} K` }}</LabKey>
 					</label>
 					<LabMenu v-model:open="sortOpen" :label="text.sortLabel" :groups="sorts" align-right>

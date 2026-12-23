@@ -1,13 +1,12 @@
 ---
 import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
-import { experience, toneSwatch } from '../../data/experience';
+import { education, experience, toneSwatch } from '../../data/experience';
 import { places } from '../../data/places';
 import { formatMonth, getLang, useTranslations } from '../../i18n';
 import { roleTone, roleYears } from '../../lib/roles';
 import ExperienceLiveDot from './ExperienceLiveDot.astro';
 import ExperienceRoleInfo from './ExperienceRoleInfo.astro';
-import ExperienceStudyList from './ExperienceStudyList.astro';
 
 interface Props {
 	class?: string;
@@ -18,6 +17,7 @@ const t = useTranslations(Astro.currentLocale).experience;
 
 // Native radios pick the place, so switching needs no JS and arrow keys work. Each card sits right after its coin and only the checked one shows.
 
+const study = education.at(-1)!;
 const period = (roles: (typeof experience)[number]['roles']) => {
 	const [latest, first] = [roles[0], roles.at(-1)!];
 	return `${formatMonth(first.from, lang)} – ${latest.to ? formatMonth(latest.to, lang) : t.present}`;
@@ -72,7 +72,12 @@ const period = (roles: (typeof experience)[number]['roles']) => {
 		<Icon name="lucide:pointer" class="size-3.5" />
 		{t.pickerHint}
 	</p>
-	<ExperienceStudyList class="mt-5" />
+	<p class="mt-5 flex items-center gap-2 border-t border-border px-0.5 pt-4 text-13 text-muted">
+		<Icon name="lucide:graduation-cap" class="size-4 shrink-0" />
+		<span class="sr-only">{t.education}: </span>
+		{t.studyShort}
+		<span class="ml-auto shrink-0 font-mono text-12 text-faint">{roleYears(study, lang)}</span>
+	</p>
 </div>
 
 <style>

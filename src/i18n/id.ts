@@ -138,7 +138,8 @@ export const id = {
     present: 'sekarang',
     education: 'Pendidikan',
     studies: { smk: 'SMKN 1 Sby, Rekayasa Perangkat Lunak', upn: 'UPN “Veteran” Jatim, Sistem Informasi' },
-    pickerHint: 'Ketuk logo untuk ganti tempat, ketuk role untuk detail',
+    studyShort: 'Sistem Informasi, UPN Jatim',
+    pickerHint: 'Ketuk logo untuk ganti tempat',
     pickerLabel: 'Pilih tempat',
     modes: { remote: 'Remote', onsite: 'Onsite', hybrid: 'Hybrid' },
     duration: { months: '{n} bln', years: '{n} thn' },
@@ -296,7 +297,8 @@ export const id = {
       summary: '{total} proyek · {live} live',
       search: 'Cari proyek',
     },
-    window: { close: 'Close', minimize: 'Minimize', fill: 'Full screen', restore: 'Kembali ke ukuran biasa' },
+    window: { close: 'Close', minimize: 'Minimize', fill: 'Full screen', restore: 'Kembali ke ukuran biasa', columns: 'Atur lebar kiri dan kanan', rows: 'Atur tinggi atas dan bawah' },
+    modes: { label: 'Mode window', tiled: 'Tiled', free: 'Free', hints: { tiled: 'Window saling mengisi ruang kosong', free: 'Geser dan ubah ukuran window sesukamu' } },
     finder: {
       meta: '{total} proyek',
       heading: 'Semua proyek',
@@ -346,7 +348,7 @@ export const id = {
       statuses: { live: 'Sudah jalan, bisa kamu coba.', building: 'Masih kukerjakan.', code: 'Belum ada demo, tapi kodenya bisa dilihat.' },
       folders: { 'data-ai': 'Analisis data, machine learning, dan AI.', archive: 'Proyek web lama, kusimpan apa adanya.' },
       tipsTitle: 'Cara pakainya',
-      tips: ['Klik app untuk membukanya.', 'Ketik di terminal, mulai dari help.', 'Geser window-nya sesukamu. Kalau berantakan, pilih View lalu Rapikan window.'],
+      tips: ['Klik app untuk membukanya.', 'Ketik di terminal, mulai dari help.', 'Tarik window atau tepinya untuk mengatur sesukamu. Klik Tiled di atas untuk merapikannya lagi.'],
       phoneTips: ['Ketuk app untuk membukanya.', 'Tahan app untuk langsung ke kodenya.', 'Search bisa pakai nama atau stack, misalnya Vue.'],
     },
     help: {

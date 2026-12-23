@@ -16,7 +16,7 @@ const highlight = highlights[role.id];
 ---
 
 <div class:list={['flex flex-col gap-2', className]}>
-	<p class="font-mono text-12 text-muted">{[rolePeriod(role, lang), t.tones[role.kind], t.modes[role.mode]].join(' · ')}</p>
+	<p class="font-mono text-12 text-muted"><span class="max-lg:hidden">{rolePeriod(role, lang)} · </span>{t.tones[role.kind]} · {t.modes[role.mode]}</p>
 	{
 		highlight && (
 			<p class="flex items-center gap-3">

@@ -12,38 +12,17 @@ import { aboutSocials } from '../../data/links';
 					target={name === 'Email' ? undefined : '_blank'}
 					rel="noopener"
 					aria-label={name}
-					class="group/social relative flex h-10 items-center overflow-hidden rounded-xl bg-bg text-ink transition-[color,scale] duration-200 ease-out rim rim-border before:absolute before:inset-0 before:translate-y-full before:bg-success before:transition-[translate] before:duration-260 before:ease-[cubic-bezier(0.2,0,0,1)] hover:text-surface-night hover:rim-success hover:before:translate-y-0 focus-visible:text-surface-night focus-visible:before:translate-y-0 active:scale-96 active:text-surface-night active:before:translate-y-0 active:before:duration-100 motion-reduce:before:transition-none"
+					class="group/social relative grid size-10 place-items-center rounded-xl bg-bg text-ink transition-[color,outline-color,scale] duration-150 ease-out rim rim-border hover:text-success-text hover:rim-success active:scale-96 active:text-success-text"
 				>
-					<span class="relative grid size-10 shrink-0 place-items-center">
-						<Icon name={icon} class="icon size-4.5" />
-					</span>
-					<span class="relative grid grid-cols-[0fr] opacity-0 transition-[grid-template-columns,opacity] duration-260 ease-[cubic-bezier(0.2,0,0,1)] motion-reduce:transition-none xl:group-hover/social:grid-cols-[1fr] xl:group-hover/social:opacity-100 xl:group-focus-visible/social:grid-cols-[1fr] xl:group-focus-visible/social:opacity-100">
-						<span class="min-w-0 overflow-hidden text-14 font-medium whitespace-nowrap">
-							<span class="block pr-3.5">{name}</span>
-						</span>
+					<Icon name={icon} class="size-4.5" />
+					<span
+						class="pointer-events-none absolute bottom-[calc(100%+6px)] left-1/2 -translate-x-1/2 translate-y-1 rounded-md bg-inverse px-2 py-1 text-12 font-medium whitespace-nowrap text-on-inverse opacity-0 transition-[opacity,translate] duration-125 ease-out group-hover/social:translate-y-0 group-hover/social:opacity-100 group-focus-visible/social:translate-y-0 group-focus-visible/social:opacity-100 motion-reduce:translate-y-0"
+						aria-hidden="true"
+					>
+						{name}
 					</span>
 				</a>
 			</li>
 		))
 	}
 </ul>
-
-<style>
-	@media (prefers-reduced-motion: no-preference) {
-		a:is(:hover, :focus-visible) .icon {
-			animation: redraw 520ms ease-out;
-		}
-	}
-
-	/* The dash is longer than any line in the icons, so each one is drawn whole. */
-	@keyframes redraw {
-		from {
-			stroke-dasharray: 80;
-			stroke-dashoffset: 80;
-		}
-		to {
-			stroke-dasharray: 80;
-			stroke-dashoffset: 0;
-		}
-	}
-</style>

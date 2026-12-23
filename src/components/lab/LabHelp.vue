@@ -17,7 +17,7 @@ const shortcuts = computed(() => [
 </script>
 
 <template>
-	<LabWindow id="help" :title="text.title" :meta="copy.menu.app.toLowerCase()" floating place="top-20 left-[calc(50%-250px)] max-h-[calc(100%-206px)] w-125 shadow-[0_28px_70px_#00000040]">
+	<LabWindow id="help" :title="text.title" :meta="copy.menu.app.toLowerCase()" floating frame="top-20 left-[calc(50%-250px)] max-h-[calc(100%-206px)] w-125 shadow-[0_28px_70px_#00000040]">
 		<div class="flex min-h-0 scroll-thin flex-col gap-5 overflow-y-auto px-6 pt-5 pb-6 text-13">
 			<div class="flex flex-col gap-2">
 				<h2 class="text-15 font-semibold text-ink-strong">{{ text.keysTitle }}</h2>

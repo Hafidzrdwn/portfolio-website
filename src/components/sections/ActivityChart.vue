@@ -13,7 +13,7 @@ const pointed = ref<ActivityDay>();
 const { shown, standing } = useSkylineSwap(() => props.days, () => chart.value);
 watch(shown, () => (pointed.value = undefined));
 
-const { stage, streak: streakSpot, bracketTop, months } = props.layout;
+const { stage, streakTop, bracketTop, months } = props.layout;
 const percentX = (x: number) => `${(x / stage.width) * 100}%`;
 const percentY = (y: number) => `${(y / stage.height) * 100}%`;
 
@@ -25,11 +25,6 @@ const streak = computed(() => {
 	const best = longestStreak(shown.value);
 	return best && { ...streakText(props.copy, props.names, best), ...streakBracket(view.value, best.from, best.to) };
 });
-// Both labels are about this wide on the smallest desktop, in stage units.
-const labelWidth = 250;
-const flagRaised = computed(() => !props.compact && !!streak.value && point.value.x > streak.value.right - labelWidth - 60 && point.value.x < streak.value.right + 80);
-// The phone's streak label stays in its corner, so only a streak underneath gets a line up to it.
-const streakLinked = computed(() => !props.compact || (streak.value?.mid ?? 0) < 150);
 
 function pointAt({ clientX, clientY }: PointerEvent) {
 	const box = chart.value!.getBoundingClientRect();
@@ -62,7 +57,6 @@ const marks = 'transition-opacity duration-200 motion-reduce:transition-none';
 			<ActivityBlocks :id="name" :days="shown" :view="view" />
 			<g v-if="streak" :class="['marks', marks]">
 				<path :d="`M${streak.left} ${bracketTop + 8} v-8 H${streak.right} v8`" fill="none" stroke-width="1.5" class="stroke-success" />
-				<rect v-if="streakLinked" :x="streak.mid" :y="streakSpot.lineTop" width="1" :height="bracketTop - streakSpot.lineTop" class="fill-success" />
 			</g>
 		</svg>
 		<template v-if="!compact">
@@ -74,8 +68,8 @@ const marks = 'transition-opacity duration-200 motion-reduce:transition-none';
 		<div :class="['marks pointer-events-none absolute inset-0', marks]">
 			<p
 				v-if="streak"
-				:class="['absolute z-1 flex items-center rounded-full bg-bg bg-linear-to-r from-success-soft to-success-soft py-1 text-12 whitespace-nowrap text-success-text', compact ? 'gap-1 px-2' : 'gap-1.5 px-2.5']"
-				:style="compact ? { left: percentX(14), top: percentY(streakSpot.top) } : { left: percentX(streak.right - 6), top: percentY(streakSpot.top), translate: `max(${(-100 * (streak.right - 6)) / stage.width}cqw, -100%)` }"
+				:class="['absolute flex items-center rounded-full bg-success-soft py-1 text-12 whitespace-nowrap text-success-text', compact ? 'gap-1 px-2' : 'gap-1.5 px-2.5']"
+				:style="{ top: percentY(streakTop), ...(compact ? { left: percentX(14) } : { left: percentX(streak.mid), translate: `clamp(12px - ${(100 * streak.mid) / stage.width}cqw, -50%, ${100 - (100 * streak.mid) / stage.width}cqw - 100% - 12px)` }) }"
 			>
 				<svg :class="compact ? 'size-3 @max-[300px]:hidden' : 'size-3.25'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 					<path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4" />
@@ -83,7 +77,7 @@ const marks = 'transition-opacity duration-200 motion-reduce:transition-none';
 				<span class="font-semibold">{{ streak.title }}</span>
 				<span v-if="!compact" class="opacity-75">{{ streak.range }}</span>
 			</p>
-			<ActivityFlag v-if="flagged.count || pointed" :layout="layout" :point="point" :overhang="compact ? 0.9 : 0.3" :raised="flagRaised" :class="compact ? '[&>p]:gap-1 [&>p]:px-2' : '[&>p]:gap-1.5 [&>p]:px-2.5'">
+			<ActivityFlag v-if="flagged.count || pointed" :layout="layout" :point="point" :overhang="compact ? 0.9 : 0.3" :class="compact ? '[&>p]:gap-1 [&>p]:px-2' : '[&>p]:gap-1.5 [&>p]:px-2.5'">
 				<span class="font-semibold">{{ longDate(copy, names, flagged) }}</span>
 				<span class="opacity-65">{{ compact ? flagged.count : countText(copy, flagged.count) }}</span>
 			</ActivityFlag>

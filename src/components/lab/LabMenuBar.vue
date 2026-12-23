@@ -5,6 +5,7 @@ import { fill, type LanguageLink } from '../../lib/lab';
 import { pick, randomApp, useLab, type LabProps } from '../../lib/lab-session';
 import LabIcon from './LabIcon.vue';
 import LabKey from './LabKey.vue';
+import LabModeSwitch from './LabModeSwitch.vue';
 import LabMenu, { type MenuItem } from './LabMenu.vue';
 
 const props = defineProps<{ homeUrl: string; themes: LabProps['themes']; languages: LanguageLink[]; lang: string; modKey: string }>();
@@ -17,12 +18,12 @@ const theme = ref('');
 
 watch(openMenu, () => (theme.value = document.documentElement.dataset.themePref ?? 'light'));
 
-
 function showCommands() {
 	focusTerminal();
 	shell.run('help');
 }
 
+const modeIcons = { tiled: 'layout-panel-left', free: 'app-window' };
 const themeIcons = { light: 'sun', dark: 'moon', system: 'monitor' };
 const menus = computed<{ name: string; groups: MenuItem[][] }[]>(() => [
 	{
@@ -41,7 +42,10 @@ const menus = computed<{ name: string; groups: MenuItem[][] }[]>(() => [
 		groups: [
 			(['light', 'dark', 'system'] as const).map((key) => ({ label: props.themes[key], icon: themeIcons[key], checked: theme.value === key, run: () => pick('theme', key) })),
 			props.languages.map(({ lang, label, href }) => ({ label, icon: 'languages', checked: lang === props.lang, link: { href, lang } })),
-			[{ label: menu.tidy, icon: 'app-window', run: desk.tidy }],
+			[
+				...(['tiled', 'free'] as const).map((key) => ({ label: copy.modes[key], icon: modeIcons[key], checked: desk.mode.value === key, run: () => desk.setMode(key) })),
+				{ label: menu.tidy, icon: 'rotate-ccw', run: desk.tidy },
+			],
 		],
 	},
 	{
@@ -98,6 +102,7 @@ function hover(index: number) {
 		</div>
 		<div class="flex items-center gap-4.5 pr-2">
 			<p class="text-13 font-medium text-muted">{{ summary }}</p>
+			<LabModeSwitch />
 			<button type="button" :aria-label="menu.search" class="flex items-center gap-1.5 text-ink" @click="focusSearch">
 				<LabIcon name="search" class="size-3.5" />
 				<LabKey>{{ modKey }} K</LabKey>

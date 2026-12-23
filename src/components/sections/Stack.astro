@@ -5,9 +5,9 @@ import StackSlabs from './StackSlabs.astro';
 import StackTool from './StackTool.astro';
 
 const t = useTranslations(Astro.currentLocale).stack;
-// Each row fills up while its slab lands, tools first and frontend on top.
+// Rows and slabs both appear from the top down, the order they are read in.
 const fallMs = 320;
-const fallGapMs = 80;
+const fallGapMs = 70;
 ---
 
 <section id="stack" data-stack class="group/stack render-lazy page-x relative flex flex-col gap-7 border-t border-border py-14 lg:flex-row lg:gap-16 lg:py-24">
@@ -31,8 +31,10 @@ const fallGapMs = 80;
 				>
 					<dt class="font-mono text-13 text-faint transition-colors duration-180 group-data-lit/row:font-semibold group-data-lit/row:text-ink-strong md:w-30 md:shrink-0">{t.categories[category]}</dt>
 					<dd
-						style={`--delay: ${(stack.length - 1 - index) * fallGapMs}ms; --fall: ${fallMs}ms`}
-						class="flex flex-wrap gap-4 group-has-[[data-reveal-state=in]]/stack:transition-[opacity,translate] group-has-[[data-reveal-state=in]]/stack:delay-(--delay) group-has-[[data-reveal-state=in]]/stack:duration-(--fall) group-has-[[data-reveal-state=in]]/stack:ease-[cubic-bezier(0.2,0,0,1)] group-has-[[data-reveal-state=pending]]/stack:-translate-y-2 group-has-[[data-reveal-state=pending]]/stack:opacity-0 md:gap-4.5"
+						data-reveal={`stack-row-${index}`}
+						data-reveal-ms={(stack.length - 1) * fallGapMs + fallMs}
+						style={`--gap: ${fallGapMs}ms; --fall: ${fallMs}ms`}
+						class="flex flex-wrap gap-4 data-[reveal-state=in]:transition-[opacity,translate] data-[reveal-state=in]:delay-[calc(var(--order)*var(--gap))] data-[reveal-state=in]:duration-(--fall) data-[reveal-state=in]:ease-[cubic-bezier(0.2,0,0,1)] data-[reveal-state=pending]:-translate-y-2 data-[reveal-state=pending]:opacity-0 md:gap-4.5"
 					>
 						{tools.map((tool) => <StackTool {...tool} />)}
 					</dd>

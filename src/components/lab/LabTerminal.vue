@@ -70,7 +70,7 @@ function focusPrompt() {
 </script>
 
 <template>
-	<LabWindow id="terminal" :title="text.title" :meta="text.meta" dark place="top-[min(550px,calc(100%-298px))] left-[calc(50%-688px)] h-44 w-155 shadow-[0_18px_44px_#00000033]">
+	<LabWindow id="terminal" :title="text.title" :meta="text.meta" dark frame="shadow-[0_18px_44px_#00000033]">
 		<div data-select="language" class="flex min-h-0 flex-1 flex-col font-mono text-13">
 			<div data-select="theme" class="min-h-0 flex-1 cursor-text overflow-y-auto scroll-thin px-4 pt-3" ref="scroller" @click="focusPrompt">
 				<div role="log" class="flex flex-col gap-1.5">
@@ -88,7 +88,7 @@ function focusPrompt() {
 					<span class="font-medium whitespace-pre text-term-live" aria-hidden="true">~/playground </span>
 					<span class="whitespace-pre text-night-ink" aria-hidden="true">% </span>
 					<span class="relative flex flex-1">
-						<span v-if="!typing && !typed" class="pointer-events-none absolute inset-y-0 my-auto h-3.75 w-2 bg-term-live" aria-hidden="true"></span>
+						<span v-if="!typing && !typed" class="pointer-events-none absolute inset-y-0 my-auto h-3.75 w-2 caret-blink bg-term-live" aria-hidden="true"></span>
 						<input
 							ref="input"
 							v-model="typed"

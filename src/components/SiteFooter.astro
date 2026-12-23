@@ -13,6 +13,7 @@ import Wordmark from './Wordmark.astro';
 const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);
 const columnTitle = 'text-13 font-semibold text-faint';
+const rocket = 'transition-[translate,color] duration-200 ease-out group-hover/top:-translate-y-1 group-active/top:-translate-y-1 motion-reduce:translate-none';
 ---
 
 <footer class="overflow-hidden border-t border-border bg-bg">
@@ -44,18 +45,18 @@ const columnTitle = 'text-13 font-semibold text-faint';
 			<h2 class={columnTitle}>{t.footer.preferences}</h2>
 			<LanguageSelect />
 			<ThemeSelect />
-			<a href="#top" class="flex items-center justify-center gap-2 rounded-lg px-3.5 py-2.5 text-15 font-medium text-ink rim rim-border-strong lg:hidden">
+			<a href="#top" class="group/top flex items-center justify-center gap-2 rounded-lg px-3.5 py-2.5 text-15 font-medium text-ink transition-[background-color,scale] duration-150 ease-out rim rim-border-strong hover:bg-bg-subtle active:scale-96 lg:hidden">
 				{t.footer.backToTop}
-				<Icon name="lucide:rocket" class="size-3.5 -rotate-45" />
+				<Icon name="lucide:rocket" class:list={['size-3.5 -rotate-45', rocket]} />
 			</a>
 		</div>
 	</div>
 
 	<div class="page-x flex items-center justify-between border-t border-border py-4.5 text-13 text-muted lg:py-5">
 		<p>© {new Date().getFullYear()} Hafidz Ridwan Cahya. {t.footer.madeWith}</p>
-		<a href="#top" class="flex items-center gap-1.5 font-medium max-lg:hidden">
+		<a href="#top" class="group/top flex items-center gap-1.5 font-medium transition-colors duration-150 ease-out hover:text-ink-strong max-lg:hidden">
 			{t.footer.backToTop}
-			<Icon name="lucide:rocket" class="size-3.5 -rotate-45 text-ink" />
+			<Icon name="lucide:rocket" class:list={['size-3.5 -rotate-45 text-ink group-hover/top:text-success-text', rocket]} />
 		</a>
 	</div>
 

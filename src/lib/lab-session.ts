@@ -1,9 +1,10 @@
 import { inject, nextTick, onBeforeUnmount, onMounted, provide, ref, shallowRef, type InjectionKey } from 'vue';
 import { isFolder, playground, type PlaygroundCategory, type PlaygroundSlug } from '../data/playground';
 import { openTab, type LabApp, type LabCopy, type LanguageLink } from './lab';
-import { createDesk, type WindowId } from './lab-desk';
+import { createDesk, type Desk, type DeskMode, type WindowId } from './lab-desk';
 import { createShelf, isApp, type ShelfItem } from './lab-shelf';
 import { createShell } from './lab-shell';
+import type { Split } from './lab-tiles';
 
 export interface LabProps {
 	apps: LabApp[];
@@ -101,14 +102,16 @@ function createSession({ apps, copy, languages, lang }: LabProps) {
 export type LabSession = ReturnType<typeof createSession>;
 
 // A language switch loads the other page, so the desk is handed over and the reader keeps their windows.
-let kept: { lang: string; slug: PlaygroundSlug; windows: LabSession['desk']['windows'] } | undefined;
+let kept: { lang: string; slug: PlaygroundSlug; mode: DeskMode; split: Split; windows: Desk['windows'] } | undefined;
 
 function keepAcrossLanguages({ apps, lang }: LabProps, { opened, selected, desk }: LabSession) {
-	onBeforeUnmount(() => (kept = { lang, slug: opened.value.slug, windows: JSON.parse(JSON.stringify(desk.windows)) }));
+	onBeforeUnmount(() => (kept = { lang, slug: opened.value.slug, mode: desk.mode.value, split: { ...desk.split }, windows: JSON.parse(JSON.stringify(desk.windows)) }));
 	onMounted(() => {
 		if (kept && kept.lang !== lang) {
 			opened.value = findApp(apps, kept.slug);
 			selected.value = kept.slug;
+			desk.mode.value = kept.mode;
+			Object.assign(desk.split, kept.split);
 			// Written into the existing windows, since each LabWindow holds on to its own.
 			for (const [id, state] of Object.entries(kept.windows)) Object.assign(desk.windows[id as WindowId], state);
 		}

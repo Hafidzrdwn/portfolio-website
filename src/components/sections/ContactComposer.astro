@@ -27,14 +27,14 @@ const t = useTranslations(Astro.currentLocale).contact.chat;
 		}
 	</div>
 	<div
-		class="flex flex-col justify-between rounded-panel bg-night-fill pt-3.5 pr-3.5 pb-3 pl-4 rim rim-night-line transition-[outline-color] duration-180 group-data-[state=ready]/composer:rim-success/50 focus-within:rim-success/50 lg:h-29"
+		class="flex flex-col justify-between rounded-panel bg-night-fill pt-3.5 pr-3.5 pb-3.5 pl-4 rim rim-night-line transition-[outline-color] duration-180 group-data-[state=ready]/composer:rim-success/50 focus-within:rim-success/50 lg:h-29"
 	>
 		<textarea
 			data-message
 			aria-label={t.messageLabel}
 			placeholder={t.placeholder}
 			rows="1"
-			class="max-h-29 resize-none bg-transparent text-15 leading-normal text-paper outline-none [field-sizing:content] [scrollbar-width:none] placeholder:text-night-subtle lg:max-h-11.5"
+			class="max-h-33 resize-none bg-transparent pb-5 text-15 leading-normal text-paper outline-none [field-sizing:content] [scrollbar-width:none] placeholder:text-night-subtle lg:max-h-11.5 lg:pb-0"
 		></textarea>
 		<div class="flex items-center justify-between gap-3">
 			<p
