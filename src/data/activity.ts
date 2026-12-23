@@ -1,28 +1,13 @@
+import { fetchActivity } from '../lib/github';
+import saved from './activity.json';
+
 export type ActivityYear = {
 	year: number;
-	topLanguage: { name: string; share: number };
 	// Contributions per day, starting on the Monday of the week that holds 1 January.
 	counts: string;
 };
 
-// Placeholder until the real GitHub data is wired in: 2026 follows the design, the other years are made up.
-export const activity: { years: ActivityYear[]; publicRepos: string } = {
-	years: [
-		{
-			year: 2026,
-			topLanguage: { name: 'PHP', share: 41 },
-			counts: '0 1 0 0 1 0 0 2 3 0 3 2 0 0 0 3 1 0 2 0 0 2 0 0 1 1 0 0 1 1 0 0 1 0 0 0 0 0 2 0 0 0 0 0 1 0 0 0 0 0 0 0 1 2 0 0 0 0 0 0 0 0 0 0 5 3 4 3 0 0 2 3 5 0 3 0 0 0 0 0 4 5 0 0 0 0 0 0 7 0 0 0 1 3 0 4 0 0 5 4 5 0 0 0 0 0 3 0 3 3 0 0 4 0 0 5 0 0 0 4 1 5 0 5 0 0 3 1 0 0 0 0 0 6 2 1 3 0 0 0 0 2 4 0 5 0 0 5 4 0 0 1 0 0 0 0 5 3 0 0 0 0 1 0 0 0 0 0 1 4 4 0 2 0 0 1 5 6 2 0 0 0 3 3 1 2 2 0 0 0 0 2 0 3 0 0 1 0 0 6 5 0 0 2 4 0 6 3 0 0 1 1 5 3 2 2 5 10 1 1 5 5 1 2 7 3 4 12 4 3 3 3 12 0 0 11 0 0 0 6 0 0 0 0 0 3 7 0 2 0 0 0 3 0 0 8 11 0 0 7 11 8 4 2 0 0 2 3 1 5 6 0 0 9 12 11 1 3 0 3 2 21 1 7 6 0 0 9 0 0 9 0 0 0 4 4 3 1 10 0 0 0 6 1 3 0 0 0 12 12 2 5 7 0 0 6 0 0 0 0 0 0 0 0 4 1 0 0 0 0 4 1 3 0 0 0 5 1 1 5 2 0 0 0 0 1 0 2 0 0 2 2 6 0 5 0 0 0 6 2 6 0 0 0',
-		},
-		{
-			year: 2025,
-			topLanguage: { name: 'PHP', share: 48 },
-			counts: '2 2 0 0 3 0 6 0 3 0 0 0 2 0 5 0 0 3 0 0 0 3 0 6 0 0 0 0 3 0 1 1 0 0 0 0 4 0 3 0 0 0 0 0 0 0 5 0 0 0 2 0 0 0 3 0 11 10 7 5 0 0 2 0 0 4 0 0 6 0 5 9 6 0 0 0 2 0 5 3 3 0 0 3 0 5 4 0 4 0 2 5 4 0 4 0 0 0 0 5 1 0 2 0 10 5 0 0 0 0 0 0 5 0 0 4 1 0 0 2 0 0 0 3 0 0 0 7 0 0 0 0 0 0 3 0 4 3 0 0 3 0 0 0 0 0 0 0 3 0 0 2 0 2 0 6 5 0 4 0 2 0 0 0 0 1 0 0 0 0 0 0 0 0 0 5 0 0 0 0 0 0 0 1 1 0 0 0 0 0 4 0 1 5 0 0 0 0 0 4 3 0 0 0 0 4 1 0 0 0 3 3 11 3 0 0 0 3 0 0 0 0 0 6 1 0 2 0 10 0 0 1 3 6 0 6 0 0 0 11 2 0 3 0 0 5 2 4 6 10 2 0 1 8 0 4 3 0 0 2 5 18 6 1 0 0 2 4 2 6 4 6 0 7 4 11 3 2 0 0 6 0 0 6 5 0 0 3 0 1 3 5 0 5 0 0 0 1 1 1 2 9 10 2 0 6 0 3 6 3 0 2 1 0 0 4 0 2 7 0 0 2 0 0 0 6 0 0 0 0 0 8 0 0 0 0 0 0 0 0 6 0 0 0 0 0 3 0 0 0 0 0 0 0 0 0 6 0 0 1 0 0 0 0 2 0 0',
-		},
-		{
-			year: 2024,
-			topLanguage: { name: 'JavaScript', share: 44 },
-			counts: '0 0 0 0 4 0 0 0 0 0 9 0 0 0 5 0 4 0 0 0 0 0 1 0 1 3 0 0 0 4 0 2 0 0 0 6 0 0 0 0 0 0 0 0 0 0 7 0 0 0 0 0 11 5 0 0 0 0 0 1 4 2 0 0 4 0 0 0 0 0 0 0 2 3 0 0 0 0 0 0 0 3 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 3 3 1 0 3 0 0 0 0 0 1 0 0 4 4 0 0 0 1 1 0 0 8 0 2 1 0 0 0 0 0 0 5 14 0 0 0 0 4 2 3 0 2 0 1 0 0 10 0 11 6 0 0 10 0 0 0 0 0 0 0 2 0 5 0 0 6 2 8 0 4 0 0 0 0 10 4 0 0 9 0 0 1 0 5 0 0 0 0 0 0 0 0 0 0 2 0 2 0 9 0 0 0 0 0 0 0 0 4 0 4 0 0 0 0 0 9 0 0 0 0 0 0 0 4 0 0 6 0 0 0 0 0 6 5 0 0 1 0 9 0 1 0 0 2 5 0 0 8 1 0 1 0 0 1 0 0 0 4 1 0 0 0 0 0 0 3 7 0 0 0 0 4 3 3 2 3 0 0 0 2 6 0 2 6 0 9 7 0 0 0 2 0 0 0 3 0 0 0 0 1 1 0 0 1 0 0 1 6 0 2 0 0 0 0 0 3 0 6 0 0 1 2 2 1 1 0 0 0 0 0 0 5 0 0 0 0 3 2 1 0 0 0 0 1 0 0 4 0 0 1 6 2 3 0 0 0 3 0 1 5 0 0 6 0',
-		},
-	],
-	publicRepos: '30+',
-};
+export type Activity = { years: ActivityYear[]; topLanguage: string; publicRepos: number };
+
+// Read from GitHub once per build. The saved copy steps in when GitHub does not answer, `npm run activity` renews it.
+export const activity: Activity = { ...saved, ...(await fetchActivity()) };

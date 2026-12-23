@@ -11,8 +11,9 @@ const weeks = 13;
 const span = 3;
 const lastStart = 12 - span;
 
-// The design opens on August to October.
-const firstMonth = ref(7);
+// Opens on the three months up to the latest contribution.
+const latest = props.days.findLast(({ count }) => count);
+const firstMonth = ref(Math.max(0, (latest?.date.getUTCMonth() ?? 11) - span + 1));
 const shown = computed(() => {
 	const lastWeek = props.days.at(-1)!.week;
 	const opening = monthStarts(props.days)[firstMonth.value].week - 1;

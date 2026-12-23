@@ -88,7 +88,7 @@ export const experience: { place: PlaceKey; roles: Role[] }[] = [
 				from: '2022-04',
 				to: '2023-09',
 			},
-			{ id: 'inosoftIntern', role: 'intern', title: 'Web Developer Intern', kind: 'intern', mode: 'onsite', tools: ['CodeIgniter', 'jQuery', 'MySQL'], from: '2021-10', to: '2022-04' },
+			{ id: 'inosoftIntern', role: 'intern', title: 'Web Developer Intern', kind: 'intern', mode: 'onsite', tools: ['CodeIgniter 3', 'MongoDB', 'Bootstrap', 'JavaScript', 'jQuery'], from: '2021-10', to: '2022-04' },
 		],
 	},
 	{
@@ -109,7 +109,7 @@ export const experience: { place: PlaceKey; roles: Role[] }[] = [
 				to: '2024-11',
 				labelOutside: 'end',
 			},
-			{ id: 'smkMentor', role: 'mentorLks', title: 'Student Mentor LKS (Web Technology)', kind: 'contract', mode: 'hybrid', tools: ['Laravel', 'PHP', 'MySQL'], from: '2023-11', to: '2024-04' },
+			{ id: 'smkMentor', role: 'mentorLks', title: 'Student Mentor LKS (Web Technology)', kind: 'contract', mode: 'hybrid', tools: ['Laravel', 'Vue.js'], from: '2023-11', to: '2024-04' },
 		],
 	},
 	{

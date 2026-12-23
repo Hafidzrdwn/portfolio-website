@@ -236,7 +236,7 @@ export const id = {
   },
   activity: {
     eyebrow: '/aktivitas',
-    title: 'Ngoding tiap minggu,\nbukan cuma pas ada proyek.',
+    title: 'Yang kukerjakan,\ntercatat di GitHub.',
     yearLabel: 'Pilih tahun',
     totalLabel: 'kontribusi sepanjang {year}',
     chartLabel: 'Grafik kontribusi GitHub {year}, total {total} kontribusi.',
@@ -381,7 +381,7 @@ export const id = {
     social: 'Social',
     preferences: 'Preferensi',
     deployed: 'di-deploy',
-    views: '2.318 kali dilihat bulan ini',
+    visits: '{count} kunjungan bulan ini',
     theme: 'Tema',
     themes: { light: 'Tema terang', dark: 'Tema gelap', system: 'Ikut sistem' },
     madeWith: 'Dibuat menggunakan Harta, Tahta, Logika.',

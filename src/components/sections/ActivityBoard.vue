@@ -1,17 +1,20 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import type { ActivityYear } from '../../data/activity';
+import type { Activity } from '../../data/activity';
 import { busiestBy, busiestDay, countText, fillIn, longDate, longestStreak, streakText, toDays, totalOf, type ActivityCopy, type ActivityDay, type DateNames } from '../../lib/activity';
 import { useCountTo } from '../../lib/count-to';
+import { useLiveActivity } from '../../lib/live-activity';
 import { yearLayout } from '../../lib/skyline';
 import ActivityChart from './ActivityChart.vue';
 import ActivityQuarter from './ActivityQuarter.vue';
 import ActivityScale from './ActivityScale.vue';
 
-const props = defineProps<{ years: ActivityYear[]; publicRepos: string; copy: ActivityCopy; names: DateNames }>();
+const props = defineProps<{ saved: Activity; copy: ActivityCopy; names: DateNames }>();
 
+const activity = useLiveActivity(props.saved);
+const years = computed(() => activity.value.years);
 const picked = ref(0);
-const current = computed(() => props.years[picked.value]);
+const current = computed(() => years.value[picked.value]);
 const days = computed(() => toDays(current.value));
 // The first and last week can hold days of the years around it.
 const yearDays = computed(() => days.value.filter(({ date }) => date.getUTCFullYear() === current.value.year));
@@ -20,19 +23,21 @@ const shownTotal = useCountTo(() => total.value);
 
 const facts = computed(() => {
 	const { facts: labels } = props.copy;
-	const { name, share } = current.value.topLanguage;
 	return [
 		{ label: labels.weekday, value: props.names.weekdays[busiestBy(yearDays.value, (day) => day.weekday)] },
 		{ label: labels.month, value: props.names.months[busiestBy(yearDays.value, (day) => day.date.getUTCMonth())] },
-		{ label: labels.language, value: `${name} ${share}%` },
-		{ label: labels.repos, value: props.publicRepos },
+		{ label: labels.language, value: activity.value.topLanguage },
+		{ label: labels.repos, value: String(activity.value.publicRepos) },
 	];
 });
 
 function describe(shown: ActivityDay[]) {
-	const streak = streakText(props.copy, props.names, longestStreak(shown));
+	const summary = fillIn(props.copy.chartLabel, { year: current.value.year, total: total.value });
+	const best = longestStreak(shown);
+	if (!best) return summary;
+	const streak = streakText(props.copy, props.names, best);
 	const peak = busiestDay(shown);
-	return `${fillIn(props.copy.chartLabel, { year: current.value.year, total: total.value })} ${streak.title}, ${streak.range}. ${longDate(props.copy, props.names, peak)}, ${countText(props.copy, peak.count)}.`;
+	return `${summary} ${streak.title}, ${streak.range}. ${longDate(props.copy, props.names, peak)}, ${countText(props.copy, peak.count)}.`;
 }
 
 const slide = 'duration-200 ease-[cubic-bezier(0.2,0,0,1)] motion-reduce:transition-none';

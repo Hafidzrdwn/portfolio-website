@@ -96,7 +96,8 @@ export function dayAt(view: SkylineView, days: ActivityDay[], { x, y }: Point) {
 	});
 }
 
-export const weekdayLabel = ({ origin }: SkylineView, weekday: number): Point => ({ x: origin.x - weekday * shift.x - 44, y: origin.y + weekday * shift.y + 2 });
+// Far enough left to stay clear of tall blocks in the rows in front.
+export const weekdayLabel = ({ origin }: SkylineView, weekday: number): Point => ({ x: origin.x - weekday * shift.x - 74, y: origin.y + weekday * shift.y + 2 });
 export const monthLabelX = ({ origin, months }: SkylineLayout, firstWeek: number, { week }: ActivityDay) => origin.x + months.x + (week - firstWeek) * cell;
 
 export function streakBracket({ origin, firstWeek }: SkylineView, from: ActivityDay, to: ActivityDay) {

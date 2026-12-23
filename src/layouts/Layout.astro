@@ -60,6 +60,7 @@ const { title = t.meta.title } = Astro.props;
 			import { initReveal } from '../lib/reveal';
 			import { initAnchorScroll } from '../lib/scroll';
 			import { initTheme } from '../lib/theme';
+			import { initVisits } from '../lib/visits';
 			initTheme();
 			initClock();
 			initAnchorScroll();
@@ -68,6 +69,7 @@ const { title = t.meta.title } = Astro.props;
 			// After initLanguage and initLabZoom, so on a swap the nav reads the scroll position they restored.
 			initNav();
 			initReveal();
+			initVisits();
 		</script>
 	</body>
 </html>

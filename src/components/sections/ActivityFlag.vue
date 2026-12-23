@@ -20,11 +20,12 @@ const pole = computed(() => {
 	const top = props.layout.flag.lineTop - lift.value;
 	return { left: `${left.value}%`, top: `${percent(top, 'height')}%`, height: `${percent(Math.max(0, props.point.y - top), 'height')}%` };
 });
+const edge = '6px';
 // Keeps the label inside the chart, and always over its pole.
 const label = computed(() => ({
 	left: `${left.value}%`,
 	top: `${percent(props.layout.flag.top - lift.value, 'height')}%`,
-	translate: `max(${-left.value}cqw, min(${-props.overhang * 100}%, ${100 - left.value}cqw - 100%))`,
+	translate: `max(${edge} - ${left.value}cqw, min(${-props.overhang * 100}%, ${100 - left.value}cqw - 100% - ${edge}))`,
 }));
 
 const glide = 'absolute duration-160 ease-out motion-reduce:transition-none';

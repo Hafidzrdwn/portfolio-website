@@ -19,6 +19,7 @@ export function toDays({ year, counts }: ActivityYear): ActivityDay[] {
 	});
 }
 
+// Nothing when no two days in a row have contributions.
 export function longestStreak(days: ActivityDay[]) {
 	let best = { from: 0, to: 0 };
 	let start = 0;
@@ -26,12 +27,18 @@ export function longestStreak(days: ActivityDay[]) {
 		if (!day.count) start = index + 1;
 		else if (index - start > best.to - best.from) best = { from: start, to: index };
 	});
+	if (best.from === best.to) return;
 	return { length: best.to - best.from + 1, from: days[best.from], to: days[best.to] };
 }
 
 export const busiestDay = (days: ActivityDay[]) => days.reduce((best, day) => (day.count > best.count ? day : best));
 export const totalOf = (days: ActivityDay[]) => days.reduce((total, { count }) => total + count, 0);
-export const monthStarts = (days: ActivityDay[]) => days.filter(({ date }) => date.getUTCDate() === 1);
+
+// A view that opens early in a month names that month too, and the last week never names the next year.
+export function monthStarts(days: ActivityDay[]) {
+	const year = days[Math.floor(days.length / 2)].date.getUTCFullYear();
+	return days.filter(({ date }, index) => date.getUTCFullYear() === year && (date.getUTCDate() === 1 || (index === 0 && date.getUTCDate() < 14)));
+}
 
 export function busiestBy(days: ActivityDay[], groupOf: (day: ActivityDay) => number) {
 	const totals = new Map<number, number>();
@@ -50,6 +57,6 @@ export function countText(copy: ActivityCopy, count: number) {
 const shortDate = (names: DateNames, { date }: ActivityDay) => `${date.getUTCDate()} ${names.monthsShort[date.getUTCMonth()]}`;
 export const longDate = (copy: ActivityCopy, names: DateNames, day: ActivityDay) => fillIn(copy.day, { weekday: names.weekdays[day.weekday], date: shortDate(names, day) });
 
-export function streakText(copy: ActivityCopy, names: DateNames, { length, from, to }: ReturnType<typeof longestStreak>) {
+export function streakText(copy: ActivityCopy, names: DateNames, { length, from, to }: NonNullable<ReturnType<typeof longestStreak>>) {
 	return { title: fillIn(copy.streak, { days: length }), range: fillIn(copy.range, { from: shortDate(names, from), to: shortDate(names, to) }) };
 }

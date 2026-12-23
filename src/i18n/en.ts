@@ -238,7 +238,7 @@ export const en: Dictionary = {
   },
   activity: {
     eyebrow: '/activity',
-    title: 'Coding every week,\nnot just when there’s a project.',
+    title: 'What I work on,\nlogged on GitHub.',
     yearLabel: 'Pick a year',
     totalLabel: 'contributions in {year}',
     chartLabel: 'GitHub contribution chart for {year}, {total} contributions in total.',
@@ -383,7 +383,7 @@ export const en: Dictionary = {
     social: 'Social',
     preferences: 'Preferences',
     deployed: 'deployed',
-    views: '2,318 views this month',
+    visits: '{count} visits this month',
     theme: 'Theme',
     themes: { light: 'Light theme', dark: 'Dark theme', system: 'Match system' },
     madeWith: 'Made with wealth, power and logic.',

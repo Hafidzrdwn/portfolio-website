@@ -1,0 +1,45 @@
+import type { Activity } from '../data/activity';
+
+const user = 'hafidzrdwn';
+const yearsShown = 3;
+const dayMs = 86_400_000;
+
+async function get(url: string) {
+	const response = await fetch(url, { signal: AbortSignal.timeout(8000) });
+	if (!response.ok) throw new Error(`${url} answered ${response.status}`);
+	return response;
+}
+
+// GitHub has no API for this without a token, so the counts come from the calendar on the public profile.
+async function contributionsIn(year: number) {
+	const page = await (await get(`https://github.com/users/${user}/contributions?from=${year}-01-01&to=${year}-12-31`)).text();
+	const dates = new Map([...page.matchAll(/data-date="([\d-]+)" id="([^"]+)"/g)].map(([, date, id]) => [id, date]));
+	const counts = new Map([...page.matchAll(/<tool-tip[^>]* for="([^"]+)"[^>]*>\s*(No|[\d,]+) contribution/g)].map(([, id, count]) => [dates.get(id), count === 'No' ? 0 : Number(count.replace(',', ''))]));
+	if (counts.size < 365) throw new Error(`Only ${counts.size} days of ${year} could be read`);
+
+	const newYear = Date.UTC(year, 0, 1);
+	const monday = newYear - ((new Date(newYear).getUTCDay() + 6) % 7) * dayMs;
+	const weeks = Math.ceil((Date.UTC(year + 1, 0, 1) - monday) / (7 * dayMs));
+	return Array.from({ length: weeks * 7 }, (_, index) => counts.get(new Date(monday + index * dayMs).toISOString().slice(0, 10)) ?? 0).join(' ');
+}
+
+async function fetchYears() {
+	const thisYear = Number(new Date().toLocaleDateString('en', { year: 'numeric', timeZone: 'Asia/Jakarta' }));
+	const years = await Promise.all(Array.from({ length: yearsShown }, async (_, back) => ({ year: thisYear - back, counts: await contributionsIn(thisYear - back) })));
+	// A new year only gets its tab with the first contribution.
+	return { years: years.filter(({ counts }) => /[1-9]/.test(counts)) };
+}
+
+async function fetchRepoFacts() {
+	const repos: { language: string | null; fork: boolean }[] = await (await get(`https://api.github.com/users/${user}/repos?per_page=100`)).json();
+	const totals = new Map<string, number>();
+	for (const { language, fork } of repos) if (language && !fork) totals.set(language, (totals.get(language) ?? 0) + 1);
+	const [[topLanguage]] = [...totals].sort(([, a], [, b]) => b - a);
+	return { topLanguage, publicRepos: repos.length };
+}
+
+// Whatever GitHub does not answer is left out, so the caller can keep what it already has.
+export async function fetchActivity(): Promise<Partial<Activity>> {
+	const [years, repoFacts] = await Promise.allSettled([fetchYears(), fetchRepoFacts()]);
+	return { ...(years.status === 'fulfilled' && years.value), ...(repoFacts.status === 'fulfilled' && repoFacts.value) };
+}
