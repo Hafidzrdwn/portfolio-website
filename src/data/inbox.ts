@@ -21,7 +21,6 @@ export const inboxCopy = {
 	noMatch: 'Tidak ada pesan yang cocok dengan pilihan ini.',
 	card: {
 		unread: 'Baru',
-		hour: 'jam',
 		shown: 'Tampil di web',
 		replied: 'Dibalas',
 		reply: 'Balasan',

@@ -2,18 +2,34 @@
 import { computed, ref } from 'vue';
 import { aliasName } from '../../data/aliases';
 import type { Lang } from '../../i18n';
-import { heartMessage, kindDot, type MessagesCopy, type ShownMessage } from '../../lib/messages';
+import { giveHeart, takeHeart } from '../../lib/hearts';
+import { kindDot, type MessagesCopy, type ShownMessage } from '../../lib/messages';
 
-const props = defineProps<{ message: ShownMessage; copy: MessagesCopy; lang: Lang; locale: string; given: boolean }>();
+const props = defineProps<{ message: ShownMessage; copy: MessagesCopy; lang: Lang; locale: string; receipt?: string }>();
 
-const justGiven = ref(false);
-const hearted = computed(() => props.given || justGiven.value);
-const day = new Intl.DateTimeFormat(props.locale, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(props.message.day));
+const hearted = ref(props.receipt !== undefined);
+const touched = ref(false);
+const hearts = computed(() => props.message.hearts - (props.receipt ? 1 : 0) + (hearted.value ? 1 : 0));
 
-function give() {
-	if (hearted.value) return;
-	justGiven.value = true;
-	heartMessage(props.message.id);
+// The database rounds down to the hour, so the minutes always read 00.
+const sentAt = new Date(props.message.sentAt);
+const day = sentAt.toLocaleDateString(props.locale, { day: 'numeric', month: 'short', year: 'numeric' });
+const time = `${day}, ${sentAt.toLocaleTimeString('en-GB', { timeStyle: 'short' })}`;
+
+// One request at a time. Taps in between only decide what the last one asks for.
+let saved = hearted.value;
+let saving = false;
+async function toggle() {
+	touched.value = true;
+	hearted.value = !hearted.value;
+	if (saving) return;
+	saving = true;
+	while (hearted.value !== saved) {
+		const arrived = await (saved ? takeHeart : giveHeart)(props.message.id);
+		if (arrived) saved = !saved;
+		else hearted.value = saved;
+	}
+	saving = false;
 }
 </script>
 
@@ -32,16 +48,16 @@ function give() {
 			<p class="pt-1 text-14 leading-[1.6] wrap-anywhere whitespace-pre-line text-ink">{{ message.reply }}</p>
 		</div>
 		<footer class="flex items-center justify-between">
-			<time :datetime="message.day" class="font-mono text-12 text-muted">{{ day }}</time>
+			<time :datetime="message.sentAt" class="font-mono text-12 text-muted">{{ time }}</time>
 			<button
 				type="button"
 				:aria-pressed="hearted"
 				:aria-label="copy.wall.heart"
-				:class="['tap-area -mr-2 flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-13 font-medium tabular-nums transition-[color,scale] duration-150 ease-out motion-safe:active:scale-90', hearted ? 'cursor-default! text-ink-strong' : 'text-muted hover:text-ink-strong']"
-				@click="give"
+				:class="['tap-area -mr-2 flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-13 font-medium tabular-nums transition-[color,scale] duration-150 ease-out motion-safe:active:scale-90', hearted ? 'text-ink-strong' : 'text-muted hover:text-ink-strong']"
+				@click="toggle"
 			>
-				<svg :class="['size-4 transition-[fill,color] duration-200 ease-out', hearted && 'fill-current text-success', justGiven && 'beat']" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5 4 12.6a5 5 0 0 1 7.1-7.1l.9.9.9-.9a5 5 0 0 1 7.1 7.1z" /></svg>
-				{{ message.hearts + (justGiven ? 1 : 0) }}
+				<svg :class="['size-4 transition-[fill,color] duration-200 ease-out', hearted && 'fill-current text-success', touched && hearted && 'beat']" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5 4 12.6a5 5 0 0 1 7.1-7.1l.9.9.9-.9a5 5 0 0 1 7.1 7.1z" /></svg>
+				{{ hearts }}
 			</button>
 		</footer>
 	</article>

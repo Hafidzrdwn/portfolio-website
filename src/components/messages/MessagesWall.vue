@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, shallowRef } from 'vue';
 import type { Lang } from '../../i18n';
-import { heartedMessages, shownMessages, type MessagesCopy, type ShownMessage } from '../../lib/messages';
+import { heartReceipts } from '../../lib/hearts';
+import { shownMessages, type MessagesCopy, type ShownMessage } from '../../lib/messages';
 import MessagesCard from './MessagesCard.vue';
 
 defineProps<{ copy: MessagesCopy; lang: Lang; locale: string }>();
@@ -9,7 +10,7 @@ defineProps<{ copy: MessagesCopy; lang: Lang; locale: string }>();
 const step = 12;
 const messages = shallowRef<ShownMessage[]>();
 const failed = ref(false);
-const hearted = ref<string[]>([]);
+const receipts = ref<Record<string, string>>({});
 const count = ref(step);
 const visible = computed(() => messages.value?.slice(0, count.value) ?? []);
 
@@ -19,7 +20,7 @@ async function load() {
 	failed.value = !messages.value;
 }
 onMounted(() => {
-	hearted.value = heartedMessages();
+	receipts.value = heartReceipts();
 	load();
 });
 
@@ -40,7 +41,7 @@ const button = 'self-center rounded-lg px-4 py-2.5 text-14 font-medium text-ink 
 			<ul class="gap-4 sm:columns-2 lg:columns-3">
 				<!-- Firefox ignores break-inside on the last card and carries its padding into the next column. An inline block never splits. -->
 				<li v-for="message in visible" :key="message.id" class="mb-4 inline-block w-full align-top">
-					<MessagesCard :message="message" :copy="copy" :lang="lang" :locale="locale" :given="hearted.includes(message.id)" />
+					<MessagesCard :message="message" :copy="copy" :lang="lang" :locale="locale" :receipt="receipts[message.id]" />
 				</li>
 			</ul>
 			<button v-if="messages.length > count" type="button" :class="button" @click="count += step">{{ copy.wall.more }}</button>

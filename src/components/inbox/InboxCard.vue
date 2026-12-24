@@ -11,9 +11,10 @@ import InboxSwitch from './InboxSwitch.vue';
 const props = defineProps<{ message: InboxMessage; copy: InboxCopy['card']; kindName: string; open: boolean }>();
 const emit = defineEmits<{ toggle: []; change: [changes: Partial<InboxMessage>]; gone: []; share: [] }>();
 
-// The database keeps the hour only, so the minutes would always read 00.
-const part = (options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Jakarta', ...options }).format(new Date(props.message.sentAt));
-const time = `${part({ day: 'numeric', month: 'short' })}, ${props.copy.hour} ${part({ hour: '2-digit' })}`;
+// The database rounds down to the hour, so the minutes always read 00.
+const sentAt = new Date(props.message.sentAt);
+const timeZone = 'Asia/Jakarta';
+const time = `${sentAt.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', timeZone })}, ${sentAt.toLocaleTimeString('en-GB', { timeStyle: 'short', timeZone })}`;
 const draft = ref(props.message.reply ?? '');
 const status = ref('');
 const saving = ref(false);
