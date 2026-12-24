@@ -15,14 +15,15 @@ export default defineConfig({
     defaultLocale: 'en',
     locales: ['en', 'id'],
   },
+  // A range is one variable file. Separate weights would download that same file once per weight.
   fonts: [
-    { provider: google, name: 'Geist', cssVariable: '--font-geist', weights: [600, 700], styles: ['normal'] },
-    { provider: google, name: 'Inter', cssVariable: '--font-inter', weights: [400, 500, 600, 700], styles: ['normal'] },
+    { provider: google, name: 'Geist', cssVariable: '--font-geist', weights: ['600 700'], styles: ['normal'] },
+    { provider: google, name: 'Inter', cssVariable: '--font-inter', weights: ['400 700'], styles: ['normal'] },
     {
       provider: google,
       name: 'JetBrains Mono',
       cssVariable: '--font-jetbrains',
-      weights: [400, 500, 700],
+      weights: ['400 700'],
       styles: ['normal'],
       fallbacks: ['monospace'],
     },
