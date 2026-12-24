@@ -8,7 +8,7 @@ const { copy } = useLab();
 
 <template>
 	<LabWindow id="readme" title="README.md" meta="Markdown" floating frame="top-22 left-[calc(50%-290px)] max-h-[calc(100%-210px)] w-145 shadow-[0_28px_70px_#00000040]">
-		<div class="flex min-h-0 scroll-thin flex-col gap-6 overflow-y-auto px-8 pt-6 pb-7">
+		<div data-copyable class="flex min-h-0 scroll-thin flex-col gap-6 overflow-y-auto px-8 pt-6 pb-7">
 			<LabReadmeText :copy="copy" :tips="copy.readme.tips" />
 		</div>
 	</LabWindow>

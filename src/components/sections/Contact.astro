@@ -55,7 +55,7 @@ const t = useTranslations(Astro.currentLocale).contact;
 									</span>
 									<span class="flex flex-col gap-0.5">
 										<span class="text-18 font-semibold text-paper">{name}</span>
-										<span class="font-mono text-13 break-all text-night-faint">{handle}</span>
+										<span class="font-mono text-13 break-all text-night-faint" data-copyable>{handle}</span>
 										<span class:list={['text-12', primary ? 'text-success' : 'text-night-faint']}>{t.hints[key]}</span>
 									</span>
 								</a>

@@ -54,6 +54,7 @@ const { title = t.meta.title } = Astro.props;
 		<slot />
 		<script>
 			import { initClock } from '../lib/clock';
+			import { initDragGuard } from '../lib/drag';
 			import { initLabZoom } from '../lib/lab-zoom';
 			import { initLanguage } from '../lib/lang';
 			import { initNav } from '../lib/nav';
@@ -70,6 +71,7 @@ const { title = t.meta.title } = Astro.props;
 			initNav();
 			initReveal();
 			initVisits();
+			initDragGuard();
 		</script>
 	</body>
 </html>

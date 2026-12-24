@@ -249,7 +249,27 @@
   }
 
   body {
-    @apply bg-bg font-sans text-ink antialiased;
+    @apply bg-bg font-sans text-ink antialiased select-none;
+  }
+
+  /* Only what is worth copying can be selected, not the pictures and controls around it. */
+  :is(h1, h2, h3, h4, p, li, dt, dd, pre, code, input, textarea) {
+    @apply select-text;
+  }
+
+  :is(a, button, nav, [role="menu"], [aria-hidden="true"]),
+  :is(a, button, nav, [role="menu"], [aria-hidden="true"]) *,
+  :is(img, svg) {
+    @apply select-none;
+  }
+
+  /* Links in a sentence, and contacts and tool names that are links themselves. */
+  :is(p a, [data-copyable]) {
+    @apply select-text;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-success) 32%, transparent);
   }
 
   button:not(:disabled) {

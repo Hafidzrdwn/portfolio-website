@@ -3,6 +3,7 @@ import { defineConfig, fontProviders } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import vue from '@astrojs/vue';
 import icon from 'astro-icon';
+import { csp } from './scripts/csp.js';
 
 const google = fontProviders.google();
 
@@ -30,5 +31,5 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
   },
-  integrations: [vue(), icon()],
+  integrations: [vue(), icon(), csp()],
 });
