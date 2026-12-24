@@ -125,7 +125,7 @@ The files in `supabase/migrations` create everything the site needs. Run them in
 
 - All tables are in a private schema with row level security on and no direct access. The browser can only call a few functions.
 - Statistics are stored as totals per day. There is no list of visits. To count a person once a day, the address is mixed with a random value that is replaced every day.
-- A message is stored without a name or address, and its time is rounded to the hour.
+- A message is stored without a name or address. Its time is kept to the minute.
 
 To use the inbox with your own project, turn on GitHub login in Supabase Auth and replace the GitHub account number in `private.check_owner()` with yours.
 

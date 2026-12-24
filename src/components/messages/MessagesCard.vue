@@ -11,7 +11,6 @@ const hearted = ref(props.receipt !== undefined);
 const touched = ref(false);
 const hearts = computed(() => props.message.hearts - (props.receipt ? 1 : 0) + (hearted.value ? 1 : 0));
 
-// The database rounds down to the hour, so the minutes always read 00.
 const sentAt = new Date(props.message.sentAt);
 const day = sentAt.toLocaleDateString(props.locale, { day: 'numeric', month: 'short', year: 'numeric' });
 const time = `${day}, ${sentAt.toLocaleTimeString('en-GB', { timeStyle: 'short' })}`;
