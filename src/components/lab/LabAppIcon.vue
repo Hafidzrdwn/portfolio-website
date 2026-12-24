@@ -17,6 +17,7 @@ const name = () => folder?.label ?? names[props.item]?.() ?? props.item;
 	<button type="button" :title="name()" :aria-pressed="selected" class="group/icon flex w-18 flex-col items-center gap-1.5 outline-none xs:w-20 lg:w-24.5">
 		<span :class="['rounded-2xl p-1 group-focus-visible/icon:outline-2 group-focus-visible/icon:outline-ink-strong', selected && 'bg-glass-sep']">
 			<span
+				:data-picked="selected ? '' : undefined"
 				:class="[
 					'relative grid size-14.5 place-items-center rounded-panel rim rim-border transition-[scale] duration-150 ease-out motion-safe:group-active/icon:scale-94',
 					tileTone[look.tile],
