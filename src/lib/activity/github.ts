@@ -32,16 +32,27 @@ async function fetchYears(count: number) {
 	return { years: years.filter(({ counts }) => /[1-9]/.test(counts)) };
 }
 
-async function fetchRepoFacts() {
+// Read from the profile page, because the API allows 60 requests an hour per address and Cloudflare shares its addresses.
+async function fetchRepoCount() {
+	const profile = await (await get(`https://github.com/${user}`)).text();
+	const count = profile.match(/Repositories\s*<span title="([\d,]+)"/)?.[1];
+	if (!count) throw new Error('The profile shows no repository count');
+	return { publicRepos: Number(count.replace(',', '')) };
+}
+
+async function fetchTopLanguage() {
 	const repos: { language: string | null; fork: boolean }[] = await (await get(`https://api.github.com/users/${user}/repos?per_page=100`)).json();
 	const totals = new Map<string, number>();
 	for (const { language, fork } of repos) if (language && !fork) totals.set(language, (totals.get(language) ?? 0) + 1);
 	const [[topLanguage]] = [...totals].sort(([, a], [, b]) => b - a);
-	return { topLanguage, publicRepos: repos.length };
+	return { topLanguage };
 }
 
 // Whatever GitHub does not answer is left out, so the caller can keep what it already has.
-export async function fetchActivity(yearCount = Infinity): Promise<Partial<Activity>> {
-	const [years, repoFacts] = await Promise.allSettled([fetchYears(yearCount), fetchRepoFacts()]);
-	return { ...(years.status === 'fulfilled' && years.value), ...(repoFacts.status === 'fulfilled' && repoFacts.value) };
+async function settle(parts: Promise<Partial<Activity>>[]): Promise<Partial<Activity>> {
+	const answers = await Promise.allSettled(parts);
+	return Object.assign({}, ...answers.map((answer) => (answer.status === 'fulfilled' ? answer.value : {})));
 }
+
+export const fetchCounts = (yearCount = Infinity) => settle([fetchYears(yearCount), fetchRepoCount()]);
+export const fetchActivity = () => settle([fetchCounts(), fetchTopLanguage()]);

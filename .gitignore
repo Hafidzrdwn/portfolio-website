@@ -18,9 +18,8 @@ pnpm-debug.log*
 .env.*
 !.env.example
 
-# local state of the Cloudflare, Vercel and Supabase tools
+# local state of the Cloudflare and Supabase tools
 .wrangler/
-.vercel/
 supabase/.temp/
 
 # macOS-specific files
