@@ -6,7 +6,8 @@ const firstYear = 2021;
 const dayMs = 86_400_000;
 
 async function get(url: string) {
-	const response = await fetch(url, { signal: AbortSignal.timeout(8000) });
+	// GitHub turns away requests without a name, and Cloudflare sends none of its own.
+	const response = await fetch(url, { headers: { 'User-Agent': 'portfolio-website' }, signal: AbortSignal.timeout(8000) });
 	if (!response.ok) throw new Error(`${url} answered ${response.status}`);
 	return response;
 }
@@ -24,9 +25,9 @@ async function contributionsIn(year: number) {
 	return Array.from({ length: weeks * 7 }, (_, index) => counts.get(new Date(monday + index * dayMs).toISOString().slice(0, 10)) ?? 0).join(' ');
 }
 
-async function fetchYears() {
+async function fetchYears(count: number) {
 	const thisYear = Number(new Date().toLocaleDateString('en', { year: 'numeric', timeZone: 'Asia/Jakarta' }));
-	const years = await Promise.all(Array.from({ length: thisYear - firstYear + 1 }, async (_, back) => ({ year: thisYear - back, counts: await contributionsIn(thisYear - back) })));
+	const years = await Promise.all(Array.from({ length: Math.min(count, thisYear - firstYear + 1) }, async (_, back) => ({ year: thisYear - back, counts: await contributionsIn(thisYear - back) })));
 	// A new year only gets its tab with the first contribution.
 	return { years: years.filter(({ counts }) => /[1-9]/.test(counts)) };
 }
@@ -40,7 +41,7 @@ async function fetchRepoFacts() {
 }
 
 // Whatever GitHub does not answer is left out, so the caller can keep what it already has.
-export async function fetchActivity(): Promise<Partial<Activity>> {
-	const [years, repoFacts] = await Promise.allSettled([fetchYears(), fetchRepoFacts()]);
+export async function fetchActivity(yearCount = Infinity): Promise<Partial<Activity>> {
+	const [years, repoFacts] = await Promise.allSettled([fetchYears(yearCount), fetchRepoFacts()]);
 	return { ...(years.status === 'fulfilled' && years.value), ...(repoFacts.status === 'fulfilled' && repoFacts.value) };
 }

@@ -35,7 +35,7 @@ Every public page exists twice, in English at the root and in Indonesian under `
 | [Vue](https://vuejs.org) | The parts that hold state, loaded as islands |
 | [Tailwind CSS v4](https://tailwindcss.com) | Styling, configured in CSS |
 | [Supabase](https://supabase.com) | Database and the login of the inbox, called with plain `fetch` |
-| [Vercel](https://vercel.com) | Hosting, and one function that reads GitHub activity |
+| [Cloudflare Pages](https://pages.cloudflare.com) | Hosting, and one function that reads GitHub activity |
 
 ## Getting started
 
@@ -76,8 +76,8 @@ Once they are filled in, a message sent from the dev server lands in the real da
 ## Project structure
 
 ```text
-api/                  Vercel function for the GitHub activity
-public/               Files served as they are: CV, icons, share image
+functions/api/        Cloudflare function for the GitHub activity
+public/               Files served as they are: CV, icons, share image, response headers
 scripts/              Content security policy and the two helper scripts
 supabase/migrations/  The database, one file per change
 src/
@@ -115,7 +115,7 @@ Conventions:
 
 **JavaScript.** Pages are static HTML. Vue loads only for the parts that need it, and most of them wait until they are close to the screen.
 
-**GitHub activity.** The build contains a saved copy. In production, `/api/activity` replaces it with current data, which Vercel caches for six hours.
+**GitHub activity.** The build contains a saved copy. In production, `/api/activity` adds current data for the last two years, which Cloudflare caches for six hours.
 
 **Motion.** Animations follow the reduced motion setting of the visitor.
 
@@ -131,7 +131,7 @@ To use the inbox with your own project, turn on GitHub login in Supabase Auth an
 
 ## Security
 
-- Each build writes a content security policy that allows only the inline scripts it contains. `vercel.json` adds the remaining headers.
+- Each build writes a content security policy that allows only the inline scripts it contains. `public/_headers` adds the remaining headers.
 - The database accepts 120 requests a minute from one address.
 - Messages are limited to 5 a day per person and 200 a day in total. Links are refused.
 - The inbox opens for one GitHub account. The database checks this on every request, not the page.
@@ -139,8 +139,8 @@ To use the inbox with your own project, turn on GitHub login in Supabase Auth an
 
 ## Deployment
 
-The site runs on Vercel without extra build settings.
+The site runs on the free plan of Cloudflare Pages. Every push to `main` is built and published.
 
-1. Import the repository in Vercel.
-2. Add the two environment variables.
+1. Create a Pages project from the repository, with `npm run build` as the build command and `dist` as the output directory.
+2. Add the two environment variables before the first build, because their values end up in the pages.
 3. Set `site` in `astro.config.mjs` to your domain. The sitemap, share links and visit counter depend on it.
