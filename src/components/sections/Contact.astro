@@ -3,7 +3,7 @@ import { Icon } from 'astro-icon/components';
 import { contactChannels } from '../../data/links';
 import { useTranslations } from '../../i18n';
 import ContactChat from './ContactChat.astro';
-import ContactFigure from './ContactFigure.astro';
+import WavingFigure from '../WavingFigure.astro';
 import ContactShare from './ContactShare.astro';
 
 const t = useTranslations(Astro.currentLocale).contact;
@@ -29,7 +29,7 @@ const t = useTranslations(Astro.currentLocale).contact;
 			{t.pill}
 		</p>
 		<div class="absolute -top-37 right-6 h-37 w-42.5 overflow-hidden lg:hidden" aria-hidden="true">
-			<ContactFigure width={170} class="relative [--delay:420ms] [--enter-from:0_9.25rem]" />
+			<WavingFigure width={170} class="relative [--delay:420ms] [--enter-from:0_9.25rem]" />
 		</div>
 		<div class="@container relative flex min-w-0 flex-col gap-7 [--enter-from:-24px_0] lg:flex-1">
 			<h2 class="enter font-display [--delay:300ms] text-[min(3.25rem,16cqi)] leading-[0.98] font-semibold tracking-[-0.0154em] whitespace-pre-line text-paper lg:text-[min(6.5rem,17.4cqi)] lg:tracking-[-0.022em]">{t.title}</h2>

@@ -1,4 +1,5 @@
 import { onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue';
+import { isDemo } from './demo';
 import type { Span, VisitStats } from './stats';
 import { ask } from './supabase';
 
@@ -7,10 +8,8 @@ const refreshMs = 60_000;
 const known = new Map<Span, VisitStats>();
 let lastSpan: Span = 'month';
 
-export const isSample = () => import.meta.env.DEV && new URLSearchParams(location.search).has('demo');
-
 async function fetchStats(span: Span) {
-	if (import.meta.env.DEV && isSample()) return (await import('./stats-sample')).sampleStats(span);
+	if (import.meta.env.DEV && isDemo()) return (await import('./stats-sample')).sampleStats(span);
 	return ask<VisitStats>('visit_stats', { span });
 }
 

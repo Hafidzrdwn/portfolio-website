@@ -2,8 +2,9 @@
 import { computed, onMounted, ref } from 'vue';
 import { fillIn } from '../../lib/activity';
 import { useCountTo } from '../../lib/count-to';
+import { isDemo } from '../../lib/demo';
 import { averagePerDay, busiest, dateTexts, type StatsCopy } from '../../lib/stats';
-import { isSample, useVisitStats } from '../../lib/visit-stats';
+import { useVisitStats } from '../../lib/visit-stats';
 import AnalyticsChart from './AnalyticsChart.vue';
 import AnalyticsHours from './AnalyticsHours.vue';
 import AnalyticsRank from './AnalyticsRank.vue';
@@ -14,7 +15,7 @@ const props = defineProps<{ copy: StatsCopy; locale: string }>();
 const { span, stats, failed, load } = useVisitStats();
 const { shown: shownTotal } = useCountTo(() => stats.value?.total ?? 0);
 const sample = ref(false);
-onMounted(() => (sample.value = isSample()));
+onMounted(() => (sample.value = isDemo()));
 
 const dates = dateTexts(props.locale);
 const number = new Intl.NumberFormat(props.locale, { maximumFractionDigits: 1 });

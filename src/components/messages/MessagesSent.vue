@@ -1,0 +1,34 @@
+<script setup lang="ts">
+import { onMounted, ref } from 'vue';
+import type { MessagesCopy } from '../../lib/messages';
+
+defineProps<{ alias: string; copy: MessagesCopy['form']['sent'] }>();
+defineEmits<{ again: [] }>();
+
+const title = ref<HTMLElement>();
+onMounted(() => title.value?.focus({ preventScroll: true }));
+</script>
+
+<template>
+	<div class="absolute inset-0 flex flex-col items-center justify-center gap-5 p-6 text-center transition-[opacity,translate] delay-200 duration-300 ease-out motion-reduce:transition-opacity starting:opacity-0 motion-safe:starting:translate-y-3">
+		<svg class="size-14 rounded-full bg-success p-3.5 text-on-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" pathLength="1" class="check" /></svg>
+		<div class="flex flex-col gap-2">
+			<h2 ref="title" tabindex="-1" class="font-display text-28 leading-tight font-semibold text-paper outline-none">{{ copy.title }}</h2>
+			<p class="text-15 text-night-muted">{{ copy.as }}</p>
+			<p class="font-display text-24 leading-tight font-semibold text-balance text-success">{{ alias }}</p>
+			<p class="max-w-80 text-14 leading-[1.6] text-night-muted">{{ copy.note }}</p>
+		</div>
+		<button type="button" class="rounded-lg px-4 py-2.5 text-14 font-medium text-paper transition-[scale,background-color] duration-150 ease-out rim rim-night-line hover:bg-night-fill motion-safe:active:scale-96" @click="$emit('again')">{{ copy.again }}</button>
+	</div>
+</template>
+
+<style scoped>
+.check {
+	stroke-dasharray: 1;
+	transition: stroke-dashoffset 300ms ease-out 350ms;
+
+	@starting-style {
+		stroke-dashoffset: 1;
+	}
+}
+</style>

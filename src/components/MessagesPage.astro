@@ -1,0 +1,48 @@
+---
+import { Icon } from 'astro-icon/components';
+import { getLang, languages, useTranslations } from '../i18n';
+import CommunityHeading from './CommunityHeading.astro';
+import CommunityPage from './CommunityPage.astro';
+import MessagesForm from './messages/MessagesForm.vue';
+import MessagesWall from './messages/MessagesWall.vue';
+import WavingFigure from './WavingFigure.astro';
+
+const lang = getLang(Astro.currentLocale);
+const { messages: t } = useTranslations(lang);
+const promises = [
+	{ icon: 'lucide:venetian-mask', text: t.promises.anonymous },
+	{ icon: 'lucide:lock', text: t.promises.private },
+	{ icon: 'lucide:shield-check', text: t.promises.limit },
+];
+---
+
+<CommunityPage page="messages">
+	<section id="messages" class="page-x grid gap-x-16 gap-y-8 pt-8 pb-16 lg:grid-cols-[1fr_30rem] lg:pt-4 lg:pb-24">
+		<div class="lg:pt-20">
+			<CommunityHeading {...t} />
+		</div>
+		<div class="relative w-full max-w-xl pt-24 lg:row-span-2">
+			<div class="absolute top-0 right-6 h-24 w-30 overflow-hidden" aria-hidden="true">
+				<WavingFigure width={120} />
+			</div>
+			<MessagesForm client:idle copy={t.form} lang={lang} />
+		</div>
+		<ul class="flex max-w-110 flex-col gap-4">
+			{
+				promises.map(({ icon, text }) => (
+					<li class="flex gap-3 text-15 leading-[1.6] text-muted">
+						<Icon name={icon} class="mt-0.75 size-4.5 shrink-0 text-success-text" />
+						{text}
+					</li>
+				))
+			}
+		</ul>
+	</section>
+	<section id="wall" class="page-x flex flex-col gap-8 bg-bg-subtle blend-bg-subtle py-14 lg:py-20">
+		<div class="flex flex-col gap-2">
+			<h2 class="font-display text-28 leading-tight font-semibold tracking-[-0.4px] text-ink-strong lg:text-36">{t.wall.title}</h2>
+			<p class="max-w-120 text-16 text-balance leading-[1.6] text-muted">{t.wall.lead}</p>
+		</div>
+		<MessagesWall client:visible={{ rootMargin: '300px' }} copy={t} lang={lang} locale={languages[lang].locale} />
+	</section>
+</CommunityPage>
