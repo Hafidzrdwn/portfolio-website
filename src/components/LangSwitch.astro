@@ -1,6 +1,7 @@
 ---
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import { getLang, languages, useTranslations, type Lang } from '../i18n';
+import { pagePath } from '../lib/page-path';
 
 const current = getLang(Astro.currentLocale);
 const t = useTranslations(current);
@@ -18,7 +19,7 @@ const slide = 'duration-200 ease-[cubic-bezier(0.2,0,0,1)] motion-reduce:transit
 	{
 		options.map((lang) => (
 			<a
-				href={getRelativeLocaleUrl(lang)}
+				href={getRelativeLocaleUrl(lang, pagePath(Astro.url.pathname))}
 				hreflang={lang}
 				data-astro-prefetch
 				lang={lang}

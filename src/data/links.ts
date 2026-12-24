@@ -30,3 +30,6 @@ export const contactChannels = [
 ] as const;
 
 export const sections = ['stack', 'about', 'experience', 'projects', 'contact'] as const;
+
+/** Pages that only the footer and search engines link to. */
+export const communityPages = ['analytics'] as const;

@@ -86,7 +86,7 @@ function update() {
 	header?.toggleAttribute('data-hidden', hidden);
 	dock?.toggleAttribute('data-hidden', hidden || dockWaits);
 	const order = sections.map(({ id }) => id);
-	const invites = order.indexOf(active ?? '') > order.indexOf(inviteAfter);
+	const invites = order.includes(inviteAfter) && order.indexOf(active ?? '') > order.indexOf(inviteAfter);
 	for (const element of [header, dock]) element?.toggleAttribute('data-invite', invites);
 	spies.forEach((spy, index) => placePill(spy, active, spots[index]));
 }

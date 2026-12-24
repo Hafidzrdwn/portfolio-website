@@ -3,12 +3,15 @@ import { getRelativeLocaleUrl } from 'astro:i18n';
 import { Icon } from 'astro-icon/components';
 import { sections, cvUrl } from '../data/links';
 import { getLang, useTranslations } from '../i18n';
+import { pagePath } from '../lib/page-path';
 import LangSwitch from './LangSwitch.astro';
 import Wordmark from './Wordmark.astro';
 
 const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);
-const places = sections.map((id) => ({ id, href: `#${id}`, label: t.nav[id] }));
+// The sections live on the home page, other pages link back to it.
+const home = pagePath(Astro.url.pathname) ? getRelativeLocaleUrl(lang) : '';
+const places = sections.map((id) => ({ id, href: `${home}#${id}`, label: t.nav[id] }));
 // In the order of the page, so the dot under the active link only ever moves one way.
 const links = [...places.slice(0, -1), { id: 'playground', href: getRelativeLocaleUrl(lang, 'playground'), label: t.nav.lab }, ...places.slice(-1)];
 const glide = 'duration-500 ease-[cubic-bezier(0.2,0,0,1)] motion-reduce:transition-none';
@@ -31,7 +34,7 @@ const swapIcon = 'col-start-1 row-start-1 transition-[opacity,scale,filter,rotat
 			glide,
 		]}
 	>
-		<a href="#top">
+		<a href={home || '#top'}>
 			<span class="sr-only">hafidzrdwn</span>
 			<Wordmark compact island aria-hidden="true" class="text-28 tracking-[-0.2px] lg:text-24 lg:tracking-[-0.18px]">
 				<span class="pb-2.5 pl-0.5 lg:pb-2"><span class="block size-2 rounded-2xs bg-success motion-safe:animate-pulse"></span></span>

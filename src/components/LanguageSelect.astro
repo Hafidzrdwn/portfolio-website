@@ -2,6 +2,7 @@
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import { Icon } from 'astro-icon/components';
 import { getLang, languages, useTranslations, type Lang } from '../i18n';
+import { pagePath } from '../lib/page-path';
 import FooterSelect from './FooterSelect.vue';
 
 const lang = getLang(Astro.currentLocale);
@@ -10,7 +11,7 @@ const options = (Object.keys(languages) as Lang[]).map((value) => ({
 	value,
 	label: languages[value].label,
 	code: value.toUpperCase(),
-	href: getRelativeLocaleUrl(value),
+	href: getRelativeLocaleUrl(value, pagePath(Astro.url.pathname)),
 }));
 ---
 

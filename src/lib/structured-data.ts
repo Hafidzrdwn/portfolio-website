@@ -7,7 +7,7 @@ const name = 'Hafidz Ridwan Cahya';
 
 /** Tells search engines who the site is about and how its pages hang together. */
 export function structuredData(page: Page, lang: Lang, site: URL) {
-	const { meta, lab } = useTranslations(lang);
+	const { meta, lab, analytics, community } = useTranslations(lang);
 	const home = pageUrls('')[lang];
 	const url = pageUrls(page)[lang];
 	const [personId, siteId] = [`${site.origin}/#person`, `${site.origin}/#website`];
@@ -28,16 +28,21 @@ export function structuredData(page: Page, lang: Lang, site: URL) {
 		sameAs: [links.github, links.linkedin, links.instagram],
 	};
 	const website = { '@type': 'WebSite', '@id': siteId, name, alternateName: 'hafidzrdwn', url: `${site.origin}/`, inLanguage: ['en', 'id'], publisher: { '@id': personId } };
+	const inner = {
+		playground: { '@type': 'CollectionPage', label: 'Playground', name: lab.title, description: lab.description },
+		analytics: { '@type': 'WebPage', label: community.pages.analytics, name: analytics.meta.title, description: analytics.meta.description },
+	};
+	const { label, ...about } = page === '' ? { label: '' } : inner[page];
 	const shown =
 		page === ''
 			? [{ '@type': 'ProfilePage', name: meta.title, mainEntity: { '@id': personId }, ...inSite }]
 			: [
-					{ '@type': 'CollectionPage', name: lab.title, description: lab.description, ...inSite },
+					{ ...about, ...inSite },
 					{
 						'@type': 'BreadcrumbList',
 						itemListElement: [
 							{ '@type': 'ListItem', position: 1, name, item: home },
-							{ '@type': 'ListItem', position: 2, name: 'Playground', item: url },
+							{ '@type': 'ListItem', position: 2, name: label, item: url },
 						],
 					},
 				];

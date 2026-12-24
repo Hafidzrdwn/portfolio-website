@@ -1,37 +1,40 @@
-const { PUBLIC_SUPABASE_URL: url, PUBLIC_SUPABASE_PUBLISHABLE_KEY: apikey, SITE } = import.meta.env;
-const refreshMs = 30_000;
-// Only visits to the real site count, everywhere else the number is just read.
-const live = location.hostname === new URL(SITE).hostname && !navigator.webdriver;
+import { ask } from './supabase';
+import { initActionLog, logVisit } from './visit-log';
 
+const refreshMs = 30_000;
 let total: number | undefined;
 
 const label = () => document.querySelector<HTMLElement>('[data-visits]');
 
-function show() {
-	const visits = label();
-	if (!visits || total === undefined) return;
-	visits.textContent = visits.dataset.visits!.replace('{count}', total.toLocaleString(document.documentElement.lang === 'id' ? 'id-ID' : 'en-GB'));
-	visits.parentElement!.dataset.ready = '';
+function show(visits: number | undefined) {
+	total = visits ?? total;
+	const text = label();
+	if (!text || total === undefined) return;
+	text.textContent = text.dataset.visits!.replace('{count}', total.toLocaleString(document.documentElement.lang === 'id' ? 'id-ID' : 'en-GB'));
+	text.parentElement!.dataset.ready = '';
 }
 
-async function ask(name: 'record_visit' | 'visits_this_month') {
-	const response = await fetch(`${url}/rest/v1/rpc/${name}`, { method: 'POST', headers: { apikey } }).catch(() => undefined);
-	if (!response?.ok) return;
-	total = await response.json();
-	show();
-}
+const read = async () => show(await ask<number>('visits_this_month'));
 
 function refresh() {
-	const visits = label();
-	if (document.hidden || !visits) return;
-	const { top, bottom } = visits.getBoundingClientRect();
-	if (bottom > 0 && top < innerHeight) ask('visits_this_month');
+	const text = label();
+	if (document.hidden || !text) return;
+	const { top, bottom } = text.getBoundingClientRect();
+	if (bottom > 0 && top < innerHeight) read();
+}
+
+async function open() {
+	show(await logVisit());
+	if (total === undefined) read();
 }
 
 export function initVisits() {
-	if (!url || !apikey) return;
-	ask(live ? 'record_visit' : 'visits_this_month');
+	open();
+	initActionLog();
 	// The footer is new after a page swap.
-	document.addEventListener('astro:page-load', show);
+	document.addEventListener('astro:page-load', () => {
+		show(total);
+		open();
+	});
 	setInterval(refresh, refreshMs);
 }
