@@ -17,9 +17,9 @@ const t = useTranslations(Astro.currentLocale).experience;
 			</h2>
 			<p class="max-w-xl text-16 leading-[1.55] text-muted lg:leading-normal">{t.lead}</p>
 		</div>
-		<div class="flex gap-2.5 max-lg:order-last max-lg:max-w-xl lg:shrink-0">
-			<Button href={links.linkedin} variant="secondary" size="lg-md" icon="lucide:arrow-up-right" class="max-lg:flex-1">{t.linkedin}</Button>
-			<Button href={cvUrl} download size="lg-md" icon="lucide:arrow-down-to-line" class="max-lg:flex-1">{t.cv}</Button>
+		<div class="grid grid-cols-2 gap-2 max-lg:order-last max-lg:max-w-xl lg:w-70 lg:shrink-0 lg:auto-rows-[40px]">
+			<Button href={links.linkedin} variant="secondary" size="lg-md" icon="lucide:arrow-up-right" class="max-xs:px-2">{t.linkedin}</Button>
+			<Button href={cvUrl} download size="lg-md" icon="lucide:arrow-down-to-line" class="max-xs:px-2">{t.cv}</Button>
 		</div>
 	</div>
 	<ExperiencePicker class="max-lg:max-w-xl lg:hidden" />

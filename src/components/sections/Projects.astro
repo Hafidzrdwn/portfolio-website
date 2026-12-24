@@ -27,7 +27,7 @@ const photos = projects.map(({ key, name, role, stack, image }) => ({
 		<ProjectsFilter />
 	</div>
 	<div class="relative">
-		<ul data-project-list class="[overflow-anchor:none] flex flex-col overflow-hidden rounded-panel bg-bg outline -outline-offset-1 outline-border-strong">
+		<ul data-project-list class="relative [overflow-anchor:none] flex flex-col overflow-hidden rounded-panel bg-bg after:pointer-events-none after:absolute after:inset-0 after:z-1 after:rounded-[inherit] after:outline after:-outline-offset-1 after:outline-border-strong">
 			{projects.map((project, index) => <ProjectsRow project={project} index={index} open={index === 0} />)}
 		</ul>
 		<ProjectsPeek />

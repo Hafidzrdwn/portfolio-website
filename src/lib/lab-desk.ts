@@ -41,8 +41,11 @@ export function createDesk() {
 
 	function open(id: WindowId) {
 		const state = windows[id];
+		if (state.shown === 'open') return raise(id);
+		// A closed project has no dock icon, it comes from Finder.
+		const via = state.shown === 'closed' && id === 'app' ? 'desk' : 'dock';
 		if (state.shown === 'closed') Object.assign(state, placed('closed'));
-		else if (state.shown === 'minimized') state.via = 'dock';
+		state.via = via;
 		state.shown = 'open';
 		raise(id);
 	}

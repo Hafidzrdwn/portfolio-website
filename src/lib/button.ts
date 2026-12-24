@@ -1,10 +1,10 @@
 export type ButtonVariant = 'primary' | 'secondary';
 export type ButtonSize = 'lg' | 'md' | 'lg-md' | 'touch';
 
-export const buttonBase = 'select-none inline-flex items-center justify-center gap-2 font-medium transition-[scale] duration-150 ease-out motion-safe:active:scale-96';
+export const buttonBase = 'select-none inline-flex items-center justify-center gap-2 font-medium shadow-[0_1px_2px_#0f234b1f] transition-[scale] duration-150 ease-out motion-safe:active:scale-96';
 
 export const buttonTone: Record<ButtonVariant, string> = {
-	primary: 'bg-inverse text-on-inverse shadow-[0_1px_2px_#0f234b1f]',
+	primary: 'bg-inverse text-on-inverse',
 	secondary: 'bg-bg text-ink rim rim-border-strong',
 };
 
