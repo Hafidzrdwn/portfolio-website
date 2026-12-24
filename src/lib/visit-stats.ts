@@ -1,5 +1,4 @@
 import { onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue';
-import { isDemo } from './demo';
 import type { Span, VisitStats } from './stats';
 import { ask } from './supabase';
 
@@ -7,11 +6,6 @@ const refreshMs = 60_000;
 // Outlives a language switch, so the other language opens with its numbers in place.
 const known = new Map<Span, VisitStats>();
 let lastSpan: Span = 'month';
-
-async function fetchStats(span: Span) {
-	if (import.meta.env.DEV && isDemo()) return (await import('./stats-sample')).sampleStats(span);
-	return ask<VisitStats>('visit_stats', { span });
-}
 
 export function useVisitStats() {
 	const span = ref<Span>('month');
@@ -22,7 +16,7 @@ export function useVisitStats() {
 	async function load() {
 		const wanted = span.value;
 		if (known.has(wanted)) stats.value = known.get(wanted);
-		const latest = await fetchStats(wanted);
+		const latest = await ask<VisitStats>('visit_stats', { span: wanted });
 		if (wanted !== span.value) return;
 		failed.value = !latest && !stats.value;
 		if (!latest || JSON.stringify(latest) === JSON.stringify(stats.value)) return;

@@ -1,8 +1,7 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue';
+import { computed } from 'vue';
 import { fillIn } from '../../lib/activity';
 import { useCountTo } from '../../lib/count-to';
-import { isDemo } from '../../lib/demo';
 import { averagePerDay, busiest, dateTexts, type StatsCopy } from '../../lib/stats';
 import { useVisitStats } from '../../lib/visit-stats';
 import AnalyticsChart from './AnalyticsChart.vue';
@@ -14,8 +13,6 @@ const props = defineProps<{ copy: StatsCopy; locale: string }>();
 
 const { span, stats, failed, load } = useVisitStats();
 const { shown: shownTotal } = useCountTo(() => stats.value?.total ?? 0);
-const sample = ref(false);
-onMounted(() => (sample.value = isDemo()));
 
 const dates = dateTexts(props.locale);
 const number = new Intl.NumberFormat(props.locale, { maximumFractionDigits: 1 });
@@ -66,7 +63,6 @@ function nameOf(kind: (typeof kinds)[number], name: string) {
 				</div>
 			</div>
 		</div>
-		<p v-if="sample" class="-my-4 self-start rounded-full bg-building/15 px-3 py-1 text-12 font-semibold text-ink">{{ copy.sample }}</p>
 
 		<div v-if="failed" role="alert" class="flex flex-col items-start gap-4 rounded-panel bg-bg-subtle p-6 rim rim-border">
 			<p class="text-15 text-ink">{{ copy.error.text }}</p>

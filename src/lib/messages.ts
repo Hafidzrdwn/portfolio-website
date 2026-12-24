@@ -1,5 +1,4 @@
 import type { useTranslations } from '../i18n';
-import { isDemo } from './demo';
 import { ask } from './supabase';
 
 export const kinds = ['hello', 'message', 'idea', 'critique', 'advice'] as const;
@@ -14,14 +13,10 @@ export const kindDot: Record<Kind, string> = { hello: 'bg-success', message: 'bg
 const heartsKey = 'hearts';
 
 export async function sendMessage(kind: Kind, body: string, trap: string): Promise<SendAnswer> {
-	if (isDemo()) return { alias: Math.floor(Math.random() * 400) };
 	return (await ask<SendAnswer>('send_message', { kind, body, trap })) ?? { error: 'failed' };
 }
 
-export async function shownMessages() {
-	if (import.meta.env.DEV && isDemo()) return (await import('./messages-sample')).sampleMessages;
-	return ask<ShownMessage[]>('shown_messages');
-}
+export const shownMessages = () => ask<ShownMessage[]>('shown_messages');
 
 export function heartedMessages(): string[] {
 	try {
@@ -32,7 +27,6 @@ export function heartedMessages(): string[] {
 }
 
 export function heartMessage(id: string) {
-	if (isDemo()) return;
 	try {
 		localStorage.setItem(heartsKey, JSON.stringify([...heartedMessages(), id]));
 	} catch {}

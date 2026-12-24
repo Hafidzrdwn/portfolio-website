@@ -7,6 +7,7 @@ import { finishLogin, logout } from '../../lib/owner-session';
 import InboxButton from './InboxButton.vue';
 import InboxCard from './InboxCard.vue';
 import InboxChoice from './InboxChoice.vue';
+import InboxInvite from './InboxInvite.vue';
 import InboxLogin from './InboxLogin.vue';
 import InboxStory from './InboxStory.vue';
 
@@ -20,6 +21,7 @@ const view = ref<View>('all');
 const kind = ref<Kind | 'any'>('any');
 const openId = ref<string>();
 const sharing = ref<InboxMessage>();
+const inviting = ref(false);
 
 const inView: Record<View, (message: InboxMessage) => boolean> = { all: () => true, unread: ({ read }) => !read, shown: ({ shown }) => shown };
 const views = computed(() => (Object.keys(inView) as View[]).map((value) => ({ value, label: `${props.copy.views[value]} ${messages.value?.filter(inView[value]).length ?? 0}` })));
@@ -77,6 +79,10 @@ onBeforeUnmount(() => document.removeEventListener('visibilitychange', loadWhenB
 			<h1 class="font-display text-32 leading-tight font-semibold text-ink-strong">{{ copy.title }}</h1>
 			<InboxButton @click="leave">{{ copy.logout }}</InboxButton>
 		</div>
+		<div class="flex items-center justify-between gap-4 rounded-panel bg-success-soft p-4 sm:px-5">
+			<p class="text-15 leading-normal text-pretty text-ink">{{ copy.invite.lead }}</p>
+			<InboxButton look="main" class="shrink-0" @click="inviting = true">{{ copy.invite.open }}</InboxButton>
+		</div>
 		<div class="flex flex-col gap-2.5">
 			<InboxChoice v-model="view" name="view" :label="copy.viewLabel" :options="views" />
 			<InboxChoice v-model="kind" name="kind" :label="copy.kindLabel" :options="kindOptions" />
@@ -99,6 +105,7 @@ onBeforeUnmount(() => document.removeEventListener('visibilitychange', loadWhenB
 				/>
 			</li>
 		</ul>
-		<InboxStory v-if="sharing" :message="sharing" :copy="copy.story" :kind-name="kindNames[sharing.kind]" :figure="figure" @close="sharing = undefined" />
+		<InboxStory v-if="sharing" :message="sharing" :copy="copy" :kind-name="kindNames[sharing.kind]" :figure="figure" @close="sharing = undefined" />
+		<InboxInvite v-if="inviting" :copy="copy" :figure="figure" @close="inviting = false" />
 	</div>
 </template>

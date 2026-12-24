@@ -396,7 +396,6 @@ export const en: Dictionary = {
     eyebrow: '/analytics',
     title: 'This site,\nin numbers.',
     lead: 'How many people stop by, where they come from and when it gets busy. All of it counted without tracking anyone.',
-    sample: 'Sample data',
     spanLabel: 'Period',
     spans: { week: '7 days', month: '30 days', year: '12 months' },
     total: { week: 'visits in the last 7 days', month: 'visits in the last 30 days', year: 'visits in the last 12 months' },

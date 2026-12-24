@@ -1,4 +1,3 @@
-import { isDemo } from './demo';
 import type { Kind } from './messages';
 import { accessToken, isLoggedIn } from './owner-session';
 import { post } from './supabase';
@@ -21,13 +20,10 @@ async function call<T>(name: string, args: Record<string, string | boolean> = {}
 	throw new InboxError(response?.status === 401 ? 'out' : response?.status === 403 ? 'denied' : 'failed');
 }
 
-export async function inboxMessages(): Promise<InboxMessage[]> {
-	if (import.meta.env.DEV && isDemo()) return (await import('./messages-sample')).sampleInbox;
-	return call('inbox_messages');
-}
+export const inboxMessages = () => call<InboxMessage[]>('inbox_messages');
 
 const change = async (name: string, args: Record<string, string | boolean>) => {
-	if (!isDemo() && !(await call<boolean>(name, args))) throw new InboxError('failed');
+	if (!(await call<boolean>(name, args))) throw new InboxError('failed');
 };
 
 export const readMessage = (message: string) => change('read_message', { message });

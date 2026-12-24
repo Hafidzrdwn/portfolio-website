@@ -394,7 +394,6 @@ export const id = {
     eyebrow: '/analytics',
     title: 'Situs ini\ndalam angka.',
     lead: 'Berapa yang berkunjung, dari mana asalnya, dan kapan ramainya. Semua dihitung tanpa melacak siapa pun.',
-    sample: 'Data contoh',
     spanLabel: 'Rentang waktu',
     spans: { week: '7 hari', month: '30 hari', year: '12 bulan' },
     total: { week: 'kunjungan dalam 7 hari terakhir', month: 'kunjungan dalam 30 hari terakhir', year: 'kunjungan dalam 12 bulan terakhir' },
