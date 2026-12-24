@@ -15,7 +15,7 @@ const shared = { apps: labApps(lang), copy, homeUrl: getRelativeLocaleUrl(lang) 
 const languageLinks = (Object.keys(languages) as Lang[]).map((key) => ({ lang: key, label: languages[key].label, href: getRelativeLocaleUrl(key, 'playground') }));
 ---
 
-<Layout title={copy.title}>
+<Layout title={copy.title} description={copy.description} page="playground">
 	<h1 class="sr-only">Playground</h1>
 	<LabIcons />
 	<div class="fixed inset-0 overflow-hidden lab-intro color-field max-lg:hidden">

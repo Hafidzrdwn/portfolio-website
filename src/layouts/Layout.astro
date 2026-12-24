@@ -1,16 +1,20 @@
 ---
 import { Font } from 'astro:assets';
 import { ClientRouter } from 'astro:transitions';
+import SiteMeta from '../components/SiteMeta.astro';
 import { getLang, useTranslations } from '../i18n';
+import type { Page } from '../lib/pages';
 import '../styles/global.css';
 
 interface Props {
 	title?: string;
+	description?: string;
+	page?: Page;
 }
 
 const lang = getLang(Astro.currentLocale);
-const t = useTranslations(lang);
-const { title = t.meta.title } = Astro.props;
+const { meta } = useTranslations(lang);
+const { title = meta.title, description = meta.description, page } = Astro.props;
 ---
 
 <!doctype html>
@@ -18,14 +22,14 @@ const { title = t.meta.title } = Astro.props;
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="description" content={t.meta.description} />
-		<meta name="author" content="Hafidz Ridwan Cahya" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="theme-color" content="#ffffff" />
+		<link rel="icon" type="image/svg+xml" href="/favicon-light.svg" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<SiteMeta title={title} description={description} page={page} />
 		<Font cssVariable="--font-geist" />
 		<Font cssVariable="--font-inter" />
 		<Font cssVariable="--font-jetbrains" />
 		<Font cssVariable="--font-caveat" />
-		<title>{title}</title>
 		<script is:inline>
 			// Runs before the first paint so a saved dark theme never flashes light and a saved Indonesian choice opens in Indonesian. The hero sky starts at the right hour, and the hero opening only plays on a full load. Mirrors lib/theme.ts, lib/lang.ts and lib/clock.ts.
 			(() => {
@@ -35,7 +39,7 @@ const { title = t.meta.title } = Astro.props;
 					pref = localStorage.getItem('theme') || 'light';
 					lang = localStorage.getItem('lang') || 'en';
 				} catch {}
-				if (lang === 'id' && document.documentElement.lang === 'en') {
+				if (lang === 'id' && document.documentElement.lang === 'en' && document.querySelector('link[hreflang="id"]')) {
 					location.replace('/id' + location.pathname + location.search + location.hash);
 					return;
 				}
@@ -43,6 +47,10 @@ const { title = t.meta.title } = Astro.props;
 				const dark = pref === 'dark' || (pref === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
 				document.documentElement.dataset.theme = dark ? 'dark' : 'light';
 				document.documentElement.dataset.themePref = pref;
+				if (dark) {
+					document.querySelector('link[rel="icon"]').href = '/favicon-dark.svg';
+					document.querySelector('meta[name="theme-color"]').content = '#0f0f0f';
+				}
 				const hour = (new Date().getUTCHours() + 7) % 24;
 				document.documentElement.dataset.sky = hour < 5 || hour >= 18 ? 'night' : hour < 10 ? 'morning' : hour < 15 ? 'noon' : 'dusk';
 				if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.dataset.intro = '';
@@ -58,6 +66,7 @@ const { title = t.meta.title } = Astro.props;
 			import { initLabZoom } from '../lib/lab-zoom';
 			import { initLanguage } from '../lib/lang';
 			import { initNav } from '../lib/nav';
+			import { initPhotos } from '../lib/photos';
 			import { initReveal } from '../lib/reveal';
 			import { initAnchorScroll } from '../lib/scroll';
 			import { initTheme } from '../lib/theme';
@@ -69,6 +78,7 @@ const { title = t.meta.title } = Astro.props;
 			initLabZoom();
 			// After initLanguage and initLabZoom, so on a swap the nav reads the scroll position they restored.
 			initNav();
+			initPhotos();
 			initReveal();
 			initVisits();
 			initDragGuard();

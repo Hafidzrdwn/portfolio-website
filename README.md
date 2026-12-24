@@ -1,6 +1,6 @@
 # Portfolio Hafidz Ridwan Cahya
 
-Personal portfolio site, live at [hafidzrdwn.my.id](https://hafidzrdwn.my.id).
+Personal portfolio site, live at [hafidzrdwn.dev](https://hafidzrdwn.dev).
 
 Built with [Astro](https://astro.build), Vue islands for interactive parts, and Tailwind CSS v4.
 

@@ -29,13 +29,17 @@ let readerScrolls = false;
 let lastY = 0;
 let frame = 0;
 
-function placePill({ pill, links, hoverOnly, hovered }: Spy, active: string | undefined) {
+function measurePill({ links, hoverOnly, hovered }: Spy, active: string | undefined) {
 	const target = hovered ?? (hoverOnly ? undefined : links.find((link) => link.dataset.spyLink === active));
+	return target && { left: target.offsetLeft, width: target.offsetWidth };
+}
+
+function placePill({ pill, links }: Spy, active: string | undefined, spot: ReturnType<typeof measurePill>) {
 	for (const link of links) {
 		if (link.dataset.spyLink === active) link.setAttribute('aria-current', 'location');
 		else link.removeAttribute('aria-current');
 	}
-	if (!target) {
+	if (!spot) {
 		pill.style.opacity = '0';
 		return;
 	}
@@ -44,9 +48,14 @@ function placePill({ pill, links, hoverOnly, hovered }: Spy, active: string | un
 		pill.style.transitionProperty = 'opacity';
 		requestAnimationFrame(() => pill.style.removeProperty('transition-property'));
 	}
-	pill.style.translate = `${target.offsetLeft}px 0`;
-	pill.style.width = `${target.offsetWidth}px`;
+	pill.style.translate = `${spot.left}px 0`;
+	pill.style.width = `${spot.width}px`;
 	pill.style.opacity = '1';
+}
+
+function movePill(spy: Spy) {
+	const active = activeSection();
+	placePill(spy, active, measurePill(spy, active));
 }
 
 function activeSection() {
@@ -68,15 +77,18 @@ function update() {
 		lastY = y;
 	}
 	if (y <= floatAfter || chromeHasFocus()) hidden = false;
+	// Every measurement comes before the first write, so an update costs one layout at most.
+	const atEnd = document.documentElement.scrollHeight - innerHeight - y < dockFreeEnd;
+	const dockWaits = (atEnd || coversHero()) && !chromeHasFocus();
+	const active = activeSection();
+	const spots = spies.map((spy) => measurePill(spy, active));
 	header?.toggleAttribute('data-floating', y > floatAfter);
 	header?.toggleAttribute('data-hidden', hidden);
-	const atEnd = document.documentElement.scrollHeight - innerHeight - y < dockFreeEnd;
-	dock?.toggleAttribute('data-hidden', hidden || ((atEnd || coversHero()) && !chromeHasFocus()));
-	const active = activeSection();
+	dock?.toggleAttribute('data-hidden', hidden || dockWaits);
 	const order = sections.map(({ id }) => id);
 	const invites = order.indexOf(active ?? '') > order.indexOf(inviteAfter);
 	for (const element of [header, dock]) element?.toggleAttribute('data-invite', invites);
-	for (const spy of spies) placePill(spy, active);
+	spies.forEach((spy, index) => placePill(spy, active, spots[index]));
 }
 
 function requestUpdate() {
@@ -102,11 +114,11 @@ function connect() {
 			const link = (event.target as Element).closest<HTMLAnchorElement>('[data-spy-link]');
 			if (!link || event.pointerType === 'touch') return;
 			spy.hovered = link;
-			placePill(spy, activeSection());
+			movePill(spy);
 		});
 		spy.root.addEventListener('pointerleave', () => {
 			spy.hovered = undefined;
-			placePill(spy, activeSection());
+			movePill(spy);
 		});
 	}
 

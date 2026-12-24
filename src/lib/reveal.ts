@@ -1,3 +1,5 @@
+import { lazySections } from './scroll';
+
 // A block plays its entrance once, the first time it scrolls into view. Blocks already on screen, or seen before a page swap, stay put.
 const seen = new Set<string>();
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -38,9 +40,16 @@ function arm() {
 		// The lowest part of the screen does not count, the reader is not looking there yet.
 		{ rootMargin: '0px 0px -20% 0px', threshold: shownFrom },
 	);
-	for (const block of document.querySelectorAll<HTMLElement>('[data-reveal]')) {
+	const isOnScreen = (element: Element) => element.getBoundingClientRect().top < innerHeight;
+	// Measuring a block inside a lazy section makes the browser lay that whole section out, so the section answers first.
+	const lazyOnScreen = new Map(lazySections().map((section) => [section, isOnScreen(section)]));
+	// All measured before the first block changes, or every block would cost its own layout.
+	const blocks = [...document.querySelectorAll<HTMLElement>('[data-reveal]')].map((block) => ({
+		block,
+		onScreen: lazyOnScreen.get(block.closest<HTMLElement>('.render-lazy')!) !== false && isOnScreen(block),
+	}));
+	for (const { block, onScreen } of blocks) {
 		const name = block.dataset.reveal!;
-		const onScreen = block.getBoundingClientRect().top < innerHeight;
 		if (seen.has(name) || onScreen || reducedMotion.matches) {
 			seen.add(name);
 			continue;

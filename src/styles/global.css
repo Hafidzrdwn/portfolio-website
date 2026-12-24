@@ -557,7 +557,21 @@
 /* Offscreen sections skip style, layout and paint until they come close, which keeps the first paint and the language swap cheap. */
 @utility render-lazy {
   content-visibility: auto;
-  contain-intrinsic-size: auto 900px;
+  contain-intrinsic-size: auto var(--section-height);
+}
+
+/* A photo that arrives late takes over from its miniature and comes into focus. The clip keeps the blur inside its rounded box. */
+@media (prefers-reduced-motion: no-preference) {
+  img[data-photo="arrived"] {
+    clip-path: border-box;
+    animation: sharpen 700ms cubic-bezier(0.2, 0, 0, 1);
+  }
+}
+
+@keyframes sharpen {
+  from {
+    filter: blur(12px);
+  }
 }
 
 /* The theme switch draws its own circular reveal on the root snapshot. Astro's transition:animate renames <html>, so the switch takes the root name back, skips the default cross-fade and lets clicks reach the toggle mid-reveal. */

@@ -21,7 +21,7 @@ const names: DateNames = {
 };
 ---
 
-<section id="activity" class="render-lazy page-x flex flex-col gap-6 border-t border-border bg-bg py-14 lg:gap-8 lg:pt-20 lg:pb-24">
+<section id="activity" class="render-lazy [--section-height:880px] lg:[--section-height:770px] page-x flex flex-col gap-6 border-t border-border bg-bg py-14 lg:gap-8 lg:pt-20 lg:pb-24">
 	{/* Awake before it scrolls into view, so starting up never steals frames from the blocks rising. */}
 	<ActivityBoard client:visible={{ rootMargin: '600px' }} saved={activity} copy={t} names={names}>
 		<div class="flex flex-col gap-3">

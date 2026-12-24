@@ -1,4 +1,6 @@
 ---
+import { cellPath } from '../../lib/commit-path';
+
 // Commit levels 0 to 4 row by row from the pen.
 const levels = '20010044210211010313031020211002202021000102014120110011101101211020010';
 const rows = [
@@ -11,7 +13,8 @@ const rows = [
 
 const cells = rows
 	.flatMap(({ y, first, count }) => Array.from({ length: count }, (_, index) => ({ x: 2.7 + (first + index) * 11.6, y })))
-	.map(({ x, y }, index) => ({ x: x.toFixed(1), y, level: `level-${levels[index]}` }));
+	.map(({ x, y }, index) => ({ d: cellPath(Number(x.toFixed(1)), y, 9), level: levels[index] }));
+const lit = ['0', '1', '2', '3', '4'].map((level) => ({ level, d: cells.filter((cell) => cell.level === level).map(({ d }) => d).join('') }));
 
 const stars = [
 	[45, 23], [81, 10.5], [162.4, 31.1, 1], [60.6, 13.1], [177.6, 29.5], [86.4, 23.1], [145.2, 5.2],
@@ -25,7 +28,7 @@ const hill = 'M0 65l10-3.6 10-3.2 10-2.9 10-2.5 10-2 10-1.8 10-1.3 10-.9 10-.6 1
 	<svg viewBox="0 0 200 100" class="absolute inset-0 size-full">
 		<g class="stars">{stars.map(([cx, cy, r = 0.65]) => <circle cx={cx} cy={cy} r={r} />)}</g>
 		<path d={`${hill}v35h-200z`} class="ground" />
-		{cells.map(({ x, y, level }) => <rect x={x} y={y} width="9" height="9" rx="2" class={level} />)}
+		{lit.map(({ level, d }) => <path d={d} class={`level-${level}`} />)}
 		<path d={hill} class="horizon" />
 	</svg>
 </span>

@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import photo from '../../assets/about-photo.png';
 import { commitLevelFill, commitPanel } from '../../data/commit-panel';
 import { useTranslations } from '../../i18n';
+import { levelPaths } from '../../lib/commit-path';
 import AboutCommitWave from './AboutCommitWave.astro';
 import AboutNote from './AboutNote.astro';
 
@@ -11,20 +12,19 @@ interface Props {
 }
 
 const { note, photoAlt } = useTranslations(Astro.currentLocale).about;
+const grid = { step: 18, cell: 14, x: -16, y: -1 };
 ---
 
 <div class:list={['relative h-150 w-110 shrink-0', Astro.props.class]}>
 	<div data-reveal="about-commits" data-reveal-ms="1300" class="absolute top-42.5 left-0 h-107.5 w-110 overflow-hidden rounded-sheet bg-bg-subtle outline -outline-offset-1 outline-border">
 		<svg viewBox="0 0 440 430" class="size-full" aria-hidden="true">
 			{
-				commitPanel.map((row, y) =>
-					[...row].map((level, x) => <rect x={x * 18 - 16} y={y * 18 - 1} width="14" height="14" rx="2" class={commitLevelFill[level]} />),
-				)
+				levelPaths(commitPanel, grid).map(({ level, d }) => <path d={d} class={commitLevelFill[level]} />)
 			}
 		</svg>
-		<AboutCommitWave step={18} cell={14} x={2} y={-1} />
+		<AboutCommitWave {...grid} x={2} />
 	</div>
-	<Image src={photo} alt={photoAlt} width={381} height={777} class="absolute -top-3 left-17.5 h-153 w-75 object-cover" />
+	<Image src={photo} alt={photoAlt} width={300} height={612} densities={[1, 2]} data-photo class="absolute -top-3 left-17.5 h-153 w-75 object-cover" />
 	<AboutNote
 		name="about-note"
 		text={note}

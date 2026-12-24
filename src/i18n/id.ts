@@ -1,7 +1,14 @@
 export const id = {
   meta: {
     title: 'Hafidz Ridwan Cahya | Full-stack Web Developer',
-    description: 'Portfolio Hafidz Ridwan Cahya, full-stack web developer dari Surabaya.',
+    description: 'Hafidz Ridwan Cahya, full-stack web developer dari Surabaya. 4+ tahun membangun aplikasi web dengan Laravel, Vue, React, dan Node.js, dari logika sampai tampilan.',
+    imageAlt: 'Hafidz melambaikan tangan di samping tulisan full-stack web developer',
+  },
+  notFound: {
+    title: 'Halaman tidak ditemukan',
+    lead: 'Hari ini belum ada commit. Halamannya mungkin sudah pindah, atau ada salah ketik di tautannya.',
+    home: 'Kembali ke beranda',
+    lab: 'Buka lab',
   },
   nav: {
     stack: 'Stack',
@@ -285,6 +292,7 @@ export const id = {
   },
   lab: {
     title: 'Playground | Hafidz Ridwan Cahya',
+    description: 'Lab Hafidz Ridwan Cahya. Aplikasi web, game, dan eksperimen yang bisa dibuka, lengkap dengan stack dan kodenya.',
     menu: {
       back: 'Home',
       app: 'Lab',

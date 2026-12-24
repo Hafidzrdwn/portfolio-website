@@ -19,6 +19,14 @@ function readPreference(): ThemePreference {
 	return 'light';
 }
 
+// The tab icon and the browser's own bars wear the theme too. Mirrored by the inline script in Layout.astro.
+const barColor = { light: '#ffffff', dark: '#0f0f0f' };
+
+function dressBrowser(page: Document, theme: Theme) {
+	page.querySelector('link[rel="icon"]')?.setAttribute('href', `/favicon-${theme}.svg`);
+	page.querySelector('meta[name="theme-color"]')?.setAttribute('content', barColor[theme]);
+}
+
 function savePreference(pref: ThemePreference) {
 	try {
 		localStorage.setItem(storageKey, pref);
@@ -41,6 +49,7 @@ export function initTheme() {
 	async function reveal() {
 		const apply = () => {
 			root.dataset.theme = target;
+			dressBrowser(document, target);
 		};
 		if (!document.startViewTransition) return apply();
 
@@ -109,6 +118,7 @@ export function initTheme() {
 	document.addEventListener('astro:before-swap', (event) => {
 		event.newDocument.documentElement.dataset.theme = target;
 		event.newDocument.documentElement.dataset.themePref = preference;
+		dressBrowser(event.newDocument, target);
 	});
 
 	document.addEventListener('astro:page-load', syncControls);

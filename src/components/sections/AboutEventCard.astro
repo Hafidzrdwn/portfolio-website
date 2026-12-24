@@ -1,8 +1,8 @@
 ---
-import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
 import { eventPhotos } from '../../data/events';
 import { useTranslations } from '../../i18n';
+import Photo from '../Photo.astro';
 import type { Dictionary } from '../../i18n/id';
 
 interface Props {
@@ -28,7 +28,7 @@ const fade = 'transition-[opacity,visibility] duration-150 ease-out motion-reduc
 	class="group/event relative h-105 w-51 shrink-0 snap-start overflow-hidden rounded-sheet bg-surface-night transition-[width,flex-grow] duration-260 ease-out data-open:w-[min(18.5rem,100cqw)] motion-reduce:transition-none lg:min-w-0 lg:flex-204 lg:data-open:flex-540"
 >
 	<!-- The photo keeps its size while the card widens around it, so nothing is scaled again on every frame. -->
-	<Image
+	<Photo
 		src={photo.card ?? photo.src}
 		alt=""
 		widths={[752, 1376]}

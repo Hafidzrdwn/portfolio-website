@@ -68,7 +68,7 @@ const period = (roles: (typeof experience)[number]['roles']) => {
 			))
 		}
 	</div>
-	<p class="flex items-center gap-1.5 px-0.5 pt-3 text-12 text-faint">
+	<p class="flex items-center gap-1.5 px-0.5 pt-3 text-12 text-muted">
 		<Icon name="lucide:pointer" class="size-3.5" />
 		{t.pickerHint}
 	</p>
@@ -76,7 +76,7 @@ const period = (roles: (typeof experience)[number]['roles']) => {
 		<Icon name="lucide:graduation-cap" class="size-4 shrink-0" />
 		<span class="sr-only">{t.education}: </span>
 		{t.studyShort}
-		<span class="ml-auto shrink-0 font-mono text-12 text-faint">{roleYears(study, lang)}</span>
+		<span class="ml-auto shrink-0 font-mono text-12">{roleYears(study, lang)}</span>
 	</p>
 </div>
 

@@ -3,6 +3,7 @@ interface Props {
 	class?: string;
 	compact?: boolean;
 	island?: boolean;
+	'aria-hidden'?: 'true';
 }
 
 const { class: className, compact = false, island = false } = Astro.props;
@@ -17,7 +18,7 @@ const stretch = 'transition-[width,margin,opacity] duration-300 ease-[cubic-bezi
 const letter = `inline-block w-0 overflow-hidden align-bottom opacity-0 group-hover/wordmark:opacity-100 ${stretch}`;
 ---
 
-<span class:list={['group/wordmark flex items-end font-display font-semibold whitespace-nowrap', giveBack, stretch, className]}>
+<span class:list={['group/wordmark flex items-end font-display font-semibold whitespace-nowrap', giveBack, stretch, className]} aria-hidden={Astro.props['aria-hidden']}>
 	<span class="text-ink-strong">h<span class:list={[tail, fold]}><span class={island ? 'min-w-0 overflow-hidden' : undefined}>afidz</span></span></span>
 	<span class="text-faint">r<span class:list={[tail, fold]}><span class={island ? 'min-w-0 overflow-hidden' : undefined}><span class:list={[letter, 'group-hover/wordmark:w-[0.26em]']} aria-hidden="true">i</span>dw<span class:list={[letter, 'group-hover/wordmark:w-[0.57em]']} aria-hidden="true">a</span>n</span></span></span>
 	<slot />

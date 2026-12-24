@@ -43,6 +43,7 @@ const control =
 				photos.map(({ src, title, meta, description }) => (
 					<figure class="flex w-full shrink-0 snap-center snap-always flex-col gap-3.5 px-3 lg:gap-4.5 lg:px-4">
 						<Image
+							data-photo
 							src={src}
 							alt={title}
 							widths={[752, 1376, 1920]}

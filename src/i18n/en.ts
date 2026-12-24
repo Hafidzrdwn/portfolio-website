@@ -3,7 +3,14 @@ import type { Dictionary } from './id';
 export const en: Dictionary = {
   meta: {
     title: 'Hafidz Ridwan Cahya | Full-stack Web Developer',
-    description: 'Portfolio of Hafidz Ridwan Cahya, a full-stack web developer from Surabaya.',
+    description: 'Hafidz Ridwan Cahya, a full-stack web developer from Surabaya. 4+ years building web apps with Laravel, Vue, React and Node.js, from the logic to the UI.',
+    imageAlt: 'Hafidz waving next to the words full-stack web developer',
+  },
+  notFound: {
+    title: 'Page not found',
+    lead: 'This day has no commits. The page may have moved, or the link has a typo.',
+    home: 'Back to home',
+    lab: 'Open the lab',
   },
   nav: {
     stack: 'Stack',
@@ -287,6 +294,7 @@ export const en: Dictionary = {
   },
   lab: {
     title: 'Playground | Hafidz Ridwan Cahya',
+    description: 'The lab of Hafidz Ridwan Cahya. Web apps, games and experiments you can open, with the stack and the code behind them.',
     menu: {
       back: 'Home',
       app: 'Lab',

@@ -1,8 +1,8 @@
 ---
-import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
 import type { projects } from '../../data/projects';
 import { useTranslations } from '../../i18n';
+import Photo from '../Photo.astro';
 import ProjectsCase from './ProjectsCase.astro';
 
 interface Props {
@@ -32,7 +32,7 @@ const toggleIcon = 'col-start-1 row-start-1 size-4 transition-[opacity,scale] du
 		<span class="font-mono text-13 text-faint transition-colors duration-180 group-hover/row:text-success-text group-data-open/row:text-success-text max-lg:hidden">
 			{String(index + 1).padStart(2, '0')}
 		</span>
-		<Image
+		<Photo
 			data-thumb
 			src={project.image}
 			alt=""

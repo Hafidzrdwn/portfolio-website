@@ -1,0 +1,48 @@
+---
+import { getLang, languages, useTranslations } from '../i18n';
+import { alternates, pageUrls, type Page } from '../lib/pages';
+import { structuredData } from '../lib/structured-data';
+
+interface Props {
+	title: string;
+	description: string;
+	/** Left out on pages search engines should skip. */
+	page?: Page;
+}
+
+const { title, description, page } = Astro.props;
+const lang = getLang(Astro.currentLocale);
+const { meta } = useTranslations(lang);
+const ogLocale = (key: keyof typeof languages) => languages[key].locale.replace('-', '_');
+const url = page === undefined ? undefined : pageUrls(page)[lang];
+const jsonLd = page === undefined ? undefined : JSON.stringify(structuredData(page, lang, Astro.site!)).replaceAll('<', '\\u003c');
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="author" content="Hafidz Ridwan Cahya" />
+{
+	page === undefined ? (
+		<meta name="robots" content="noindex" />
+	) : (
+		<>
+			<meta name="robots" content="max-image-preview:large" />
+			<link rel="canonical" href={url} />
+			{alternates(page).map(({ lang, href }) => <link rel="alternate" hreflang={lang} href={href} />)}
+			<meta property="og:type" content="website" />
+			<meta property="og:site_name" content="Hafidz Ridwan Cahya" />
+			<meta property="og:title" content={title} />
+			<meta property="og:description" content={description} />
+			<meta property="og:url" content={url} />
+			<meta property="og:locale" content={ogLocale(lang)} />
+			<meta property="og:locale:alternate" content={ogLocale(lang === 'en' ? 'id' : 'en')} />
+			<meta property="og:image" content={new URL('/og.jpg', Astro.site)} />
+			<meta property="og:image:type" content="image/jpeg" />
+			<meta property="og:image:width" content="1200" />
+			<meta property="og:image:height" content="630" />
+			<meta property="og:image:alt" content={meta.imageAlt} />
+			<meta name="twitter:card" content="summary_large_image" />
+			<script is:inline type="application/ld+json" set:html={jsonLd} />
+		</>
+	)
+}

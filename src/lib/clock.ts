@@ -1,4 +1,4 @@
-// Every [data-clock] shows the time in Surabaya, every [data-activity] what that hour usually looks like, and the root carries the matching sky and clock hands.
+// Every [data-clock] shows the time in Surabaya, every [data-activity] what that hour usually looks like, every [data-clock-face] turns its hands, and the root carries the matching sky.
 const timeZone = 'Asia/Jakarta';
 const minuteMs = 60_000;
 
@@ -21,8 +21,11 @@ function show() {
 	const [hour, minute] = now.toLocaleTimeString('en-GB', { timeZone }).split(':').map(Number);
 	const root = document.documentElement;
 	root.dataset.sky = skyAt(hour);
-	root.style.setProperty('--hour-hand', `${hour * 30 + minute / 2}deg`);
-	root.style.setProperty('--minute-hand', `${minute * 6}deg`);
+	// On the clocks themselves, a variable on the root would make the browser restyle the whole page.
+	for (const face of document.querySelectorAll<SVGElement>('[data-clock-face]')) {
+		face.style.setProperty('--hour-hand', `${hour * 30 + minute / 2}deg`);
+		face.style.setProperty('--minute-hand', `${minute * 6}deg`);
+	}
 	for (const clock of document.querySelectorAll('[data-clock]')) clock.textContent = formatTime(now, timeZone);
 	const activity = activityAt(hour);
 	for (const label of document.querySelectorAll<HTMLElement>('[data-activity]')) {

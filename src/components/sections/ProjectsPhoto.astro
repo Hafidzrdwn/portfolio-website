@@ -1,8 +1,8 @@
 ---
-import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
 import type { projects } from '../../data/projects';
 import { useTranslations } from '../../i18n';
+import Photo from '../Photo.astro';
 
 interface Props {
 	project: (typeof projects)[number];
@@ -18,7 +18,7 @@ const { viewer } = useTranslations(Astro.currentLocale).projects;
 ---
 
 <div class:list={['group/photo relative', className]}>
-	<Image
+	<Photo
 		data-preview={preview ? '' : undefined}
 		src={project.image}
 		alt=""

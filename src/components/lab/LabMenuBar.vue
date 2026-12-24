@@ -103,7 +103,7 @@ function hover(index: number) {
 		<div class="flex items-center gap-4.5 pr-2">
 			<p class="text-13 font-medium text-muted">{{ summary }}</p>
 			<LabModeSwitch />
-			<button type="button" :aria-label="menu.search" class="flex items-center gap-1.5 text-ink" @click="focusSearch">
+			<button type="button" :aria-label="`${menu.search}, ${modKey} K`" class="flex items-center gap-1.5 text-ink" @click="focusSearch">
 				<LabIcon name="search" class="size-3.5" />
 				<LabKey>{{ modKey }} K</LabKey>
 			</button>

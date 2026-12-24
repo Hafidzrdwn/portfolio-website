@@ -78,7 +78,7 @@ async function leave(element: Element, done: () => void) {
 				>
 					<LabWindowLights :id="id" :title="title" />
 					<p :class="['min-w-0 flex-1 truncate px-3 text-center font-mono text-12 font-medium', dark ? 'text-night-muted' : 'text-muted']">{{ title }}</p>
-					<p :class="['font-mono text-11 whitespace-nowrap', dark ? 'text-night-faint' : 'text-faint']">{{ meta }}</p>
+					<p :class="['font-mono text-11 whitespace-nowrap', dark ? 'text-night-faint' : 'text-muted']">{{ meta }}</p>
 				</div>
 				<slot />
 			</div>

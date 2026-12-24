@@ -108,7 +108,7 @@ defineExpose({ move, openSelected });
 						</span>
 						<LabKey>{{ modKey === '⌘' ? '⌘K' : `${modKey} K` }}</LabKey>
 					</label>
-					<LabMenu v-model:open="sortOpen" :label="text.sortLabel" :groups="sorts" align-right>
+					<LabMenu v-model:open="sortOpen" :label="`${text.sortLabel}: ${text.sorts[sort]}`" :groups="sorts" align-right>
 						{{ text.sorts[sort] }}
 						<LabIcon name="chevron-down" class="size-3.25" />
 					</LabMenu>
@@ -128,7 +128,7 @@ defineExpose({ move, openSelected });
 						</li>
 					</LabIconGrid>
 				</div>
-				<p class="border-t border-border bg-bg-subtle px-4.5 py-2 font-mono text-11 text-faint" aria-live="polite">{{ footer }}</p>
+				<p class="border-t border-border bg-bg-subtle px-4.5 py-2 font-mono text-11 text-muted" aria-live="polite">{{ footer }}</p>
 			</div>
 		</div>
 	</LabWindow>

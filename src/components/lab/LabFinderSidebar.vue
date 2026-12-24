@@ -43,7 +43,7 @@ const groups = computed(() => [
 <template>
 	<div class="flex w-44.5 shrink-0 scroll-thin flex-col gap-1 overflow-y-auto border-r border-border bg-bg-subtle px-2.5 py-3.5">
 		<template v-for="({ heading, items }, index) in groups" :key="heading">
-			<p :class="['px-2 pb-1 font-mono text-11 font-medium text-faint uppercase', index > 0 && 'pt-3']">{{ heading }}</p>
+			<p :class="['px-2 pb-1 font-mono text-11 font-medium text-muted uppercase', index > 0 && 'pt-3']">{{ heading }}</p>
 			<button
 				v-for="{ label, icon, square, count, active, pick } in items"
 				:key="label"
@@ -55,7 +55,7 @@ const groups = computed(() => [
 				<LabIcon v-if="icon" :name="icon" :class="['size-3.75', active ? 'text-ink-strong' : 'text-muted']" />
 				<span v-else :class="['size-2.25 rounded-2xs', square]" />
 				<span :class="['flex-1', active ? 'font-semibold text-ink-strong' : 'font-medium text-ink']">{{ label }}</span>
-				<span class="font-mono text-11 text-faint">{{ count }}</span>
+				<span class="font-mono text-11 text-muted">{{ count }}</span>
 			</button>
 		</template>
 	</div>
