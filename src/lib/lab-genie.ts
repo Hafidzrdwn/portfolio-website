@@ -11,6 +11,8 @@ type Span = { top: number; bottom: number };
 
 const stripCount = 12;
 const samples = 24;
+// How far a strip reaches under the next one. A thin overlap shrinks along with the window and lets the desktop shine through as lines.
+const tuck = 6;
 const outMs = 460;
 const inMs = 440;
 
@@ -73,7 +75,9 @@ export function startGenie(element: HTMLElement, spot: Spot, scale: number, show
 		return [child, { top: (box.top - origin) / scale, bottom: (box.bottom - origin) / scale, width: box.width / scale, height: box.height / scale }];
 	}));
 	const scrolled: [HTMLElement, number][] = [];
-	const stripHeight = size.height / stripCount;
+	// Whole steps keep the content of neighbouring strips on the same pixels on scaled screens.
+	const edgeAt = (index: number) => Math.round((index * size.height) / stripCount / 4) * 4;
+	const slices = Array.from({ length: stripCount }, (_, index) => ({ top: edgeAt(index), bottom: index === stripCount - 1 ? size.height : edgeAt(index + 1) + tuck }));
 	const funnels = Array.from({ length: samples + 1 }, (_, sample) => funnelAt(sample / samples, size, spot));
 
 	const layer = document.createElement('div');
@@ -87,12 +91,12 @@ export function startGenie(element: HTMLElement, spot: Spot, scale: number, show
 	Object.assign(shadow.style, placed, { top: '0' });
 	layer.append(shadow);
 
-	const strips = Array.from({ length: stripCount }, (_, index) => {
-		const top = index * stripHeight;
+	const strips = slices.map(({ top, bottom }) => {
 		const strip = document.createElement('div');
-		// One extra pixel tucks under the next strip and hides the seam.
-		Object.assign(strip.style, { position: 'absolute', inset: '0 auto auto 0', width: placed.width, height: `${stripHeight + 1}px`, contain: 'strict', transformOrigin: '0 0', willChange: 'transform' });
-		const copy = copyBetween(element, { top, bottom: top + stripHeight + 1 }, spans, scrolled);
+		// The mask hides nothing. It makes Firefox draw a strip flat before bending it, otherwise the window's border shows up along every cut.
+		strip.style.maskImage = 'linear-gradient(#000, #000)';
+		Object.assign(strip.style, { position: 'absolute', inset: '0 auto auto 0', width: placed.width, height: `${bottom - top}px`, contain: 'strict', transformOrigin: '0 0', willChange: 'transform' });
+		const copy = copyBetween(element, { top, bottom }, spans, scrolled);
 		Object.assign(copy.style, placed, { top: `${-top}px`, boxShadow: 'none' });
 		strip.append(copy);
 		layer.append(strip);
@@ -104,9 +108,10 @@ export function startGenie(element: HTMLElement, spot: Spot, scale: number, show
 	element.style.opacity = '0';
 
 	const timing: KeyframeAnimationOptions = { duration: outMs, fill: 'both' };
-	const animations = strips.map((strip, index) =>
-		strip.animate(funnels.map((at) => ({ transform: trapezoid({ width: size.width, height: stripHeight }, at(index / stripCount), at((index + 1) / stripCount)) })), timing),
-	);
+	const animations = strips.map((strip, index) => {
+		const { top, bottom } = slices[index];
+		return strip.animate(funnels.map((at) => ({ transform: trapezoid({ width: size.width, height: bottom - top }, at(top / size.height), at(bottom / size.height)) })), timing);
+	});
 	animations.push(shadow.animate({ opacity: [1, 0, 0], offset: [0, 0.2, 1] }, timing), layer.animate({ opacity: [1, 1, 0], offset: [0, 0.92, 1] }, timing));
 
 	let finish = onDone;

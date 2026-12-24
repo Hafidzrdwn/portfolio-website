@@ -645,7 +645,7 @@ html[data-lab-trip="lab"]::view-transition-old(root) {
   z-index: 1;
 }
 
-/* The melting lab, on a coat of green paint that shows along its edge. */
+/* The lab goes out like a screen. The glow behind it is squeezed along with it and is left as the beam. */
 html[data-lab-trip="home"] {
   &::view-transition {
     background: var(--color-surface-night);
@@ -654,13 +654,12 @@ html[data-lab-trip="home"] {
   &::view-transition-group(lab-page) {
     z-index: 1;
     animation: none;
-    background-repeat: no-repeat;
+    background: radial-gradient(closest-side, #fff 25%, var(--color-commit-4) 60%, transparent);
   }
 
   &::view-transition-old(lab-page) {
     animation: none;
     mix-blend-mode: normal;
-    transform-origin: top;
   }
 }
 
