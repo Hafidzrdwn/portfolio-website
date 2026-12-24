@@ -2,7 +2,7 @@
 import { Font } from 'astro:assets';
 import { ClientRouter } from 'astro:transitions';
 import SiteMeta from '../components/SiteMeta.astro';
-import { getLang, useTranslations } from '../i18n';
+import { getLang, useTranslations, type Lang } from '../i18n';
 import type { Page } from '../lib/pages';
 import '../styles/global.css';
 
@@ -10,9 +10,11 @@ interface Props {
 	title?: string;
 	description?: string;
 	page?: Page;
+	/** Only for a page that exists in one language, the address decides otherwise. */
+	lang?: Lang;
 }
 
-const lang = getLang(Astro.currentLocale);
+const { lang = getLang(Astro.currentLocale) } = Astro.props;
 const { meta } = useTranslations(lang);
 const { title = meta.title, description = meta.description, page } = Astro.props;
 ---

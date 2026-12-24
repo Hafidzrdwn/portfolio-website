@@ -1,6 +1,7 @@
+import type { InboxMessage } from './inbox';
 import type { ShownMessage } from './messages';
 
-// Made-up messages to look at the wall with, only on the dev server: /messages?demo.
+// Made-up messages to look at the wall with, only on the dev server: /messages?demo and /inbox?demo.
 const texts: Pick<ShownMessage, 'kind' | 'body' | 'reply'>[] = [
 	{ kind: 'hello', body: 'Contoh sapaan pendek.', reply: 'Contoh balasan pendek.' },
 	{ kind: 'idea', body: 'Contoh saran yang agak panjang, supaya kelihatan bagaimana kartunya kalau isinya lebih dari dua baris dan perlu turun ke baris berikutnya.', reply: 'Contoh balasan yang juga lebih dari satu baris, untuk melihat jaraknya dengan pesan di atasnya.' },
@@ -16,4 +17,12 @@ export const sampleMessages: ShownMessage[] = Array.from({ length: 15 }, (_, ind
 	alias: (index * 87) % 400,
 	hearts: (index * 5) % 13,
 	...texts[index % texts.length],
+}));
+
+export const sampleInbox: InboxMessage[] = sampleMessages.map(({ day, reply, ...message }, index) => ({
+	...message,
+	sentAt: `${day}T0${9 - Math.floor(index / 2)}:00:00Z`,
+	read: index > 3,
+	reply: index > 3 ? reply : null,
+	shown: index > 3 && index % 2 === 0,
 }));
