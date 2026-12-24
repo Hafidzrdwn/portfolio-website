@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { playground } from '../../data/playground';
-import { statusFill, tileTone, type LabApp, type LabCopy } from '../../lib/lab';
+import { playground } from '@/data/playground';
+import { statusFill, tileTone, type LabApp, type LabCopy } from '@/lib/lab/lab';
 import LabIcon from './LabIcon.vue';
 
 defineProps<{ recent: LabApp; copy: LabCopy }>();

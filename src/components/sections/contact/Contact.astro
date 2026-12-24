@@ -1,0 +1,124 @@
+---
+import { Icon } from 'astro-icon/components';
+import { contactChannels } from '@/data/links';
+import { useTranslations } from '@/i18n';
+import ContactChat from './ContactChat.astro';
+import WavingFigure from '@/components/ui/WavingFigure.astro';
+import ContactShare from './ContactShare.astro';
+
+const t = useTranslations(Astro.currentLocale).contact;
+---
+
+<section id="contact" class="render-lazy [--section-height:1000px] lg:[--section-height:990px] bg-bg px-3 pt-37.5 pb-3 lg:px-6 lg:pb-6">
+	<div
+		data-contact
+		data-reveal="contact"
+		data-reveal-share="0.05"
+		data-reveal-ms="1160"
+		class="relative mx-auto flex max-w-348 flex-col gap-7 px-5 pt-8 pb-6 **:focus-visible:outline-paper max-lg:max-w-xl lg:flex-row lg:items-end lg:gap-16 lg:px-14 lg:py-24"
+	>
+		<div class="surface absolute inset-0 [--card-radius:var(--radius-sheet)] lg:[--card-radius:var(--radius-frame)]" aria-hidden="true">
+			<div
+				data-glow
+				class="absolute inset-0 transition-[translate] duration-1000 ease-out corner-glow-tight [--glow-shift:52px] max-lg:translate-none! lg:-inset-10 lg:corner-glow"
+			>
+			</div>
+		</div>
+		<p class="pill absolute top-18 left-1/2 flex h-13 w-40 -translate-x-1/2 items-center justify-center gap-2 text-13 font-semibold text-paper" aria-hidden="true">
+			<span class="size-2 rounded-full bg-success"></span>
+			{t.pill}
+		</p>
+		<div class="absolute -top-37 right-6 h-37 w-42.5 overflow-hidden lg:hidden" aria-hidden="true">
+			<WavingFigure width={170} class="relative [--delay:420ms] [--enter-from:0_9.25rem]" />
+		</div>
+		<div class="@container relative flex min-w-0 flex-col gap-7 [--enter-from:-24px_0] lg:flex-1">
+			<h2 class="enter font-display [--delay:300ms] text-[min(3.25rem,16cqi)] leading-[0.98] font-semibold tracking-[-0.0154em] whitespace-pre-line text-paper lg:text-[min(6.5rem,17.4cqi)] lg:tracking-[-0.022em]">{t.title}</h2>
+			<p class="enter text-16 leading-[1.6] text-night-muted [--delay:360ms] lg:hidden">{t.leadShort}</p>
+			<p class="enter max-w-130 text-18 [--delay:360ms] leading-[1.6] text-night-muted max-lg:hidden">{t.lead}</p>
+			<ul class="enter grid grid-cols-2 gap-3 [--delay:420ms] max-lg:hidden">
+				{
+					contactChannels.map(({ key, name, icon, handle, href }) => {
+						const primary = key === 'whatsapp';
+						return (
+							<li>
+								<a
+									href={href}
+									target={key === 'email' ? undefined : '_blank'}
+									rel="noopener"
+									class:list={[
+										'flex flex-col gap-7 rounded-panel bg-night-fill p-5 rim transition-[outline-color] duration-180 ease-out',
+										primary ? 'rim-[1.5px] rim-success' : 'rim-night-line hover:rim-success',
+									]}
+								>
+									<span class="flex justify-between">
+										<Icon name={icon} class={`size-5.5 ${primary ? 'text-success' : 'text-paper'}`} />
+										<Icon name="lucide:arrow-up-right" class="size-4.5 text-night-faint" />
+									</span>
+									<span class="flex flex-col gap-0.5">
+										<span class="text-18 font-semibold text-paper">{name}</span>
+										<span class="font-mono text-13 break-all text-night-faint" data-copyable>{handle}</span>
+										<span class:list={['text-12', primary ? 'text-success' : 'text-night-faint']}>{t.hints[key]}</span>
+									</span>
+								</a>
+							</li>
+						);
+					})
+				}
+			</ul>
+		</div>
+		<ContactChat />
+		<ContactShare class="enter relative [--delay:540ms] lg:hidden" />
+	</div>
+</section>
+
+<script>
+	import { initContact } from '@/lib/sections/contact';
+
+	document.addEventListener('astro:page-load', () => {
+		const card = document.querySelector<HTMLElement>('[data-contact]');
+		if (card) initContact(card);
+	});
+</script>
+
+<style>
+	/* The card grows out of a small pill near its top edge, so the pill is on screen when the entrance starts. */
+	.surface {
+		clip-path: inset(0 round var(--card-radius));
+	}
+
+	.pill {
+		opacity: 0;
+	}
+
+	[data-reveal-state='pending'] .surface {
+		clip-path: inset(72px calc(50% - 80px) calc(100% - 124px) round 400px);
+		translate: 0 24px;
+		opacity: 0;
+	}
+
+	[data-reveal-state='in'] .surface {
+		transition:
+			opacity 200ms ease-out,
+			translate 280ms ease-out,
+			clip-path 700ms cubic-bezier(0.16, 1, 0.3, 1) 160ms;
+	}
+
+	[data-reveal-state='in'] .pill {
+		animation: pill 340ms ease-out;
+	}
+
+	@keyframes pill {
+		from {
+			margin-top: 24px;
+			opacity: 0;
+		}
+		55%,
+		70% {
+			margin-top: 0;
+			opacity: 1;
+		}
+		to {
+			opacity: 0;
+		}
+	}
+</style>

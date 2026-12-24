@@ -1,0 +1,49 @@
+---
+import type { CommitBand } from '@/lib/ui/commit-band';
+
+interface Props {
+	compact?: boolean;
+	class?: string;
+}
+
+const { compact = false, class: className } = Astro.props;
+
+// The phone band uses bigger cells and slightly busier noise than the scaled-down desktop band, as in the design.
+const band: CommitBand = compact
+	? { width: 390, height: 63, cell: 4.5, step: 5.7, radius: 1, brush: 42, density: { light: 0.1, dark: 0.16 } }
+	: { width: 1440, height: 232, cell: 10, step: 12.5, radius: 2, brush: 120, density: { light: 0.08, dark: 0.14 } };
+const text = compact ? { x: -4.5, y: 60.6, size: 75.5, tracking: -1.1 } : { x: -18, y: 223.3, size: 278, tracking: -3.3 };
+const { width, height, cell, step, radius } = band;
+const id = compact ? 'commit-compact' : 'commit-wide';
+const layer = 'absolute inset-0 size-full';
+---
+
+<div
+	data-commit-band={JSON.stringify(band)}
+	class:list={['relative mx-auto max-w-480 touch-pan-y overflow-hidden', className]}
+	style={`aspect-ratio: ${width} / ${height}`}
+	aria-hidden="true"
+>
+	<svg viewBox={`0 0 ${width} ${height}`} class={layer}>
+		<pattern id={`${id}-cell`} width={step} height={step} patternUnits="userSpaceOnUse">
+			<rect width={cell} height={cell} rx={radius} class="fill-watermark-cell" />
+		</pattern>
+		<rect width="100%" height="100%" fill={`url(#${id}-cell)`} />
+	</svg>
+	<canvas class={layer}></canvas>
+	<!-- A sheet in the page colour with the letters cut out, so the moving cells below never need a mask of their own. -->
+	<svg viewBox={`0 0 ${width} ${height}`} class={`${layer} overflow-visible`}>
+		<defs>
+			<linearGradient id={`${id}-fade`} x1="0" y1="1" x2="0" y2="0">
+				<stop offset="0.12" stop-opacity="0.3" class="[stop-color:var(--color-bg)]" />
+				<stop offset="0.6" stop-opacity="0" class="[stop-color:var(--color-bg)]" />
+			</linearGradient>
+			<mask id={`${id}-sheet`} maskUnits="userSpaceOnUse" x="-4" y="-4" width={width + 8} height={height + 8}>
+				<rect x="-4" y="-4" width={width + 8} height={height + 8} fill="white" />
+				<text x={text.x} y={text.y} fill="black" class="font-display font-semibold" style={`font-size: ${text.size}px; letter-spacing: ${text.tracking}px`}>hafidzrdwn</text>
+			</mask>
+		</defs>
+		<rect width="100%" height="100%" fill={`url(#${id}-fade)`} />
+		<rect x="-4" y="-4" width={width + 8} height={height + 8} class="fill-bg" mask={`url(#${id}-sheet)`} />
+	</svg>
+</div>

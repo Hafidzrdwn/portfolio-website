@@ -1,0 +1,44 @@
+---
+import { Icon } from 'astro-icon/components';
+import { sections } from '@/data/links';
+import { useTranslations } from '@/i18n';
+
+const t = useTranslations(Astro.currentLocale);
+const icons: Record<(typeof sections)[number], string> = {
+	stack: 'lucide:layers',
+	about: 'lucide:user-round',
+	experience: 'lucide:briefcase',
+	projects: 'lucide:folder-open',
+	contact: 'lucide:message-circle',
+};
+---
+
+<nav
+	data-site-dock
+	data-hidden
+	aria-label={t.controls.dock}
+	class="group/dock fixed inset-x-4 bottom-[calc(12px+env(safe-area-inset-bottom))] z-40 mx-auto max-w-112 rounded-sheet bg-inverse p-1.5 shadow-[0_12px_32px_#0f172a40] transition-[translate] duration-500 ease-[cubic-bezier(0.2,0,0,1)] data-hidden:translate-y-[calc(100%+36px+env(safe-area-inset-bottom))] motion-reduce:transition-none lg:hidden"
+>
+	<div data-spy class="relative flex gap-0.5">
+		<span
+			data-spy-pill
+			class="absolute inset-y-0 left-0 rounded-panel bg-on-inverse/12 opacity-0 transition-[translate,width,opacity] duration-300 ease-[cubic-bezier(0.2,0,0,1)] motion-reduce:transition-none"
+			aria-hidden="true"
+		></span>
+		{
+			sections.map((id) => (
+				<a
+					href={`#${id}`}
+					data-spy-link={id}
+					class:list={[
+						'relative flex h-13 min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-panel text-11 font-medium text-on-inverse/72 transition-[color,scale] duration-150 ease-out active:scale-[0.96] aria-[current]:text-on-inverse',
+						id === 'contact' && 'group-data-invite/dock:text-success-on-inverse',
+					]}
+				>
+					<Icon name={icons[id]} class="size-5" />
+					<span class="max-xs:sr-only">{t.nav[id]}</span>
+				</a>
+			))
+		}
+	</div>
+</nav>

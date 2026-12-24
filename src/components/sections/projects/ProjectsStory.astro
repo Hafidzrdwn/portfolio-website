@@ -1,0 +1,54 @@
+---
+import type { projects } from '@/data/projects';
+import { useTranslations } from '@/i18n';
+
+interface Props {
+	project: (typeof projects)[number];
+}
+
+const { project } = Astro.props;
+const t = useTranslations(Astro.currentLocale).projects;
+const copy = t.items[project.key];
+const steps = [
+	{ label: t.steps.problem, text: copy.problem },
+	{ label: t.steps.built, text: copy.built },
+	{ label: t.steps.result, text: copy.result },
+];
+---
+
+<ol>
+	{
+		steps.map(({ label, text }, index) => {
+			const last = index === steps.length - 1;
+			return (
+				<li class="case-rise flex gap-4" style={`--delay: ${index * 90}ms`}>
+					<div class="flex flex-col items-center">
+						<span
+							class:list={[
+								'grid size-6.5 shrink-0 place-items-center rounded-full font-mono text-12 font-medium',
+								last ? 'bg-inverse text-on-inverse' : 'bg-bg text-ink rim rim-border-strong',
+							]}
+						>
+							{index + 1}
+						</span>
+						{!last && <span class="w-px flex-1 bg-border-strong" />}
+					</div>
+					<div class:list={['flex flex-col gap-1 pt-0.5', last ? 'pb-6' : 'pb-5']}>
+						<p class="text-13 font-semibold text-faint">{label}</p>
+						<p class="text-15 leading-[1.55] text-ink">{text}</p>
+					</div>
+				</li>
+			);
+		})
+	}
+</ol>
+<dl style="--delay: 270ms" class="case-rise grid grid-cols-2 gap-3 border-t border-border pt-4.75">
+	<div class="flex flex-col gap-0.5">
+		<dt class="text-12 text-faint">{t.meta.role}</dt>
+		<dd class="text-14 font-medium text-ink">{project.role}</dd>
+	</div>
+	<div class="flex flex-col gap-0.5">
+		<dt class="text-12 text-faint">{t.meta.stack}</dt>
+		<dd class="text-14 font-medium text-ink">{project.stack.join(', ')}</dd>
+	</div>
+</dl>

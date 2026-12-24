@@ -1,7 +1,7 @@
 ---
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import { Icon } from 'astro-icon/components';
-import { getLang, useTranslations } from '../../i18n';
+import { getLang, useTranslations } from '@/i18n';
 
 const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);

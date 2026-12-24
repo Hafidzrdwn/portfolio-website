@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useLab } from '../../lib/lab-session';
+import { useLab } from '@/lib/lab/lab-session';
 import LabReadmeText from './LabReadmeText.vue';
 import LabWindow from './LabWindow.vue';
 

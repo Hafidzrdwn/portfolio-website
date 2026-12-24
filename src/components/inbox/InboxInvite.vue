@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import type { InboxCopy } from '../../data/inbox';
-import type { StoryTheme } from '../../lib/story-canvas';
-import { drawInvite } from '../../lib/story-invite';
+import type { InboxCopy } from '@/data/inbox';
+import type { StoryTheme } from '@/lib/inbox/story-canvas';
+import { drawInvite } from '@/lib/inbox/story-invite';
 import InboxShare from './InboxShare.vue';
 
 const props = defineProps<{ copy: InboxCopy; figure: string }>();

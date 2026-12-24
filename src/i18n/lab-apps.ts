@@ -1,5 +1,5 @@
-import type { PlaygroundSlug } from '../data/playground';
-import type { Lang } from './index';
+import type { PlaygroundSlug } from '@/data/playground';
+import type { Lang } from './';
 import { folderAppTexts } from './lab-folder-apps';
 
 export interface LabAppText {

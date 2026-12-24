@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { topEntries, type Entry } from '../../lib/stats';
+import { topEntries, type Entry } from '@/lib/analytics/stats';
 
 const props = defineProps<{ title: string; entries?: Entry[]; nameOf: (name: string) => string; empty: string; loading: boolean }>();
 

@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, shallowRef } from 'vue';
-import type { Lang } from '../../i18n';
-import { heartReceipts } from '../../lib/hearts';
-import { shownMessages, type MessagesCopy, type ShownMessage } from '../../lib/messages';
+import type { Lang } from '@/i18n';
+import { heartReceipts } from '@/lib/messages/hearts';
+import { shownMessages, type MessagesCopy, type ShownMessage } from '@/lib/messages/messages';
 import MessagesCard from './MessagesCard.vue';
 
 defineProps<{ copy: MessagesCopy; lang: Lang; locale: string }>();

@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, shallowRef } from 'vue';
-import { cvUrl, links } from '../../data/links';
-import { playground } from '../../data/playground';
-import type { LabApp } from '../../lib/lab';
-import { findApp, type LabProps } from '../../lib/lab-session';
-import { createShelf, isApp, type ShelfItem } from '../../lib/lab-shelf';
-import { reducedMotion } from '../../lib/scroll';
+import { cvUrl, links } from '@/data/links';
+import { playground } from '@/data/playground';
+import type { LabApp } from '@/lib/lab/lab';
+import { findApp, type LabProps } from '@/lib/lab/lab-session';
+import { createShelf, isApp, type ShelfItem } from '@/lib/lab/lab-shelf';
+import { reducedMotion } from '@/lib/site/scroll';
 import LabAppIcon from './LabAppIcon.vue';
 import LabAppInfo from './LabAppInfo.vue';
 import LabDock, { type DockItem } from './LabDock.vue';

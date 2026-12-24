@@ -9,6 +9,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "check": "astro check",
     "astro": "astro",
     "activity": "node scripts/save-activity.js",
     "blend": "node scripts/blend.js"

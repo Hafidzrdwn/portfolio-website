@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import type { InboxCopy } from '../../data/inbox';
-import { login } from '../../lib/owner-session';
+import type { InboxCopy } from '@/data/inbox';
+import { login } from '@/lib/inbox/owner-session';
 import InboxButton from './InboxButton.vue';
 
 const props = defineProps<{ copy: InboxCopy['login']; refused: boolean }>();

@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { aliasName } from '../../data/aliases';
-import type { InboxCopy } from '../../data/inbox';
-import type { InboxMessage } from '../../lib/inbox';
-import { drawStory } from '../../lib/story';
-import type { StoryTheme } from '../../lib/story-canvas';
+import { aliasName } from '@/data/aliases';
+import type { InboxCopy } from '@/data/inbox';
+import type { InboxMessage } from '@/lib/inbox/inbox';
+import { drawStory } from '@/lib/inbox/story';
+import type { StoryTheme } from '@/lib/inbox/story-canvas';
 import InboxShare from './InboxShare.vue';
 import InboxSwitch from './InboxSwitch.vue';
 

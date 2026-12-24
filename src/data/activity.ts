@@ -1,4 +1,4 @@
-import { fetchActivity } from '../lib/github';
+import { fetchActivity } from '@/lib/activity/github';
 import saved from './activity.json';
 
 export type ActivityYear = {

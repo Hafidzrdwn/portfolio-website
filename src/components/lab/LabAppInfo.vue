@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { statusFill, type LabApp, type LabCopy } from '../../lib/lab';
+import { statusFill, type LabApp, type LabCopy } from '@/lib/lab/lab';
 import LabIcon from './LabIcon.vue';
 
 const props = defineProps<{ app: LabApp; text: LabCopy['detail']; titleId?: string }>();

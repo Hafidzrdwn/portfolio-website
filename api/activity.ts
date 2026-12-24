@@ -1,4 +1,4 @@
-import { fetchActivity } from '../src/lib/github.js';
+import { fetchActivity } from '../src/lib/activity/github.js';
 
 const hour = 3600;
 

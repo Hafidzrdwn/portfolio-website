@@ -1,5 +1,5 @@
-import type { FolderSlug } from '../data/playground-folders';
-import type { Lang } from './index';
+import type { FolderSlug } from '@/data/playground-folders';
+import type { Lang } from './';
 import type { LabAppText } from './lab-apps';
 
 // Written from each repository's README and code, unfinished parts included.

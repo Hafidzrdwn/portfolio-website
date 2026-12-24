@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { playground } from '../../data/playground';
-import { statusFill, type LabCopy } from '../../lib/lab';
+import { playground } from '@/data/playground';
+import { statusFill, type LabCopy } from '@/lib/lab/lab';
 
 defineProps<{ copy: LabCopy; tips: string[]; titleId?: string }>();
 const statuses = Object.keys(playground.statuses) as (keyof typeof playground.statuses)[];

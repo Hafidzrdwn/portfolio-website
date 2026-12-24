@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed, nextTick, ref } from 'vue';
-import type { WindowId } from '../../lib/lab-desk';
-import { hold } from '../../lib/lab-hold';
-import { useLab } from '../../lib/lab-session';
-import { allTiles, isTile, openTiles, sharedSides, tileStyle } from '../../lib/lab-tiles';
-import { moveWindow } from '../../lib/lab-window-motion';
-import { filledStyle, movedBy, pulledBy, rectStyle, smallest, windowKey, type Edge, type Rect } from '../../lib/lab-window-rect';
+import type { WindowId } from '@/lib/lab/lab-desk';
+import { hold } from '@/lib/lab/lab-hold';
+import { useLab } from '@/lib/lab/lab-session';
+import { allTiles, isTile, openTiles, sharedSides, tileStyle } from '@/lib/lab/lab-tiles';
+import { moveWindow } from '@/lib/lab/lab-window-motion';
+import { filledStyle, movedBy, pulledBy, rectStyle, smallest, windowKey, type Edge, type Rect } from '@/lib/lab/lab-window-rect';
 import LabWindowEdges from './LabWindowEdges.vue';
 import LabWindowLights from './LabWindowLights.vue';
 

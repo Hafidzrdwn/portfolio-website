@@ -1,0 +1,61 @@
+@layer base {
+  :root {
+    --page-gutter: 1.25rem;
+
+    @media (width >= 48rem) {
+      --page-gutter: 2.5rem;
+    }
+
+    @media (width >= 80rem) {
+      --page-gutter: 5rem;
+    }
+  }
+
+  html {
+    line-height: normal;
+    color-scheme: light;
+  }
+
+  [data-theme="dark"] {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-bg font-sans text-ink antialiased select-none;
+  }
+
+  /* Only what is worth copying can be selected, not the pictures and controls around it. */
+  :is(h1, h2, h3, h4, p, li, dt, dd, pre, code, input, textarea) {
+    @apply select-text;
+  }
+
+  :is(a, button, nav, [role="menu"], [aria-hidden="true"]),
+  :is(a, button, nav, [role="menu"], [aria-hidden="true"]) *,
+  :is(img, svg) {
+    @apply select-none;
+  }
+
+  /* Links in a sentence, and contacts and tool names that are links themselves. */
+  :is(p a, [data-copyable]) {
+    @apply select-text;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-success) 32%, transparent);
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    @apply rounded-xs outline-2 outline-offset-2 outline-ink-strong;
+  }
+
+  /* Places a keyboard link moves the focus to, not controls. */
+  body:focus-visible,
+  #main:focus-visible,
+  #main > section:focus-visible {
+    outline: none;
+  }
+}

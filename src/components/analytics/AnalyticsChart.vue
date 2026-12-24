@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue';
-import type { dateTexts, Span, StatsCopy, VisitStats } from '../../lib/stats';
+import type { dateTexts, Span, StatsCopy, VisitStats } from '@/lib/analytics/stats';
 
 const props = defineProps<{ series: VisitStats['series']; span: Span; copy: StatsCopy; dates: ReturnType<typeof dateTexts>; countText: (count: number) => string }>();
 

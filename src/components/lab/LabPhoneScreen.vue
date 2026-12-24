@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue';
-import { setScrollLocked } from '../../lib/scroll';
+import { setScrollLocked } from '@/lib/site/scroll';
 import LabIcon from './LabIcon.vue';
 
 defineProps<{ title: string; meta?: string; back: string; titleId: string }>();

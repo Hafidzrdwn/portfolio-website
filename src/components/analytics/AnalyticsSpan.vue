@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { spans, type Span, type StatsCopy } from '../../lib/stats';
+import { spans, type Span, type StatsCopy } from '@/lib/analytics/stats';
 
 defineProps<{ copy: StatsCopy }>();
 const picked = defineModel<Span>({ required: true });

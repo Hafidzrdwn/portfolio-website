@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
-import { cvUrl, links } from '../../data/links';
-import { playground } from '../../data/playground';
-import { openTab, tileTone } from '../../lib/lab';
-import type { WindowId } from '../../lib/lab-desk';
-import { findApp, provideLab, type LabProps } from '../../lib/lab-session';
+import { cvUrl, links } from '@/data/links';
+import { playground } from '@/data/playground';
+import { openTab, tileTone } from '@/lib/lab/lab';
+import type { WindowId } from '@/lib/lab/lab-desk';
+import { findApp, provideLab, type LabProps } from '@/lib/lab/lab-session';
 import LabDetail from './LabDetail.vue';
 import LabDock, { type DockItem } from './LabDock.vue';
 import LabFinder from './LabFinder.vue';

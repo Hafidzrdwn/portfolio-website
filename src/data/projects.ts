@@ -1,10 +1,10 @@
 import type { ImageMetadata } from 'astro';
-import homelux from '../assets/projects/homelux.webp';
-import lunarStore from '../assets/projects/lunar-store.webp';
-import nextchamp from '../assets/projects/nextchamp.webp';
-import regarMart from '../assets/projects/regar-mart.webp';
-import sintesis from '../assets/projects/sintesis.webp';
-import wilaku from '../assets/projects/wilaku.webp';
+import homelux from '@/assets/projects/homelux.webp';
+import lunarStore from '@/assets/projects/lunar-store.webp';
+import nextchamp from '@/assets/projects/nextchamp.webp';
+import regarMart from '@/assets/projects/regar-mart.webp';
+import sintesis from '@/assets/projects/sintesis.webp';
+import wilaku from '@/assets/projects/wilaku.webp';
 
 export type ProjectKey = 'sintesis' | 'lunarStore' | 'homelux' | 'nextchamp' | 'regarMart' | 'wilaku';
 export type ProjectCategory = 'web' | 'mobile';

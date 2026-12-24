@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useLab } from '../../lib/lab-session';
+import { useLab } from '@/lib/lab/lab-session';
 import LabIcon from './LabIcon.vue';
 
 const { desk, copy } = useLab();

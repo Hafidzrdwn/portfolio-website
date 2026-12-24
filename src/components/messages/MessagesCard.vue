@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { aliasName } from '../../data/aliases';
-import type { Lang } from '../../i18n';
-import { giveHeart, takeHeart } from '../../lib/hearts';
-import { kindDot, type MessagesCopy, type ShownMessage } from '../../lib/messages';
+import { aliasName } from '@/data/aliases';
+import type { Lang } from '@/i18n';
+import { giveHeart, takeHeart } from '@/lib/messages/hearts';
+import { kindDot, type MessagesCopy, type ShownMessage } from '@/lib/messages/messages';
 
 const props = defineProps<{ message: ShownMessage; copy: MessagesCopy; lang: Lang; locale: string; receipt?: string }>();
 

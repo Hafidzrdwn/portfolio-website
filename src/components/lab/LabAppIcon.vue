@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { playground } from '../../data/playground';
-import { fill, statusFill, tileTone, type LabApp, type LabCopy } from '../../lib/lab';
-import type { ShelfItem } from '../../lib/lab-shelf';
+import { playground } from '@/data/playground';
+import { fill, statusFill, tileTone, type LabApp, type LabCopy } from '@/lib/lab/lab';
+import type { ShelfItem } from '@/lib/lab/lab-shelf';
 import LabIcon from './LabIcon.vue';
 
 const props = defineProps<{ item: ShelfItem; app?: LabApp; text: LabCopy['finder']; hiddenCount: number; selected?: boolean }>();

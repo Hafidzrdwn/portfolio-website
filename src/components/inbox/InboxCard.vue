@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
-import { aliasName } from '../../data/aliases';
-import type { InboxCopy } from '../../data/inbox';
-import { answerMessage, type InboxMessage } from '../../lib/inbox';
-import { kindDot, maxLength } from '../../lib/messages';
+import { aliasName } from '@/data/aliases';
+import type { InboxCopy } from '@/data/inbox';
+import { answerMessage, type InboxMessage } from '@/lib/inbox/inbox';
+import { kindDot, maxLength } from '@/lib/messages/messages';
 import InboxButton from './InboxButton.vue';
 import InboxDelete from './InboxDelete.vue';
 import InboxSwitch from './InboxSwitch.vue';

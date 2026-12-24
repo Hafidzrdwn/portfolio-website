@@ -1,0 +1,82 @@
+---
+import { Icon } from 'astro-icon/components';
+import { eventPhotos } from '@/data/events';
+import { useTranslations } from '@/i18n';
+import PhotoViewer from '@/components/ui/PhotoViewer.astro';
+import AboutEventCard from './AboutEventCard.astro';
+
+const t = useTranslations(Astro.currentLocale).about.events;
+// One open card and the closed ones share the row 540 to 204, as in the design.
+const closed = t.items.length - 1;
+const openWidth = `calc((100cqw - ${closed}rem) * 540 / ${540 + closed * 204})`;
+const steps = [
+	{ by: -1, icon: 'lucide:arrow-left', label: t.pager.previous },
+	{ by: 1, icon: 'lucide:arrow-right', label: t.pager.next },
+];
+---
+
+<div data-events class="flex flex-col gap-4.5 lg:gap-6">
+	<div class="flex items-end justify-between">
+		<div class="flex flex-col gap-1 lg:gap-1.5">
+			<h3 class="font-display text-24 font-semibold tracking-[-0.19px] text-ink-strong lg:text-32 lg:tracking-[-0.48px]">{t.title}</h3>
+			<p class="text-14 text-muted lg:text-15">{t.subtitle}</p>
+		</div>
+		<p class="flex items-center gap-1.5 text-13 text-muted max-lg:hidden">
+			<Icon name="lucide:mouse-pointer-click" class="size-3.5 text-faint" />
+			{t.hint}
+		</p>
+	</div>
+	<ul
+		data-gallery
+		style={`--open-width: ${openWidth}`}
+		aria-label={t.title}
+		class="@container flex snap-x snap-mandatory gap-3 overflow-x-auto [scrollbar-width:none] lg:items-center lg:gap-4 lg:overflow-visible"
+	>
+		{t.items.map((event, index) => <AboutEventCard event={event} index={index} open={index === 0} />)}
+	</ul>
+	<div class="flex items-center justify-between lg:hidden">
+		<span class="flex items-center gap-1" aria-hidden="true">
+			{
+				t.items.map((_, index) => (
+					<span
+						data-dot
+						data-active={index === 0 ? '' : undefined}
+						class="h-1.5 w-1.5 rounded-full bg-border-strong transition-[width,background-color] duration-180 ease-out data-active:w-4.5 data-active:bg-ink-strong motion-reduce:transition-none"
+					/>
+				))
+			}
+		</span>
+		<div class="flex gap-2">
+			{
+				steps.map(({ by, icon, label }) => (
+					<button
+						type="button"
+						data-gallery-step={by}
+						aria-label={label}
+						disabled={by < 0}
+						class="tap-area grid size-10 cursor-pointer place-items-center rounded-full bg-bg text-ink-strong transition-[opacity,scale] duration-150 ease-out rim rim-border active:scale-96 disabled:cursor-default disabled:opacity-40"
+					>
+						<Icon name={icon} class="size-4.5" />
+					</button>
+				))
+			}
+		</div>
+	</div>
+	<PhotoViewer name="events" ratio={3 / 2} labels={t.viewer} photos={t.items.map((event) => ({ ...event, src: eventPhotos[event.key].src }))} />
+</div>
+
+<script>
+	import { initEvents } from '@/lib/sections/events';
+	import { initPhotoViewer } from '@/lib/ui/photo-viewer';
+
+	document.addEventListener('astro:page-load', () => {
+		const root = document.querySelector<HTMLElement>('[data-events]');
+		if (!root) return;
+		const cards = root.querySelectorAll('[data-event]');
+		initPhotoViewer('events', {
+			openers: root.querySelectorAll<HTMLElement>('[data-view-photo]'),
+			thumb: (photo) => cards[photo].querySelector('img')!,
+			onLeave: initEvents(root),
+		});
+	});
+</script>

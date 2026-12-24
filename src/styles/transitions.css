@@ -1,0 +1,75 @@
+/* The theme switch draws its own circular reveal on the root snapshot. Astro's transition:animate renames <html>, so the switch takes the root name back, skips the default cross-fade and lets clicks reach the toggle mid-reveal. */
+html[data-theme-switching],
+html[data-lang-switching],
+html[data-lab-trip] {
+  view-transition-name: root;
+}
+
+html[data-theme-switching]::view-transition-old(root),
+html[data-theme-switching]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* The language switch has already settled on the new choice when the swap starts, so it sits outside the page crossfade and stays still. Only during that swap, so the theme reveal keeps it inside the root snapshot. */
+html[data-lang-switching] [data-lang-switch] {
+  view-transition-name: lang-switch;
+}
+
+/* Restored state (after a swap or on load) snaps into place instead of animating there. */
+[data-instant],
+[data-instant] * {
+  transition: none !important;
+}
+
+html[data-lang-switching]::view-transition-old(root),
+html[data-lang-switching]::view-transition-new(root) {
+  animation-duration: 180ms;
+  animation-timing-function: ease-out;
+}
+
+/* The trip to the lab and back is drawn by lib/lab/lab-zoom.ts. With reduced motion it is a crossfade. */
+html[data-lab-trip="fade"]::view-transition-old(root),
+html[data-lab-trip="fade"]::view-transition-new(root) {
+  animation-duration: 160ms;
+  animation-timing-function: ease-out;
+}
+
+html:is([data-lab-trip="lab"], [data-lab-trip="home"]) {
+  &::view-transition {
+    background: var(--color-bg);
+  }
+
+  &::view-transition-old(root),
+  &::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+}
+
+/* The login screen lies on top, so it can fade out over the lab. */
+html[data-lab-trip="lab"]::view-transition-old(root) {
+  z-index: 1;
+}
+
+/* The lab goes out like a screen. The glow behind it is squeezed along with it and is left as the beam. */
+html[data-lab-trip="home"] {
+  &::view-transition {
+    background: var(--color-surface-night);
+  }
+
+  &::view-transition-group(lab-page) {
+    z-index: 1;
+    animation: none;
+    background: radial-gradient(closest-side, #fff 25%, var(--color-commit-4) 60%, transparent);
+  }
+
+  &::view-transition-old(lab-page) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+}
+
+html[data-theme-switching]::view-transition {
+  pointer-events: none;
+}

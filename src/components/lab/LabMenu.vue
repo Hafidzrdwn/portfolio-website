@@ -10,7 +10,7 @@ export interface MenuItem {
 
 <script setup lang="ts">
 import { ref } from 'vue';
-import { useMenu } from '../../lib/menu';
+import { useMenu } from '@/lib/ui/menu';
 import LabIcon from './LabIcon.vue';
 
 defineProps<{ label: string; groups: MenuItem[][]; alignRight?: boolean }>();

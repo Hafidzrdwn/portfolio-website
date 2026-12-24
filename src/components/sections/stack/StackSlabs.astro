@@ -1,0 +1,45 @@
+---
+import { stack } from '@/data/stack';
+import { useTranslations } from '@/i18n';
+
+interface Props {
+	fallMs: number;
+	fallGapMs: number;
+}
+
+const { fallMs, fallGapMs } = Astro.props;
+const { categories } = useTranslations(Astro.currentLocale).stack;
+
+// Drawn bottom up, so each slab slides out from under the one above it.
+const slabs = stack
+	.map(({ category, tools }, index) => ({ key: `layer-${index}`, label: `${categories[category].toLowerCase()} · ${tools.length}`, top: 14 + index * 21, delay: index * fallGapMs }))
+	.reverse();
+const face = 'transition-[fill] duration-180 ease-out';
+---
+
+<div data-reveal="stack-slabs" data-reveal-ms={(slabs.length - 1) * fallGapMs + fallMs} style={`--fall: ${fallMs}ms`} class="group/reveal">
+	<svg viewBox="0 0 320 162" class="h-40.5 w-80 overflow-visible" aria-hidden="true">
+		{
+			slabs.map(({ key, label, top, delay }) => (
+				<g
+					data-spot-key={key}
+					data-spot-on={key}
+					style={`--delay: ${delay}ms`}
+					class="group/slab transition-[translate,opacity] duration-180 ease-out group-data-spot/stack:not-data-lit:opacity-35 group-data-[reveal-state=in]/reveal:delay-(--delay) group-data-[reveal-state=in]/reveal:duration-(--fall) group-data-[reveal-state=in]/reveal:ease-[cubic-bezier(0.2,0,0,1)] group-data-[reveal-state=pending]/reveal:-translate-y-5 group-data-[reveal-state=pending]/reveal:opacity-0 group-data-[reveal-state=pending]/reveal:transition-none motion-reduce:transition-none"
+				>
+					<g
+						stroke-linejoin="round"
+						class="stroke-border-strong transition-[translate,stroke] duration-180 ease-out group-data-lit/slab:-translate-y-3 group-data-lit/slab:stroke-success-strong motion-reduce:group-data-lit/slab:translate-none"
+					>
+						<path d={`M0 ${top + 24}l104 24v8L0 ${top + 32}z`} class:list={['fill-bg-muted group-data-lit/slab:fill-success-strong', face]} />
+						<path d={`M104 ${top + 48}l104-24v8l-104 24z`} class:list={['fill-border group-data-lit/slab:fill-success-strong', face]} />
+						<path d={`M104 ${top}l104 24-104 24L0 ${top + 24}z`} class:list={['fill-bg group-data-lit/slab:fill-success', face]} />
+					</g>
+					<text data-slab-label x="220" y={top + 31} class="fill-muted stroke-none font-mono text-11 transition-[fill] duration-180 group-data-lit/slab:fill-ink-strong group-data-lit/slab:font-semibold">
+						{label}
+					</text>
+				</g>
+			))
+		}
+	</svg>
+</div>

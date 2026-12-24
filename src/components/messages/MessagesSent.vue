@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue';
-import type { MessagesCopy } from '../../lib/messages';
+import type { MessagesCopy } from '@/lib/messages/messages';
 
 defineProps<{ alias: string; copy: MessagesCopy['form']['sent'] }>();
 defineEmits<{ again: [] }>();

@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { alternates, pages, pageUrls } from '../lib/pages';
+import { alternates, pages, pageUrls } from '@/lib/site/pages';
 
 const entries = pages.flatMap((page) => {
 	const links = alternates(page).map(({ lang, href }) => `<xhtml:link rel="alternate" hreflang="${lang}" href="${href}"/>`);

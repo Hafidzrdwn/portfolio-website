@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { fill, type LabCopy } from '../../lib/lab';
-import type { Shelf } from '../../lib/lab-shelf';
+import { fill, type LabCopy } from '@/lib/lab/lab';
+import type { Shelf } from '@/lib/lab/lab-shelf';
 
 defineProps<{ shelf: Shelf; text: LabCopy['finder'] }>();
 </script>

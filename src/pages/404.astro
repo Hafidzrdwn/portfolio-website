@@ -1,9 +1,9 @@
 ---
 import { getRelativeLocaleUrl } from 'astro:i18n';
-import Button from '../components/Button.astro';
-import NotFoundCells from '../components/NotFoundCells.astro';
-import { useTranslations, type Lang } from '../i18n';
-import Layout from '../layouts/Layout.astro';
+import Button from '@/components/ui/Button.astro';
+import NotFoundCells from '@/components/pages/NotFoundCells.astro';
+import { useTranslations, type Lang } from '@/i18n';
+import Layout from '@/layouts/Layout.astro';
 
 // The host has a single 404 page, so it carries both languages and shows the reader's.
 const copies = (['en', 'id'] as Lang[]).map((lang) => ({ lang, ...useTranslations(lang).notFound }));

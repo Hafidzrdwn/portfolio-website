@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { useLab } from '../../lib/lab-session';
+import { useLab } from '@/lib/lab/lab-session';
 import LabAppInfo from './LabAppInfo.vue';
 import LabLink from './LabLink.vue';
 import LabWindow from './LabWindow.vue';

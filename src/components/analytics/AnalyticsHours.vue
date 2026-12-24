@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { fillIn } from '../../lib/activity';
-import { busiest, type dateTexts, type StatsCopy, type VisitStats } from '../../lib/stats';
+import { fillIn } from '@/lib/activity/activity';
+import { busiest, type dateTexts, type StatsCopy, type VisitStats } from '@/lib/analytics/stats';
 
 const props = defineProps<{ hours: VisitStats['hours']; copy: StatsCopy; dates: ReturnType<typeof dateTexts>; countText: (count: number) => string }>();
 

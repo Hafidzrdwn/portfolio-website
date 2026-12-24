@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import type { Edge } from '../../lib/lab-window-rect';
+import type { Edge } from '@/lib/lab/lab-window-rect';
 
 const props = defineProps<{ stuck: Edge[] }>();
 defineEmits<{ grab: [event: PointerEvent, edge: Edge] }>();

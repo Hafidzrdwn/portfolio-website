@@ -1,0 +1,21 @@
+---
+import type { projects } from '@/data/projects';
+import { useTranslations } from '@/i18n';
+import Button from '@/components/ui/Button.astro';
+
+interface Props {
+	project: (typeof projects)[number];
+	class?: string;
+	fill?: boolean;
+}
+
+const { project, class: className, fill = false } = Astro.props;
+const t = useTranslations(Astro.currentLocale).projects;
+const width = fill ? 'flex-1' : undefined;
+---
+
+<div class:list={['flex items-center gap-2.5', className]}>
+	{project.live && <Button href={project.live} target="_blank" rel="noopener" size="md" icon="lucide:arrow-up-right" class={width}>{t.live}</Button>}
+	{project.code && <Button href={project.code} target="_blank" rel="noopener" variant="secondary" size="md" leadingIcon="lucide:github" class={width}>{t.code}</Button>}
+	{!project.live && !project.code && <p class="text-13 text-faint">{t.private}</p>}
+</div>

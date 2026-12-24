@@ -1,11 +1,11 @@
 ---
 import { getImage } from 'astro:assets';
-import contactWave from '../assets/contact-wave.png';
-import InboxBoard from '../components/inbox/InboxBoard.vue';
-import Wordmark from '../components/Wordmark.astro';
-import { inboxCopy } from '../data/inbox';
-import { useTranslations } from '../i18n';
-import Layout from '../layouts/Layout.astro';
+import contactWave from '@/assets/contact-wave.png';
+import InboxBoard from '@/components/inbox/InboxBoard.vue';
+import Wordmark from '@/components/ui/Wordmark.astro';
+import { inboxCopy } from '@/data/inbox';
+import { useTranslations } from '@/i18n';
+import Layout from '@/layouts/Layout.astro';
 
 const { form } = useTranslations('id').messages;
 const figure = await getImage({ src: contactWave, width: contactWave.width, format: 'webp' });

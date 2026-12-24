@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { fillIn } from '../../lib/activity';
-import { useCountTo } from '../../lib/count-to';
-import { averagePerDay, busiest, dateTexts, type StatsCopy } from '../../lib/stats';
-import { useVisitStats } from '../../lib/visit-stats';
+import { fillIn } from '@/lib/activity/activity';
+import { useCountTo } from '@/lib/ui/count-to';
+import { averagePerDay, busiest, dateTexts, type StatsCopy } from '@/lib/analytics/stats';
+import { useVisitStats } from '@/lib/analytics/visit-stats';
 import AnalyticsChart from './AnalyticsChart.vue';
 import AnalyticsHours from './AnalyticsHours.vue';
 import AnalyticsRank from './AnalyticsRank.vue';

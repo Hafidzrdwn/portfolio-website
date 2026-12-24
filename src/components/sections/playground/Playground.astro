@@ -1,0 +1,37 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { playground } from '@/data/playground';
+import { getLang, useTranslations } from '@/i18n';
+import Button from '@/components/ui/Button.astro';
+import PlaygroundLogin from './PlaygroundLogin.astro';
+import PlaygroundTerminal from './PlaygroundTerminal.astro';
+
+const t = useTranslations(Astro.currentLocale).playground;
+const counts = [...playground.categories, { label: 'Live', count: playground.statuses.live }];
+const playgroundUrl = getRelativeLocaleUrl(getLang(Astro.currentLocale), 'playground');
+---
+
+<section id="playground" class="bg-bg-subtle blend-bg-subtle render-lazy [--section-height:750px] lg:[--section-height:460px] page-x flex flex-col gap-8 py-14 lg:flex-row lg:items-center lg:gap-16 lg:py-20">
+	<div data-drift="28" class="flex min-w-0 flex-1 flex-col gap-5 max-lg:max-w-xl">
+		<p class="font-mono text-14 text-success-text">{t.eyebrow}</p>
+		<h2 class="font-display text-32 leading-[1.02] font-semibold tracking-[-0.54px] whitespace-pre-line text-ink-strong lg:text-52 lg:tracking-[-0.83px]">
+			{t.title.replace('{total}', String(playground.total))}
+		</h2>
+		<p class="max-w-120 text-15 leading-[1.6] text-muted lg:text-18">{t.description}</p>
+		<div class="flex flex-col items-start gap-3.5 pt-2 lg:flex-row lg:flex-wrap lg:items-center lg:gap-4">
+			<Button data-lab-open data-astro-prefetch="viewport" href={playgroundUrl} icon="lucide:arrow-right" class="max-lg:py-3 max-lg:text-15">{t.open}</Button>
+			<ul class="flex flex-wrap gap-1.5" aria-label={t.countsLabel}>
+				{
+					counts.map(({ label, count }) => (
+						<li class="flex items-center gap-1.5 rounded-full px-3 py-1.5 rim rim-border">
+							<span class="text-13 font-medium text-ink">{label}</span>
+							<span class="font-mono text-12 text-faint">{count}</span>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</div>
+	<PlaygroundTerminal />
+	<PlaygroundLogin />
+</section>

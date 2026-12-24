@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { hold } from '../../lib/lab-hold';
-import { useLab } from '../../lib/lab-session';
-import { frame, gap, gutterStyle, openTiles, type Split } from '../../lib/lab-tiles';
-import { clamp, smallest } from '../../lib/lab-window-rect';
+import { hold } from '@/lib/lab/lab-hold';
+import { useLab } from '@/lib/lab/lab-session';
+import { frame, gap, gutterStyle, openTiles, type Split } from '@/lib/lab/lab-tiles';
+import { clamp, smallest } from '@/lib/lab/lab-window-rect';
 
 const { desk, copy } = useLab();
 const { split } = desk;

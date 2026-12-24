@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
-import type { InboxCopy } from '../../data/inbox';
-import { setScrollLocked } from '../../lib/scroll';
-import { storySize, type StoryTheme } from '../../lib/story-canvas';
+import type { InboxCopy } from '@/data/inbox';
+import { setScrollLocked } from '@/lib/site/scroll';
+import { storySize, type StoryTheme } from '@/lib/inbox/story-canvas';
 import InboxButton from './InboxButton.vue';
 import InboxChoice from './InboxChoice.vue';
 

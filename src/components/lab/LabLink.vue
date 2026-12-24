@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { buttonBase, buttonScale, buttonTone, type ButtonSize, type ButtonVariant } from '../../lib/button';
+import { buttonBase, buttonScale, buttonTone, type ButtonSize, type ButtonVariant } from '@/lib/ui/button';
 import LabIcon from './LabIcon.vue';
 
 defineProps<{ href: string; variant: ButtonVariant; size: ButtonSize; icon?: string; leadingIcon?: string }>();

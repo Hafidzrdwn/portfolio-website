@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import type { WindowId } from '../../lib/lab-desk';
-import { useLab } from '../../lib/lab-session';
+import type { WindowId } from '@/lib/lab/lab-desk';
+import { useLab } from '@/lib/lab/lab-session';
 
 const props = defineProps<{ id: WindowId; title: string }>();
 

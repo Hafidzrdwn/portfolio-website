@@ -1,10 +1,10 @@
 import type { ImageMetadata } from 'astro';
-import aksiBelajar2024 from '../assets/events/aksi-belajar-2024.webp';
-import lks2024 from '../assets/events/lks-2024.webp';
-import pemira2025Card from '../assets/events/pemira-2025-card.webp';
-import pemira2025 from '../assets/events/pemira-2025.webp';
-import workshop2025 from '../assets/events/workshop-2025.webp';
-import workshop2026 from '../assets/events/workshop-2026.webp';
+import aksiBelajar2024 from '@/assets/events/aksi-belajar-2024.webp';
+import lks2024 from '@/assets/events/lks-2024.webp';
+import pemira2025Card from '@/assets/events/pemira-2025-card.webp';
+import pemira2025 from '@/assets/events/pemira-2025.webp';
+import workshop2025 from '@/assets/events/workshop-2025.webp';
+import workshop2026 from '@/assets/events/workshop-2026.webp';
 
 interface EventPhoto {
 	/** Always 3:2, as the viewer shows it. */

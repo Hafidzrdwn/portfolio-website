@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
-import { playground } from '../../data/playground';
-import { fill, type LanguageLink } from '../../lib/lab';
-import { pick, randomApp, useLab, type LabProps } from '../../lib/lab-session';
+import { playground } from '@/data/playground';
+import { fill, type LanguageLink } from '@/lib/lab/lab';
+import { pick, randomApp, useLab, type LabProps } from '@/lib/lab/lab-session';
 import LabIcon from './LabIcon.vue';
 import LabKey from './LabKey.vue';
 import LabModeSwitch from './LabModeSwitch.vue';

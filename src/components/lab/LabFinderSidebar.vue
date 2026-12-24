@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { playground } from '../../data/playground';
-import { statusFill } from '../../lib/lab';
-import { useLab } from '../../lib/lab-session';
+import { playground } from '@/data/playground';
+import { statusFill } from '@/lib/lab/lab';
+import { useLab } from '@/lib/lab/lab-session';
 import LabIcon from './LabIcon.vue';
 
 const { shelf, copy } = useLab();

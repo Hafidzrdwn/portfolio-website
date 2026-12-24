@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue';
-import type { PlaygroundStatus } from '../../data/playground';
-import { useLab } from '../../lib/lab-session';
+import type { PlaygroundStatus } from '@/data/playground';
+import { useLab } from '@/lib/lab/lab-session';
 import LabKey from './LabKey.vue';
 import LabWindow from './LabWindow.vue';
 

@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
-import { aliasName } from '../../data/aliases';
-import type { Lang } from '../../i18n';
-import { clearDraft, keepDraft, keptDraft } from '../../lib/message-draft';
-import { kinds, maxLength, sendMessage, type Kind, type MessagesCopy, type SendAnswer } from '../../lib/messages';
+import { aliasName } from '@/data/aliases';
+import type { Lang } from '@/i18n';
+import { clearDraft, keepDraft, keptDraft } from '@/lib/messages/message-draft';
+import { kinds, maxLength, sendMessage, type Kind, type MessagesCopy, type SendAnswer } from '@/lib/messages/messages';
 import MessagesDice from './MessagesDice.vue';
 import MessagesSent from './MessagesSent.vue';
 

@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue';
-import { playground } from '../../data/playground';
-import type { LabCopy } from '../../lib/lab';
-import type { Shelf } from '../../lib/lab-shelf';
-import { reducedMotion } from '../../lib/scroll';
+import { playground } from '@/data/playground';
+import type { LabCopy } from '@/lib/lab/lab';
+import type { Shelf } from '@/lib/lab/lab-shelf';
+import { reducedMotion } from '@/lib/site/scroll';
 import LabIcon from './LabIcon.vue';
 
 const props = defineProps<{ shelf: Shelf; copy: LabCopy }>();

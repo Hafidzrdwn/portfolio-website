@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
-import type { LabApp, LabCopy } from '../../lib/lab';
+import type { LabApp, LabCopy } from '@/lib/lab/lab';
 import LabIcon from './LabIcon.vue';
 
 const props = defineProps<{ app: LabApp; from: DOMRect; copy: LabCopy }>();

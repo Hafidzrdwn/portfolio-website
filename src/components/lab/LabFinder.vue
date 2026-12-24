@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, type ComponentPublicInstance } from 'vue';
-import { isFolder, playground } from '../../data/playground';
-import { fill } from '../../lib/lab';
-import { findApp, useLab } from '../../lib/lab-session';
-import { isApp, type ShelfItem, type SortKey } from '../../lib/lab-shelf';
+import { isFolder, playground } from '@/data/playground';
+import { fill } from '@/lib/lab/lab';
+import { findApp, useLab } from '@/lib/lab/lab-session';
+import { isApp, type ShelfItem, type SortKey } from '@/lib/lab/lab-shelf';
 import LabAppIcon from './LabAppIcon.vue';
 import LabEmpty from './LabEmpty.vue';
 import LabFinderSidebar from './LabFinderSidebar.vue';

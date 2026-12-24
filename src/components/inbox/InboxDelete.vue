@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import type { InboxCopy } from '../../data/inbox';
-import { deleteMessage } from '../../lib/inbox';
+import type { InboxCopy } from '@/data/inbox';
+import { deleteMessage } from '@/lib/inbox/inbox';
 import InboxButton from './InboxButton.vue';
 
 const props = defineProps<{ id: string; copy: InboxCopy['card'] }>();

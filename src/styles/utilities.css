@@ -1,0 +1,117 @@
+@utility page-x {
+  padding-inline: max(var(--page-gutter), (100% - 80rem) / 2);
+}
+
+/* Mirrors the design's fine-grid shader: faint 32px cells, stronger every 4th line, fading out from the upper middle. */
+@utility fine-grid {
+  --grid-major: color-mix(in srgb, var(--color-grid-line) 35%, transparent);
+  --grid-minor: color-mix(in srgb, var(--color-grid-line) 16%, transparent);
+  background-image:
+    linear-gradient(to right, var(--grid-major) 2px, transparent 2px),
+    linear-gradient(to top, var(--grid-major) 2px, transparent 2px),
+    linear-gradient(to right, var(--grid-minor) 1px, transparent 1px),
+    linear-gradient(to top, var(--grid-minor) 1px, transparent 1px);
+  background-size: 128px 128px, 128px 128px, 32px 32px, 32px 32px;
+  background-position: left bottom;
+  mask-image: radial-gradient(circle at 50% 40%, #000 29px, #0006 261px);
+}
+
+/* Mirrors the design's corner-glow shader: a green halo easing out from the top-right corner into the night surface. A surface that overhangs its frame sets --glow-shift so the halo still starts at the visible corner. */
+@utility corner-glow {
+  background-color: var(--color-surface-night);
+  background-image: linear-gradient(
+    203deg,
+    #14532d calc(26px + var(--glow-shift, 0px)),
+    color-mix(in srgb, #14532d 92%, #0d0d0d) calc(86px + var(--glow-shift, 0px)),
+    color-mix(in srgb, #14532d 61%, #0d0d0d) calc(171px + var(--glow-shift, 0px)),
+    color-mix(in srgb, #14532d 28%, #0d0d0d) calc(257px + var(--glow-shift, 0px)),
+    color-mix(in srgb, #14532d 7%, #0d0d0d) calc(343px + var(--glow-shift, 0px)),
+    #0d0d0d calc(506px + var(--glow-shift, 0px))
+  );
+}
+
+/* The phone card's shader reaches less far, so the halo stays in the top-right corner instead of washing the whole top edge. */
+@utility corner-glow-tight {
+  background-color: var(--color-surface-night);
+  background-image: radial-gradient(
+    ellipse 80% 42% at 100% 0%,
+    #14532d,
+    color-mix(in srgb, #14532d 70%, #0d0d0d) 30%,
+    color-mix(in srgb, #14532d 30%, #0d0d0d) 65%,
+    #0d0d0d
+  );
+}
+
+/* Mirrors the design's color-field shader: soft green and grey clouds on a pale wallpaper. */
+@utility color-field {
+  background-color: var(--pf-field-base);
+  background-image:
+    radial-gradient(60% 55% at 88% 8%, var(--pf-field-glow), transparent),
+    radial-gradient(45% 50% at 8% 92%, var(--pf-field-glow), transparent),
+    radial-gradient(50% 45% at 45% 55%, var(--pf-field-shade), transparent);
+}
+
+/* A 1px line along the inside of a box, without taking up space. It is an outline because Firefox rounds an inset shadow away on one side when the screen is scaled to 125% or 150%. Keyboard focus takes the outline over. */
+@property --rim-color {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --rim-width {
+  syntax: "*";
+  inherits: false;
+}
+
+@utility rim {
+  &:not(:focus-visible) {
+    outline: var(--rim-width, 1px) solid var(--rim-color, currentcolor);
+    outline-offset: calc(var(--rim-width, 1px) * -1);
+  }
+}
+
+@utility rim-* {
+  --rim-width: --value([length]);
+  --rim-color: --value(--color-*);
+  --rim-color: --alpha(--value(--color-*) / calc(--modifier(integer) * 1%));
+}
+
+@utility scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-strong) transparent;
+}
+
+/* The lab is drawn in 1440px-wide design pixels and scaled down with the viewport width only, short screens shrink the windows instead. tan(atan2()) turns the length ratio into a plain number. */
+@utility lab-canvas {
+  --lab-scale: min(1, tan(atan2(100vw, 1440px)));
+  width: calc(100vw / var(--lab-scale));
+  height: max(600px, calc(100svh / var(--lab-scale)));
+  scale: var(--lab-scale);
+  transform-origin: top left;
+}
+
+/* Stretches what a finger can hit to 44px without changing how the control looks. */
+@utility tap-area {
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 50% 0 auto;
+    height: 2.75rem;
+    translate: 0 -50%;
+  }
+}
+
+/* The surface of the section above melts into this one through a hint of green instead of ending at a line: blend-bg-subtle goes from bg to bg-subtle. scripts/blend.js draws the strips. The overlap hides the gap that a fractional height leaves. */
+@utility blend-* {
+  margin-top: -1px;
+  background-image: --value(--blend-*);
+  background-size: 100% min(34rem, 100%);
+  background-repeat: no-repeat;
+}
+
+/* Offscreen sections skip style, layout and paint until they come close, which keeps the first paint and the language swap cheap. */
+@utility render-lazy {
+  content-visibility: auto;
+  contain-intrinsic-size: auto var(--section-height);
+}

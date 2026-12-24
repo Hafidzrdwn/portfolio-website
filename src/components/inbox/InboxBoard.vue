@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
-import type { InboxCopy } from '../../data/inbox';
-import { InboxError, inboxMessages, readMessage, type InboxMessage, type Refusal } from '../../lib/inbox';
-import { kinds, type Kind } from '../../lib/messages';
-import { finishLogin, logout } from '../../lib/owner-session';
+import type { InboxCopy } from '@/data/inbox';
+import { InboxError, inboxMessages, readMessage, type InboxMessage, type Refusal } from '@/lib/inbox/inbox';
+import { kinds, type Kind } from '@/lib/messages/messages';
+import { finishLogin, logout } from '@/lib/inbox/owner-session';
 import InboxButton from './InboxButton.vue';
 import InboxCard from './InboxCard.vue';
 import InboxChoice from './InboxChoice.vue';

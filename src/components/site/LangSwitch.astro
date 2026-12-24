@@ -1,0 +1,37 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { getLang, languages, useTranslations, type Lang } from '@/i18n';
+import { pagePath } from '@/lib/site/page-path';
+
+const current = getLang(Astro.currentLocale);
+const t = useTranslations(current);
+const options = Object.keys(languages) as Lang[];
+const slide = 'duration-200 ease-[cubic-bezier(0.2,0,0,1)] motion-reduce:transition-none';
+---
+
+<div data-lang-switch role="group" aria-label={t.controls.language} class="relative grid grid-cols-2 items-center">
+	<span
+		data-lang-pill
+		class:list={['absolute inset-y-0 left-0 w-1/2 rounded-full bg-bg-muted transition-[translate]', slide]}
+		style={`translate: ${options.indexOf(current) * 100}% 0`}
+		aria-hidden="true"
+	></span>
+	{
+		options.map((lang) => (
+			<a
+				href={getRelativeLocaleUrl(lang, pagePath(Astro.url.pathname))}
+				hreflang={lang}
+				data-astro-prefetch
+				lang={lang}
+				title={languages[lang].label}
+				aria-current={lang === current ? 'page' : undefined}
+				class:list={[
+					'tap-area rounded-full px-2.5 py-1.5 text-center font-mono text-12 font-bold text-faint uppercase transition-[color,scale] active:scale-[0.96] not-aria-[current]:hover:text-ink aria-[current]:text-ink-strong',
+					slide,
+				]}
+			>
+				{lang}
+			</a>
+		))
+	}
+</div>
