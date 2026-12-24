@@ -2,7 +2,6 @@
 import { projects } from '../../data/projects';
 import { useTranslations } from '../../i18n';
 import PhotoViewer from '../PhotoViewer.astro';
-import SectionSheet from '../SectionSheet.astro';
 import ProjectsFilter from './ProjectsFilter.astro';
 import ProjectsPeek from './ProjectsPeek.astro';
 import ProjectsRow from './ProjectsRow.astro';
@@ -17,10 +16,9 @@ const photos = projects.map(({ key, name, role, stack, image }) => ({
 }));
 ---
 
-<section id="projects" class="relative isolate bg-bg-subtle render-lazy [--section-height:900px] lg:[--section-height:1330px] page-x flex flex-col gap-6 py-14 lg:gap-10 lg:py-24">
-	<SectionSheet class="bg-bg" />
+<section id="projects" class="bg-bg blend-subtle-bg render-lazy [--section-height:900px] lg:[--section-height:1330px] page-x flex flex-col gap-6 py-14 lg:gap-10 lg:py-24">
 	<div class="flex flex-col gap-4.5 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
-		<div class="flex flex-col gap-2.5 max-lg:max-w-xl">
+		<div data-drift="28" class="flex flex-col gap-2.5 max-lg:max-w-xl">
 			<p class="font-mono text-14 text-success-text">{t.eyebrow}</p>
 			<h2 class="font-display text-32 font-semibold tracking-[-0.54px] text-ink-strong lg:text-52 lg:tracking-[-0.83px]">{t.title}</h2>
 			<p class="text-15 text-muted lg:hidden">{t.descriptionTouch}</p>

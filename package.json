@@ -10,7 +10,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "activity": "node scripts/save-activity.js"
+    "activity": "node scripts/save-activity.js",
+    "blend": "node scripts/blend.js"
   },
   "dependencies": {
     "@astrojs/vue": "^7.1.7",

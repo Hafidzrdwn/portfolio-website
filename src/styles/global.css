@@ -73,6 +73,9 @@
   --pf-term-code-bg: #818cf826;
   --pf-term-building: #fcd34d;
   --pf-term-building-bg: #fbbf2426;
+  --pf-blend-bg-bg: url("../assets/blend/bg-bg-light.png");
+  --pf-blend-bg-subtle: url("../assets/blend/bg-subtle-light.png");
+  --pf-blend-subtle-bg: url("../assets/blend/subtle-bg-light.png");
 }
 
 [data-theme="dark"] {
@@ -113,9 +116,15 @@
   --pf-watermark-cell: #33383f;
   --pf-watermark-low: #196c2e;
   --pf-watermark-high: #3fdc5f;
+  --pf-blend-bg-bg: url("../assets/blend/bg-bg-dark.png");
+  --pf-blend-bg-subtle: url("../assets/blend/bg-subtle-dark.png");
+  --pf-blend-subtle-bg: url("../assets/blend/subtle-bg-dark.png");
 }
 
 @theme inline {
+  --blend-bg-bg: var(--pf-blend-bg-bg);
+  --blend-bg-subtle: var(--pf-blend-bg-subtle);
+  --blend-subtle-bg: var(--pf-blend-subtle-bg);
   --color-*: initial;
   --color-bg: var(--pf-bg);
   --color-bg-subtle: var(--pf-bg-subtle);
@@ -552,6 +561,14 @@
     height: 2.75rem;
     translate: 0 -50%;
   }
+}
+
+/* The surface of the section above melts into this one through a hint of green instead of ending at a line: blend-bg-subtle goes from bg to bg-subtle. scripts/blend.js draws the strips. The overlap hides the gap that a fractional height leaves. */
+@utility blend-* {
+  margin-top: -1px;
+  background-image: --value(--blend-*);
+  background-size: 100% min(34rem, 100%);
+  background-repeat: no-repeat;
 }
 
 /* Offscreen sections skip style, layout and paint until they come close, which keeps the first paint and the language swap cheap. */
