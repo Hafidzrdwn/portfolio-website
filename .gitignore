@@ -28,9 +28,6 @@ supabase/.temp/
 # jetbrains setting folder
 .idea/
 
-# v1 site, kept locally as reference only
-v1/
-
 # AI agent instructions and shared memory (local only)
 AGENTS.md
 CLAUDE.md

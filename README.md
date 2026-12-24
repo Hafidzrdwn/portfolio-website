@@ -42,8 +42,8 @@ Every public page exists twice, in English at the root and in Indonesian under `
 Requires Node.js 22.23.4 or newer.
 
 ```sh
-git clone https://github.com/Hafidzrdwn/portfolio_v1.git
-cd portfolio_v1
+git clone https://github.com/Hafidzrdwn/portfolio-website.git
+cd portfolio-website
 npm install
 cp .env.example .env
 npm run dev

@@ -5,8 +5,7 @@
     "**/*"
   ],
   "exclude": [
-    "dist",
-    "v1"
+    "dist"
   ],
   "compilerOptions": {
     "jsx": "preserve",
