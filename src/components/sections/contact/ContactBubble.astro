@@ -1,0 +1,29 @@
+---
+interface Props {
+	visitor: boolean;
+	text?: string;
+	time?: string;
+	// Set on the bubble a visitor sends, whose footer links to the chat in WhatsApp.
+	sentLabel?: string;
+	class?: string;
+	style?: string;
+}
+
+const { visitor, text, time, sentLabel, class: className, style } = Astro.props;
+---
+
+<li
+	style={style}
+	class:list={['flex shrink-0 flex-col gap-1 rounded-panel px-3.5 py-2.5', visitor ? 'self-end rounded-tr-xs bg-paper' : 'rounded-tl-xs bg-night-bubble', className]}
+>
+	<p data-bubble-text class:list={['line-clamp-4 text-14 leading-normal wrap-anywhere', visitor ? 'text-paper-ink' : 'text-paper']}>{text}</p>
+	{
+		sentLabel ? (
+			<a data-bubble-link target="_blank" rel="noopener" class="text-11 text-success-strong hover:underline focus-visible:outline-paper-ink!">
+				<time /> · {sentLabel}
+			</a>
+		) : (
+			<time class:list={['text-11', visitor ? 'text-paper-faint' : 'text-night-faint']}>{time}</time>
+		)
+	}
+</li>

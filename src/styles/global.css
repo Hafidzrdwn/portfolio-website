@@ -1,0 +1,14 @@
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./base.css";
+@import "./utilities.css";
+@import "./motion.css";
+@import "./transitions.css";
+
+/* Words in the documentation are not class names. */
+@source not "../../README.md";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+@custom-variant pref-light (&:where([data-theme-pref="light"] *));
+@custom-variant pref-dark (&:where([data-theme-pref="dark"] *));
+@custom-variant pref-system (&:where([data-theme-pref="system"] *));

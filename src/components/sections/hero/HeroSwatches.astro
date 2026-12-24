@@ -1,0 +1,28 @@
+---
+interface Props {
+	size: 'sm' | 'lg';
+}
+
+const { size } = Astro.props;
+const colors = ['bg-ink-strong', 'bg-muted', 'bg-border', 'bg-success'];
+const swatch = { sm: 'size-7 inset-ring-3 not-first:-ml-2', lg: 'size-18 inset-ring-4 not-first:-ml-4.5' };
+---
+
+<span class="flex" aria-hidden="true">
+	{colors.map((color, index) => <span class:list={['swatch rounded-full inset-ring-bg', swatch[size], color]} style={`--order:${index}`} />)}
+</span>
+
+<style>
+	/* Each circle rolls out from under the one before it. */
+	:global([data-intro]) .swatch {
+		animation: roll-out 520ms cubic-bezier(0.34, 1.4, 0.64, 1) calc(700ms + var(--order) * 110ms) backwards;
+	}
+
+	@keyframes roll-out {
+		from {
+			opacity: 0;
+			scale: 0.4;
+			translate: -70%;
+		}
+	}
+</style>

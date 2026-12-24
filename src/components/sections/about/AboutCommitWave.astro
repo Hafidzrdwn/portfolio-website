@@ -1,0 +1,40 @@
+---
+interface Props {
+	step: number;
+	cell: number;
+	x: number;
+	y: number;
+}
+
+const { step, cell, x, y } = Astro.props;
+const tile = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${step}' height='${step}'><rect width='${cell}' height='${cell}' rx='2'/></svg>`)}")`;
+---
+
+<!-- One band of light passes behind a mask of the cells, which costs far less than lighting hundreds of cells one by one. -->
+<div class="wave absolute inset-0 overflow-hidden" style={`mask: ${tile} ${x}px ${y}px / ${step}px ${step}px`} aria-hidden="true">
+	<div class="band absolute inset-0"></div>
+</div>
+
+<style>
+	.wave {
+		display: none;
+	}
+
+	:global([data-reveal-state='in']) > .wave {
+		display: block;
+	}
+
+	.band {
+		background: linear-gradient(115deg, transparent 25%, var(--color-success) 50%, transparent 75%);
+		animation: sweep 1300ms cubic-bezier(0.4, 0, 0.3, 1) both;
+	}
+
+	@keyframes sweep {
+		from {
+			translate: -100%;
+		}
+		to {
+			translate: 100%;
+		}
+	}
+</style>

@@ -1,0 +1,32 @@
+---
+import { activity } from '@/data/activity';
+import { getLang, languages, useTranslations } from '@/i18n';
+import type { DateNames } from '@/lib/activity/activity';
+import ActivityBoard from './ActivityBoard.vue';
+
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang).activity;
+
+const namesOf = (count: number, dateOf: (index: number) => number, options: Intl.DateTimeFormatOptions) => {
+	const format = new Intl.DateTimeFormat(languages[lang].locale, { ...options, timeZone: 'UTC' });
+	return Array.from({ length: count }, (_, index) => format.format(dateOf(index)));
+};
+const aMonday = (index: number) => Date.UTC(2024, 0, 1 + index);
+const monthOf = (index: number) => Date.UTC(2024, index);
+const names: DateNames = {
+	weekdays: namesOf(7, aMonday, { weekday: 'long' }),
+	weekdaysShort: namesOf(7, aMonday, { weekday: 'short' }),
+	months: namesOf(12, monthOf, { month: 'long' }),
+	monthsShort: namesOf(12, monthOf, { month: 'short' }),
+};
+---
+
+<section id="activity" class="bg-bg blend-subtle-bg render-lazy [--section-height:880px] lg:[--section-height:770px] page-x flex flex-col gap-6 py-14 lg:gap-8 lg:pt-20 lg:pb-24">
+	{/* Awake before it scrolls into view, so starting up never steals frames from the blocks rising. */}
+	<ActivityBoard client:visible={{ rootMargin: '600px' }} saved={activity} copy={t} names={names}>
+		<div data-drift="28" class="flex flex-col gap-3">
+			<p class="font-mono text-14 text-success-text">{t.eyebrow}</p>
+			<h2 class="font-display text-32 leading-[1.02] font-semibold tracking-[-0.54px] whitespace-pre-line text-ink-strong lg:text-52 lg:tracking-[-0.83px]">{t.title}</h2>
+		</div>
+	</ActivityBoard>
+</section>

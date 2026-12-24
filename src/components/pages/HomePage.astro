@@ -1,0 +1,32 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import About from '@/components/sections/about/About.astro';
+import Activity from '@/components/sections/activity/Activity.astro';
+import Contact from '@/components/sections/contact/Contact.astro';
+import Experience from '@/components/sections/experience/Experience.astro';
+import Hero from '@/components/sections/hero/Hero.astro';
+import Playground from '@/components/sections/playground/Playground.astro';
+import Projects from '@/components/sections/projects/Projects.astro';
+import Stack from '@/components/sections/stack/Stack.astro';
+import SiteDock from '@/components/site/SiteDock.astro';
+import SiteFooter from '@/components/site/SiteFooter.astro';
+import SiteNav from '@/components/site/SiteNav.astro';
+import SkipLink from '@/components/site/SkipLink.astro';
+---
+
+<Layout page="">
+	<SkipLink />
+	<SiteNav />
+	<main id="main">
+		<Hero />
+		<Stack />
+		<About />
+		<Experience />
+		<Projects />
+		<Playground />
+		<Activity />
+		<Contact />
+	</main>
+	<SiteFooter />
+	<SiteDock />
+</Layout>

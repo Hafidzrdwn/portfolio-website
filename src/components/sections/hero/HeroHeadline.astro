@@ -1,0 +1,86 @@
+---
+import { useTranslations } from '@/i18n';
+import HeroAvatar from './HeroAvatar.astro';
+import HeroPiece from './HeroPiece.astro';
+import HeroSwatches from './HeroSwatches.astro';
+import HeroToggle from './HeroToggle.astro';
+import HeroUnderlined from './HeroUnderlined.astro';
+
+const words = useTranslations(Astro.currentLocale).hero.headline;
+type Word = keyof typeof words;
+type Mark = 'avatar' | 'toggle' | 'swatches';
+type Size = 'sm' | 'lg';
+
+// Phones scale a 390px design pixel up to tablets. Desktops shrink one 1440px design pixel until the headline (513 incl. avatar overhang), lead and CTA fit the first screen (500px = nav, paddings, hero foot).
+const layouts: { size: Size; class: string; style: string; lines: (Word | Mark)[][] }[] = [
+	{
+		size: 'sm',
+		class: 'gap-1.5 pt-17 sm:pt-16 leading-[1.05] tracking-[-0.016em] lg:hidden',
+		style: '--m: clamp(0.8px, (100vw - 40px) / 350, 1.5px); --spacing: calc(var(--m) * 4); font-size: calc(var(--m) * 36)',
+		lines: [['greeting', 'avatar'], ['name', 'build'], ['logic', 'toggle'], ['reach', 'swatches'], ['craft']],
+	},
+	{
+		size: 'lg',
+		class: 'gap-1 pt-25 tracking-[-0.022em] max-lg:hidden',
+		style: '--u: clamp(0.6px, min(100vw / 1440, (100svh - 500px) / 513), 1px); --spacing: calc(var(--u) * 4); font-size: calc(var(--u) * 104)',
+		lines: [['greeting', 'avatar', 'name'], ['build', 'logic', 'toggle'], ['reach', 'craft', 'swatches']],
+	},
+];
+
+// Underlined one after the other at the first wave. On phones the name shares its text with the next words.
+const underlined = (text: string) => (text === words.greeting ? { tag: 'Greeting', delay: '320ms' } : text.startsWith(words.name) ? { tag: 'Name', delay: '560ms' } : undefined);
+
+const isWord = (piece: Word | Mark): piece is Word => piece in words;
+
+// Neighbouring words share one text node so they keep a real space instead of the flex gap.
+const chunks = (line: (Word | Mark)[]) =>
+	line.reduce<({ text: string } | { mark: Mark })[]>((out, piece) => {
+		const last = out.at(-1);
+		if (!isWord(piece)) out.push({ mark: piece });
+		else if (last && 'text' in last) last.text += ` ${words[piece]}`;
+		else out.push({ text: words[piece] });
+		return out;
+	}, []);
+
+const marks = { avatar: HeroAvatar, toggle: HeroToggle, swatches: HeroSwatches };
+const tags = { avatar: 'Avatar', toggle: 'Toggle', swatches: 'Swatches' };
+const gap = { sm: 'gap-2', lg: 'gap-5' };
+---
+
+<h1 data-greeting class="group/greeting font-display font-semibold text-ink-strong" aria-label={Object.values(words).join(' ')}>
+	{
+		layouts.map(({ size, class: className, style, lines }) => (
+			<span class:list={['flex flex-col items-center', className]} style={style}>
+				{lines.map((line, row) => (
+					<span class:list={['flex items-center whitespace-nowrap', gap[size]]}>
+						{chunks(line).map((piece, column) => {
+							const order = row * 2 + column;
+							if ('text' in piece) {
+								const line = underlined(piece.text);
+								return (
+									<HeroPiece tag={line?.tag ?? 'Text'} order={order}>
+										{line ? <HeroUnderlined text={piece.text} delay={line.delay} /> : piece.text}
+									</HeroPiece>
+								);
+							}
+							const Mark = marks[piece.mark];
+							return (
+								<HeroPiece tag={tags[piece.mark]} order={order} mark>
+									<Mark size={size} />
+								</HeroPiece>
+							);
+						})}
+					</span>
+				))}
+			</span>
+		))
+	}
+</h1>
+
+<script>
+	import { initBlueprint } from '@/lib/sections/blueprint';
+	import { initGreeting } from '@/lib/sections/greeting';
+
+	initGreeting();
+	initBlueprint();
+</script>

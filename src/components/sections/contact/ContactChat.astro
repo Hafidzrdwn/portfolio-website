@@ -1,0 +1,50 @@
+---
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import avatarHead from '@/assets/avatar-head.png';
+import { useTranslations } from '@/i18n';
+import ContactBubble from './ContactBubble.astro';
+import ContactComposer from './ContactComposer.astro';
+import WavingFigure from '@/components/ui/WavingFigure.astro';
+
+const t = useTranslations(Astro.currentLocale).contact.chat;
+// Phones show only the opening message.
+const bubbleWidth = (index: number) => (index === 0 ? 'w-59 max-w-full lg:w-75' : `max-lg:hidden ${index === t.messages.length - 1 ? 'w-70' : 'w-75'}`);
+---
+
+<div class="relative lg:h-155.5 lg:w-130 lg:shrink-0">
+	<div class="absolute -top-62.5 left-0 h-90 w-130 overflow-hidden max-lg:hidden" aria-hidden="true">
+		<WavingFigure width={356} class="absolute top-0 left-27.5 [--delay:420ms] [--enter-from:0_22.5rem]" />
+	</div>
+	<div
+		class="enter overflow-hidden rounded-2xl bg-night-raised shadow-[0_30px_60px_#00000080] outline -outline-offset-1 outline-night-line [--delay:280ms] [--enter-from:0_24px] lg:absolute lg:top-3 lg:left-5 lg:w-120 lg:origin-top-left lg:rotate-2"
+	>
+		<div class="flex items-center gap-3 px-4.5 py-4 shadow-[inset_0_-1px_0_var(--color-night-line)]">
+			<Image src={avatarHead} alt="" widths={[34, 68]} sizes="34px" class="h-10.5 w-8.5 object-contain" />
+			<div class="flex flex-1 flex-col gap-px">
+				<p class="text-15 font-semibold text-paper">Hafidz</p>
+				<p class="flex items-center gap-1.5 text-12 text-night-faint">
+					<span class="size-1.5 rounded-full bg-success motion-safe:animate-pulse"></span>
+					{t.status}
+				</p>
+			</div>
+			<button type="button" aria-label={t.more} class="text-night-faint">
+				<Icon name="lucide:ellipsis" class="size-4.5" />
+			</button>
+		</div>
+		<ol
+			data-messages
+			class="relative z-1 flex flex-col justify-end gap-2.5 px-4 pt-4 pb-1.5 [clip-path:inset(0_0_-20rem_0)] lg:p-4.5"
+		>
+			{
+				t.messages.map(({ from, text, time }, index) => (
+					<ContactBubble visitor={from === 'visitor'} text={text} time={time} style={`--delay: ${420 + index * 120}ms`} class={`enter ${bubbleWidth(index)}`} />
+				))
+			}
+		</ol>
+		<ContactComposer />
+	</div>
+	<template data-sent-bubble>
+		<ContactBubble visitor sentLabel={t.sent} class="max-w-75 min-w-45" />
+	</template>
+</div>

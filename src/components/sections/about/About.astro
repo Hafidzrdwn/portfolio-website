@@ -1,0 +1,38 @@
+---
+import { useTranslations } from '@/i18n';
+import AboutEvents from './AboutEvents.astro';
+import AboutHandle from './AboutHandle.astro';
+import AboutPhoto from './AboutPhoto.astro';
+import AboutProfile from './AboutProfile.astro';
+import AboutSocials from './AboutSocials.astro';
+
+const t = useTranslations(Astro.currentLocale).about;
+---
+
+<section id="about" class="bg-bg blend-bg-bg render-lazy [--section-height:1540px] lg:[--section-height:1390px] page-x flex flex-col gap-7 py-16 lg:gap-20 lg:py-24">
+	<div class="flex flex-col max-lg:max-w-xl lg:flex-row lg:items-end lg:gap-20">
+		<AboutPhoto class="max-lg:hidden" />
+		<div class="flex flex-col gap-7 lg:flex-1 lg:gap-4.5 lg:pb-6">
+			<div data-drift="28" class="flex flex-col gap-2.5 lg:gap-4.5">
+				<p class="font-mono text-13 text-success-text lg:text-14">{t.eyebrow}</p>
+				<h2 class="font-display text-32 leading-[1.08] font-semibold tracking-[-0.51px] whitespace-pre-line text-ink-strong lg:text-52 lg:leading-[1.02] lg:tracking-[-0.83px]">
+					{t.title}
+				</h2>
+			</div>
+			<AboutProfile class="lg:hidden" />
+			<div class="flex flex-col gap-3.5 max-lg:order-1 lg:mt-5.5 lg:gap-4.5">
+				{t.paragraphs.map((text) => <p class="text-16 leading-[1.6] text-muted lg:text-18 lg:leading-[1.65]">{text}</p>)}
+			</div>
+			<div
+				class="flex items-center justify-between py-3 shadow-[inset_0_1px_0_var(--color-border),inset_0_-1px_0_var(--color-border)] lg:justify-start lg:gap-3.5 lg:py-0 lg:pt-2.5 lg:shadow-none"
+			>
+				<div class="flex flex-col gap-0.5 lg:contents">
+					<p class="text-14 font-medium whitespace-nowrap text-ink-strong lg:font-normal lg:text-muted">{t.socialsLabel}</p>
+					<AboutHandle class="lg:order-last" />
+				</div>
+				<AboutSocials />
+			</div>
+		</div>
+	</div>
+	<AboutEvents />
+</section>

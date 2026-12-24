@@ -1,0 +1,19 @@
+---
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+	href: string;
+	external?: boolean;
+}
+
+const { href, external = false } = Astro.props;
+---
+
+<a
+	href={href}
+	class="group/link flex w-fit items-center gap-1.5 text-15 font-medium text-ink transition-colors duration-150 ease-out hover:text-success-text active:text-success-text"
+	{...external && { target: '_blank', rel: 'noopener' }}
+>
+	<span class="bg-linear-to-r from-current to-current bg-size-[0_1px] bg-bottom-left bg-no-repeat transition-[background-size] duration-200 ease-[cubic-bezier(0.2,0,0,1)] group-hover/link:bg-size-[100%_1px] motion-reduce:transition-none"><slot /></span>
+	{external && <Icon name="lucide:arrow-up-right" class="size-3.25 text-faint transition-[translate,color] duration-200 ease-out group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 group-hover/link:text-success-text motion-reduce:translate-none" />}
+</a>

@@ -1,0 +1,27 @@
+---
+import { cvUrl, links } from '@/data/links';
+import { useTranslations } from '@/i18n';
+import Button from '@/components/ui/Button.astro';
+import ExperiencePicker from './ExperiencePicker.astro';
+import ExperienceTimeline from './ExperienceTimeline.astro';
+
+const t = useTranslations(Astro.currentLocale).experience;
+---
+
+<section id="experience" class="bg-bg-subtle blend-bg-subtle render-lazy [--section-height:910px] lg:[--section-height:960px] page-x flex flex-col gap-7 py-16 lg:gap-10 lg:py-24">
+	<div class="contents lg:flex lg:items-end lg:justify-between lg:gap-10">
+		<div data-drift="28" class="flex flex-col gap-3 max-lg:max-w-xl">
+			<p class="font-mono text-13 text-success-text lg:text-14">{t.eyebrow}</p>
+			<h2 class="font-display text-36 leading-none font-semibold tracking-[-0.61px] whitespace-pre-line text-ink-strong max-xs:text-32 lg:text-52 lg:leading-[1.02] lg:tracking-[-0.83px]">
+				{t.title}
+			</h2>
+			<p class="max-w-xl text-16 leading-[1.55] text-muted lg:leading-normal">{t.lead}</p>
+		</div>
+		<div class="grid grid-cols-2 gap-2 max-lg:order-last max-lg:max-w-xl lg:w-70 lg:shrink-0 lg:auto-rows-[40px]">
+			<Button href={links.linkedin} variant="secondary" size="lg-md" icon="lucide:arrow-up-right" class="max-xs:px-2">{t.linkedin}</Button>
+			<Button href={cvUrl} download size="lg-md" icon="lucide:arrow-down-to-line" class="max-xs:px-2">{t.cv}</Button>
+		</div>
+	</div>
+	<ExperiencePicker class="max-lg:max-w-xl lg:hidden" />
+	<ExperienceTimeline />
+</section>

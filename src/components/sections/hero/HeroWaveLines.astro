@@ -1,0 +1,36 @@
+<svg viewBox="0 0 22 46" class="absolute -top-24 -left-7.5 h-11.5 w-5.5 overflow-visible fill-none stroke-ink-strong stroke-3" stroke-linecap="round">
+	<path d="M22 11A15 15 0 0 0 22 35"></path>
+	<path d="M12 0A28 28 0 0 0 12 46" style="--lag:70ms"></path>
+</svg>
+
+<style>
+	path {
+		opacity: 0;
+		transition: opacity 120ms ease-out;
+	}
+
+	:global([data-waving]) path {
+		opacity: 1;
+		animation: whoosh 1.3s ease-in-out calc(var(--swing) + var(--lag, 0ms)) backwards;
+	}
+
+	/* Same beats as the hand in HeroFigure: pushed out as it swings toward the lines, faint as it swings away. */
+	@keyframes whoosh {
+		0%,
+		10% {
+			opacity: 0;
+			translate: 9px;
+		}
+		42%,
+		75% {
+			opacity: 0.15;
+			translate: 6px;
+		}
+		25%,
+		58%,
+		90% {
+			opacity: 1;
+			translate: 0;
+		}
+	}
+</style>

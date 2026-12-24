@@ -1,0 +1,22 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { Icon } from 'astro-icon/components';
+import { getLang, useTranslations } from '@/i18n';
+
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+const clock = t.hero.status.time.split(' ')[0];
+---
+
+<header class="flex h-10 items-center justify-between">
+	<a href={getRelativeLocaleUrl(lang)} class="flex items-center gap-1.5 rounded-lg bg-ink-strong py-1.5 pr-3 pl-2.5 text-13 font-semibold text-bg">
+		<Icon name="lucide:arrow-left" class="size-3.75" />
+		{t.lab.menu.back}
+	</a>
+	<p class="flex items-end gap-px font-display text-18 leading-[23px] font-bold text-ink-strong">
+		hr
+		<span class="pb-1 pl-px" aria-hidden="true"><span class="block size-1.25 rounded-2xs bg-success"></span></span>
+		<span class="font-semibold whitespace-pre text-muted"> {t.lab.menu.app.toLowerCase()}</span>
+	</p>
+	<p data-clock class="font-mono text-13 font-medium text-ink-strong">{clock}</p>
+</header>

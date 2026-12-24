@@ -1,0 +1,65 @@
+---
+import { Icon } from 'astro-icon/components';
+import type { Role } from '@/data/experience';
+import { getLang, useTranslations } from '@/i18n';
+import { roleDuration } from '@/lib/sections/roles';
+import { barTop } from '@/lib/sections/timeline-scale';
+import ExperienceRoleInfo from './ExperienceRoleInfo.astro';
+
+interface Props {
+	role: Role;
+	lane: number;
+	left: number;
+}
+
+const { role, lane, left } = Astro.props;
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang).experience;
+
+// Must follow its bar in the DOM: the bar right before it shows it.
+const below = lane < 3;
+const x = `left: clamp(0px, calc(${left}% + 0.86px), calc(100% - 340px))`;
+const y = below ? `top: ${barTop(lane) + 30 + 8}px` : `bottom: calc(100% - ${barTop(lane) - 8}px)`;
+---
+
+<div
+	id={`tip-${role.id}`}
+	data-tip
+	style={`${x}; ${y}`}
+	class:list={[
+		'tip pointer-events-none absolute z-20 flex w-85 flex-col gap-2 rounded-2xl bg-bg p-4 opacity-0 shadow-[0_12px_32px_#0f172a1f] transition-[opacity,translate] duration-140 ease-out rim rim-border motion-reduce:translate-y-0',
+		below ? '-translate-y-1' : 'translate-y-1',
+	]}
+>
+	<div class="flex items-baseline justify-between gap-3">
+		<p class="text-16 font-semibold text-ink-strong">{role.title}</p>
+		<p class="shrink-0 font-mono text-12 text-faint">{roleDuration(role, lang)}</p>
+	</div>
+	<ExperienceRoleInfo role={role} />
+	<button
+		type="button"
+		data-tip-close
+		aria-label={t.close}
+		class="absolute -top-3 -right-3 hidden size-7 cursor-pointer place-items-center rounded-full bg-bg text-muted outline-offset-2 outline-success-strong transition-colors rim rim-border-strong after:absolute after:-inset-2 hover:text-ink-strong focus-visible:outline-2"
+	>
+		<Icon name="lucide:x" class="size-3.5" />
+	</button>
+</div>
+
+<style>
+	/* The hovered bar wins over a focused one, so two tips never show at once. */
+	:global([data-timeline-panel]:not([data-pinned], [data-quiet]) [data-bar]:hover) + .tip,
+	:global([data-timeline-panel]:not([data-pinned], [data-quiet], :has([data-bar]:hover)) [data-bar]:focus-visible) + .tip,
+	:global([data-bar][aria-expanded='true']) + .tip {
+		opacity: 1;
+		translate: none;
+	}
+
+	:global([data-bar][aria-expanded='true']) + .tip {
+		pointer-events: auto;
+	}
+
+	:global([data-bar][aria-expanded='true']) + .tip [data-tip-close] {
+		display: grid;
+	}
+</style>

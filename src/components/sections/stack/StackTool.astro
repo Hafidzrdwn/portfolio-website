@@ -1,0 +1,38 @@
+---
+import { Icon } from 'astro-icon/components';
+import type { Tool } from '@/data/stack';
+import { useTranslations } from '@/i18n';
+import { toolUsage } from '@/lib/sections/tool-usage';
+
+type Props = Tool;
+
+const { name, href, icon, brand } = Astro.props;
+const { usage } = useTranslations(Astro.currentLocale).stack;
+const count = toolUsage(name);
+const proof = (['roles', 'projects'] as const)
+	.filter((kind) => count[kind])
+	.map((kind) => `${count[kind]} ${usage[kind][count[kind] === 1 ? 'one' : 'many']}`)
+	.join(', ');
+---
+
+<a
+	href={href}
+	target="_blank"
+	rel="noopener"
+	data-copyable
+	class="group/tool relative flex items-center gap-2 rounded-2xs text-14 font-medium text-ink underline-offset-4 transition-[scale] duration-150 ease-out after:absolute after:-inset-2 hover:underline active:scale-[0.96]"
+>
+	<Icon
+		name={icon}
+		style={brand && `--brand: ${brand}`}
+		class="size-4 text-ink-strong transition-colors duration-180 group-data-lit/row:text-[var(--brand,var(--color-ink-strong))]"
+	/>
+	{name}{' '}
+	{
+		proof && (
+			<span class="pointer-events-none absolute bottom-[calc(100%+8px)] left-1/2 z-10 -translate-x-1/2 translate-y-1 rounded-md bg-inverse px-2 py-1 font-mono text-11 font-normal whitespace-nowrap text-on-inverse opacity-0 transition-[opacity,translate] duration-150 ease-out group-hover/tool:translate-y-0 group-hover/tool:opacity-100 group-hover/tool:delay-150 group-focus-visible/tool:translate-y-0 group-focus-visible/tool:opacity-100 motion-reduce:translate-y-0 max-md:hidden">
+				{proof}
+			</span>
+		)
+	}
+</a>

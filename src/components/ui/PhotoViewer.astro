@@ -1,0 +1,63 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+	name: string;
+	/** Width over height of the photo frame. */
+	ratio: number;
+	labels: { label: string; position: string; previous: string; next: string; close: string };
+	photos: { src: ImageMetadata; title: string; meta: string; description: string }[];
+}
+
+const { name, ratio, labels, photos } = Astro.props;
+const control =
+	'tap-area grid size-9 cursor-pointer place-items-center rounded-full bg-bg-muted text-ink-strong transition-[background-color,color,scale] duration-150 ease-out hover:bg-inverse hover:text-on-inverse active:scale-96';
+---
+
+<dialog
+	data-photo-viewer={name}
+	data-position={labels.position}
+	aria-label={labels.label}
+	style={`--ratio: ${ratio}`}
+	class="m-auto max-h-[calc(100dvh-1.5rem)] w-[min(64rem,100vw-1.5rem,max(20rem,(100dvh-15rem)*var(--ratio)))] max-w-none overflow-x-hidden overflow-y-auto overscroll-contain rounded-sheet bg-surface-raised text-ink rim rim-border transition-[opacity,scale] duration-250 ease-[cubic-bezier(0.2,0,0,1)] backdrop:bg-scrim backdrop:transition-opacity backdrop:duration-250 data-closing:opacity-0 data-closing:duration-150 data-closing:backdrop:opacity-0 data-closing:backdrop:duration-150 motion-safe:data-closing:scale-98 starting:open:opacity-0 starting:open:backdrop:opacity-0 motion-safe:starting:open:scale-90"
+>
+	<div class="flex flex-col gap-3 py-3 lg:gap-4 lg:py-4">
+		<div class="flex items-center justify-between px-3 lg:px-4">
+			<div class="flex items-center gap-1.5">
+				<button type="button" data-step="-1" aria-label={labels.previous} class={control}>
+					<Icon name="lucide:chevron-left" class="size-4" />
+				</button>
+				<button type="button" data-step="1" aria-label={labels.next} class={control}>
+					<Icon name="lucide:chevron-right" class="size-4" />
+				</button>
+				<p data-position-label class="px-1.5 font-mono text-12 text-faint" aria-live="polite"></p>
+			</div>
+			<button type="button" data-close aria-label={labels.close} class={control}>
+				<Icon name="lucide:x" class="size-4" />
+			</button>
+		</div>
+		<div data-track class="flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none]">
+			{
+				photos.map(({ src, title, meta, description }) => (
+					<figure class="flex w-full shrink-0 snap-center snap-always flex-col gap-3.5 px-3 lg:gap-4.5 lg:px-4">
+						<Image
+							data-photo
+							src={src}
+							alt={title}
+							widths={[752, 1376, 1920]}
+							sizes="(min-width: 1048px) 992px, 100vw"
+							class="aspect-(--ratio) w-full rounded-xl bg-bg-muted bg-contain bg-center bg-no-repeat object-contain"
+						/>
+						<figcaption class="flex flex-col gap-1 px-1 pb-1">
+							<p class="font-display text-20 leading-tight font-semibold text-ink-strong lg:text-24">{title}</p>
+							<p class="text-14 font-medium text-ink">{meta}</p>
+							<p class="text-14 leading-normal text-muted">{description}</p>
+						</figcaption>
+					</figure>
+				))
+			}
+		</div>
+	</div>
+</dialog>

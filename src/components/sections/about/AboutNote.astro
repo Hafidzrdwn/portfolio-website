@@ -1,0 +1,99 @@
+---
+interface Props {
+	name: string;
+	text: string;
+	size: number;
+	arrow: { class: string; viewBox: string; shaft: string; head: string };
+	class?: string;
+	textClass?: string;
+}
+
+const { name, text, size, arrow, class: className, textClass } = Astro.props;
+
+const charMs = 34;
+const startMs = 200;
+const shaftMs = 280;
+const headMs = 140;
+const lineHeight = size * 1.05;
+
+// A pen going up and down across a line. Its thick trail is the mask that uncovers the letters, so they appear as if written.
+function scribble(length: number, baseline: number) {
+	const step = size * 0.2;
+	const strokes = Math.ceil((length * size * 0.44) / step);
+	const points = Array.from({ length: strokes + 1 }, (_, index) => `${(index * step - size * 0.2).toFixed(1)} ${(baseline + (index % 2 ? 0.32 : -0.78) * size).toFixed(1)}`);
+	return `M${points.join('L')}`;
+}
+
+let clock = startMs;
+const lines = text.split('\n').map((line, index) => {
+	const delay = clock;
+	const duration = line.length * charMs;
+	clock += duration + 60;
+	const baseline = lineHeight * index + size * 0.8;
+	return { line, delay, duration, baseline, pen: scribble(line.length, baseline), id: `${name}-${index}` };
+});
+const width = Math.max(...lines.map(({ line }) => line.length)) * size * 0.4;
+const height = lineHeight * lines.length + size * 0.1;
+---
+
+<div data-reveal={name} data-reveal-ms={clock + shaftMs + headMs} class={className}>
+	<svg viewBox={arrow.viewBox} class:list={['fill-none stroke-current stroke-[1.8]', arrow.class]} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+		<path d={arrow.shaft} pathLength="1" class="arrow" style={`--delay: ${clock}ms; --duration: ${shaftMs}ms`}></path>
+		<path d={arrow.head} pathLength="1" class="arrow" style={`--delay: ${clock + shaftMs}ms; --duration: ${headMs}ms`}></path>
+	</svg>
+	<p class="sr-only">{text}</p>
+	<svg viewBox={`0 0 ${width} ${height}`} width={width} height={height} class:list={['h-auto min-w-0 overflow-visible fill-current font-hand', textClass]} style={`font-size: ${size}px`} aria-hidden="true">
+		{
+			lines.map(({ line, delay, duration, baseline, pen, id }) => (
+				<>
+					<mask id={id} maskUnits="userSpaceOnUse" x={-size} y={baseline - size * 1.2} width={width + size * 3} height={size * 2}>
+						<rect x={-size} y={baseline - size * 1.2} width={width + size * 3} height={size * 2} fill="white" class="shown" />
+						<path d={pen} pathLength="1" fill="none" stroke="white" stroke-width={size * 0.46} class="pen" style={`--delay: ${delay}ms; --duration: ${duration}ms`} />
+					</mask>
+					<text x="0" y={baseline} mask={`url(#${id})`}>
+						{line}
+					</text>
+				</>
+			))
+		}
+	</svg>
+</div>
+
+<style>
+	[data-reveal-state='pending'] .shown,
+	[data-reveal-state='in'] .shown,
+	[data-reveal-state='pending'] .arrow {
+		opacity: 0;
+	}
+
+	.pen {
+		stroke-dasharray: 1;
+		stroke-dashoffset: 1;
+	}
+
+	[data-reveal-state='in'] .pen {
+		animation: draw var(--duration) linear var(--delay) both;
+	}
+
+	[data-reveal-state='in'] .arrow {
+		stroke-dasharray: 1;
+		animation:
+			draw var(--duration) ease-out var(--delay) both,
+			appear 1ms var(--delay) backwards;
+	}
+
+	@keyframes draw {
+		from {
+			stroke-dashoffset: 1;
+		}
+		to {
+			stroke-dashoffset: 0;
+		}
+	}
+
+	@keyframes appear {
+		from {
+			opacity: 0;
+		}
+	}
+</style>

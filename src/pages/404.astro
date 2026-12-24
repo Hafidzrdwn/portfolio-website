@@ -1,0 +1,41 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import Button from '@/components/ui/Button.astro';
+import NotFoundCells from '@/components/pages/NotFoundCells.astro';
+import { useTranslations, type Lang } from '@/i18n';
+import Layout from '@/layouts/Layout.astro';
+
+// The host has a single 404 page, so it carries both languages and shows the reader's.
+const copies = (['en', 'id'] as Lang[]).map((lang) => ({ lang, ...useTranslations(lang).notFound }));
+const shown = { en: 'in-[html[lang=id]]:hidden', id: 'in-[html[lang=en]]:hidden' };
+---
+
+<Layout title={copies[0].title}>
+	<script is:inline define:vars={{ title: copies[1].title }}>
+		let saved;
+		try {
+			saved = localStorage.getItem('lang');
+		} catch {}
+		if (location.pathname.startsWith('/id/') || saved === 'id') {
+			document.documentElement.lang = 'id';
+			document.title = title;
+		}
+	</script>
+	<main id="main" class="page-x mx-auto flex min-h-dvh max-w-180 flex-col items-center justify-center gap-10 py-16 text-center">
+		<NotFoundCells />
+		{
+			copies.map(({ lang, title, lead, home, lab }) => (
+				<div lang={lang} class:list={['flex flex-col items-center gap-8', shown[lang]]}>
+					<div class="flex flex-col gap-3">
+						<h1 class="font-display text-32 leading-[1.05] font-semibold tracking-[-0.54px] text-balance text-ink-strong lg:text-52 lg:tracking-[-0.83px]">{title}</h1>
+						<p class="text-16 leading-relaxed text-balance text-muted">{lead}</p>
+					</div>
+					<div class="flex flex-wrap justify-center gap-3">
+						<Button href={getRelativeLocaleUrl(lang)} size="touch">{home}</Button>
+						<Button href={getRelativeLocaleUrl(lang, 'playground')} size="touch" variant="secondary">{lab}</Button>
+					</div>
+				</div>
+			))
+		}
+	</main>
+</Layout>
