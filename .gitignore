@@ -18,6 +18,10 @@ pnpm-debug.log*
 .env.*
 !.env.example
 
+# local state of the Vercel and Supabase tools
+.vercel/
+supabase/.temp/
+
 # macOS-specific files
 .DS_Store
 
