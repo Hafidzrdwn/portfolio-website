@@ -36,3 +36,6 @@ contexts/
 
 # Design exports, local reference only
 design/
+
+# promo video, a separate Remotion project, local only
+portfolio-video/
