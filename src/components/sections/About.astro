@@ -1,5 +1,6 @@
 ---
 import { useTranslations } from '../../i18n';
+import SectionSheet from '../SectionSheet.astro';
 import AboutEvents from './AboutEvents.astro';
 import AboutHandle from './AboutHandle.astro';
 import AboutPhoto from './AboutPhoto.astro';
@@ -9,7 +10,8 @@ import AboutSocials from './AboutSocials.astro';
 const t = useTranslations(Astro.currentLocale).about;
 ---
 
-<section id="about" class="render-lazy [--section-height:1540px] lg:[--section-height:1390px] page-x flex flex-col gap-7 border-t border-border bg-bg py-16 lg:gap-20 lg:py-24">
+<section id="about" class="relative isolate bg-bg render-lazy [--section-height:1540px] lg:[--section-height:1390px] page-x flex flex-col gap-7 py-16 lg:gap-20 lg:py-24">
+	<SectionSheet class="bg-bg" />
 	<div class="flex flex-col max-lg:max-w-xl lg:flex-row lg:items-end lg:gap-20">
 		<AboutPhoto class="max-lg:hidden" />
 		<div class="flex flex-col gap-7 lg:flex-1 lg:gap-4.5 lg:pb-6">

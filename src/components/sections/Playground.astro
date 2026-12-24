@@ -3,6 +3,7 @@ import { getRelativeLocaleUrl } from 'astro:i18n';
 import { playground } from '../../data/playground';
 import { getLang, useTranslations } from '../../i18n';
 import Button from '../Button.astro';
+import SectionSheet from '../SectionSheet.astro';
 import PlaygroundLogin from './PlaygroundLogin.astro';
 import PlaygroundTerminal from './PlaygroundTerminal.astro';
 
@@ -11,7 +12,8 @@ const counts = [...playground.categories, { label: 'Live', count: playground.sta
 const playgroundUrl = getRelativeLocaleUrl(getLang(Astro.currentLocale), 'playground');
 ---
 
-<section id="playground" class="render-lazy [--section-height:750px] lg:[--section-height:460px] page-x flex flex-col gap-8 border-t border-border bg-bg-subtle py-14 lg:flex-row lg:items-center lg:gap-16 lg:py-20">
+<section id="playground" class="relative isolate bg-bg render-lazy [--section-height:750px] lg:[--section-height:460px] page-x flex flex-col gap-8 py-14 lg:flex-row lg:items-center lg:gap-16 lg:py-20">
+	<SectionSheet class="bg-bg-subtle" />
 	<div class="flex min-w-0 flex-1 flex-col gap-5 max-lg:max-w-xl">
 		<p class="font-mono text-14 text-success-text">{t.eyebrow}</p>
 		<h2 class="font-display text-32 leading-[1.02] font-semibold tracking-[-0.54px] whitespace-pre-line text-ink-strong lg:text-52 lg:tracking-[-0.83px]">

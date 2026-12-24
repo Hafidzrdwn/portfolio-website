@@ -2,13 +2,15 @@
 import { cvUrl, links } from '../../data/links';
 import { useTranslations } from '../../i18n';
 import Button from '../Button.astro';
+import SectionSheet from '../SectionSheet.astro';
 import ExperiencePicker from './ExperiencePicker.astro';
 import ExperienceTimeline from './ExperienceTimeline.astro';
 
 const t = useTranslations(Astro.currentLocale).experience;
 ---
 
-<section id="experience" class="render-lazy [--section-height:910px] lg:[--section-height:960px] page-x flex flex-col gap-7 border-y border-border bg-bg-subtle py-16 lg:gap-10 lg:py-24">
+<section id="experience" class="relative isolate bg-bg render-lazy [--section-height:910px] lg:[--section-height:960px] page-x flex flex-col gap-7 py-16 lg:gap-10 lg:py-24">
+	<SectionSheet class="bg-bg-subtle" />
 	<div class="contents lg:flex lg:items-end lg:justify-between lg:gap-10">
 		<div class="flex flex-col gap-3 max-lg:max-w-xl">
 			<p class="font-mono text-13 text-success-text lg:text-14">{t.eyebrow}</p>

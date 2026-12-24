@@ -2,6 +2,7 @@
 import { activity } from '../../data/activity';
 import { getLang, languages, useTranslations } from '../../i18n';
 import type { DateNames } from '../../lib/activity';
+import SectionSheet from '../SectionSheet.astro';
 import ActivityBoard from './ActivityBoard.vue';
 
 const lang = getLang(Astro.currentLocale);
@@ -21,7 +22,8 @@ const names: DateNames = {
 };
 ---
 
-<section id="activity" class="render-lazy [--section-height:880px] lg:[--section-height:770px] page-x flex flex-col gap-6 border-t border-border bg-bg py-14 lg:gap-8 lg:pt-20 lg:pb-24">
+<section id="activity" class="relative isolate bg-bg-subtle render-lazy [--section-height:880px] lg:[--section-height:770px] page-x flex flex-col gap-6 py-14 lg:gap-8 lg:pt-20 lg:pb-24">
+	<SectionSheet class="bg-bg" />
 	{/* Awake before it scrolls into view, so starting up never steals frames from the blocks rising. */}
 	<ActivityBoard client:visible={{ rootMargin: '600px' }} saved={activity} copy={t} names={names}>
 		<div class="flex flex-col gap-3">

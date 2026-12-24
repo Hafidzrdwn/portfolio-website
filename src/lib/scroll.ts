@@ -1,5 +1,8 @@
 export const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 let glide = 0;
+let passing = false;
+// The last stretch of a glide is slow and short, so by then the reader has arrived.
+const landingFrom = 0.85;
 
 const easeInOutCubic = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
 // Short hops settle in 0.6s, a full-page trip takes up to 1.4s, so speed stays readable at any distance.
@@ -8,9 +11,11 @@ const glideMs = (distance: number) => Math.min(1400, Math.max(600, 500 + distanc
 function stopGlide() {
 	cancelAnimationFrame(glide);
 	glide = 0;
+	passing = false;
 }
 
 export const isGliding = () => glide !== 0;
+export const isPassing = () => passing;
 
 export function jumpTo(top: number) {
 	stopGlide();
@@ -31,10 +36,12 @@ function glideTo(target: HTMLElement) {
 	if (reducedMotion()) return jumpTo(destination());
 	stopGlide();
 	const duration = glideMs(Math.abs(destination() - from));
+	passing = true;
 	const start = performance.now();
 	const step = (now: number) => {
 		const progress = Math.min(1, (now - start) / duration);
 		scrollTo({ top: from + (destination() - from) * easeInOutCubic(progress), behavior: 'instant' });
+		passing = progress < landingFrom;
 		glide = progress < 1 ? requestAnimationFrame(step) : 0;
 	};
 	glide = requestAnimationFrame(step);

@@ -1,4 +1,4 @@
-import { lazySections } from './scroll';
+import { isPassing, lazySections } from './scroll';
 
 // A block plays its entrance once, the first time it scrolls into view. Blocks already on screen, or seen before a page swap, stay put.
 const seen = new Set<string>();
@@ -11,17 +11,24 @@ function play(block: HTMLElement) {
 	setTimeout(() => (block.dataset.revealState = 'done'), Number(block.dataset.revealMs ?? 0));
 }
 
-// A jump to another section scrolls past blocks on its way, and those keep their entrance for later.
-const settleMs = 120;
-const shownFrom = 0.4;
+const settleMs = 60;
+// A block starts once this share of it is in view, or this share of the screen for a tall one. An empty-looking block asks for less with data-reveal-share.
+const blockShare = 0.35;
+const screenShare = 0.2;
+const thresholds = Array.from({ length: 26 }, (_, step) => step / 25);
+
+function isShown({ target, intersectionRect, boundingClientRect, isIntersecting }: IntersectionObserverEntry) {
+	const share = Number((target as HTMLElement).dataset.revealShare ?? blockShare);
+	return isIntersecting && intersectionRect.height >= Math.min(boundingClientRect.height * share, innerHeight * screenShare) - 1;
+}
 
 function arm() {
 	const inView = new Set<HTMLElement>();
 	let settling: ReturnType<typeof setTimeout> | undefined;
 
 	function playAll() {
-		// A Vue island that is still waking up would miss its own entrance.
-		const awake = [...inView].filter((block) => !block.closest('astro-island[ssr]'));
+		// A jump to another section passes blocks on its way, and those keep their entrance for later. A Vue island that is still waking up would miss its own.
+		const awake = isPassing() ? [] : [...inView].filter((block) => !block.closest('astro-island[ssr]'));
 		settling = awake.length < inView.size ? setTimeout(playAll, settleMs) : undefined;
 		awake.forEach((block, order) => {
 			inView.delete(block);
@@ -34,11 +41,16 @@ function arm() {
 
 	const observer = new IntersectionObserver(
 		(entries) => {
-			for (const { intersectionRatio, target } of entries) intersectionRatio >= shownFrom ? inView.add(target as HTMLElement) : inView.delete(target as HTMLElement);
+			for (const entry of entries) {
+				const block = entry.target as HTMLElement;
+				// A record that was already queued can still arrive after its block has played.
+				if (isShown(entry) && block.dataset.revealState === 'pending') inView.add(block);
+				else inView.delete(block);
+			}
 			settling ??= setTimeout(playAll, settleMs);
 		},
 		// The lowest part of the screen does not count, the reader is not looking there yet.
-		{ rootMargin: '0px 0px -20% 0px', threshold: shownFrom },
+		{ rootMargin: '0px 0px -8% 0px', threshold: thresholds },
 	);
 	const isOnScreen = (element: Element) => element.getBoundingClientRect().top < innerHeight;
 	// Measuring a block inside a lazy section makes the browser lay that whole section out, so the section answers first.

@@ -1,0 +1,45 @@
+---
+interface Props {
+	/** The section's own surface. The section itself carries the colour of the one before it, which shows around the sheet while it opens. */
+	class: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<div data-sheet class:list={['sheet absolute bottom-0 -z-1 border-t border-border-strong', className]} aria-hidden="true"></div>
+
+<style>
+	/* lib/horizon.ts moves --closed from 1 to 0 as the section scrolls in. Without it the sheet simply fills the section. */
+	.sheet {
+		--closed: 0;
+		--open: calc(1 - var(--closed));
+		--light: calc(4 * var(--closed) * var(--open));
+		top: calc(var(--closed) * 2.5rem);
+		inset-inline: calc(var(--closed) * var(--page-gutter) * 0.8);
+		border-top-left-radius: calc(var(--closed) * 4rem);
+		border-top-right-radius: calc(var(--closed) * 4rem);
+	}
+
+	.sheet::before,
+	.sheet::after {
+		content: '';
+		position: absolute;
+		inset-inline: 0;
+		opacity: var(--light);
+		scale: calc(0.25 + 0.75 * var(--open)) 1;
+		pointer-events: none;
+	}
+
+	.sheet::before {
+		top: -1px;
+		height: 2px;
+		background: linear-gradient(90deg, transparent, var(--color-success) 35% 65%, transparent);
+	}
+
+	.sheet::after {
+		top: 0;
+		height: 12rem;
+		background: radial-gradient(45% 100% at 50% 0%, color-mix(in srgb, var(--color-success) 20%, transparent), transparent);
+	}
+</style>

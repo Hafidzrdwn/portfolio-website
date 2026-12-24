@@ -63,6 +63,7 @@ const { title = meta.title, description = meta.description, page } = Astro.props
 		<script>
 			import { initClock } from '../lib/clock';
 			import { initDragGuard } from '../lib/drag';
+			import { initHorizon } from '../lib/horizon';
 			import { initLabZoom } from '../lib/lab-zoom';
 			import { initLanguage } from '../lib/lang';
 			import { initNav } from '../lib/nav';
@@ -78,6 +79,7 @@ const { title = meta.title, description = meta.description, page } = Astro.props
 			initLabZoom();
 			// After initLanguage and initLabZoom, so on a swap the nav reads the scroll position they restored.
 			initNav();
+			initHorizon();
 			initPhotos();
 			initReveal();
 			initVisits();

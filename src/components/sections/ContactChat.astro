@@ -14,10 +14,10 @@ const bubbleWidth = (index: number) => (index === 0 ? 'w-59 max-w-full lg:w-75' 
 
 <div class="relative lg:h-155.5 lg:w-130 lg:shrink-0">
 	<div class="absolute -top-62.5 left-0 h-90 w-130 overflow-hidden max-lg:hidden" aria-hidden="true">
-		<ContactFigure width={356} class="absolute top-0 left-27.5 [--delay:620ms] [--enter-from:0_22.5rem]" />
+		<ContactFigure width={356} class="absolute top-0 left-27.5 [--delay:420ms] [--enter-from:0_22.5rem]" />
 	</div>
 	<div
-		class="enter overflow-hidden rounded-2xl bg-night-raised shadow-[0_30px_60px_#00000080] outline -outline-offset-1 outline-night-line [--delay:480ms] [--enter-from:0_24px] lg:absolute lg:top-3 lg:left-5 lg:w-120 lg:origin-top-left lg:rotate-2"
+		class="enter overflow-hidden rounded-2xl bg-night-raised shadow-[0_30px_60px_#00000080] outline -outline-offset-1 outline-night-line [--delay:280ms] [--enter-from:0_24px] lg:absolute lg:top-3 lg:left-5 lg:w-120 lg:origin-top-left lg:rotate-2"
 	>
 		<div class="flex items-center gap-3 px-4.5 py-4 shadow-[inset_0_-1px_0_var(--color-night-line)]">
 			<Image src={avatarHead} alt="" widths={[34, 68]} sizes="34px" class="h-10.5 w-8.5 object-contain" />
@@ -38,7 +38,7 @@ const bubbleWidth = (index: number) => (index === 0 ? 'w-59 max-w-full lg:w-75' 
 		>
 			{
 				t.messages.map(({ from, text, time }, index) => (
-					<ContactBubble visitor={from === 'visitor'} text={text} time={time} style={`--delay: ${620 + index * 120}ms`} class={`enter ${bubbleWidth(index)}`} />
+					<ContactBubble visitor={from === 'visitor'} text={text} time={time} style={`--delay: ${420 + index * 120}ms`} class={`enter ${bubbleWidth(index)}`} />
 				))
 			}
 		</ol>
