@@ -23,7 +23,7 @@ function readPreference(): ThemePreference {
 const barColor = { light: '#ffffff', dark: '#0f0f0f' };
 
 function dressBrowser(page: Document, theme: Theme) {
-	page.querySelector('link[rel="icon"]')?.setAttribute('href', `/favicon-${theme}.svg`);
+	page.querySelector('link[rel="icon"]')?.setAttribute('href', `/favicon-${theme}.png`);
 	page.querySelector('meta[name="theme-color"]')?.setAttribute('content', barColor[theme]);
 }
 
