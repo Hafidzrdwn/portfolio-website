@@ -12,10 +12,14 @@ export const green = { ground: '#22c55e', ink: '#052e16' };
 
 // Instagram covers about 250px at the top and 340px at the bottom with its own controls.
 const figure = { top: 250, width: 400, height: 320 };
-export const card = { left: 110, width: 860, top: figure.top + figure.height, pad: 60 };
+/** How large the waving figure is. The small one leaves more room for text. */
+export const figureScales = [1, 0.6] as const;
+export const cardTop = (scale = 1) => figure.top + figure.height * scale;
+export const card = { left: 110, width: 860, pad: 60 };
 export const textLeft = card.left + card.pad;
 export const textWidth = card.width - card.pad * 2;
-export const footerTop = 1470;
+const footerTop = 1470;
+export const cardsEnd = footerTop - 60;
 
 const familyOf = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(`--font-${name}`).trim();
 
@@ -48,9 +52,12 @@ export async function startStory(canvas: HTMLCanvasElement, theme: StoryTheme, w
 	context.fillStyle = glow;
 	context.fillRect(0, 0, width, height);
 
-	const source = waving.naturalWidth / figure.width;
-	context.drawImage(waving, 0, 0, figure.width * source, figure.height * source, 540, figure.top, figure.width, figure.height);
+	// The figure stands on the first card, so its right side stays in place at every size.
+	const wave = (scale = 1) => {
+		const source = waving.naturalWidth / figure.width;
+		context.drawImage(waving, 0, 0, figure.width * source, figure.height * source, 540 + figure.width * (1 - scale), figure.top, figure.width * scale, figure.height * scale);
+	};
 	write(addressLabel, width / 2, footerTop, fonts.body(32), colors.outsideMuted, 'center');
 	write(inboxCopy.image.address, width / 2, footerTop + 48, fonts.title(46), colors.outside, 'center');
-	return { context, colors, fonts, write, block };
+	return { context, colors, fonts, write, block, wave };
 }

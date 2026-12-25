@@ -1,70 +1,71 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
+import { computed, reactive, ref, shallowRef, watch } from 'vue';
 import type { InboxCopy } from '@/data/inbox';
-import { InboxError, inboxMessages, readMessage, type InboxMessage, type Refusal } from '@/lib/inbox/inbox';
-import { kinds, type Kind } from '@/lib/messages/messages';
-import { finishLogin, logout } from '@/lib/inbox/owner-session';
+import type { InboxMessage } from '@/lib/inbox/inbox';
+import { matches, orderOf, type InboxFilter, type Sort } from '@/lib/inbox/inbox-list';
+import { maxQuestions } from '@/lib/inbox/story-questions';
+import { useInbox } from '@/lib/inbox/use-inbox';
+import type { Kind } from '@/lib/messages/messages';
 import InboxButton from './InboxButton.vue';
 import InboxCard from './InboxCard.vue';
-import InboxChoice from './InboxChoice.vue';
+import InboxFilters from './InboxFilters.vue';
 import InboxInvite from './InboxInvite.vue';
 import InboxLogin from './InboxLogin.vue';
+import InboxPicked from './InboxPicked.vue';
+import InboxQuestions from './InboxQuestions.vue';
+import InboxRefresh from './InboxRefresh.vue';
 import InboxStory from './InboxStory.vue';
 
 const props = defineProps<{ copy: InboxCopy; kindNames: Record<Kind, string>; figure: string }>();
 
-type View = keyof InboxCopy['views'];
-const messages = ref<InboxMessage[]>();
-const refusal = ref<Refusal>();
-const loginRefused = ref(false);
-const view = ref<View>('all');
-const kind = ref<Kind | 'any'>('any');
+const step = 40;
+const filter = reactive<InboxFilter>({ view: 'all', kind: 'any', search: '' });
+const sort = ref<Sort>('newest');
+const count = ref(step);
 const openId = ref<string>();
 const sharing = ref<InboxMessage>();
 const inviting = ref(false);
+const picking = ref(false);
+const pickedIds = ref<string[]>([]);
+const sharingPicked = ref(false);
+const news = ref('');
 
-const inView: Record<View, (message: InboxMessage) => boolean> = { all: () => true, unread: ({ read }) => !read, shown: ({ shown }) => shown };
-const views = computed(() => (Object.keys(inView) as View[]).map((value) => ({ value, label: `${props.copy.views[value]} ${messages.value?.filter(inView[value]).length ?? 0}` })));
-const kindOptions = [{ value: 'any' as const, label: props.copy.anyKind }, ...kinds.map((value) => ({ value, label: props.kindNames[value] }))];
+// Sorted only when messages arrive or the sorting changes, so an open message stays in place when its reply is saved.
+const order = shallowRef<string[]>([]);
+const arrange = () => (order.value = orderOf(messages.value ?? [], sort.value));
+const { messages, refusal, loginRefused, loading, load, change, remove, read, save, shared, leave } = useInbox(arrange);
+watch(sort, arrange);
+watch([filter, sort], () => (count.value = step));
+
+const byId = computed(() => new Map(messages.value?.map((message) => [message.id, message])));
+const find = (ids: string[]) => ids.flatMap((id) => byId.value.get(id) ?? []);
 // The open message stays, even when reading it takes it out of the chosen view.
-const listed = computed(() => messages.value?.filter((message) => message.id === openId.value || (inView[view.value](message) && (kind.value === 'any' || message.kind === kind.value))) ?? []);
+const listed = computed(() => find(order.value).filter((message) => message.id === openId.value || matches(message, filter)));
+const picked = computed(() => find(pickedIds.value));
 
-async function load() {
-	try {
-		messages.value = await inboxMessages();
-		refusal.value = undefined;
-	} catch (error) {
-		refusal.value = error instanceof InboxError ? error.refusal : 'failed';
-		// Messages on screen survive a lost connection, but not a lost session.
-		if (refusal.value !== 'failed') messages.value = undefined;
-	}
+async function refresh() {
+	news.value = props.copy.refreshing;
+	const known = new Set(byId.value.keys());
+	await load();
+	const { none, some, failed } = props.copy.fresh;
+	const arrived = [...byId.value.keys()].filter((id) => !known.has(id)).length;
+	news.value = refusal.value ? failed : arrived ? some.replace('{count}', String(arrived)) : none;
 }
 
 function toggle(message: InboxMessage) {
+	if (picking.value) {
+		pickedIds.value = pickedIds.value.includes(message.id) ? pickedIds.value.filter((id) => id !== message.id) : [...pickedIds.value, message.id];
+		return;
+	}
 	openId.value = openId.value === message.id ? undefined : message.id;
-	if (message.read) return;
-	message.read = true;
-	readMessage(message.id).catch(() => (message.read = false));
+	read(message);
 }
 
-function change(id: string, changes: Partial<InboxMessage>) {
-	messages.value = messages.value?.map((message) => (message.id === id ? { ...message, ...changes } : message));
+function pick(on: boolean) {
+	picking.value = on;
+	pickedIds.value = [];
+	openId.value = undefined;
 }
-
-async function leave() {
-	await logout();
-	messages.value = undefined;
-	loginRefused.value = false;
-	refusal.value = 'out';
-}
-
-const loadWhenBack = () => document.visibilityState === 'visible' && messages.value && load();
-onMounted(async () => {
-	loginRefused.value = !(await finishLogin());
-	document.addEventListener('visibilitychange', loadWhenBack);
-	load();
-});
-onBeforeUnmount(() => document.removeEventListener('visibilitychange', loadWhenBack));
 </script>
 
 <template>
@@ -77,35 +78,46 @@ onBeforeUnmount(() => document.removeEventListener('visibilitychange', loadWhenB
 	<div v-else class="flex flex-col gap-6" :aria-busy="!messages">
 		<div class="flex items-center justify-between gap-4">
 			<h1 class="font-display text-32 leading-tight font-semibold text-ink-strong">{{ copy.title }}</h1>
-			<InboxButton @click="leave">{{ copy.logout }}</InboxButton>
+			<div class="flex gap-2">
+				<InboxRefresh :label="copy.refresh" :loading="loading" @click="refresh" />
+				<InboxButton @click="leave">{{ copy.logout }}</InboxButton>
+			</div>
 		</div>
 		<div class="flex items-center justify-between gap-4 rounded-panel bg-success-soft p-4 sm:px-5">
 			<p class="text-15 leading-normal text-pretty text-ink">{{ copy.invite.lead }}</p>
 			<InboxButton look="main" class="shrink-0" @click="inviting = true">{{ copy.invite.open }}</InboxButton>
 		</div>
-		<div class="flex flex-col gap-2.5">
-			<InboxChoice v-model="view" name="view" :label="copy.viewLabel" :options="views" />
-			<InboxChoice v-model="kind" name="kind" :label="copy.kindLabel" :options="kindOptions" />
+		<InboxFilters v-model:view="filter.view" v-model:kind="filter.kind" v-model:search="filter.search" v-model:sort="sort" :copy="copy" :kind-names="kindNames" :messages="messages" />
+		<div class="flex min-h-11 items-center justify-between gap-4">
+			<p role="status" class="text-14 text-muted">{{ picking ? copy.pick.hint.replace('{max}', String(maxQuestions)) : news }}</p>
+			<InboxButton v-if="messages?.length && !picking" @click="pick(true)">{{ copy.pick.start }}</InboxButton>
 		</div>
 		<div v-if="!messages" class="flex flex-col gap-3" aria-hidden="true">
 			<span v-for="card in 4" :key="card" class="h-26 rounded-panel bg-bg-muted motion-safe:animate-pulse"></span>
 		</div>
 		<p v-else-if="!listed.length" class="text-16 text-muted">{{ messages.length ? copy.noMatch : copy.empty }}</p>
 		<ul v-else class="flex flex-col gap-3">
-			<li v-for="message in listed" :key="message.id">
+			<li v-for="message in listed.slice(0, count)" :key="message.id">
 				<InboxCard
 					:message="message"
 					:copy="copy.card"
 					:kind-name="kindNames[message.kind]"
 					:open="openId === message.id"
+					:picking="picking"
+					:picked="pickedIds.includes(message.id)"
+					:full="pickedIds.length >= maxQuestions"
 					@toggle="toggle(message)"
+					@keep="save(message)"
 					@change="change(message.id, $event)"
-					@gone="messages = messages.filter(({ id }) => id !== message.id)"
+					@gone="remove(message.id)"
 					@share="sharing = message"
 				/>
 			</li>
 		</ul>
-		<InboxStory v-if="sharing" :message="sharing" :copy="copy" :kind-name="kindNames[sharing.kind]" :figure="figure" @close="sharing = undefined" />
+		<InboxButton v-if="listed.length > count" class="self-center" @click="count += step">{{ copy.more }}</InboxButton>
+		<InboxPicked v-if="picking" :copy="copy.pick" :count="picked.length" :max="maxQuestions" @cancel="pick(false)" @make="sharingPicked = true" />
+		<InboxStory v-if="sharing" :message="sharing" :copy="copy" :kind-name="kindNames[sharing.kind]" :figure="figure" @close="sharing = undefined" @shared="shared([sharing])" />
+		<InboxQuestions v-if="sharingPicked" :messages="picked" :copy="copy" :kind-names="kindNames" :figure="figure" @close="sharingPicked = false" @shared="shared(picked)" />
 		<InboxInvite v-if="inviting" :copy="copy" :figure="figure" @close="inviting = false" />
 	</div>
 </template>

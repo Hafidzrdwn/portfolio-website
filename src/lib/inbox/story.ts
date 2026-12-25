@@ -1,48 +1,61 @@
 import { inboxCopy } from '@/data/inbox';
-import { card, footerTop, green, startStory, textLeft, textWidth, type StoryTheme } from './story-canvas';
-import { cutLines, wrapText } from './story-text';
+import { card, cardsEnd, cardTop, figureScales, green, startStory, textLeft, textWidth, type StoryTheme } from './story-canvas';
+import { cutLines, fitText } from './story-text';
 
-export type Story = { alias: string; kind: string; body: string; reply?: string };
+export type Story = { alias: string; kind: string; body: string; reply?: string; onWeb: boolean };
 
-const cardHead = 120;
-const replyGap = 28;
-const replyHead = 56;
-const lineHeight = 1.36;
-
-/** The largest text that fits, cut off at the smallest size when even that is too long. */
-function fitTexts(context: CanvasRenderingContext2D, font: (size: number) => string, { body, reply }: Story) {
-	// Without a reply the space under the card stays free to answer in Instagram.
-	const room = reply ? footerTop - 60 - card.top : 640;
-	const fixed = cardHead + card.pad * 2 + (reply ? replyGap + replyHead + card.pad * 1.5 : 0);
-	for (let size = 60; ; size -= 2) {
-		context.font = font(size);
-		const lines = wrapText(context, body, textWidth);
-		const replyLines = reply ? wrapText(context, reply, textWidth) : [];
-		const line = size * lineHeight;
-		const fits = Math.floor((room - fixed) / line);
-		if (lines.length + replyLines.length <= fits) return { size, line, lines, replyLines };
-		if (size > 28) continue;
-		const forReply = Math.min(replyLines.length, Math.max(Math.floor(fits / 2), fits - lines.length));
-		return { size, line, lines: cutLines(lines, fits - forReply), replyLines: cutLines(replyLines, forReply) };
-	}
-}
+const pad = 46;
+const cardHead = 116;
+const replyGap = 20;
+const replyHead = 52;
+const replyPad = 34;
+// The size of the message depends on the message alone, a long reply never shrinks it.
+const messageSizes = { largest: 44, smallest: 36 };
+const messageHeight = 230;
+const messageLinesWithReply = 6;
+const replySizes = { largest: 40, smallest: 32 };
+const roomyReply = 36;
 
 export async function drawStory(canvas: HTMLCanvasElement, theme: StoryTheme, figure: HTMLImageElement, story: Story) {
 	const { image } = inboxCopy;
-	const { context, colors, fonts, write, block } = await startStory(canvas, theme, figure, image.invite);
-	const { size, line, lines, replyLines } = fitTexts(context, fonts.body, story);
-	const cardHeight = cardHead + card.pad * 2 + lines.length * line;
-	const headTop = card.top + card.pad;
+	const { context, colors, fonts, write, block, wave } = await startStory(canvas, theme, figure, image.invite);
+	const { size, line, lines } = fitText(context, fonts.body, story.body, messageSizes, messageHeight);
+	const cardFrame = cardHead + pad * 2;
+	const replyFrame = replyGap + replyHead + replyPad * 2;
 
-	block(card.left, card.top, card.width, cardHeight, colors.card);
+	function layOut(scale: number) {
+		const room = cardsEnd - cardTop(scale) - cardFrame;
+		context.font = fonts.body(size);
+		const shown = cutLines(context, lines, story.reply ? messageLinesWithReply : Math.floor(room / line));
+		const replyRoom = room - shown.length * line - replyFrame;
+		const reply = story.reply ? fitText(context, fonts.body, story.reply, replySizes, replyRoom) : undefined;
+		const roomy = reply ? reply.size >= roomyReply && reply.lines.length * reply.line <= replyRoom : shown.length === lines.length;
+		return { scale, shown, reply, replyRoom, roomy };
+	}
+	const layouts = figureScales.map(layOut);
+	const { scale, shown, reply, replyRoom } = layouts.find(({ roomy }) => roomy) ?? layouts.at(-1)!;
+	const top = cardTop(scale);
+	const headTop = top + pad;
+	const cardHeight = cardFrame + shown.length * line;
+
+	wave(scale);
+	block(card.left, top, card.width, cardHeight, colors.card);
 	write(image.from, textLeft, headTop, fonts.body(28), colors.muted);
 	write(story.kind, textLeft + textWidth, headTop, fonts.body(28), colors.muted, 'right');
 	write(story.alias, textLeft, headTop + 40, fonts.title(40), colors.ink);
-	lines.forEach((text, index) => write(text, textLeft, headTop + cardHead + index * line, fonts.body(size), colors.ink));
+	shown.forEach((text, index) => write(text, textLeft, headTop + cardHead + index * line, fonts.body(size), colors.ink));
 
-	if (!replyLines.length) return;
-	const replyTop = card.top + cardHeight + replyGap;
-	block(card.left, replyTop, card.width, replyHead + card.pad * 1.5 + replyLines.length * line, green.ground);
-	write(image.reply, textLeft, replyTop + card.pad * 0.75, fonts.label(28), green.ink);
-	replyLines.forEach((text, index) => write(text, textLeft, replyTop + card.pad * 0.75 + replyHead + index * line, fonts.body(size), green.ink));
+	if (!reply) return;
+	const fits = Math.floor(replyRoom / reply.line);
+	const isCut = reply.lines.length > fits;
+	context.font = fonts.body(reply.size);
+	const replyLines = isCut && story.onWeb ? [...cutLines(context, reply.lines, fits - 1), image.more] : cutLines(context, reply.lines, fits);
+	const replyTop = top + cardHeight + replyGap;
+	const textTop = replyTop + replyPad;
+	block(card.left, replyTop, card.width, replyHead + replyPad * 2 + replyLines.length * reply.line, green.ground);
+	write(image.reply, textLeft, textTop, fonts.label(28), green.ink);
+	replyLines.forEach((text, index) => {
+		const font = text === image.more ? fonts.label : fonts.body;
+		write(text, textLeft, textTop + replyHead + index * reply.line, font(reply.size), green.ink);
+	});
 }

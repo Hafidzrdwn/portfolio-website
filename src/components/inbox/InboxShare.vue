@@ -7,7 +7,7 @@ import InboxButton from './InboxButton.vue';
 import InboxChoice from './InboxChoice.vue';
 
 const props = defineProps<{ title: string; copy: InboxCopy['share']; figure: string; fileName: string; draw: (canvas: HTMLCanvasElement, theme: StoryTheme, figure: HTMLImageElement) => Promise<void> }>();
-const emit = defineEmits<{ close: [] }>();
+const emit = defineEmits<{ close: []; shared: [] }>();
 
 const link = `${new URL(import.meta.env.SITE).origin}/id/messages/?utm_source=instagram`;
 const type = 'image/png';
@@ -45,6 +45,7 @@ async function share() {
 	const copying = copyText();
 	try {
 		await navigator.share({ files: [await file] });
+		emit('shared');
 	} catch (error) {
 		// Closing the share sheet is no failure.
 		if ((error as Error).name !== 'AbortError') return void (status.value = props.copy.shareFailed);
@@ -57,6 +58,7 @@ async function download() {
 	Object.assign(document.createElement('a'), { href, download: props.fileName }).click();
 	setTimeout(() => URL.revokeObjectURL(href), 10_000);
 	status.value = props.copy.downloaded;
+	emit('shared');
 }
 
 async function copyLink() {

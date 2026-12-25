@@ -1,11 +1,12 @@
 import { inboxCopy } from '@/data/inbox';
-import { card, green, startStory, storySize, textLeft, textWidth, type StoryTheme } from './story-canvas';
+import { card, cardTop, green, startStory, storySize, textLeft, textWidth, type StoryTheme } from './story-canvas';
 import { cutLines, wrapText } from './story-text';
 
 const titleHeight = 285;
 const lineHeight = 1.16;
 const field = { gap: 48, height: 124, inset: 14, button: 190 };
 const tapTop = 1210;
+const top = cardTop();
 
 function fitTitle(context: CanvasRenderingContext2D, font: (size: number) => string, text: string) {
 	for (let size = 80; ; size -= 4) {
@@ -13,19 +14,20 @@ function fitTitle(context: CanvasRenderingContext2D, font: (size: number) => str
 		const lines = wrapText(context, text, textWidth);
 		const line = size * lineHeight;
 		const fits = Math.floor(titleHeight / line);
-		if (lines.length <= fits || size <= 48) return { size, line, lines: cutLines(lines, fits) };
+		if (lines.length <= fits || size <= 48) return { size, line, lines: cutLines(context, lines, fits) };
 	}
 }
 
 /** Invites to /messages. The space between the arrow and the address is for the link sticker of Instagram. */
 export async function drawInvite(canvas: HTMLCanvasElement, theme: StoryTheme, figure: HTMLImageElement, text: string) {
 	const { image } = inboxCopy;
-	const { context, colors, fonts, write, block } = await startStory(canvas, theme, figure, image.orOpen);
+	const { context, colors, fonts, write, block, wave } = await startStory(canvas, theme, figure, image.orOpen);
 	const { size, line, lines } = fitTitle(context, fonts.title, text);
-	const fieldTop = card.top + card.pad + lines.length * line + field.gap;
+	const fieldTop = top + card.pad + lines.length * line + field.gap;
 
-	block(card.left, card.top, card.width, fieldTop + field.height + card.pad - card.top, colors.card);
-	lines.forEach((words, index) => write(words, textLeft, card.top + card.pad + index * line, fonts.title(size), colors.ink));
+	wave();
+	block(card.left, top, card.width, fieldTop + field.height + card.pad - top, colors.card);
+	lines.forEach((words, index) => write(words, textLeft, top + card.pad + index * line, fonts.title(size), colors.ink));
 	block(textLeft, fieldTop, textWidth, field.height, colors.field, 36);
 	write(image.placeholder, textLeft + 36, fieldTop + 44, fonts.body(34), colors.muted);
 	const buttonLeft = textLeft + textWidth - field.inset - field.button;
