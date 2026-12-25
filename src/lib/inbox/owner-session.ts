@@ -1,3 +1,4 @@
+import { base64Url } from '@/lib/base64-url';
 import { databaseUrl, post } from '@/lib/supabase';
 
 type Session = { access: string; refresh: string; expires: number };
@@ -6,8 +7,6 @@ const sessionKey = 'inbox-session';
 const verifierKey = 'inbox-verifier';
 const wantedKey = 'inbox-wanted';
 const inboxPath = '/inbox/';
-
-const base64Url = (bytes: Uint8Array) => btoa(String.fromCharCode(...bytes)).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '');
 
 function savedSession(): Session | undefined {
 	try {

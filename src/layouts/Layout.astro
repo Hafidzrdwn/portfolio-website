@@ -59,6 +59,7 @@ const { title = meta.title, description = meta.description, page } = Astro.props
 			})();
 		</script>
 		<ClientRouter />
+		<slot name="head" />
 	</head>
 	<body id="top">
 		<slot />

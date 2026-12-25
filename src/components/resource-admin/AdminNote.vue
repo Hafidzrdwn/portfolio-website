@@ -15,7 +15,7 @@ import AdminShare from './AdminShare.vue';
 import AdminTags from './AdminTags.vue';
 import AdminText from './AdminText.vue';
 
-const props = defineProps<{ copy: AdminCopy; figure: string; note?: OwnedNote; notes: NoteItem[] }>();
+const props = defineProps<{ copy: AdminCopy; figure: string; note?: OwnedNote; notes: NoteItem[]; isShared: boolean }>();
 
 const listPath = '/inbox/resources/';
 const keepPlace = (id: string) => history.replaceState(history.state, '', `${listPath}?note=${id}`);
@@ -43,7 +43,7 @@ async function remove() {
 	<div data-wide class="flex flex-col gap-6">
 		<a :href="listPath" class="tap-area w-fit text-14 font-medium text-muted transition-colors duration-150 ease-out hover:text-ink-strong" @click="back">← {{ copy.note.back }}</a>
 		<div v-if="isRestored || older" role="status" class="flex flex-wrap items-center justify-between gap-3 rounded-panel bg-success-soft px-4 py-3">
-			<p class="text-15 text-ink">{{ older ? copy.backup.older : copy.backup.restored }}</p>
+			<p class="text-15 text-ink">{{ copy.backup[older ? 'older' : isShared ? 'shared' : 'restored'] }}</p>
 			<div class="flex gap-2">
 				<ActionButton v-if="older" look="main" @click="restore(older)">{{ copy.backup.use }}</ActionButton>
 				<ActionButton @click="discard">{{ copy.backup.discard }}</ActionButton>

@@ -1,0 +1,23 @@
+---
+import DeadEndCells from '@/components/pages/DeadEndCells.astro';
+import Button from '@/components/ui/Button.astro';
+import { inboxCopy } from '@/data/inbox';
+import Layout from '@/layouts/Layout.astro';
+
+const { title, lead, retry } = inboxCopy.offline;
+---
+
+<!-- public/inbox/sw.js keeps this page on the device and shows it at the address that was asked for. -->
+<Layout title={title} lang="id">
+	<main class="page-x mx-auto flex min-h-dvh max-w-180 flex-col items-center justify-center gap-10 py-16 text-center">
+		<div class="flex w-full justify-center" aria-hidden="true"><DeadEndCells word="zzz" /></div>
+		<div class="flex flex-col gap-3">
+			<h1 class="font-display text-32 leading-[1.05] font-semibold tracking-[-0.54px] text-balance text-ink-strong lg:text-52 lg:tracking-[-0.83px]">{title}</h1>
+			<p class="text-16 leading-relaxed text-balance text-muted">{lead}</p>
+		</div>
+		<Button href="" size="touch" data-astro-reload>{retry}</Button>
+	</main>
+	<script is:inline>
+		addEventListener('online', () => location.reload());
+	</script>
+</Layout>

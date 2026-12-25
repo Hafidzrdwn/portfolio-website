@@ -42,6 +42,13 @@ export const inboxCopy = {
 			{ label: 'Dasbor Cloudinary', href: 'https://console.cloudinary.com/' },
 		],
 	},
+	install: { title: 'Instal aplikasi Inbox', lead: 'Buka pesan langsung dari layar utama.', start: 'Instal sekarang', later: 'Nanti' },
+	notify: {
+		label: 'Notifikasi pesan baru',
+		blocked: 'Izin notifikasi belum diberikan. Buka pengaturan situs di browser, izinkan notifikasi, lalu coba lagi.',
+		failed: 'Notifikasi gagal dinyalakan. Coba lagi beberapa menit lagi.',
+	},
+	offline: { title: 'Kamu sedang offline', lead: 'Pesan tidak disimpan di perangkat ini. Inbox terbuka lagi sendiri begitu internet kembali.', retry: 'Coba lagi' },
 	refresh: 'Muat ulang',
 	refreshing: 'Memuat pesan…',
 	fresh: { none: 'Tidak ada pesan baru.', some: '{count} pesan baru.', failed: 'Gagal memuat ulang.' },

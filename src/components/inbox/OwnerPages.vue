@@ -3,6 +3,7 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import AdminPage from '@/components/resource-admin/AdminPage.vue';
 import { inboxCopy } from '@/data/inbox';
 import { adminCopy } from '@/data/resource-admin';
+import { registerApp } from '@/lib/inbox/notify';
 import type { Kind } from '@/lib/messages/messages';
 import InboxBoard from './InboxBoard.vue';
 
@@ -14,7 +15,10 @@ const isResources = computed(() => new URL(place.value).pathname.startsWith('/in
 function follow() {
 	if (location.pathname.startsWith('/inbox')) place.value = location.href;
 }
-onMounted(() => document.addEventListener('astro:after-swap', follow));
+onMounted(() => {
+	document.addEventListener('astro:after-swap', follow);
+	registerApp();
+});
 onBeforeUnmount(() => document.removeEventListener('astro:after-swap', follow));
 </script>
 

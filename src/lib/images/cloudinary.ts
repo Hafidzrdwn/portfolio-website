@@ -1,3 +1,4 @@
+import { base64Url } from '../base64-url';
 import type { DatabaseEnv } from '../supabase-edge';
 import { maxSide, type StoredImage } from './limits';
 
@@ -5,7 +6,6 @@ import { maxSide, type StoredImage } from './limits';
 export type Env = DatabaseEnv & Record<'CLOUDINARY_CLOUD_NAME' | 'CLOUDINARY_API_KEY' | 'CLOUDINARY_API_SECRET', string | undefined>;
 
 const encoder = new TextEncoder();
-const base64Url = (bytes: Uint8Array) => btoa(String.fromCharCode(...bytes)).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '');
 const sha1 = async (text: string) => new Uint8Array(await crypto.subtle.digest('SHA-1', encoder.encode(text)));
 const hex = (bytes: Uint8Array) => [...bytes].map((byte) => byte.toString(16).padStart(2, '0')).join('');
 const timeout = () => AbortSignal.timeout(20_000);

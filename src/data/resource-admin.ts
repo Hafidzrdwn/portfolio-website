@@ -76,6 +76,7 @@ export const adminCopy = {
 		denied: 'Akun GitHub ini tidak punya akses.',
 	},
 	backup: {
+		shared: 'Isi yang kamu bagikan sudah masuk ke draf ini.',
 		restored: 'Perubahan yang belum tersimpan sudah dipulihkan.',
 		older: 'Browser ini menyimpan perubahan dari versi yang lebih lama.',
 		use: 'Pulihkan',

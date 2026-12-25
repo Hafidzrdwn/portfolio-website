@@ -61,6 +61,7 @@ The site opens at `http://localhost:4321`.
 | `PUBLIC_SUPABASE_URL` | Address of the Supabase project |
 | `PUBLIC_SUPABASE_PUBLISHABLE_KEY` | The publishable key, which is meant to be public |
 | `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | Only for the functions, set as secrets in Cloudflare Pages and never in the repository |
+| `PUSH_KEY` | Only for the functions, a secret as well. An ECDSA P-256 key, the parts `x`, `y` and `d` of its JWK joined by dots |
 
 The two `PUBLIC_` values can stay empty. The site then runs without visitor counts, statistics and messages. The secret key of Supabase is never needed and does not belong in this project.
 
@@ -129,6 +130,8 @@ Conventions:
 
 **Images.** The browser crops and shrinks an image, and sends it together with the text. A Cloudflare function checks it, stores it in Cloudinary and serves it from the site's own domain. Without the Cloudinary secrets the rest of the site still works.
 
+**Inbox as an app.** `/inbox` can be installed on a phone. `public/inbox` holds its manifest, icons and service worker, which only shows an offline page and notifications and never stores a message. After a new message the database calls `/api/push` with a ticket that works once, and the function wakes the devices of the owner. The push has no content.
+
 **Motion.** Animations follow the reduced motion setting of the visitor.
 
 ## Database
@@ -139,7 +142,7 @@ The files in `supabase/migrations` create everything the site needs. Run them in
 - Statistics are stored as totals per day. There is no list of visits. To count a person once a day, the address is mixed with a random value that is replaced every day.
 - A message is stored without a name or address. Its time is kept to the minute.
 
-To use the inbox with your own project, turn on GitHub login in Supabase Auth and replace the GitHub account number in `private.check_owner()` with yours.
+To use the inbox with your own project, turn on GitHub login in Supabase Auth and replace the GitHub account number in `private.check_owner()` with yours. For notifications, also replace the address of the site in `private.announce_message()`.
 
 ## Security
 

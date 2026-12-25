@@ -1,6 +1,7 @@
 import { onBeforeUnmount, onMounted, ref } from 'vue';
 import { dropAll, keptRef, type KeptName } from './kept';
 import { isLocked, refusalOf, type Refusal } from './owner-call';
+import { stopNotifying } from './notify';
 import { cleanImages } from './owner-images';
 import { finishLogin, logout } from './owner-session';
 import { warmTabs } from './owner-tabs';
@@ -42,6 +43,7 @@ export function useOwner<Data>(read: () => Promise<Data>, { keepAs, isLive = tru
 	}
 
 	async function leave() {
+		await stopNotifying();
 		await logout();
 		forget();
 		loginRefused.value = false;
@@ -52,13 +54,18 @@ export function useOwner<Data>(read: () => Promise<Data>, { keepAs, isLive = tru
 	onMounted(async () => {
 		loginRefused.value = !(await finishLogin());
 		document.addEventListener('visibilitychange', loadWhenBack);
+		// The worker calls when a notification arrives while the page is open.
+		navigator.serviceWorker?.addEventListener('message', loadWhenBack);
 		await load();
 		if (!data.value || refusal.value) return;
 		warmTabs();
 		if (!isCleaned) cleanImages();
 		isCleaned = true;
 	});
-	onBeforeUnmount(() => document.removeEventListener('visibilitychange', loadWhenBack));
+	onBeforeUnmount(() => {
+		document.removeEventListener('visibilitychange', loadWhenBack);
+		navigator.serviceWorker?.removeEventListener('message', loadWhenBack);
+	});
 
 	return { data, refusal, loginRefused, loading, load, leave };
 }

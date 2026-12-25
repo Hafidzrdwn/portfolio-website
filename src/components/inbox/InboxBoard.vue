@@ -12,7 +12,9 @@ import InboxCard from './InboxCard.vue';
 import InboxFilters from './InboxFilters.vue';
 import InboxGate from './InboxGate.vue';
 import InboxHeader from './InboxHeader.vue';
+import InboxInstall from './InboxInstall.vue';
 import InboxInvite from './InboxInvite.vue';
+import InboxNotify from './InboxNotify.vue';
 import InboxPicked from './InboxPicked.vue';
 import InboxQuestions from './InboxQuestions.vue';
 import InboxStory from './InboxStory.vue';
@@ -75,6 +77,8 @@ function pick(on: boolean) {
 	<InboxGate :copy="copy" :refusal="refusal" :login-refused="loginRefused" :has-data="!!messages" @leave="leave" @retry="load">
 		<div class="flex flex-col gap-6" :aria-busy="!messages">
 			<InboxHeader :copy="copy" page="messages" :loading="loading" @refresh="refresh" @leave="leave" />
+			<InboxInstall :copy="copy.install" />
+			<InboxNotify :copy="copy.notify" />
 			<div class="flex items-center justify-between gap-4 rounded-panel bg-success-soft p-4 sm:px-5">
 				<p class="text-15 leading-normal text-pretty text-ink">{{ copy.invite.lead }}</p>
 				<ActionButton look="main" class="shrink-0" @click="inviting = true">{{ copy.invite.open }}</ActionButton>
