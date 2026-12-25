@@ -1,19 +1,19 @@
 ---
 import { getRelativeLocaleUrl } from 'astro:i18n';
-import NoteHeart from '@/components/resources/NoteHeart.vue';
+import NoteCounts from '@/components/resources/NoteCounts.vue';
 import BackLink from '@/components/site/BackLink.astro';
 import SiteFooter from '@/components/site/SiteFooter.astro';
 import SiteNav from '@/components/site/SiteNav.astro';
 import SkipLink from '@/components/site/SkipLink.astro';
 import { troubleCopy } from '@/data/trouble';
-import { getLang, useTranslations } from '@/i18n';
+import { getLang, languages, useTranslations } from '@/i18n';
 import Layout from '@/layouts/Layout.astro';
 import { noteLook } from '@/lib/resources/note-look';
 import { notePath } from '@/lib/site/pages';
 
 // The words in double braces are filled in for each resource, see lib/resources/note-page.ts.
 const lang = getLang(Astro.currentLocale);
-const { note: t } = useTranslations(lang).resources;
+const { note: t, reads } = useTranslations(lang).resources;
 const button = 'group/copy grid min-h-11 cursor-pointer items-center rounded-lg px-4 text-center text-14 font-medium text-ink transition-[background-color,scale] duration-150 ease-out rim rim-border-strong hover:bg-bg-muted motion-safe:active:scale-96';
 ---
 
@@ -29,9 +29,12 @@ const button = 'group/copy grid min-h-11 cursor-pointer items-center rounded-lg 
 			</div>
 			<ul class="flex flex-wrap gap-2 empty:hidden" set:html="{{tags}}" />
 			<div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
-				<p class="flex flex-wrap gap-x-4 gap-y-1 text-14 text-muted" set:html="{{dates}}" />
+				<p class="flex flex-wrap gap-x-4 gap-y-1 text-14 text-muted">
+					<span class="contents" set:html="{{dates}}" />
+					<span id="note-reads" class="empty:hidden"></span>
+				</p>
 				<div class="flex gap-2">
-					<NoteHeart client:idle slug="{{slug}}" label={t.heart} />
+					<NoteCounts client:idle slug="{{slug}}" labels={{ heart: t.heart, reads }} locale={languages[lang].locale} />
 					<button type="button" data-copy="{{url}}" class={button}>
 						<span class="[grid-area:1/1] group-data-done/copy:invisible">{t.copyLink}</span>
 						<span class="invisible text-success-text [grid-area:1/1] group-data-done/copy:visible" aria-hidden="true">{t.copied}</span>

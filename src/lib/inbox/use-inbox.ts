@@ -3,7 +3,7 @@ import { useOwner } from './use-owner';
 
 /** The messages of the owner, and what the page can do with them. A change shows at once and is taken back when it does not arrive. */
 export function useInbox(onLoad: () => void) {
-	const { data: messages, ...owner } = useOwner(inboxMessages, { onLoad });
+	const { data: messages, ...owner } = useOwner(inboxMessages, { keepAs: 'messages', onLoad });
 
 	function change(id: string, changes: Partial<InboxMessage>) {
 		messages.value = messages.value?.map((message) => (message.id === id ? { ...message, ...changes } : message));

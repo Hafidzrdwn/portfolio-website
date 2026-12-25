@@ -1,12 +1,13 @@
 <script setup lang="ts">
-import { computed, onMounted, shallowRef } from 'vue';
+import { computed, onMounted } from 'vue';
 import Notice from '@/components/ui/Notice.vue';
 import type { InboxCopy } from '@/data/inbox';
+import { keptRef } from '@/lib/inbox/kept';
 import { isNear, readMeters, type Meter } from '@/lib/inbox/usage';
 
 const props = defineProps<{ copy: InboxCopy['usage'] }>();
 
-const meters = shallowRef<Meter[]>();
+const meters = keptRef<Meter[]>('meters');
 onMounted(async () => (meters.value = await readMeters()));
 
 const near = computed(() => meters.value?.filter(isNear) ?? []);

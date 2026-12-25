@@ -35,6 +35,7 @@ const news = ref('');
 const order = shallowRef<string[]>([]);
 const arrange = () => (order.value = orderOf(messages.value ?? [], sort.value));
 const { messages, refusal, loginRefused, loading, load, change, remove, read, save, shared, leave } = useInbox(arrange);
+arrange();
 watch(sort, arrange);
 watch([filter, sort], () => (count.value = step));
 

@@ -1,13 +1,6 @@
 ---
-import { getImage } from 'astro:assets';
-import contactWave from '@/assets/contact-wave.png';
-import AdminPage from '@/components/resource-admin/AdminPage.vue';
 import { adminCopy } from '@/data/resource-admin';
 import InboxLayout from '@/layouts/InboxLayout.astro';
-
-const figure = await getImage({ src: contactWave, width: contactWave.width, format: 'webp' });
 ---
 
-<InboxLayout title={adminCopy.title}>
-	<AdminPage client:only="vue" copy={adminCopy} figure={figure.src} />
-</InboxLayout>
+<InboxLayout title={adminCopy.title} />

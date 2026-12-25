@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { dayOf, type ListedResource } from '@/lib/resources/resources';
+import CountMark from '@/components/ui/CountMark.vue';
+import { dayOf, type ListedResource, type ResourcesCopy } from '@/lib/resources/resources';
 
-defineProps<{ resource: ListedResource; locale: string; href: string }>();
+defineProps<{ resource: ListedResource; copy: ResourcesCopy; locale: string; href: string }>();
 </script>
 
 <template>
@@ -12,6 +13,10 @@ defineProps<{ resource: ListedResource; locale: string; href: string }>();
 		</span>
 		<span class="flex flex-wrap items-center gap-x-3 gap-y-1 text-13 text-muted lg:max-w-60 lg:flex-col lg:items-end lg:pt-1 lg:text-right">
 			<time :datetime="resource.sharedAt" class="tabular-nums">{{ dayOf(resource.sharedAt, locale) }}</time>
+			<span v-if="resource.reads || resource.hearts" class="flex gap-x-3">
+				<CountMark v-if="resource.reads" icon="eye" :count="resource.reads" :label="copy.reads" :locale="locale" />
+				<CountMark v-if="resource.hearts" icon="heart" :count="resource.hearts" :label="copy.hearts" :locale="locale" />
+			</span>
 			<span v-if="resource.tags.length" class="flex flex-wrap gap-x-2.5 lg:justify-end"><span v-for="tag in resource.tags" :key="tag">#{{ tag }}</span></span>
 		</span>
 	</a>

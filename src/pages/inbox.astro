@@ -1,15 +1,6 @@
 ---
-import { getImage } from 'astro:assets';
-import contactWave from '@/assets/contact-wave.png';
-import InboxBoard from '@/components/inbox/InboxBoard.vue';
 import { inboxCopy } from '@/data/inbox';
-import { useTranslations } from '@/i18n';
 import InboxLayout from '@/layouts/InboxLayout.astro';
-
-const { form } = useTranslations('id').messages;
-const figure = await getImage({ src: contactWave, width: contactWave.width, format: 'webp' });
 ---
 
-<InboxLayout title={inboxCopy.title}>
-	<InboxBoard client:only="vue" copy={inboxCopy} kindNames={form.kinds} figure={figure.src} />
-</InboxLayout>
+<InboxLayout title={inboxCopy.title} />

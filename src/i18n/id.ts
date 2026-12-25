@@ -514,6 +514,8 @@ export const id = {
     noMatch: 'Tidak ada yang cocok dengan pencarianmu.',
     reset: 'Tampilkan semua',
     error: 'Resources gagal dimuat.',
+    reads: 'Dibaca',
+    hearts: 'Suka',
     note: { back: 'Semua resources', copyLink: 'Salin tautan', copied: 'Tersalin', share: 'Bagikan', heart: 'Sukai catatan ini' },
   },
   community: {

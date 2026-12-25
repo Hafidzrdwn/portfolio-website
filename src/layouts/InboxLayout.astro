@@ -1,16 +1,22 @@
 ---
+import { getImage } from 'astro:assets';
+import contactWave from '@/assets/contact-wave.png';
+import OwnerPages from '@/components/inbox/OwnerPages.vue';
 import Wordmark from '@/components/ui/Wordmark.astro';
+import { useTranslations } from '@/i18n';
 import Layout from './Layout.astro';
 
 interface Props {
 	title: string;
 }
 
+const { form } = useTranslations('id').messages;
+const figure = await getImage({ src: contactWave, width: contactWave.width, format: 'webp' });
 ---
 
 <Layout title={Astro.props.title} lang="id">
 	<main class="mx-auto flex min-h-dvh max-w-225 flex-col gap-8 px-5 pt-6 pb-20 has-data-wide:max-w-300 lg:pt-10">
 		<a href="/id/" class="w-fit"><Wordmark class="text-24"><span class="pb-2 pl-0.5"><span class="block size-2 rounded-2xs bg-success"></span></span></Wordmark></a>
-		<slot />
+		<OwnerPages client:only="vue" transition:persist="owner-pages" kindNames={form.kinds} figure={figure.src} />
 	</main>
 </Layout>

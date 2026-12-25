@@ -516,6 +516,8 @@ export const en: Dictionary = {
     noMatch: 'Nothing matches your search.',
     reset: 'Show everything',
     error: 'The resources could not be loaded.',
+    reads: 'Reads',
+    hearts: 'Likes',
     note: { back: 'All resources', copyLink: 'Copy link', copied: 'Copied', share: 'Share', heart: 'Like this note' },
   },
   community: {

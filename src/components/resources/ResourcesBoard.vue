@@ -55,7 +55,7 @@ function reset() {
 				<ActionButton @click="reset">{{ copy.reset }}</ActionButton>
 			</div>
 			<ul v-else class="border-b border-border">
-				<li v-for="resource in listed" :key="resource.slug" class="border-t border-border"><ResourcesRow :resource="resource" :locale="locale" :href="`${home.replace(/\/$/, '')}/${resource.slug}/`" /></li>
+				<li v-for="resource in listed" :key="resource.slug" class="border-t border-border"><ResourcesRow :resource="resource" :copy="copy" :locale="locale" :href="`${home.replace(/\/$/, '')}/${resource.slug}/`" /></li>
 			</ul>
 		</template>
 	</div>

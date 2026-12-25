@@ -12,7 +12,7 @@ import DeadEnd from '@/components/pages/DeadEnd.astro';
 	document.addEventListener('astro:page-load', async () => {
 		const slug = location.pathname.match(/\/resources\/([^/]+)\/?$/)?.[1];
 		if (!slug || !slugShape.test(slug) || !document.querySelector('[data-dead-end="notFound"]')) return;
-		if (typeof (await ask<number | null>('read_resource', { slug, counts: false })) !== 'number') return;
+		if (!(await ask<object | null>('open_resource', { slug, counts: false }))) return;
 		const page = new DOMParser().parseFromString(await (await fetch('/away/')).text(), 'text/html');
 		document.querySelector('main')!.replaceWith(page.querySelector('main')!);
 		document.title = document.querySelector(`main [lang="${document.documentElement.lang}"] h1`)!.textContent!;

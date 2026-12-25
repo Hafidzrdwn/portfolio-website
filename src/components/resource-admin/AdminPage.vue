@@ -3,7 +3,8 @@ import InboxGate from '@/components/inbox/InboxGate.vue';
 import type { AdminCopy } from '@/data/resource-admin';
 import { isLocked } from '@/lib/inbox/owner-call';
 import { useOwner } from '@/lib/inbox/use-owner';
-import { ownedNote, ownedNotes } from '@/lib/resources/owner-resources';
+import { notesPage, type NotesPage } from '@/lib/inbox/owner-tabs';
+import { ownedNote } from '@/lib/resources/owner-resources';
 import AdminList from './AdminList.vue';
 import AdminNote from './AdminNote.vue';
 
@@ -11,12 +12,13 @@ defineProps<{ copy: AdminCopy; figure: string }>();
 
 /** The address says what is open, so a refresh and the back button keep the place. */
 const id = new URLSearchParams(location.search).get('note');
-const { data, refusal, loginRefused, loading, load, leave } = useOwner(
+const { data, refusal, loginRefused, loading, load, leave } = useOwner<NotesPage>(
 	async () => {
-		const [notes, note] = await Promise.all([ownedNotes(), id && id !== 'new' ? ownedNote(id) : null]);
-		return { notes, note };
+		const [page, note] = await Promise.all([notesPage(), id && id !== 'new' ? ownedNote(id) : null]);
+		return { ...page, note };
 	},
-	{ isLive: !id },
+	// An open resource always starts from the database, or old text could be saved over newer text.
+	{ keepAs: id ? undefined : 'resources', isLive: !id },
 );
 </script>
 
