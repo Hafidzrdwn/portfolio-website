@@ -10,7 +10,7 @@ import InboxShare from './InboxShare.vue';
 const props = defineProps<{ messages: InboxMessage[]; copy: InboxCopy; kindNames: Record<Kind, string>; figure: string }>();
 defineEmits<{ close: []; shared: [] }>();
 
-const questions = props.messages.map(({ alias, kind, body }) => ({ alias: aliasName(alias, 'id'), kind: props.kindNames[kind], body }));
+const questions = props.messages.map(({ alias, kind, body, sentAt }) => ({ alias: aliasName(alias, 'id'), kind: props.kindNames[kind], body, sentAt }));
 const draw = (canvas: HTMLCanvasElement, theme: StoryTheme, figure: HTMLImageElement) => drawQuestions(canvas, theme, figure, questions);
 </script>
 

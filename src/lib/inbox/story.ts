@@ -1,8 +1,8 @@
 import { inboxCopy } from '@/data/inbox';
-import { card, cardsEnd, cardTop, figureScales, green, startStory, textLeft, textWidth, type StoryTheme } from './story-canvas';
+import { card, cardsEnd, cardTop, figureScales, green, startStory, storyTime, textLeft, textWidth, timeSize, type StoryTheme } from './story-canvas';
 import { cutLines, fitText } from './story-text';
 
-export type Story = { alias: string; kind: string; body: string; reply?: string; image?: string; onWeb: boolean };
+export type Story = { alias: string; kind: string; body: string; sentAt: string; reply?: string; repliedAt?: string; image?: string; onWeb: boolean };
 
 const pad = 46;
 const cardHead = 116;
@@ -15,7 +15,7 @@ const messageHeight = 230;
 const messageLinesWithReply = 6;
 const replySizes = { largest: 40, smallest: 32 };
 const roomyReply = 36;
-const picture = { gap: 24, least: 320, radius: 28 };
+const picture = { gap: 24, least: 240, radius: 28 };
 
 async function loadPicture(address: string) {
 	const image = Object.assign(new Image(), { src: address });
@@ -51,7 +51,7 @@ export async function drawStory(canvas: HTMLCanvasElement, theme: StoryTheme, fi
 	wave(scale);
 	block(card.left, top, card.width, cardHeight, colors.card);
 	write(image.from, textLeft, headTop, fonts.body(28), colors.muted);
-	write(story.kind, textLeft + textWidth, headTop, fonts.body(28), colors.muted, 'right');
+	write(`${story.kind} · ${storyTime(story.sentAt)}`, textLeft + textWidth, headTop + 3, fonts.body(timeSize), colors.muted, 'right');
 	write(story.alias, textLeft, headTop + 40, fonts.title(40), colors.ink);
 	shown.forEach((text, index) => write(text, textLeft, headTop + cardHead + index * line, fonts.body(size), colors.ink));
 
@@ -61,11 +61,13 @@ export async function drawStory(canvas: HTMLCanvasElement, theme: StoryTheme, fi
 	const pictureTop = textHeight && textHeight + picture.gap;
 	const shrink = photo ? Math.min(textWidth / photo.naturalWidth, (replyRoom - pictureTop) / photo.naturalHeight) : 0;
 	const [photoWidth, photoHeight] = photo ? [photo.naturalWidth * shrink, photo.naturalHeight * shrink] : [0, 0];
+	const contentHeight = photo ? pictureTop + photoHeight : textHeight;
 
 	const replyTop = top + cardHeight + replyGap;
 	const textTop = replyTop + replyPad;
-	block(card.left, replyTop, card.width, replyHead + replyPad * 2 + (photo ? pictureTop + photoHeight : textHeight), green.ground);
+	block(card.left, replyTop, card.width, replyFrame - replyGap + contentHeight, green.ground);
 	write(image.reply, textLeft, textTop, fonts.label(28), green.ink);
+	if (story.repliedAt) write(storyTime(story.repliedAt), textLeft + textWidth, textTop + 3, fonts.body(timeSize), green.muted, 'right');
 	replyLines.forEach((text, index) => {
 		const font = text === image.more ? fonts.label : fonts.body;
 		write(text, textLeft, textTop + replyHead + index * reply!.line, font(reply!.size), green.ink);
@@ -80,8 +82,8 @@ export async function drawStory(canvas: HTMLCanvasElement, theme: StoryTheme, fi
 	context.restore();
 
 	function cutReply({ size, line, lines }: NonNullable<typeof reply>) {
-		const fits = Math.floor(textRoom / line);
+		const fits = Math.max(1, Math.floor(textRoom / line));
 		context.font = fonts.body(size);
-		return lines.length > fits && story.onWeb ? [...cutLines(context, lines, fits - 1), image.more] : cutLines(context, lines, fits);
+		return lines.length > fits && fits > 1 && story.onWeb ? [...cutLines(context, lines, fits - 1), image.more] : cutLines(context, lines, fits);
 	}
 }

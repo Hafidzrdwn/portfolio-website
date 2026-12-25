@@ -1,8 +1,8 @@
 import { inboxCopy } from '@/data/inbox';
-import { card, cardsEnd, cardTop, figureScales, startStory, textLeft, textWidth, type StoryTheme } from './story-canvas';
+import { card, cardsEnd, cardTop, figureScales, startStory, storyTime, textLeft, textWidth, timeSize, type StoryTheme } from './story-canvas';
 import { cutLines, fitText } from './story-text';
 
-export type Question = { alias: string; kind: string; body: string };
+export type Question = { alias: string; kind: string; body: string; sentAt: string };
 
 export const maxQuestions = 4;
 const sizes = { largest: 46, smallest: 32 };
@@ -37,8 +37,8 @@ export async function drawQuestions(canvas: HTMLCanvasElement, theme: StoryTheme
 	texts.forEach((lines, index) => {
 		const height = head + pad * 2 + lines.length * line;
 		block(card.left, top, card.width, height, colors.card, 44);
-		write(questions[index].alias, textLeft, top + pad, fonts.label(28), colors.muted);
-		write(questions[index].kind, textLeft + textWidth, top + pad, fonts.body(28), colors.muted, 'right');
+		write(questions[index].alias, textLeft, top + pad, fonts.label(26), colors.muted);
+		write(`${questions[index].kind} · ${storyTime(questions[index].sentAt)}`, textLeft + textWidth, top + pad + 1, fonts.body(timeSize), colors.muted, 'right');
 		lines.forEach((text, row) => write(text, textLeft, top + pad + head + row * line, fonts.body(size), colors.ink));
 		top += height + gap;
 	});

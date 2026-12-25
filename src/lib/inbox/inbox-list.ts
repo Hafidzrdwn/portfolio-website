@@ -6,6 +6,7 @@ export const views = {
 	all: () => true,
 	unread: ({ read }: InboxMessage) => !read,
 	unanswered: (message: InboxMessage) => !hasReply(message),
+	image: ({ bodyImage }: InboxMessage) => !!bodyImage,
 	saved: ({ saved }: InboxMessage) => saved,
 	shown: ({ shown }: InboxMessage) => shown,
 	shared: ({ shared }: InboxMessage) => shared,

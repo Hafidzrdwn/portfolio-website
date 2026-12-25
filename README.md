@@ -140,10 +140,10 @@ To use the inbox with your own project, turn on GitHub login in Supabase Auth an
 
 - Each build writes a content security policy that allows only the inline scripts it contains. `public/_headers` adds the remaining headers.
 - The database accepts 120 requests a minute from one address.
-- Messages are limited to 5 a day per person and 200 a day in total. Links are refused.
+- Messages are limited to 5 a day per person and 200 a day in total. Links are refused. A message can carry one image, 3 a day per person and 20 a day for all visitors.
 - The inbox opens for one GitHub account. The database checks this on every request, not the page.
-- Formatted text is stored as data, never as HTML. Links have to be https and are checked in the editor, the database and the page.
-- Images are limited to 1.5 MB, 30 a day and 500 in total. Each upload needs a ticket that works once, and stored images open only through signed addresses.
+- Formatted text is stored as data, never as HTML. The editor and the database only let bold, italic and lists through.
+- Images are limited to 1.5 MB, 30 a day and 500 in total. Each upload needs a ticket that works once, and stored images open only through signed addresses. A visitor never gets the address of an image. Images of visitors are deleted after 30 days unless the message is shown or saved.
 - Only the publishable key reaches the browser. `.env` is ignored by Git.
 
 ## Deployment

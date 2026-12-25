@@ -42,7 +42,13 @@ export async function onRequestPost({ request, env, params }: Context) {
 	const file = await readUpTo(request.body, maxBytes);
 	if (!file) return refuse(413);
 	if (!isPicture(file)) return refuse(415);
-	if (!(await askDatabase<boolean>(env, 'redeem_image', { ticket: params.name }))) return refuse(403);
-	const stored = await storeImage(env, params.name, file);
-	return stored ? Response.json(stored, { headers: { 'Cache-Control': 'no-store' } }) : refuse(502);
+	const ticket = params.name;
+	const uploader = await askDatabase<'guest' | 'owner' | null>(env, 'redeem_image', { ticket });
+	if (!uploader) return refuse(403);
+	const stored = await storeImage(env, ticket, file);
+	if (!stored) return refuse(502);
+	const { signature, width, height } = stored;
+	if (!(await askDatabase<boolean>(env, 'store_image', { ticket, signature, width, height }))) return refuse(502);
+	// With its address a stranger could use the site to host pictures, so only the owner gets it.
+	return Response.json(uploader === 'owner' ? stored : { id: ticket, width, height }, { headers: { 'Cache-Control': 'no-store' } });
 }

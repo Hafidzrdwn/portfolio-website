@@ -8,7 +8,7 @@ const palettes = {
 	dark: { ground: '#0d0d0d', glow: '#14532d', card: '#ffffff', field: '#f1f3f2', ink: '#111111', muted: '#6b6b6b', outside: '#ffffff', outsideMuted: '#ffffffb3' },
 	light: { ground: '#f4f7f5', glow: '#a7e3bc', card: '#0d0d0d', field: '#262626', ink: '#ffffff', muted: '#b3b3b3', outside: '#111111', outsideMuted: '#4b5563' },
 };
-export const green = { ground: '#22c55e', ink: '#052e16' };
+export const green = { ground: '#22c55e', ink: '#052e16', muted: '#052e16bf' };
 
 // Instagram covers about 250px at the top and 340px at the bottom with its own controls.
 const figure = { top: 250, width: 400, height: 320 };
@@ -20,6 +20,8 @@ export const textLeft = card.left + card.pad;
 export const textWidth = card.width - card.pad * 2;
 const footerTop = 1470;
 export const cardsEnd = footerTop - 60;
+export const timeSize = 24;
+export const storyTime = (iso: string) => new Date(iso).toLocaleString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jakarta' });
 
 const familyOf = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(`--font-${name}`).trim();
 

@@ -2,7 +2,7 @@
 import { nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue';
 import InboxButton from '@/components/inbox/InboxButton.vue';
 import InboxChoice from '@/components/inbox/InboxChoice.vue';
-import type { EditorCopy } from '@/data/inbox';
+import type { EditorCopy } from '@/data/editor';
 import { areaOf, cut, maxZoom, paint, ratios, type Point, type Ratio, type View } from '@/lib/images/crop';
 
 const props = defineProps<{ picture: ImageBitmap; copy: EditorCopy['crop'] }>();

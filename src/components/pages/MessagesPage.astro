@@ -6,6 +6,7 @@ import CommunityPage from './CommunityPage.astro';
 import MessagesForm from '@/components/messages/MessagesForm.vue';
 import MessagesWall from '@/components/messages/MessagesWall.vue';
 import WavingFigure from '@/components/ui/WavingFigure.astro';
+import { editorCopy } from '@/data/editor';
 
 const lang = getLang(Astro.currentLocale);
 const { messages: t } = useTranslations(lang);
@@ -25,7 +26,7 @@ const promises = [
 			<div class="absolute top-0 right-6 h-24 w-30 overflow-hidden" aria-hidden="true">
 				<WavingFigure width={120} />
 			</div>
-			<MessagesForm client:idle copy={t.form} lang={lang} />
+			<MessagesForm client:idle copy={t.form} editorCopy={editorCopy[lang]} lang={lang} />
 		</div>
 		<ul class="flex max-w-110 flex-col gap-4">
 			{

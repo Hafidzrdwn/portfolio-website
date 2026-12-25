@@ -135,16 +135,21 @@
   }
 
   & li::marker {
-    color: var(--color-muted);
+    color: var(--pf-text-muted);
   }
 
   & strong {
     font-weight: 600;
   }
+}
 
-  & a {
-    text-decoration: underline;
-    text-decoration-color: var(--color-success);
-    text-underline-offset: 0.2em;
-  }
+/* A sheet of paper stays white in both themes, so everything on it takes the light colors. */
+@utility on-paper {
+  --pf-ink: var(--pf-paper-ink);
+  --pf-ink-strong: var(--pf-paper-ink);
+  --pf-text-muted: #5c5c5c;
+  --pf-bg-muted: #f3f4f6;
+  --pf-border: #e5e7eb;
+  --pf-inverse: var(--pf-paper-ink);
+  --pf-on-inverse: var(--pf-paper);
 }

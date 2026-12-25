@@ -1,3 +1,5 @@
+import { editorCopy } from './editor';
+
 /** Only the owner sees this page, so it exists in Indonesian alone. */
 export const inboxCopy = {
 	title: 'Inbox',
@@ -16,7 +18,7 @@ export const inboxCopy = {
 	refresh: 'Muat ulang',
 	refreshing: 'Memuat pesan…',
 	fresh: { none: 'Tidak ada pesan baru.', some: '{count} pesan baru.', failed: 'Gagal memuat ulang. Coba lagi.' },
-	views: { all: 'Semua', unread: 'Belum dibaca', unanswered: 'Belum dibalas', saved: 'Tersimpan', shown: 'Tampil di web', shared: 'Sudah dibagikan' },
+	views: { all: 'Semua', unread: 'Belum dibaca', unanswered: 'Belum dibalas', image: 'Ada gambar', saved: 'Tersimpan', shown: 'Tampil di web', shared: 'Sudah dibagikan' },
 	viewLabel: 'Tampilkan',
 	kindLabel: 'Jenis pesan',
 	anyKind: 'Semua jenis',
@@ -35,6 +37,7 @@ export const inboxCopy = {
 		keep: 'Simpan pesan',
 		reply: 'Balasan',
 		placeholder: 'Tulis balasan, boleh dikosongkan',
+		tooLong: 'Teksnya terlalu panjang. Ringkas dulu sebelum disimpan.',
 		save: 'Simpan balasan',
 		saved: 'Tersimpan',
 		saveFailed: 'Gagal disimpan, coba lagi.',
@@ -45,29 +48,20 @@ export const inboxCopy = {
 		yes: 'Ya, hapus',
 		no: 'Batal',
 	},
+	guestImage: {
+		has: 'Ada gambar',
+		label: 'Gambar dari pengirim',
+		reveal: 'Lihat',
+		open: 'Lihat gambar dari pengirim',
+		close: 'Tutup',
+		note: 'Dihapus otomatis setelah 30 hari, kecuali pesannya tampil di web atau disimpan.',
+	},
 	editor: {
-		toolbar: 'Format teks',
-		tools: { bold: 'Tebal', italic: 'Miring', link: 'Tautan', bullets: 'Daftar poin', numbers: 'Daftar bernomor', image: 'Tambah gambar' },
-		link: { label: 'Alamat tautan', set: 'Pasang', remove: 'Lepas', refused: 'Alamat harus lengkap dan diawali https.' },
-		tooLong: 'Teksnya terlalu panjang. Ringkas dulu sebelum disimpan.',
-		image: 'Gambar',
-		remove: 'Hapus gambar',
-		closeImage: 'Tutup',
-		sending: 'Mengirim…',
-		crop: {
-			title: 'Potong gambar',
-			hint: 'Geser gambar untuk mengatur posisi, cubit atau pakai penggeser untuk memperbesar.',
-			zoom: 'Perbesar',
-			ratio: 'Bentuk',
-			ratios: { wide: 'Mendatar 4:3', square: 'Persegi 1:1' },
-			cancel: 'Batal',
-			done: 'Pakai gambar',
-		},
+		...editorCopy.id,
 		problems: {
+			...editorCopy.id.problems,
 			full: 'Jatah gambar sudah penuh. Hapus dulu balasan lama yang bergambar.',
 			limit: 'Batas 30 gambar per hari sudah tercapai. Coba lagi besok.',
-			unreadable: 'Gambar ini tidak bisa dibaca. Pakai JPG, PNG, atau WebP.',
-			failed: 'Gambar gagal dikirim. Coba lagi.',
 		},
 	},
 	story: { title: 'Bagikan ke story', withReply: 'Sertakan balasan', withImage: 'Sertakan gambar', whichImage: 'Gambar yang dipakai', noReply: 'Pesan ini belum punya balasan.' },
@@ -116,4 +110,3 @@ export const inboxCopy = {
 };
 
 export type InboxCopy = typeof inboxCopy;
-export type EditorCopy = InboxCopy['editor'];

@@ -5,7 +5,7 @@ import RichText from '@/components/rich-text/RichText.vue';
 import { aliasName } from '@/data/aliases';
 import type { Lang } from '@/i18n';
 import { giveHeart, takeHeart } from '@/lib/messages/hearts';
-import { hasReply, kindDot, replyBlocksOf, type MessagesCopy, type ShownMessage } from '@/lib/messages/messages';
+import { bodyBlocksOf, hasReply, kindDot, replyBlocksOf, type MessagesCopy, type ShownMessage } from '@/lib/messages/messages';
 
 const props = defineProps<{ message: ShownMessage; copy: MessagesCopy; lang: Lang; locale: string; receipt?: string }>();
 
@@ -43,7 +43,8 @@ async function toggle() {
 				{{ copy.form.kinds[message.kind] }}
 			</p>
 		</header>
-		<p class="text-15 leading-[1.6] wrap-anywhere whitespace-pre-line text-ink">{{ message.body }}</p>
+		<RichText :blocks="bodyBlocksOf(message)" class="text-15 leading-[1.6] text-ink" />
+		<ImageStrip v-if="message.bodyImage" :images="[message.bodyImage]" :label="copy.wall.bodyImage" :close="copy.wall.closeImage" />
 		<div v-if="hasReply(message)" class="flex flex-col gap-2 rounded-xl bg-success-soft px-4 py-3">
 			<p class="text-12 font-semibold text-success-text">{{ copy.wall.reply }}</p>
 			<RichText v-if="message.reply" :blocks="replyBlocksOf(message)" class="-mt-1 text-14 leading-[1.6] text-ink" />

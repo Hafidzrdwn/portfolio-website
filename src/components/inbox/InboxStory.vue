@@ -18,8 +18,8 @@ const withImage = ref(false);
 const { replyImages } = props.message;
 const pickedImage = ref(replyImages[0]);
 const draw = computed(() => {
-	const { alias, body, reply, shown } = props.message;
-	const story = { alias: aliasName(alias, 'id'), kind: props.kindName, body, reply: (withReply.value && reply) || undefined, image: withReply.value && withImage.value ? imageUrl(pickedImage.value) : undefined, onWeb: shown };
+	const { alias, body, sentAt, reply, repliedAt, shown } = props.message;
+	const story = { alias: aliasName(alias, 'id'), kind: props.kindName, body, sentAt, reply: (withReply.value && reply) || undefined, repliedAt: repliedAt ?? undefined, image: withReply.value && withImage.value ? imageUrl(pickedImage.value) : undefined, onWeb: shown };
 	return (canvas: HTMLCanvasElement, theme: StoryTheme, figure: HTMLImageElement) => drawStory(canvas, theme, figure, story);
 });
 </script>

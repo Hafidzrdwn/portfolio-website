@@ -425,9 +425,9 @@ export const id = {
     title: 'Bebas bicara,\ntetap anonim.',
     lead: 'Sapaan, saran, kritik, atau nasihat. Semua pesan kubaca sendiri.',
     promises: {
-      anonymous: 'Nama, email, dan alamat IP tidak disimpan bersama pesanmu. Di inbox, aku hanya melihat isi dan jenisnya.',
-      private: 'Pesan masuk ke inbox pribadiku dulu. Hanya yang kupilih yang tampil di halaman ini.',
-      limit: 'Maksimal 5 pesan per orang setiap hari dan tanpa tautan, supaya bebas dari spam.',
+      anonymous: 'Nama, email, dan alamat IP tidak disimpan bersama pesanmu. Di inbox, aku hanya melihat isi, jenis, dan gambarnya. Lokasi dan data kamera di foto ikut dihapus.',
+      private: 'Pesan masuk ke inbox pribadiku dulu. Hanya yang kupilih yang tampil di halaman ini, dan gambar lainnya dihapus setelah 30 hari.',
+      limit: 'Maksimal 5 pesan per orang setiap hari, masing-masing boleh dengan satu gambar, dan tanpa tautan supaya bebas dari spam.',
     },
     form: {
       title: 'Kirimi aku pesan anonim',
@@ -460,6 +460,7 @@ export const id = {
       trap: 'Biarkan kosong',
       errors: {
         length: 'Tulis minimal dua huruf dulu.',
+        long: 'Pesanmu terlalu panjang. Maksimal 500 karakter.',
         link: 'Tautan tidak bisa dikirim lewat sini. Hapus tautannya, lalu kirim lagi.',
         limit: 'Kamu sudah mengirim 5 pesan hari ini. Besok bisa menulis lagi.',
         full: 'Inbox-ku penuh untuk hari ini. Coba lagi besok.',
@@ -477,6 +478,7 @@ export const id = {
       lead: 'Pesan yang kupilih untuk tampil di sini, sebagian dengan balasanku.',
       reply: 'Balasan Hafidz',
       image: 'Gambar di balasan',
+      bodyImage: 'Gambar di pesan',
       closeImage: 'Tutup',
       heart: 'Sukai pesan ini',
       more: 'Tampilkan lagi',

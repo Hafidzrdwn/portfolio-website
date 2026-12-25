@@ -427,9 +427,9 @@ export const en: Dictionary = {
     title: 'Say it freely,\nstay anonymous.',
     lead: 'A greeting, an idea, criticism or advice. I read every message myself.',
     promises: {
-      anonymous: 'No name, email or IP address is stored with your message. My inbox shows only the text and its type.',
-      private: 'It goes to my private inbox first. Only the ones I pick appear on this page.',
-      limit: 'Up to 5 messages per person a day, and no links, to keep spam out.',
+      anonymous: 'No name, email or IP address is stored with your message. My inbox shows only the text, its type and the image. The location and camera details in a photo are removed.',
+      private: 'It goes to my private inbox first. Only the ones I pick appear on this page, and the other images are deleted after 30 days.',
+      limit: 'Up to 5 messages per person a day, each with one image at most, and no links, to keep spam out.',
     },
     form: {
       title: 'Send me an anonymous message',
@@ -462,6 +462,7 @@ export const en: Dictionary = {
       trap: 'Leave this empty',
       errors: {
         length: 'Write at least two characters first.',
+        long: 'Your message is too long. The limit is 500 characters.',
         link: 'Links can’t be sent here. Remove the link, then send it again.',
         limit: 'You’ve sent 5 messages today. You can write again tomorrow.',
         full: 'My inbox is full for today. Please try again tomorrow.',
@@ -479,6 +480,7 @@ export const en: Dictionary = {
       lead: 'Messages I picked to show here, some with my reply.',
       reply: 'Hafidz replied',
       image: 'Image in the reply',
+      bodyImage: 'Image in the message',
       closeImage: 'Close',
       heart: 'Like this message',
       more: 'Show more',

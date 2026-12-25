@@ -1,5 +1,6 @@
 /** Shared by the browser, which prepares a picture, and by the server function, which checks it again. */
-export type StoredImage = { id: string; signature: string; width: number; height: number };
+/** A visitor never learns the signature and sees a preview instead. */
+export type StoredImage = { id: string; signature: string; width: number; height: number; preview?: string };
 
 export const maxBytes = 1.5 * 1024 * 1024;
 export const maxSide = 1600;

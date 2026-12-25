@@ -1,12 +1,7 @@
 import { Schema, type Mark, type Node } from 'prosemirror-model';
-import { safeLink, type Block, type Run } from './blocks';
+import type { Block, Run } from './blocks';
 
-function hrefOf(link: HTMLElement) {
-	const href = safeLink(link.getAttribute('href') ?? '');
-	return href ? { href } : undefined;
-}
-
-/** Whatever is pasted, only these parts survive. */
+/** Whatever is pasted, only these parts survive. A link turns into its words. */
 export const schema = new Schema({
 	nodes: {
 		doc: { content: 'block+' },
@@ -17,22 +12,13 @@ export const schema = new Schema({
 		text: {},
 	},
 	marks: {
-		link: {
-			attrs: { href: {} },
-			inclusive: false,
-			parseDOM: [{ tag: 'a[href]', getAttrs: (link) => hrefOf(link) ?? false }],
-			toDOM: ({ attrs }) => ['a', { href: attrs.href }, 0],
-		},
 		bold: { parseDOM: [{ tag: 'strong' }, { tag: 'b' }], toDOM: () => ['strong', 0] },
 		italic: { parseDOM: [{ tag: 'em' }, { tag: 'i' }], toDOM: () => ['em', 0] },
 	},
 });
 export const { nodes, marks } = schema;
 
-function marksOf({ bold, italic, link }: Run): Mark[] {
-	const href = link && safeLink(link);
-	return [...(href ? [marks.link.create({ href })] : []), ...(bold ? [marks.bold.create()] : []), ...(italic ? [marks.italic.create()] : [])];
-}
+const marksOf = ({ bold, italic }: Run): Mark[] => [...(bold ? [marks.bold.create()] : []), ...(italic ? [marks.italic.create()] : [])];
 const paragraphOf = (runs: Run[]) => nodes.paragraph.create(null, runs.map((run) => schema.text(run.text, marksOf(run))));
 
 export function docOf(blocks: Block[]): Node {
@@ -40,12 +26,8 @@ export function docOf(blocks: Block[]): Node {
 	return nodes.doc.create(null, content.length ? content : paragraphOf([]));
 }
 
-function runsOf(paragraph: Node): Run[] {
-	return paragraph.children.map(({ text, marks: found }) => {
-		const link = marks.link.isInSet(found)?.attrs.href as string | undefined;
-		return { text: text!, ...(marks.bold.isInSet(found) && { bold: true }), ...(marks.italic.isInSet(found) && { italic: true }), ...(link && { link }) };
-	});
-}
+const runsOf = (paragraph: Node): Run[] =>
+	paragraph.children.map(({ text, marks: found }) => ({ text: text!, ...(marks.bold.isInSet(found) && { bold: true }), ...(marks.italic.isInSet(found) && { italic: true }) }));
 
 /** Empty lines and empty items are left out. */
 export const blocksOfDoc = (doc: Node): Block[] =>

@@ -1,11 +1,11 @@
 import type { StoredImage } from '@/lib/images/limits';
 import type { Ticket } from '@/lib/images/upload';
-import type { ShownMessage } from '@/lib/messages/messages';
-import type { Block } from '@/lib/rich-text/blocks';
+import { hasReply, type Reply, type ShownMessage } from '@/lib/messages/messages';
+import { plainText, type Block } from '@/lib/rich-text/blocks';
 import { accessToken, isLoggedIn } from './owner-session';
 import { post, type Args } from '@/lib/supabase';
 
-export type InboxMessage = ShownMessage & { read: boolean; shown: boolean; saved: boolean; shared: boolean };
+export type InboxMessage = ShownMessage & { read: boolean; shown: boolean; saved: boolean; shared: boolean; repliedAt: string | null };
 
 export const maxReplyLength = 1200;
 export const maxReplyImages = 3;
@@ -33,7 +33,14 @@ const change = async (name: string, args: Args) => {
 };
 
 export const readMessage = (message: string) => change('read_message', { message });
-export const saveReply = (message: string, blocks: Block[], pictures: StoredImage[], shown: boolean) => change('save_reply', { message, blocks, pictures, shown });
+/** Returns what the message looks like afterwards. The time of a reply is that of the first one, as in the database. */
+export async function saveReply(message: InboxMessage, blocks: Block[], replyImages: StoredImage[], shown: boolean): Promise<Partial<InboxMessage>> {
+	const text = plainText(blocks) || null;
+	const reply: Reply = { reply: text, replyBlocks: text ? blocks : [], replyImages };
+	await change('save_reply', { message: message.id, blocks: reply.replyBlocks, pictures: replyImages.map(({ id }) => ({ id })), shown });
+	const repliedAt = hasReply(message) ? message.repliedAt : new Date().toISOString();
+	return { ...reply, shown, repliedAt: hasReply(reply) ? repliedAt : null };
+}
 export const requestImage = () => call<Ticket>('request_image');
 export const saveMessage = (message: string, saved: boolean) => change('save_message', { message, saved });
 export const markShared = (shared: string[]) => change('share_messages', { shared });

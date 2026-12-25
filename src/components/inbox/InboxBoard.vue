@@ -100,8 +100,7 @@ function pick(on: boolean) {
 			<li v-for="message in listed.slice(0, count)" :key="message.id">
 				<InboxCard
 					:message="message"
-					:copy="copy.card"
-					:editor-copy="copy.editor"
+					:copy="copy"
 					:kind-name="kindNames[message.kind]"
 					:open="openId === message.id"
 					:picking="picking"
