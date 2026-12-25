@@ -498,6 +498,7 @@ export const id = {
     theme: 'Tema',
     themes: { light: 'Tema terang', dark: 'Tema gelap', system: 'Ikut sistem' },
     madeWith: 'Dibuat menggunakan Harta, Tahta, Logika.',
+    firstVersion: 'Versi 1',
     backToTop: 'Kembali ke atas',
   },
 };

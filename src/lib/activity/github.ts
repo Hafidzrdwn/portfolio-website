@@ -29,7 +29,7 @@ async function fetchYears(count: number) {
 	const thisYear = Number(new Date().toLocaleDateString('en', { year: 'numeric', timeZone: 'Asia/Jakarta' }));
 	const years = await Promise.all(Array.from({ length: Math.min(count, thisYear - firstYear + 1) }, async (_, back) => ({ year: thisYear - back, counts: await contributionsIn(thisYear - back) })));
 	// A new year only gets its tab with the first contribution.
-	return { years: years.filter(({ counts }) => /[1-9]/.test(counts)) };
+	return { years: years.filter(({ counts }) => /[1-9]/.test(counts)), readAt: Date.now() };
 }
 
 // Read from the profile page, because the API allows 60 requests an hour per address and Cloudflare shares its addresses.

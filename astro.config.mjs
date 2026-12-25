@@ -11,6 +11,8 @@ const google = { provider: fontProviders.google(), optimizedFallbacks: false };
 export default defineConfig({
   site: 'https://hafidzrdwn.dev',
   prefetch: true,
+  // The page can paint as soon as it arrives, without a second trip for its styles.
+  build: { inlineStylesheets: 'always' },
   server: { host: true },
   i18n: {
     defaultLocale: 'en',

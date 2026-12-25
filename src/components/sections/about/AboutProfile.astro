@@ -21,7 +21,7 @@ const grid = { step: 15, cell: 12, x: 4, y: 4 };
 			{levelPaths(commitTile, grid).map(({ level, d }) => <path d={d} class={commitLevelFill[level]} />)}
 		</svg>
 		<AboutCommitWave {...grid} />
-		<Image src={photo} alt={photoAlt} data-photo width={196} height={400} densities={[1, 2]} class="absolute top-2 -left-7.5 h-100 w-49 max-w-none object-contain" />
+		<Image src={photo} alt={photoAlt} data-photo width={196} height={400} densities={[1, 2]} quality={60} class="absolute top-2 -left-7.5 h-100 w-49 max-w-none object-contain" />
 	</div>
 
 	<div class="flex min-w-0 flex-1 flex-col">

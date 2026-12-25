@@ -9,7 +9,9 @@ export function useLiveActivity(saved: Activity) {
 		if (!import.meta.env.PROD) return;
 		const response = await fetch('/api/activity').catch(() => undefined);
 		if (!response?.ok) return;
-		const { years = [], ...facts }: Partial<Activity> = await response.json();
+		const { years = [], readAt = 0, ...facts }: Partial<Activity> = await response.json();
+		// Cloudflare may still hold an answer from before the latest build.
+		if (readAt <= (saved.readAt ?? 0)) return;
 		const older = saved.years.filter(({ year }) => !years.some((recent) => recent.year === year));
 		const latest: Activity = { ...saved, ...facts, years: [...years, ...older] };
 		// Unchanged days would still make the whole skyline sink and rise again.

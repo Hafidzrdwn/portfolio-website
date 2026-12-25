@@ -25,21 +25,21 @@ const fade = 'transition-[opacity,visibility] duration-150 ease-out motion-reduc
 	data-event
 	data-open={flag}
 	data-selected={flag}
-	class="group/event relative h-105 w-51 shrink-0 snap-start overflow-hidden rounded-sheet bg-surface-night transition-[width,flex-grow] duration-260 ease-out data-open:w-[min(18.5rem,100cqw)] motion-reduce:transition-none lg:min-w-0 lg:flex-204 lg:data-open:flex-540"
+	style={`--index: ${index}; --peek: ${photo.peek}`}
+	class="card group/event relative h-105 w-[min(18.5rem,100cqw)] shrink-0 snap-start overflow-hidden rounded-sheet bg-surface-night"
 >
-	<!-- The photo keeps its size while the card widens around it, so nothing is scaled again on every frame. -->
 	<Photo
 		src={photo.card ?? photo.src}
 		alt=""
-		widths={[752, 1376]}
-		sizes="630px"
-		style={`object-position: ${photo.position}; left: calc((100% - var(--photo-width)) * ${photo.peek})`}
-		class="absolute inset-y-0 h-full w-(--photo-width) max-w-none object-cover [--photo-width:min(18.5rem,100cqw)] lg:[--photo-width:var(--open-width)]"
+		widths={photo.card ? [480, 960] : [752, 1376]}
+		sizes={photo.card ? '(min-width: 1024px) 460px, 316px' : '630px'}
+		style={`object-position: ${photo.position}`}
+		class="absolute inset-0 size-full object-cover"
 	/>
-	<span class="absolute inset-0 bg-surface-night/45 transition-opacity duration-260 ease-out group-data-open/event:opacity-0 motion-reduce:transition-none"></span>
+	<span class="absolute inset-0 bg-surface-night/45 transition-opacity duration-260 ease-out group-data-open/event:opacity-0 max-lg:hidden motion-reduce:transition-none"></span>
 	<span class="absolute inset-0 bg-[linear-gradient(to_bottom,#0d0d0d99,#0d0d0d40_42%,#0d0d0db3_66%,#0d0d0df2)]"></span>
 
-	<div class:list={['absolute inset-0 group-data-open/event:invisible group-data-open/event:opacity-0', fade]} aria-hidden="true">
+	<div class:list={['absolute inset-y-0 left-0 w-(--closed-width) group-data-open/event:invisible group-data-open/event:opacity-0 max-lg:hidden', fade]} aria-hidden="true">
 		<div class="absolute top-6 right-3 left-6 flex flex-col gap-1.5 text-night-ink">
 			<p class="font-mono text-11">{event.date}</p>
 			<p class="text-14 leading-tight font-medium">{event.title}</p>
@@ -52,13 +52,14 @@ const fade = 'transition-[opacity,visibility] duration-150 ease-out motion-reduc
 		</span>
 	</div>
 
-	<span class="absolute inset-0 rounded-sheet rim rim-success opacity-0 transition-opacity duration-180 group-data-open/event:group-data-selected/event:opacity-100"></span>
+	<span class="absolute inset-0 rounded-sheet rim rim-success opacity-0 transition-opacity duration-180 group-data-open/event:group-data-selected/event:opacity-100 max-lg:hidden"></span>
 	<h4 class="absolute inset-0">
+		<span class="sr-only lg:hidden">{event.title}</span>
 		<button
 			type="button"
 			aria-expanded={open ? 'true' : 'false'}
 			aria-controls={`event-${event.key}`}
-			class="size-full cursor-pointer rounded-sheet focus-visible:rounded-sheet focus-visible:-outline-offset-6 focus-visible:outline-paper"
+			class="size-full cursor-pointer rounded-sheet max-lg:hidden focus-visible:rounded-sheet focus-visible:-outline-offset-6 focus-visible:outline-paper"
 		>
 			<span class="sr-only">{event.title}</span>
 		</button>
@@ -66,7 +67,7 @@ const fade = 'transition-[opacity,visibility] duration-150 ease-out motion-reduc
 
 	<div
 		id={`event-${event.key}`}
-		class:list={['pointer-events-none invisible absolute inset-y-0 left-0 w-[min(18.5rem,100cqw)] opacity-0 group-data-open/event:visible group-data-open/event:opacity-100 group-data-open/event:duration-260 lg:w-(--open-width)', fade]}
+		class:list={['pointer-events-none absolute inset-0 group-data-open/event:duration-260 lg:not-group-data-open/event:invisible lg:not-group-data-open/event:opacity-0', fade]}
 	>
 		<p class:list={['absolute -top-7.5 right-6 text-right font-display font-semibold tracking-[-1.41px] text-paper lg:top-4.5', roleSize]}>
 			{
@@ -82,7 +83,7 @@ const fade = 'transition-[opacity,visibility] duration-150 ease-out motion-reduc
 		</p>
 		<div class="absolute inset-x-5.5 bottom-6 flex flex-col gap-2 lg:inset-x-6">
 			<p class="font-display text-24 leading-[1.1] font-semibold tracking-[-0.21px] text-paper min-[90rem]:text-28 min-[90rem]:leading-normal" aria-hidden="true">{event.title}</p>
-			<span class="h-0.5 bg-night-muted transition-colors duration-180 group-data-selected/event:bg-success"></span>
+			<span class="h-0.5 bg-success transition-colors duration-180 lg:not-group-data-selected/event:bg-night-muted"></span>
 			<div class="flex items-center justify-between gap-3">
 				<p class="text-14 font-medium text-balance text-night-ink">{event.meta}</p>
 				<button
@@ -99,3 +100,36 @@ const fade = 'transition-[opacity,visibility] duration-150 ease-out motion-reduc
 		</div>
 	</div>
 </li>
+
+<style>
+	/* Every card is as wide as an open one and shows a part of itself. Opening then only slides finished pictures, where changing widths laid out five cards on each frame. */
+	@media (width >= 64rem) {
+		.card {
+			--place: calc(var(--index) * (var(--closed-width) + 1rem));
+			position: absolute;
+			inset: 0 auto 0 0;
+			width: var(--open-width);
+			translate: var(--place) 0;
+			clip-path: inset(0 calc(100% - var(--closed-width)) 0 0 round var(--radius-sheet));
+		}
+
+		.card[data-open] {
+			clip-path: inset(0 0% 0 0 round var(--radius-sheet));
+		}
+
+		.card[data-open] ~ .card {
+			translate: calc(var(--place) + var(--open-width) - var(--closed-width)) 0;
+		}
+
+		.card:not([data-open]) > :global(img) {
+			translate: calc((var(--closed-width) - var(--open-width)) * var(--peek)) 0;
+		}
+
+		@media (prefers-reduced-motion: no-preference) {
+			.card,
+			.card > :global(img) {
+				transition: translate 260ms ease-out, clip-path 260ms ease-out;
+			}
+		}
+	}
+</style>

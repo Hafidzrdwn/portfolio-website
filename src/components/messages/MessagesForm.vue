@@ -61,7 +61,7 @@ const leave = 'transition-[opacity,translate,scale] duration-200 ease-out motion
 					:key="option"
 					class="cursor-pointer rounded-full px-3 py-2 text-13 font-medium text-night-muted transition-[background-color,color] duration-150 ease-out rim rim-night-line has-checked:bg-paper has-checked:text-paper-ink has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-paper"
 				>
-					<input v-model="kind" type="radio" :value="option" class="sr-only" />
+					<input v-model="kind" type="radio" name="kind" :value="option" class="sr-only" />
 					{{ copy.kinds[option] }}
 				</label>
 			</fieldset>
@@ -69,6 +69,7 @@ const leave = 'transition-[opacity,translate,scale] duration-200 ease-out motion
 				<textarea
 					ref="paper"
 					v-model="body"
+					name="body"
 					rows="4"
 					:maxlength="maxLength"
 					:placeholder="copy.placeholders[kind]"
@@ -84,7 +85,7 @@ const leave = 'transition-[opacity,translate,scale] duration-200 ease-out motion
 				</div>
 			</div>
 			<div class="absolute -left-[999rem]" aria-hidden="true">
-				<label>{{ copy.trap }}<input v-model="trap" type="text" tabindex="-1" autocomplete="off" /></label>
+				<label>{{ copy.trap }}<input v-model="trap" type="text" name="trap" tabindex="-1" autocomplete="off" /></label>
 			</div>
 			<p v-if="error" id="message-error" role="alert" class="text-14 text-paper">{{ copy.errors[error] }}</p>
 			<button

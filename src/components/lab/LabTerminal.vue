@@ -94,6 +94,7 @@ function focusPrompt() {
 							v-model="typed"
 							data-lab-prompt
 							type="text"
+							name="command"
 							:aria-label="text.input"
 							autocomplete="off"
 							autocapitalize="off"

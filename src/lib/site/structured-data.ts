@@ -1,4 +1,5 @@
 import { links } from '@/data/links';
+import { places } from '@/data/places';
 import { stack } from '@/data/stack';
 import { useTranslations, type Lang } from '@/i18n';
 import { pageUrls, type Page } from './pages';
@@ -24,6 +25,7 @@ export function structuredData(page: Page, lang: Lang, site: URL) {
 		jobTitle: 'Full-stack Web Developer',
 		address: { '@type': 'PostalAddress', addressLocality: 'Surabaya', addressCountry: 'ID' },
 		affiliation: { '@type': 'CollegeOrUniversity', name: 'UPN "Veteran" Jawa Timur' },
+		alumniOf: { '@type': 'HighSchool', name: places.smk1.fullName },
 		knowsAbout: stack.flatMap(({ tools }) => tools.slice(0, 4).map((tool) => tool.name)),
 		sameAs: [links.github, links.linkedin, links.instagram],
 	};

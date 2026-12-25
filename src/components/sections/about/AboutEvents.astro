@@ -8,7 +8,7 @@ import AboutEventCard from './AboutEventCard.astro';
 const t = useTranslations(Astro.currentLocale).about.events;
 // One open card and the closed ones share the row 540 to 204, as in the design.
 const closed = t.items.length - 1;
-const openWidth = `calc((100cqw - ${closed}rem) * 540 / ${540 + closed * 204})`;
+const widthOf = (share: number) => `calc((100cqw - ${closed}rem) * ${share} / ${540 + closed * 204})`;
 const steps = [
 	{ by: -1, icon: 'lucide:arrow-left', label: t.pager.previous },
 	{ by: 1, icon: 'lucide:arrow-right', label: t.pager.next },
@@ -28,9 +28,9 @@ const steps = [
 	</div>
 	<ul
 		data-gallery
-		style={`--open-width: ${openWidth}`}
+		style={`--open-width: ${widthOf(540)}; --closed-width: ${widthOf(204)}`}
 		aria-label={t.title}
-		class="@container flex snap-x snap-mandatory gap-3 overflow-x-auto [scrollbar-width:none] lg:items-center lg:gap-4 lg:overflow-visible"
+		class="@container flex snap-x snap-mandatory gap-3 overflow-x-auto [scrollbar-width:none] lg:relative lg:h-105 lg:overflow-visible"
 	>
 		{t.items.map((event, index) => <AboutEventCard event={event} index={index} open={index === 0} />)}
 	</ul>

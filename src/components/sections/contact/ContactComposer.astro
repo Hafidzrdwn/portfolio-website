@@ -30,6 +30,7 @@ const t = useTranslations(Astro.currentLocale).contact.chat;
 		class="flex flex-col justify-between rounded-panel bg-night-fill pt-3.5 pr-3.5 pb-3.5 pl-4 rim rim-night-line transition-[outline-color] duration-180 group-data-[state=ready]/composer:rim-success/50 focus-within:rim-success/50 lg:h-29"
 	>
 		<textarea
+			id="contact-message"
 			data-message
 			aria-label={t.messageLabel}
 			placeholder={t.placeholder}

@@ -97,7 +97,7 @@ src/
   layouts/            The HTML document around each page
   lib/                Logic without markup, grouped like the components
     supabase.ts       The only place that talks to the database
-  pages/              Routes, sitemap and robots.txt
+  pages/              Routes, sitemap, robots.txt and llms.txt
   styles/             Design tokens, base styles, utilities and motion
 ```
 
@@ -115,7 +115,7 @@ Conventions:
 
 **JavaScript.** Pages are static HTML. Vue loads only for the parts that need it, and most of them wait until they are close to the screen.
 
-**GitHub activity.** The build contains a saved copy. In production, `/api/activity` adds current data for the last two years, which Cloudflare caches for six hours.
+**GitHub activity.** The build contains a saved copy. In production, `/api/activity` adds current data for the last two years, which Cloudflare caches for an hour. The page only takes it when it is newer than the build.
 
 **Motion.** Animations follow the reduced motion setting of the visitor.
 

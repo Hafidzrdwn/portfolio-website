@@ -28,8 +28,8 @@ const { title = meta.title, description = meta.description, page } = Astro.props
 		<link rel="icon" type="image/svg+xml" href="/favicon-light.svg" />
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 		<SiteMeta title={title} description={description} page={page} />
-		<Font cssVariable="--font-geist" />
-		<Font cssVariable="--font-inter" />
+		<Font cssVariable="--font-geist" preload={[{ subset: 'latin' }]} />
+		<Font cssVariable="--font-inter" preload={[{ subset: 'latin' }]} />
 		<Font cssVariable="--font-jetbrains" />
 		<Font cssVariable="--font-caveat" />
 		<script is:inline>
@@ -68,6 +68,7 @@ const { title = meta.title, description = meta.description, page } = Astro.props
 			import { initDrift } from '@/lib/site/drift';
 			import { initLabZoom } from '@/lib/lab/lab-zoom';
 			import { initLanguage } from '@/lib/site/lang';
+			import { initLoops } from '@/lib/ui/loops';
 			import { initNav } from '@/lib/site/nav';
 			import { initPhotos } from '@/lib/site/photos';
 			import { initReveal } from '@/lib/site/reveal';
@@ -83,6 +84,7 @@ const { title = meta.title, description = meta.description, page } = Astro.props
 			initNav();
 			initDrift();
 			initPhotos();
+			initLoops();
 			initReveal();
 			initVisits();
 			initDragGuard();

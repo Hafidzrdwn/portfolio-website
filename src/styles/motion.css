@@ -164,8 +164,8 @@
   }
 }
 
-/* A photo that arrives late takes over from its miniature and comes into focus. The clip keeps the blur inside its rounded box. */
-@media (prefers-reduced-motion: no-preference) {
+/* A photo that arrives late takes over from its miniature and comes into focus, where the screen is not a phone, since a moving blur stutters there. The clip keeps the blur inside its rounded box. */
+@media (prefers-reduced-motion: no-preference) and (width >= 64rem) {
   img[data-photo="arrived"] {
     clip-path: border-box;
     animation: sharpen 700ms cubic-bezier(0.2, 0, 0, 1);
@@ -176,4 +176,9 @@
   from {
     filter: blur(12px);
   }
+}
+
+/* Set by lib/ui/loops.ts, important because it stops animations from any component. */
+[data-loop]:not([data-looping]) {
+  animation: none !important;
 }

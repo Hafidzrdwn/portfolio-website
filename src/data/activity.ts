@@ -7,7 +7,7 @@ export type ActivityYear = {
 	counts: string;
 };
 
-export type Activity = { years: ActivityYear[]; topLanguage: string; publicRepos: number };
+export type Activity = { years: ActivityYear[]; topLanguage: string; publicRepos: number; readAt?: number };
 
 // Read from GitHub once per build. The saved copy steps in when GitHub does not answer, `npm run activity` renews it.
 export const activity: Activity = { ...saved, ...(await fetchActivity()) };

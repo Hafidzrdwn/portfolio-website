@@ -29,9 +29,8 @@ async function open() {
 }
 
 export function initVisits() {
-	open();
 	initActionLog();
-	// The footer is new after a page swap.
+	// Fires on the first load too, and the footer is new after a page swap.
 	document.addEventListener('astro:page-load', () => {
 		show(total);
 		open();

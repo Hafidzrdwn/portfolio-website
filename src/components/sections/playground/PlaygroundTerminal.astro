@@ -44,7 +44,7 @@ const lights = ['bg-window-close', 'bg-window-min', 'bg-window-max'];
 		<p style={lineDelay(playground.recent.length)} class="printed flex items-center gap-2 pt-1 text-night-subtle">
 			<span aria-hidden="true">...</span>
 			{t.more.replace('{count}', String(playground.total - playground.recent.length))}
-			<span class="cursor h-4 w-2 bg-commit-4" aria-hidden="true"></span>
+			<span data-loop class="cursor h-4 w-2 bg-commit-4" aria-hidden="true"></span>
 		</p>
 	</div>
 </div>

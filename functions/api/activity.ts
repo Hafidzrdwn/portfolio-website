@@ -6,7 +6,7 @@ const recentYears = 2;
 
 type Context = { request: Request; waitUntil(work: Promise<unknown>): void };
 
-// Cloudflare keeps the answer for six hours in each of its locations, so visitors rarely wait for GitHub.
+// Cloudflare keeps the answer for an hour in each of its locations, so visitors rarely wait for GitHub.
 export async function onRequestGet(context: Context) {
 	// Each query string is a new cache entry, so a made-up one would reach GitHub every time.
 	if (new URL(context.request.url).search) return new Response(null, { status: 400 });
@@ -17,7 +17,7 @@ export async function onRequestGet(context: Context) {
 	const activity = await fetchCounts(recentYears);
 	const complete = activity.years && activity.publicRepos;
 	const response = Response.json(activity, {
-		headers: { 'Cache-Control': `public, s-maxage=${complete ? 6 * hour : 300}`, 'X-Content-Type-Options': 'nosniff' },
+		headers: { 'Cache-Control': `public, max-age=60, s-maxage=${complete ? hour : 300}`, 'X-Content-Type-Options': 'nosniff' },
 	});
 	context.waitUntil(cache.put(context.request.url, response.clone()));
 	return response;

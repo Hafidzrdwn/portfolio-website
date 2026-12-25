@@ -1,7 +1,7 @@
 ---
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import { Icon } from 'astro-icon/components';
-import { communityPages, footerSocials, sections } from '@/data/links';
+import { communityPages, firstVersionUrl, footerSocials, sections } from '@/data/links';
 import { getLang, useTranslations } from '@/i18n';
 import { pagePath } from '@/lib/site/page-path';
 import CommitWatermark from '@/components/ui/CommitWatermark.astro';
@@ -25,7 +25,7 @@ const rocket = 'transition-[translate,color] duration-200 ease-out group-hover/t
 			<div class="flex items-center gap-2.5">
 				<LogoMark />
 				<Wordmark class="text-28 tracking-[-0.21px]">
-					<span class="pb-2.5 pl-0.5"><span class="block size-2 rounded-2xs bg-success motion-safe:animate-pulse"></span></span>
+					<span class="pb-2.5 pl-0.5"><span data-loop class="block size-2 rounded-2xs bg-success motion-safe:animate-pulse"></span></span>
 				</Wordmark>
 			</div>
 			<p class="text-15 leading-[1.6] text-muted max-w-xl lg:max-w-80">{t.footer.tagline}</p>
@@ -60,8 +60,12 @@ const rocket = 'transition-[translate,color] duration-200 ease-out group-hover/t
 		</div>
 	</div>
 
-	<div class="page-x flex items-center justify-between border-t border-border py-4.5 text-13 text-muted lg:py-5">
+	<div class="page-x flex items-center justify-between gap-6 border-t border-border py-4.5 text-13 text-muted lg:py-5">
 		<p>© {new Date().getFullYear()} Hafidz Ridwan Cahya. {t.footer.madeWith}</p>
+		<a href={firstVersionUrl} target="_blank" rel="noopener" class="tap-area group/version flex shrink-0 items-center gap-1 font-medium transition-colors duration-150 ease-out hover:text-ink-strong lg:ml-auto">
+			{t.footer.firstVersion}
+			<Icon name="lucide:arrow-up-right" class="size-3.25 text-faint transition-[translate,color] duration-200 ease-out group-hover/version:translate-x-0.5 group-hover/version:-translate-y-0.5 group-hover/version:text-success-text motion-reduce:translate-none" />
+		</a>
 		<a href="#top" class="group/top flex items-center gap-1.5 font-medium transition-colors duration-150 ease-out hover:text-ink-strong max-lg:hidden">
 			{t.footer.backToTop}
 			<Icon name="lucide:rocket" class:list={['size-3.5 -rotate-45 text-ink group-hover/top:text-success-text', rocket]} />

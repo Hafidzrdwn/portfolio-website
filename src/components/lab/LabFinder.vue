@@ -100,6 +100,7 @@ defineExpose({ move, openSelected });
 								v-model="query"
 								data-lab-search
 								type="search"
+								name="search"
 								:placeholder="text.search"
 								:aria-label="text.search"
 								class="min-w-0 flex-1 bg-transparent text-13 text-ink caret-success-strong outline-none placeholder:text-faint placeholder-shown:caret-transparent [&::-webkit-search-cancel-button]:hidden"

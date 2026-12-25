@@ -500,6 +500,7 @@ export const en: Dictionary = {
     theme: 'Theme',
     themes: { light: 'Light theme', dark: 'Dark theme', system: 'Match system' },
     madeWith: 'Made with wealth, power and logic.',
+    firstVersion: 'Version 1',
     backToTop: 'Back to top',
   },
 };

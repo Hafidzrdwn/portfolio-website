@@ -1,18 +1,15 @@
 // Passing over a card on the way to another should not open it.
 const intentMs = 70;
-const settleMs = 700;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-// One card is selected by a click, hovering or focusing another opens it only for as long as that lasts.
+// Phones swipe through open cards. On wider screens one card is selected by a click, hovering or focusing another opens it only for as long as that lasts.
 export function initEvents(root: HTMLElement) {
 	const gallery = root.querySelector<HTMLElement>('[data-gallery]')!;
 	const cards = [...gallery.querySelectorAll<HTMLElement>('[data-event]')];
 	const dots = [...root.querySelectorAll<HTMLElement>('[data-dot]')];
 	const steps = [...root.querySelectorAll<HTMLButtonElement>('[data-gallery-step]')];
 	let selected = cards[0];
-	let position = 0;
 	let intent = 0;
-	let settle = 0;
 
 	const cardOf = (event: Event) => (event.target as Element).closest<HTMLElement>('[data-event]');
 
@@ -24,31 +21,26 @@ export function initEvents(root: HTMLElement) {
 		}
 	};
 
-	const mark = (index: number) => {
-		position = index;
-		dots.forEach((dot, other) => dot.toggleAttribute('data-active', other === index));
-		for (const step of steps) step.disabled = !cards[index + Number(step.dataset.galleryStep)];
-	};
-
 	const select = (card: HTMLElement) => {
 		selected = card;
-		mark(cards.indexOf(card));
 		for (const other of cards) other.toggleAttribute('data-selected', other === card);
 		open(card);
-		// Every card before the opened one ends up closed, so its resting place is known before the widths settle.
-		const closedWidth = Math.min(...cards.map((other) => other.offsetWidth));
-		const left = cards.indexOf(card) * (closedWidth + parseFloat(getComputedStyle(gallery).columnGap));
-		// Snapping would aim at where the card sits before the widths settle.
-		gallery.style.scrollSnapType = 'none';
-		clearTimeout(settle);
-		settle = window.setTimeout(() => {
-			gallery.style.scrollSnapType = '';
-			settle = 0;
-		}, settleMs);
-		gallery.scrollTo({ left, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
 	};
 
-	for (const step of steps) step.addEventListener('click', () => select(cards[position + Number(step.dataset.galleryStep)]));
+	// Where the row rests for each card. The last ones share the end of the row when the screen shows several.
+	const places = () => cards.map((card) => Math.min(card.offsetLeft - cards[0].offsetLeft, gallery.scrollWidth - gallery.clientWidth));
+	const scrollToPlace = (left: number) => gallery.scrollTo({ left, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+	const nextPlace = (by: number) => (by > 0 ? places().find((place) => place > gallery.scrollLeft + 1) : places().findLast((place) => place < gallery.scrollLeft - 1));
+
+	const mark = () => {
+		const distances = places().map((place) => Math.abs(place - gallery.scrollLeft));
+		const nearest = distances.lastIndexOf(Math.min(...distances));
+		dots.forEach((dot, index) => dot.toggleAttribute('data-active', index === nearest));
+		for (const step of steps) step.disabled = nextPlace(Number(step.dataset.galleryStep)) === undefined;
+	};
+
+	for (const step of steps) step.addEventListener('click', () => scrollToPlace(nextPlace(Number(step.dataset.galleryStep)) ?? gallery.scrollLeft));
+	gallery.addEventListener('scroll', mark, { passive: true });
 	gallery.addEventListener('click', (event) => {
 		const card = cardOf(event);
 		if (card) select(card);
@@ -67,19 +59,11 @@ export function initEvents(root: HTMLElement) {
 	gallery.addEventListener('focusout', (event) => {
 		if (!gallery.contains(event.relatedTarget as Node | null)) open(selected);
 	});
-	gallery.addEventListener(
-		'scroll',
-		() => {
-			// A selected card already marked its place, only a swipe has to be measured.
-			if (settle) return;
-			const travel = gallery.scrollWidth - gallery.clientWidth;
-			if (travel > 0) mark(Math.round((gallery.scrollLeft / travel) * (cards.length - 1)));
-		},
-		{ passive: true },
-	);
 
 	return (index: number) => {
 		select(cards[index]);
-		cards[index].querySelector('button')!.focus({ preventScroll: true });
+		scrollToPlace(places()[index]);
+		// The first one opens the card and is hidden on phones, where only the photo button is left.
+		[...cards[index].querySelectorAll('button')].find((button) => button.checkVisibility())?.focus({ preventScroll: true });
 	};
 }

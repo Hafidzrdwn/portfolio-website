@@ -1,4 +1,5 @@
 export const cvUrl = '/CV_Hafidz_Ridwan_Cahya.pdf';
+export const firstVersionUrl = 'https://v1.hafidzrdwn.dev';
 
 export const links = {
 	linkedin: 'https://linkedin.com/in/hafidzrdwn',

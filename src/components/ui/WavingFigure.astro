@@ -13,7 +13,7 @@ const image = { src: contactWave, alt: '', widths: [width, width * 2], sizes: `$
 
 <div data-figure class:list={['enter', className]} style={`width: ${width}px`}>
 	<Image {...image} class="body h-auto w-full" />
-	<Image {...image} class="hand absolute inset-0 h-auto w-full" />
+	<Image {...image} data-loop class="hand absolute inset-0 h-auto w-full" />
 </div>
 
 <style>

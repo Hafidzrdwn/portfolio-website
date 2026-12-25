@@ -29,6 +29,7 @@ watch(category, async () => {
 		<input
 			v-model="query"
 			type="search"
+			name="search"
 			enterkeyhint="search"
 			:placeholder="copy.phone.search"
 			:aria-label="copy.phone.search"

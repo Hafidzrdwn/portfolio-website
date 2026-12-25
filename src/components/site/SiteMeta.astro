@@ -29,6 +29,7 @@ const jsonLd = page === undefined ? undefined : JSON.stringify(structuredData(pa
 			<meta name="robots" content="max-image-preview:large" />
 			<link rel="canonical" href={url} />
 			{alternates(page).map(({ lang, href }) => <link rel="alternate" hreflang={lang} href={href} />)}
+			<link rel="alternate" type="text/markdown" href="/llms.txt" title="llms.txt" />
 			<meta property="og:type" content="website" />
 			<meta property="og:site_name" content="Hafidz Ridwan Cahya" />
 			<meta property="og:title" content={title} />
