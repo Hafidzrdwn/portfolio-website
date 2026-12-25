@@ -15,7 +15,7 @@ import AdminShare from './AdminShare.vue';
 import AdminTags from './AdminTags.vue';
 import AdminText from './AdminText.vue';
 
-const props = defineProps<{ copy: AdminCopy; note?: OwnedNote; notes: NoteItem[] }>();
+const props = defineProps<{ copy: AdminCopy; figure: string; note?: OwnedNote; notes: NoteItem[] }>();
 
 const listPath = '/inbox/resources/';
 const keepPlace = (id: string) => history.replaceState(history.state, '', `${listPath}?note=${id}`);
@@ -54,7 +54,7 @@ async function remove() {
 			<AdminText v-for="{ value, label } in langs" :key="value" v-model="draft.texts[value]" :class="value !== lang && 'max-lg:hidden'" :lang="value" :label="label" :copy="copy" :images="images" :used-images="usedImages" />
 		</div>
 		<AdminTags v-model="draft.tags" :copy="copy.tags" :known="tagsOf(notes)" />
-		<AdminShare v-model="status" :copy="copy" :saved="saved" :texts="draft.texts" :is-changed="isChanged" :saving="saving" :trouble="trouble" @save="save" />
+		<AdminShare v-model="status" :copy="copy" :figure="figure" :saved="saved" :texts="draft.texts" :is-changed="isChanged" :saving="saving" :trouble="trouble" @save="save" />
 		<InboxDelete v-if="saved" class="self-start" :remove="remove" :copy="copy.inbox.card" @gone="navigate(listPath)" />
 	</div>
 </template>

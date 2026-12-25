@@ -9,7 +9,7 @@ import { limits, statuses, type NoteTexts, type SavedNote, type Status } from '@
 import type { SaveTrouble } from '@/lib/resources/use-note';
 import AdminAddress from './AdminAddress.vue';
 
-const props = defineProps<{ copy: AdminCopy; saved?: SavedNote; texts: NoteTexts; isChanged: boolean; saving: boolean; trouble?: SaveTrouble }>();
+const props = defineProps<{ copy: AdminCopy; figure: string; saved?: SavedNote; texts: NoteTexts; isChanged: boolean; saving: boolean; trouble?: SaveTrouble }>();
 const emit = defineEmits<{ save: [as: Status] }>();
 const status = defineModel<Status>({ required: true });
 
@@ -51,6 +51,6 @@ const state = computed(() => {
 			<p role="status" class="text-14 text-muted">{{ state }}</p>
 		</div>
 		<p v-if="problem" role="alert" class="text-14 leading-normal text-ink">{{ problem }}</p>
-		<AdminAddress v-if="saved?.slug && !isDraft" :slug="saved.slug" :copy="copy" />
+		<AdminAddress v-if="saved?.slug && !isDraft" :slug="saved.slug" :copy="copy" :figure="figure" :is-changed="isChanged" />
 	</section>
 </template>

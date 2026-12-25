@@ -7,10 +7,10 @@ import { storySize, type StoryTheme } from '@/lib/inbox/story-canvas';
 import ActionButton from '@/components/ui/ActionButton.vue';
 import ChoiceChips from '@/components/ui/ChoiceChips.vue';
 
-const props = defineProps<{ title: string; copy: InboxCopy['share']; figure: string; fileName: string; draw: (canvas: HTMLCanvasElement, theme: StoryTheme, figure: HTMLImageElement) => Promise<void> }>();
+const props = defineProps<{ title: string; path?: string; copy: InboxCopy['share']; figure: string; fileName: string; draw: (canvas: HTMLCanvasElement, theme: StoryTheme, figure: HTMLImageElement) => Promise<void> }>();
 const emit = defineEmits<{ close: []; shared: [] }>();
 
-const link = `${new URL(import.meta.env.SITE).origin}/id/messages/?utm_source=instagram`;
+const link = () => `${new URL(import.meta.env.SITE).origin}${props.path ?? '/id/messages/'}?utm_source=instagram`;
 const type = 'image/png';
 const dialog = ref<HTMLDialogElement>();
 const canvas = ref<HTMLCanvasElement>();
@@ -41,7 +41,7 @@ onBeforeUnmount(() => setScrollLocked(false));
 watch([theme, () => props.draw], redraw);
 
 async function share() {
-	const copying = copyText(link);
+	const copying = copyText(link());
 	try {
 		await navigator.share({ files: [await file] });
 		emit('shared');
@@ -61,7 +61,7 @@ async function download() {
 }
 
 async function copyLink() {
-	status.value = (await copyText(link)) ? props.copy.copied : props.copy.copyFailed;
+	status.value = (await copyText(link())) ? props.copy.copied : props.copy.copyFailed;
 }
 </script>
 

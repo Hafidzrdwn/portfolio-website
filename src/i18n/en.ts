@@ -481,6 +481,7 @@ export const en: Dictionary = {
       reply: 'Hafidz replied',
       image: 'Image in the reply',
       bodyImage: 'Image in the message',
+      resource: 'Read it in Resources',
       closeImage: 'Close',
       heart: 'Like this message',
       more: 'Show more',
@@ -507,7 +508,7 @@ export const en: Dictionary = {
     reset: 'Show everything',
     error: 'The resources could not be loaded.',
     retry: 'Try again',
-    note: { back: 'All resources', copyLink: 'Copy link', copied: 'Copied', share: 'Share' },
+    note: { back: 'All resources', copyLink: 'Copy link', copied: 'Copied', share: 'Share', heart: 'Like this note' },
   },
   community: {
     title: 'Community',

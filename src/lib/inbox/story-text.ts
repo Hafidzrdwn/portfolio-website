@@ -38,10 +38,22 @@ export function fitText(context: CanvasRenderingContext2D, font: (size: number) 
 	}
 }
 
+const titleLineHeight = 1.16;
+/** The largest title that fits the height. At the smallest size it is cut. */
+export function fitTitle(context: CanvasRenderingContext2D, font: (size: number) => string, text: string, { largest, smallest }: Sizes, height: number) {
+	for (let size = largest; ; size -= 4) {
+		context.font = font(size);
+		const lines = wrapText(context, text, textWidth);
+		const line = size * titleLineHeight;
+		const fits = Math.floor(height / line);
+		if (lines.length <= fits || size <= smallest) return { size, line, lines: cutLines(context, lines, fits) };
+	}
+}
+
 /** Keeps the first lines, and ends the last one with an ellipsis inside the text column. The font has to be set already. */
-export function cutLines(context: CanvasRenderingContext2D, lines: string[], count: number) {
+export function cutLines(context: CanvasRenderingContext2D, lines: string[], count: number, width = textWidth) {
 	if (lines.length <= count) return lines;
 	const last = [...graphemes.segment(lines[count - 1])].map(({ segment }) => segment);
-	while (last.length && context.measureText(`${last.join('').trimEnd()}…`).width > textWidth) last.pop();
+	while (last.length && context.measureText(`${last.join('').trimEnd()}…`).width > width) last.pop();
 	return [...lines.slice(0, count - 1), `${last.join('').trimEnd()}…`];
 }

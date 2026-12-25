@@ -23,23 +23,25 @@ const timeZone = 'Asia/Jakarta';
 const time = `${sentAt.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', timeZone })}, ${sentAt.toLocaleTimeString('en-GB', { timeStyle: 'short', timeZone })}`;
 const blocks = ref(replyBlocksOf(props.message));
 const images = ref(props.message.replyImages);
+const resource = ref(props.message.replyResource);
 const status = ref('');
 const saving = ref(false);
-const keyOf = (text: typeof blocks.value, pictures: typeof images.value) => blocksKey(text) + pictures.map(({ id }) => id);
-const savedKey = computed(() => keyOf(replyBlocksOf(props.message), props.message.replyImages));
-const draftKey = computed(() => keyOf(blocks.value, images.value));
+const keyOf = (text: typeof blocks.value, pictures: typeof images.value, note: typeof resource.value) => [blocksKey(text), ...pictures.map(({ id }) => id), note?.id].join();
+const savedKey = computed(() => keyOf(replyBlocksOf(props.message), props.message.replyImages, props.message.replyResource));
+const draftKey = computed(() => keyOf(blocks.value, images.value, resource.value));
 const changed = computed(() => draftKey.value !== savedKey.value);
 const blocked = computed(() => saving.value || plainText(blocks.value).length > maxReplyLength);
 watch(savedKey, () => {
 	blocks.value = replyBlocksOf(props.message);
 	images.value = props.message.replyImages;
+	resource.value = props.message.replyResource;
 });
 watch(draftKey, () => (status.value = ''));
 
 async function save(shown: boolean) {
 	saving.value = true;
 	try {
-		emit('change', await saveReply(props.message, blocks.value, images.value, shown));
+		emit('change', await saveReply(props.message, { blocks: blocks.value, images: images.value, resource: resource.value }, shown));
 		status.value = props.copy.card.saved;
 	} catch (error) {
 		status.value = error instanceof UploadError ? props.copy.editor.problems[error.problem] : props.copy.card.saveFailed;
@@ -87,7 +89,7 @@ const shown = computed({ get: () => props.message.shown, set: save });
 			<p v-else-if="!message.bodyImage" class="text-15 text-muted">{{ copy.guestImage.gone }}</p>
 			<InboxGuestImage v-if="message.bodyImage" :image="message.bodyImage" :copy="copy.guestImage" />
 			<Suspense>
-				<InboxReply v-model:blocks="blocks" v-model:images="images" :copy="copy.card" :editor-copy="copy.editor" />
+				<InboxReply v-model:blocks="blocks" v-model:images="images" v-model:resource="resource" :copy="copy.card" :editor-copy="copy.editor" :resource-copy="copy.resource" />
 				<template #fallback><span class="h-52 rounded-xl bg-bg-muted motion-safe:animate-pulse"></span></template>
 			</Suspense>
 			<InboxSwitch v-model="shown" :label="copy.card.show" :disabled="blocked" />

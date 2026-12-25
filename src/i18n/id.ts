@@ -479,6 +479,7 @@ export const id = {
       reply: 'Balasan Hafidz',
       image: 'Gambar di balasan',
       bodyImage: 'Gambar di pesan',
+      resource: 'Baca di Resources',
       closeImage: 'Tutup',
       heart: 'Sukai pesan ini',
       more: 'Tampilkan lagi',
@@ -505,7 +506,7 @@ export const id = {
     reset: 'Tampilkan semua',
     error: 'Resources gagal dimuat.',
     retry: 'Coba lagi',
-    note: { back: 'Semua resources', copyLink: 'Salin tautan', copied: 'Tersalin', share: 'Bagikan' },
+    note: { back: 'Semua resources', copyLink: 'Salin tautan', copied: 'Tersalin', share: 'Bagikan', heart: 'Sukai catatan ini' },
   },
   community: {
     title: 'Community',

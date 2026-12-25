@@ -2,11 +2,11 @@ import { pagePath } from '@/lib/site/page-path';
 import { ask } from '@/lib/supabase';
 
 // Only the real site counts, everywhere else the numbers are just read.
-const live = location.hostname === new URL(import.meta.env.SITE).hostname && !navigator.webdriver;
+export const isCounted = () => location.hostname === new URL(import.meta.env.SITE).hostname && !navigator.webdriver;
 const sources = ['google', 'linkedin', 'github', 'instagram', 'whatsapp'];
 const logged = new Set<string>();
 
-const isNew = (item: string) => live && !logged.has(item) && !!logged.add(item);
+const isNew = (item: string) => isCounted() && !logged.has(item) && !!logged.add(item);
 
 // WhatsApp hides where a click came from, so a shared link can say it with ?utm_source=whatsapp.
 function findSource() {

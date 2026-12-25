@@ -1,4 +1,4 @@
-import type { useTranslations } from '@/i18n';
+import type { Lang, useTranslations } from '@/i18n';
 import type { StoredImage } from '@/lib/images/limits';
 import type { Block, Run } from '@/lib/rich-text/blocks';
 
@@ -8,6 +8,8 @@ export type ListedResource = { slug: string; title: string; summary: string; tag
 /** Listed ones are on /resources, the others open only for people who have the address. */
 export type SharedResource = ListedResource & { listed: boolean; blocks: NoteBlock[]; images: StoredImage[] };
 export type ResourcesCopy = ReturnType<typeof useTranslations>['resources'];
+
+export const resourcePath = (slug: string, lang: Lang) => `${lang === 'id' ? '/id' : ''}/resources/${slug}/`;
 
 export const dayOf = (date: string, locale: string) => new Date(date).toLocaleDateString(locale, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Jakarta' });
 

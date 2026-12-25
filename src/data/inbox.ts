@@ -67,8 +67,15 @@ export const inboxCopy = {
 			limit: 'Batas 30 gambar per hari sudah tercapai. Coba lagi besok.',
 		},
 	},
-	story: { title: 'Bagikan ke story', withReply: 'Sertakan balasan', withImage: 'Sertakan gambar', whichImage: 'Gambar yang dipakai', noReply: 'Pesan ini belum punya balasan.' },
-	questions: { title: 'Bagikan beberapa pesan', lead: '{count} pesan dalam satu gambar, tanpa balasan. Pesan yang terlalu panjang dipotong.' },
+	resource: {
+		label: 'Kartu resource di balasan',
+		none: 'Tanpa resource',
+		marks: { public: '', link: ' (lewat tautan)', draft: ' (draf)' },
+		hints: { link: 'Kalau balasan ini tampil di web, siapa pun bisa membuka resource ini.', draft: 'Resource ini kembali jadi draf, kartunya tidak tampil di web.' },
+		failed: 'Daftar resource gagal dimuat.',
+	},
+	story: { title: 'Bagikan ke story', withBodyImage: 'Sertakan gambar pengirim', withReply: 'Sertakan balasan', withImage: 'Sertakan gambar balasan', whichImage: 'Gambar yang dipakai', noReply: 'Pesan ini belum punya balasan.' },
+	questions: { title: 'Bagikan beberapa pesan', lead: '{count} pesan dalam satu gambar, tanpa balasan. Pesan yang terlalu panjang dipotong, dan gambar hanya tampil untuk pesan tanpa teks.' },
 	invite: {
 		title: 'Ajak kirim pesan',
 		lead: 'Ajak teman mengirim pesan anonim lewat Instagram Story.',
@@ -102,6 +109,7 @@ export const inboxCopy = {
 	image: {
 		from: 'Pesan anonim dari',
 		reply: 'Balasanku',
+		resource: 'Baca di Resources',
 		more: 'Selengkapnya di web',
 		invite: 'Kirim pesan anonim ke',
 		orOpen: 'Atau buka',

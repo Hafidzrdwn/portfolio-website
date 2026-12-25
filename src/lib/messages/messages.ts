@@ -1,6 +1,7 @@
 import type { useTranslations } from '@/i18n';
 import type { StoredImage } from '@/lib/images/limits';
 import type { Ticket } from '@/lib/images/upload';
+import type { LinkedNote } from '@/lib/resources/owner-resources';
 import { blocksOf, type Block } from '@/lib/rich-text/blocks';
 import { ask } from '@/lib/supabase';
 
@@ -9,12 +10,12 @@ export type Kind = (typeof kinds)[number];
 export type MessagesCopy = ReturnType<typeof useTranslations>['messages'];
 export type SendAnswer = { alias: number; error?: undefined } | { error: keyof MessagesCopy['form']['errors'] };
 /** The plain words of a reply, and its formatting when it was written with the editor. */
-export type Reply = { reply: string | null; replyBlocks: Block[] | null; replyImages: StoredImage[] };
+export type Reply = { reply: string | null; replyBlocks: Block[] | null; replyImages: StoredImage[]; replyResource: LinkedNote | null };
 export type ShownMessage = Reply & { id: string; sentAt: string; kind: Kind; body: string; bodyBlocks: Block[] | null; bodyImage: StoredImage | null; alias: number; hearts: number };
 
 export const replyBlocksOf = ({ reply, replyBlocks }: Reply) => replyBlocks ?? blocksOf(reply);
 export const bodyBlocksOf = ({ body, bodyBlocks }: ShownMessage) => bodyBlocks ?? blocksOf(body);
-export const hasReply = ({ reply, replyImages }: Reply) => !!reply || !!replyImages.length;
+export const hasReply = ({ reply, replyImages, replyResource }: Reply) => !!reply || !!replyImages.length || !!replyResource;
 
 /** The database refuses the same ones. Asking here first keeps a picture from being sent for nothing. */
 export const hasLink = (text: string) => /https?:|www\.|[\p{L}\p{N}-]\.((com|net|org|info|xyz|top|shop|site|online|link|click|store|ru|cn|ly|gg)(?![\p{L}\p{N}_])|[a-z]{2,}\/[\p{L}\p{N}])/iu.test(text);

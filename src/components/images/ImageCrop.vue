@@ -3,7 +3,7 @@ import { nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import ActionButton from '@/components/ui/ActionButton.vue';
 import ChoiceChips from '@/components/ui/ChoiceChips.vue';
 import type { EditorCopy } from '@/data/editor';
-import { areaOf, cut, maxZoom, paint, ratios, type Point, type Ratio, type View } from '@/lib/images/crop';
+import { areaOf, cut, maxZoom, paint, ratioOf, shapes, type Point, type View } from '@/lib/images/crop';
 
 const props = defineProps<{ picture: ImageBitmap; copy: EditorCopy['crop'] }>();
 const emit = defineEmits<{ close: []; done: [file: Blob | undefined] }>();
@@ -13,8 +13,8 @@ const nudge = 0.05;
 const dialog = ref<HTMLDialogElement>();
 const canvas = ref<HTMLCanvasElement>();
 const cutting = ref(false);
-const view = reactive<View>({ ratio: 'wide', zoom: 1, center: { x: props.picture.width / 2, y: props.picture.height / 2 } });
-const ratioOptions = (Object.keys(ratios) as Ratio[]).map((value) => ({ value, label: props.copy.ratios[value] }));
+const view = reactive<View>({ shape: 'original', zoom: 1, center: { x: props.picture.width / 2, y: props.picture.height / 2 } });
+const shapeOptions = shapes.map((value) => ({ value, label: props.copy.shapes[value] }));
 
 const draw = () => paint(canvas.value!, props.picture, view);
 onMounted(() => {
@@ -70,7 +70,7 @@ async function finish() {
 			<canvas
 				ref="canvas"
 				:width="canvasWidth"
-				:height="canvasWidth / ratios[view.ratio]"
+				:height="canvasWidth / ratioOf(picture, view.shape)"
 				role="img"
 				tabindex="0"
 				:aria-label="copy.hint"
@@ -83,7 +83,7 @@ async function finish() {
 			></canvas>
 			<p class="text-14 leading-normal text-muted">{{ copy.hint }}</p>
 			<label class="flex items-center gap-3 text-14 font-medium text-ink">{{ copy.zoom }}<input v-model.number="view.zoom" type="range" min="1" :max="maxZoom" step="0.01" class="h-11 flex-1 accent-success" /></label>
-			<ChoiceChips v-model="view.ratio" name="crop-ratio" :label="copy.ratio" :options="ratioOptions" />
+			<ChoiceChips v-model="view.shape" name="crop-shape" :label="copy.shape" :options="shapeOptions" />
 			<div class="flex justify-end gap-2">
 				<ActionButton @click="dialog!.close()">{{ copy.cancel }}</ActionButton>
 				<ActionButton look="main" :disabled="cutting" @click="finish">{{ copy.done }}</ActionButton>

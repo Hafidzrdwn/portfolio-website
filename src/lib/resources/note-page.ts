@@ -54,6 +54,7 @@ export const notePage = (lang: Lang) => async (context: Context) => {
 		robots: resource.listed ? 'max-image-preview:large' : 'noindex',
 		data: JSON.stringify(dataOf(resource, address, lang)).replaceAll('<', '\\u003c'),
 		url: address,
+		slug: params.slug,
 		dates: datesHtml(resource, labels),
 		tags: tagsHtml(resource, list),
 		note: noteHtml(resource, labels),

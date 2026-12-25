@@ -5,7 +5,7 @@ export const noteLook = {
 	divider: 'my-7! border-border-strong',
 	code: 'overflow-x-auto font-mono text-13 leading-[1.7] text-ink',
 	codeBox: 'rounded-xl bg-bg-muted px-4 py-3.5',
-	picture: 'h-auto w-full rounded-xl bg-bg-muted',
+	picture: 'h-auto max-h-176 w-full rounded-xl bg-bg-muted object-contain',
 	caption: 'text-13 leading-normal text-muted',
 	link: 'font-medium text-ink-strong underline decoration-success decoration-2 underline-offset-4',
 };

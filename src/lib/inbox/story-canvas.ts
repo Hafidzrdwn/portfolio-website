@@ -8,7 +8,7 @@ const palettes = {
 	dark: { ground: '#0d0d0d', glow: '#14532d', card: '#ffffff', field: '#f1f3f2', ink: '#111111', muted: '#6b6b6b', outside: '#ffffff', outsideMuted: '#ffffffb3' },
 	light: { ground: '#f4f7f5', glow: '#a7e3bc', card: '#0d0d0d', field: '#262626', ink: '#ffffff', muted: '#b3b3b3', outside: '#111111', outsideMuted: '#4b5563' },
 };
-export const green = { ground: '#22c55e', ink: '#052e16', muted: '#052e16bf' };
+export const green = { ground: '#22c55e', field: '#052e161f', ink: '#052e16', muted: '#052e16bf' };
 
 // Instagram covers about 250px at the top and 340px at the bottom with its own controls.
 const figure = { top: 250, width: 400, height: 320 };
@@ -21,12 +21,15 @@ export const textWidth = card.width - card.pad * 2;
 const footerTop = 1470;
 export const cardsEnd = footerTop - 60;
 export const timeSize = 24;
+/** Where the hint for the link sticker of Instagram stands. The space below it is for the sticker. */
+const tapTop = 1210;
+export const tapEnd = tapTop - 20;
 export const storyTime = (iso: string) => new Date(iso).toLocaleString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jakarta' });
 
 const familyOf = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(`--font-${name}`).trim();
 
 /** Paints what every story shares, and gives the brushes for the rest. */
-export async function startStory(canvas: HTMLCanvasElement, theme: StoryTheme, waving: HTMLImageElement, addressLabel: string) {
+export async function startStory(canvas: HTMLCanvasElement, theme: StoryTheme, waving: HTMLImageElement, addressLabel: string, address = inboxCopy.image.address) {
 	const [display, sans] = [familyOf('geist'), familyOf('inter')];
 	const fonts = { title: (size: number) => `600 ${size}px ${display}`, body: (size: number) => `500 ${size}px ${sans}`, label: (size: number) => `600 ${size}px ${sans}` };
 	await Promise.all([document.fonts.load(fonts.title(40)), document.fonts.load(fonts.body(40)), waving.decode()]);
@@ -60,6 +63,12 @@ export async function startStory(canvas: HTMLCanvasElement, theme: StoryTheme, w
 		context.drawImage(waving, 0, 0, figure.width * source, figure.height * source, 540 + figure.width * (1 - scale), figure.top, figure.width * scale, figure.height * scale);
 	};
 	write(addressLabel, width / 2, footerTop, fonts.body(32), colors.outsideMuted, 'center');
-	write(inboxCopy.image.address, width / 2, footerTop + 48, fonts.title(46), colors.outside, 'center');
-	return { context, colors, fonts, write, block, wave };
+	write(address, width / 2, footerTop + 48, fonts.title(46), colors.outside, 'center');
+	const pointToLink = (hint: string) => {
+		const middle = width / 2;
+		write(hint, middle, tapTop, fonts.label(38), colors.outside, 'center');
+		Object.assign(context, { strokeStyle: green.ground, lineWidth: 8, lineCap: 'round', lineJoin: 'round' });
+		context.stroke(new Path2D(`M${middle - 26} ${tapTop + 74}l26 26l26 -26`));
+	};
+	return { context, colors, fonts, write, block, wave, pointToLink };
 }

@@ -14,6 +14,7 @@ export const adminCopy = {
 		search: 'Cari judul atau tag',
 		untitled: 'Tanpa judul',
 		updated: 'Diubah {date}',
+		reads: '{count} kali dibaca',
 		empty: 'Belum ada resource.',
 		emptyLead: 'Tulis catatan, setup, atau skill yang mau kamu bagikan. Selama masih draf, hanya kamu yang bisa melihatnya.',
 		first: 'Tulis yang pertama',
@@ -47,6 +48,16 @@ export const adminCopy = {
 		open: 'Buka',
 		copied: 'Tautan tersalin.',
 		copyFailed: 'Tautan gagal disalin.',
+		story: 'Bagikan ke story',
+		storyFailed: 'Story gagal dibuat. Coba lagi.',
+	},
+	story: {
+		title: 'Bagikan ke story',
+		language: 'Bahasa di gambar',
+		image: {
+			id: { from: 'Dari Resources', tap: 'Ketuk tautan di bawah', more: 'Baca selengkapnya di' },
+			en: { from: 'From Resources', tap: 'Tap the link below', more: 'Read more at' },
+		},
 	},
 	states: {
 		saving: 'Menyimpan…',

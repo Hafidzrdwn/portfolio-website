@@ -48,6 +48,8 @@ const newNote = '/inbox/resources/?note=new';
 						<span class="flex flex-wrap items-center gap-x-3 gap-y-1 text-13 text-muted">
 							<span class="flex items-center gap-1.5 text-ink"><span :class="['size-2 rounded-full', { draft: 'bg-border-strong', link: 'bg-info', public: 'bg-success' }[note.status]]"></span>{{ copy.statuses[note.status] }}</span>
 							<span>{{ copy.list.updated.replace('{date}', dayOf(note.updatedAt, 'id-ID')) }}</span>
+							<span v-if="note.reads" class="tabular-nums">{{ copy.list.reads.replace('{count}', String(note.reads)) }}</span>
+							<span v-if="note.hearts" class="tabular-nums">♥ {{ note.hearts }}</span>
 							<span v-for="tag in note.tags" :key="tag">#{{ tag }}</span>
 						</span>
 					</a>
