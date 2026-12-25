@@ -115,3 +115,36 @@
   content-visibility: auto;
   contain-intrinsic-size: auto var(--section-height);
 }
+
+/* The page turns selecting off, and Safari cannot type into text that cannot be selected. */
+@utility rich-text {
+  overflow-wrap: anywhere;
+  user-select: text;
+
+  & > * + * {
+    margin-top: 0.5em;
+  }
+
+  & :is(ul, ol) {
+    padding-left: 1.4em;
+    list-style: disc;
+  }
+
+  & ol {
+    list-style: decimal;
+  }
+
+  & li::marker {
+    color: var(--color-muted);
+  }
+
+  & strong {
+    font-weight: 600;
+  }
+
+  & a {
+    text-decoration: underline;
+    text-decoration-color: var(--color-success);
+    text-underline-offset: 0.2em;
+  }
+}

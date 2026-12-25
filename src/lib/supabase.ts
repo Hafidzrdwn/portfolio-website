@@ -1,6 +1,6 @@
 export const { PUBLIC_SUPABASE_URL: databaseUrl, PUBLIC_SUPABASE_PUBLISHABLE_KEY: apikey } = import.meta.env;
 
-export type Args = Record<string, string | boolean | string[]>;
+export type Args = Record<string, unknown>;
 
 /** Undefined when the network fails or when no database is set up. The token is the session of the owner, visitors have none. */
 export async function post(path: string, body: Args, token?: string): Promise<Response | undefined> {

@@ -478,6 +478,8 @@ export const en: Dictionary = {
       title: 'From the inbox',
       lead: 'Messages I picked to show here, some with my reply.',
       reply: 'Hafidz replied',
+      image: 'Image in the reply',
+      closeImage: 'Close',
       heart: 'Like this message',
       more: 'Show more',
       empty: 'No messages here yet. Yours could be the first.',

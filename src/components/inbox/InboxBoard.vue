@@ -101,6 +101,7 @@ function pick(on: boolean) {
 				<InboxCard
 					:message="message"
 					:copy="copy.card"
+					:editor-copy="copy.editor"
 					:kind-name="kindNames[message.kind]"
 					:open="openId === message.id"
 					:picking="picking"

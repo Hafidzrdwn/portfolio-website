@@ -1,5 +1,5 @@
 import { onBeforeUnmount, onMounted, ref } from 'vue';
-import { InboxError, inboxMessages, readMessage, saveMessage, markShared, type InboxMessage, type Refusal } from './inbox';
+import { cleanImages, InboxError, inboxMessages, readMessage, saveMessage, markShared, type InboxMessage, type Refusal } from './inbox';
 import { finishLogin, logout } from './owner-session';
 
 /** The messages of the owner, and what the page can do with them. A change shows at once and is taken back when it does not arrive. */
@@ -54,7 +54,8 @@ export function useInbox(onLoad: () => void) {
 	onMounted(async () => {
 		loginRefused.value = !(await finishLogin());
 		document.addEventListener('visibilitychange', loadWhenBack);
-		load();
+		await load();
+		if (messages.value) cleanImages();
 	});
 	onBeforeUnmount(() => document.removeEventListener('visibilitychange', loadWhenBack));
 

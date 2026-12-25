@@ -45,7 +45,32 @@ export const inboxCopy = {
 		yes: 'Ya, hapus',
 		no: 'Batal',
 	},
-	story: { title: 'Bagikan ke story', withReply: 'Sertakan balasan', noReply: 'Pesan ini belum punya balasan.' },
+	editor: {
+		toolbar: 'Format teks',
+		tools: { bold: 'Tebal', italic: 'Miring', link: 'Tautan', bullets: 'Daftar poin', numbers: 'Daftar bernomor', image: 'Tambah gambar' },
+		link: { label: 'Alamat tautan', set: 'Pasang', remove: 'Lepas', refused: 'Alamat harus lengkap dan diawali https.' },
+		tooLong: 'Teksnya terlalu panjang. Ringkas dulu sebelum disimpan.',
+		image: 'Gambar',
+		remove: 'Hapus gambar',
+		closeImage: 'Tutup',
+		sending: 'Mengirim…',
+		crop: {
+			title: 'Potong gambar',
+			hint: 'Geser gambar untuk mengatur posisi, cubit atau pakai penggeser untuk memperbesar.',
+			zoom: 'Perbesar',
+			ratio: 'Bentuk',
+			ratios: { wide: 'Mendatar 4:3', square: 'Persegi 1:1' },
+			cancel: 'Batal',
+			done: 'Pakai gambar',
+		},
+		problems: {
+			full: 'Jatah gambar sudah penuh. Hapus dulu balasan lama yang bergambar.',
+			limit: 'Batas 30 gambar per hari sudah tercapai. Coba lagi besok.',
+			unreadable: 'Gambar ini tidak bisa dibaca. Pakai JPG, PNG, atau WebP.',
+			failed: 'Gambar gagal dikirim. Coba lagi.',
+		},
+	},
+	story: { title: 'Bagikan ke story', withReply: 'Sertakan balasan', withImage: 'Sertakan gambar', whichImage: 'Gambar yang dipakai', noReply: 'Pesan ini belum punya balasan.' },
 	questions: { title: 'Bagikan beberapa pesan', lead: '{count} pesan dalam satu gambar, tanpa balasan. Pesan yang terlalu panjang dipotong.' },
 	invite: {
 		title: 'Ajak kirim pesan',
@@ -91,3 +116,4 @@ export const inboxCopy = {
 };
 
 export type InboxCopy = typeof inboxCopy;
+export type EditorCopy = InboxCopy['editor'];

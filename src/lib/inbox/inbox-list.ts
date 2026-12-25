@@ -1,11 +1,11 @@
 import { aliasName } from '@/data/aliases';
-import type { Kind } from '@/lib/messages/messages';
+import { hasReply, type Kind } from '@/lib/messages/messages';
 import type { InboxMessage } from './inbox';
 
 export const views = {
 	all: () => true,
 	unread: ({ read }: InboxMessage) => !read,
-	unanswered: ({ reply }: InboxMessage) => !reply,
+	unanswered: (message: InboxMessage) => !hasReply(message),
 	saved: ({ saved }: InboxMessage) => saved,
 	shown: ({ shown }: InboxMessage) => shown,
 	shared: ({ shared }: InboxMessage) => shared,
@@ -16,7 +16,7 @@ const sorts = {
 	newest: () => 0,
 	oldest: (a: InboxMessage, b: InboxMessage) => a.sentAt.localeCompare(b.sentAt),
 	hearts: (a: InboxMessage, b: InboxMessage) => b.hearts - a.hearts,
-	unanswered: (a: InboxMessage, b: InboxMessage) => Number(!!a.reply) - Number(!!b.reply),
+	unanswered: (a: InboxMessage, b: InboxMessage) => Number(hasReply(a)) - Number(hasReply(b)),
 };
 export type Sort = keyof typeof sorts;
 

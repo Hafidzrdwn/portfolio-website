@@ -476,6 +476,8 @@ export const id = {
       title: 'Dari inbox',
       lead: 'Pesan yang kupilih untuk tampil di sini, sebagian dengan balasanku.',
       reply: 'Balasan Hafidz',
+      image: 'Gambar di balasan',
+      closeImage: 'Tutup',
       heart: 'Sukai pesan ini',
       more: 'Tampilkan lagi',
       empty: 'Belum ada pesan di sini. Pesanmu bisa jadi yang pertama.',

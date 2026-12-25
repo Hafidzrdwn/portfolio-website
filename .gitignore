@@ -13,10 +13,11 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-# environment variables (Supabase keys live here)
+# environment variables (Supabase and Cloudinary keys live here)
 .env
 .env.*
 !.env.example
+.dev.vars*
 
 # local state of the Cloudflare and Supabase tools
 .wrangler/

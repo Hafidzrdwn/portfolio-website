@@ -1,33 +1,46 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue';
+import { computed, defineAsyncComponent, ref, watch } from 'vue';
 import { aliasName } from '@/data/aliases';
-import type { InboxCopy } from '@/data/inbox';
-import { answerMessage, maxReplyLength, type InboxMessage } from '@/lib/inbox/inbox';
-import { kindDot } from '@/lib/messages/messages';
+import type { EditorCopy, InboxCopy } from '@/data/inbox';
+import { maxReplyImages, maxReplyLength, requestImage, saveReply, type InboxMessage } from '@/lib/inbox/inbox';
+import { hasReply, kindDot, replyBlocksOf } from '@/lib/messages/messages';
+import { blocksKey, plainText } from '@/lib/rich-text/blocks';
 import InboxButton from './InboxButton.vue';
 import InboxDelete from './InboxDelete.vue';
-import InboxReply from './InboxReply.vue';
 import InboxSwitch from './InboxSwitch.vue';
 
-const props = defineProps<{ message: InboxMessage; copy: InboxCopy['card']; kindName: string; open: boolean; picking: boolean; picked: boolean; full: boolean }>();
+const props = defineProps<{ message: InboxMessage; copy: InboxCopy['card']; editorCopy: EditorCopy; kindName: string; open: boolean; picking: boolean; picked: boolean; full: boolean }>();
 const emit = defineEmits<{ toggle: []; keep: []; change: [changes: Partial<InboxMessage>]; gone: []; share: [] }>();
+
+// The editor is the heaviest part of the page, so it arrives with the first message that is opened.
+const RichEditor = defineAsyncComponent(() => import('@/components/rich-text/RichEditor.vue'));
 
 const sentAt = new Date(props.message.sentAt);
 const timeZone = 'Asia/Jakarta';
 const time = `${sentAt.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', timeZone })}, ${sentAt.toLocaleTimeString('en-GB', { timeStyle: 'short', timeZone })}`;
-const draft = ref(props.message.reply ?? '');
+const blocks = ref(replyBlocksOf(props.message));
+const images = ref(props.message.replyImages);
+const sending = ref(false);
 const status = ref('');
 const saving = ref(false);
-const changed = computed(() => draft.value.trim() !== (props.message.reply ?? ''));
-watch(() => props.message.reply, (reply) => (draft.value = reply ?? ''));
-watch(draft, () => (status.value = ''));
+const keyOf = (text: typeof blocks.value, pictures: typeof images.value) => blocksKey(text) + pictures.map(({ id }) => id);
+const savedKey = computed(() => keyOf(replyBlocksOf(props.message), props.message.replyImages));
+const draftKey = computed(() => keyOf(blocks.value, images.value));
+const changed = computed(() => draftKey.value !== savedKey.value);
+const blocked = computed(() => saving.value || sending.value || plainText(blocks.value).length > maxReplyLength);
+watch(savedKey, () => {
+	blocks.value = replyBlocksOf(props.message);
+	images.value = props.message.replyImages;
+});
+watch(draftKey, () => (status.value = ''));
 
 async function save(shown: boolean) {
 	saving.value = true;
-	const reply = draft.value.trim() || null;
+	const reply = plainText(blocks.value) || null;
+	const [replyBlocks, replyImages] = [reply ? blocks.value : [], images.value];
 	try {
-		await answerMessage(props.message.id, reply ?? '', shown);
-		emit('change', { reply, shown });
+		await saveReply(props.message.id, replyBlocks, replyImages, shown);
+		emit('change', { reply, replyBlocks, replyImages, shown });
 		status.value = props.copy.saved;
 	} catch {
 		status.value = props.copy.saveFailed;
@@ -57,7 +70,7 @@ const shown = computed({ get: () => props.message.shown, set: save });
 				<span class="flex flex-wrap gap-x-3 gap-y-1 text-12 font-normal text-muted">
 					<span class="flex items-center gap-1.5"><span :class="['size-2 rounded-full', kindDot[message.kind]]"></span>{{ kindName }}</span>
 					<span v-if="message.shown">{{ copy.shown }}</span>
-					<span v-if="message.reply">{{ copy.replied }}</span>
+					<span v-if="hasReply(message)">{{ copy.replied }}</span>
 					<span v-if="message.shared">{{ copy.shared }}</span>
 					<span v-if="message.hearts" class="tabular-nums">♥ {{ message.hearts }}</span>
 				</span>
@@ -71,10 +84,23 @@ const shown = computed({ get: () => props.message.shown, set: save });
 		</button>
 		<div v-if="open" class="flex flex-col gap-4 px-4 pb-4 sm:px-5 sm:pb-5">
 			<p class="text-16 leading-[1.6] wrap-anywhere whitespace-pre-line text-ink-strong select-text">{{ message.body }}</p>
-			<InboxReply v-model="draft" :label="copy.reply" :placeholder="copy.placeholder" :max="maxReplyLength" />
-			<InboxSwitch v-model="shown" :label="copy.show" :disabled="saving" />
+			<Suspense>
+				<RichEditor
+					v-model:blocks="blocks"
+					v-model:images="images"
+					v-model:sending="sending"
+					:label="copy.reply"
+					:placeholder="copy.placeholder"
+					:max="maxReplyLength"
+					:max-images="maxReplyImages"
+					:copy="editorCopy"
+					:request-ticket="requestImage"
+				/>
+				<template #fallback><span class="h-52 rounded-xl bg-bg-muted motion-safe:animate-pulse"></span></template>
+			</Suspense>
+			<InboxSwitch v-model="shown" :label="copy.show" :disabled="blocked" />
 			<div class="flex flex-wrap items-center gap-2">
-				<InboxButton v-if="changed" look="main" :disabled="saving" @click="save(message.shown)">{{ copy.save }}</InboxButton>
+				<InboxButton v-if="changed" look="main" :disabled="blocked" @click="save(message.shown)">{{ copy.save }}</InboxButton>
 				<InboxButton @click="emit('share')">{{ copy.story }}</InboxButton>
 				<InboxDelete :id="message.id" :copy="copy" @gone="emit('gone')" />
 			</div>

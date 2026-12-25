@@ -35,7 +35,9 @@ Every public page exists twice, in English at the root and in Indonesian under `
 | [Vue](https://vuejs.org) | The parts that hold state, loaded as islands |
 | [Tailwind CSS v4](https://tailwindcss.com) | Styling, configured in CSS |
 | [Supabase](https://supabase.com) | Database and the login of the inbox, called with plain `fetch` |
-| [Cloudflare Pages](https://pages.cloudflare.com) | Hosting, and one function that reads GitHub activity |
+| [Cloudflare Pages](https://pages.cloudflare.com) | Hosting, and the functions for GitHub activity and images |
+| [Cloudinary](https://cloudinary.com) | Storage of the images in replies |
+| [ProseMirror](https://prosemirror.net) | The text editor of the inbox |
 
 ## Getting started
 
@@ -57,8 +59,9 @@ The site opens at `http://localhost:4321`.
 | --- | --- |
 | `PUBLIC_SUPABASE_URL` | Address of the Supabase project |
 | `PUBLIC_SUPABASE_PUBLISHABLE_KEY` | The publishable key, which is meant to be public |
+| `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | Only for the functions, set as secrets in Cloudflare Pages and never in the repository |
 
-Both can stay empty. The site then runs without visitor counts, statistics and messages. The secret key of Supabase is never needed and does not belong in this project.
+The two `PUBLIC_` values can stay empty. The site then runs without visitor counts, statistics and messages. The secret key of Supabase is never needed and does not belong in this project.
 
 Once they are filled in, a message sent from the dev server lands in the real database. Visits are only counted on the real domain.
 
@@ -76,7 +79,7 @@ Once they are filled in, a message sent from the dev server lands in the real da
 ## Project structure
 
 ```text
-functions/api/        Cloudflare function for the GitHub activity
+functions/api/        Cloudflare functions for the GitHub activity and images
 public/               Files served as they are: CV, icons, share image, response headers
 scripts/              Content security policy and the two helper scripts
 supabase/migrations/  The database, one file per change
@@ -88,9 +91,11 @@ src/
     site/             Navigation, footer, metadata, language and theme controls
     ui/               Small pieces used in several places
     analytics/        Islands of /analytics
+    images/           Picking, cropping and showing images
     inbox/            Islands of /inbox
     lab/              Islands of /playground
     messages/         Islands of /messages
+    rich-text/        The text editor and the formatted text
   data/               Content without a language: projects, roles, links
   i18n/               Every text, in English and Indonesian
   icons/              Logos of the tech stack
@@ -117,6 +122,8 @@ Conventions:
 
 **GitHub activity.** The build contains a saved copy. In production, `/api/activity` adds current data for the last two years, which Cloudflare caches for an hour. The page only takes it when it is newer than the build.
 
+**Images in replies.** The browser crops and shrinks an image. A Cloudflare function checks it, stores it in Cloudinary and serves it from the site's own domain. Without the Cloudinary secrets the rest of the site still works.
+
 **Motion.** Animations follow the reduced motion setting of the visitor.
 
 ## Database
@@ -135,6 +142,8 @@ To use the inbox with your own project, turn on GitHub login in Supabase Auth an
 - The database accepts 120 requests a minute from one address.
 - Messages are limited to 5 a day per person and 200 a day in total. Links are refused.
 - The inbox opens for one GitHub account. The database checks this on every request, not the page.
+- Formatted text is stored as data, never as HTML. Links have to be https and are checked in the editor, the database and the page.
+- Images are limited to 1.5 MB, 30 a day and 500 in total. Each upload needs a ticket that works once, and stored images open only through signed addresses.
 - Only the publishable key reaches the browser. `.env` is ignored by Git.
 
 ## Deployment
