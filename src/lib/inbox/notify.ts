@@ -1,10 +1,9 @@
 import { ask } from '@/lib/supabase';
+import { subscribe } from '@/lib/ui/push';
 import { call } from './owner-call';
 
 /** Notifications of new messages on this device. */
 export type NotifyProblem = 'blocked' | 'failed';
-
-export const canNotify = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
 
 /** Makes the inbox installable with its offline page. The page works without it. */
 export function registerApp() {
@@ -13,22 +12,19 @@ export function registerApp() {
 
 const registration = () => navigator.serviceWorker?.getRegistration('/inbox/');
 const subscription = async () => (await registration())?.pushManager?.getSubscription();
-const addDevice = ({ endpoint }: PushSubscription) => call<boolean>('add_push_device', { device: endpoint });
+const addDevice = (device: string) => call<boolean>('add_push_device', { device });
 
 /** The database hears about this device at every visit, because a browser can change the address by itself. */
 export async function isNotifying(): Promise<boolean> {
 	const device = Notification.permission === 'granted' && (await subscription());
-	if (device) addDevice(device).catch(() => undefined);
+	if (device) addDevice(device.endpoint).catch(() => undefined);
 	return !!device;
 }
 
 export async function startNotifying(): Promise<NotifyProblem | undefined> {
 	if ((await Notification.requestPermission()) !== 'granted') return 'blocked';
 	try {
-		const { key } = await (await fetch('/api/push')).json();
-		await (await subscription())?.unsubscribe();
-		const { pushManager } = await navigator.serviceWorker.ready;
-		await addDevice(await pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key }));
+		await addDevice(await subscribe(await navigator.serviceWorker.ready));
 	} catch {
 		await stopNotifying();
 		return 'failed';

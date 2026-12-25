@@ -11,14 +11,17 @@ export type MessagesCopy = ReturnType<typeof useTranslations>['messages'];
 /** A mistake can be corrected, a closed form opens again another day. */
 export type Mistake = keyof MessagesCopy['form']['errors'];
 export type Closed = keyof MessagesCopy['form']['closed'];
-export type SendAnswer = { alias: number; error?: undefined } | { error: Mistake | Closed | 'failed' };
+/** The receipt is the secret code that opens the message and its reply for the sender. */
+export type SendAnswer = { alias: number; receipt: string; error?: undefined } | { error: Mistake | Closed | 'failed' };
 export type Room = { messages: 'open' | Closed; images: 'open' | Extract<UploadProblem, Closed> };
 /** The plain words of a reply, and its formatting when it was written with the editor. */
 export type Reply = { reply: string | null; replyBlocks: Block[] | null; replyImages: StoredImage[]; replyResource: LinkedNote | null };
 export type ShownMessage = Reply & { id: string; sentAt: string; kind: Kind; body: string; bodyBlocks: Block[] | null; bodyImage: StoredImage | null; alias: number; hearts: number };
+/** A message as its sender sees it. */
+export type OwnMessage = Reply & Pick<ShownMessage, 'sentAt' | 'kind' | 'body' | 'bodyBlocks' | 'alias'> & { receipt: string; repliedAt: string | null; awaited: boolean };
 
 export const replyBlocksOf = ({ reply, replyBlocks }: Reply) => replyBlocks ?? blocksOf(reply);
-export const bodyBlocksOf = ({ body, bodyBlocks }: ShownMessage) => bodyBlocks ?? blocksOf(body);
+export const bodyBlocksOf = ({ body, bodyBlocks }: Pick<ShownMessage, 'body' | 'bodyBlocks'>) => bodyBlocks ?? blocksOf(body);
 export const hasReply = ({ reply, replyImages, replyResource }: Reply) => !!reply || !!replyImages.length || !!replyResource;
 
 /** The database refuses the same ones. Asking here first keeps a picture from being sent for nothing. */
@@ -32,3 +35,11 @@ export const sendMessage = (kind: Kind, blocks: Block[], images: StoredImage[], 
 export const requestGuestImage = () => request<Ticket>('request_guest_image');
 export const messageRoom = () => request<Room>('message_room');
 export const shownMessages = () => request<ShownMessage[]>('shown_messages');
+export const ownMessages = (receipts: string[]) => request<OwnMessage[]>('my_replies', { receipts });
+/** Without a device the sender no longer waits. False when the reply is there already. */
+export const awaitReply = (receipt: string, device: string | null) => request<boolean>('await_reply', { receipt, device });
+
+export function sentTime(iso: string, locale: string) {
+	const sentAt = new Date(iso);
+	return `${sentAt.toLocaleDateString(locale, { day: 'numeric', month: 'short', year: 'numeric' })}, ${sentAt.toLocaleTimeString('en-GB', { timeStyle: 'short' })}`;
+}

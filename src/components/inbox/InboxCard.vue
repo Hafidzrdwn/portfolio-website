@@ -81,6 +81,7 @@ const shown = computed({ get: () => props.message.shown, set: save });
 					<span v-if="message.bodyImage">{{ copy.guestImage.has }}</span>
 					<span v-if="message.shown">{{ copy.card.shown }}</span>
 					<span v-if="hasReply(message)">{{ copy.card.replied }}</span>
+					<span v-if="message.awaited" class="font-medium text-success-text">{{ copy.card.awaited }}</span>
 					<span v-if="message.shared">{{ copy.card.shared }}</span>
 					<span v-if="message.hearts" class="tabular-nums">♥ {{ message.hearts }}</span>
 				</span>

@@ -67,6 +67,7 @@ export const inboxCopy = {
 		unread: 'Baru',
 		shown: 'Tampil di web',
 		replied: 'Dibalas',
+		awaited: 'Menunggu kabar',
 		shared: 'Sudah dibagikan',
 		keep: 'Simpan pesan',
 		reply: 'Balasan',
@@ -111,7 +112,14 @@ export const inboxCopy = {
 		failed: 'Daftar resource gagal dimuat.',
 	},
 	story: { title: 'Bagikan ke story', withBodyImage: 'Sertakan gambar pengirim', withReply: 'Sertakan balasan', withImage: 'Sertakan gambar balasan', whichImage: 'Gambar yang dipakai', noReply: 'Pesan ini belum punya balasan.' },
-	questions: { title: 'Bagikan beberapa pesan', lead: '{count} pesan dalam satu gambar, tanpa balasan. Pesan yang terlalu panjang dipotong, dan gambar hanya tampil untuk pesan tanpa teks.' },
+	questions: {
+		title: 'Bagikan beberapa pesan',
+		withReplies: 'Sertakan balasan',
+		lead: '{count} pesan dalam satu gambar. Teks yang terlalu panjang dipotong, dan gambar pengirim hanya tampil untuk pesan tanpa teks.',
+		tooMany: 'Balasan muat untuk maksimal {max} pesan. Kurangi pilihanmu kalau ingin menyertakannya.',
+		noReplies: 'Pesan yang dipilih belum ada yang dibalas.',
+		imageReply: 'Kubalas dengan gambar.',
+	},
 	invite: {
 		title: 'Ajak kirim pesan',
 		lead: 'Ajak teman mengirim pesan anonim lewat Instagram Story.',

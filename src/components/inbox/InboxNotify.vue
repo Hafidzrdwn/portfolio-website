@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue';
 import type { InboxCopy } from '@/data/inbox';
-import { canNotify, isNotifying, startNotifying, stopNotifying, type NotifyProblem } from '@/lib/inbox/notify';
+import { isNotifying, startNotifying, stopNotifying, type NotifyProblem } from '@/lib/inbox/notify';
+import { canNotify } from '@/lib/ui/push';
 import InboxSwitch from './InboxSwitch.vue';
 
 defineProps<{ copy: InboxCopy['notify'] }>();

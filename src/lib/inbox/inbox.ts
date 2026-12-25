@@ -6,7 +6,7 @@ import { plainText, type Block } from '@/lib/rich-text/blocks';
 import { call, change } from './owner-call';
 import { cleanAfter, requestImage } from './owner-images';
 
-export type InboxMessage = ShownMessage & { read: boolean; shown: boolean; saved: boolean; shared: boolean; repliedAt: string | null };
+export type InboxMessage = ShownMessage & { read: boolean; shown: boolean; saved: boolean; shared: boolean; repliedAt: string | null; /** The sender asked to be told about the reply. */ awaited: boolean };
 
 export type ReplyDraft = { blocks: Block[]; images: StoredImage[]; resource: LinkedNote | null };
 
@@ -24,7 +24,7 @@ export async function saveReply(message: InboxMessage, { blocks, images: replyIm
 	await change('save_reply', { message: message.id, blocks: reply.replyBlocks, pictures: replyImages.map(({ id }) => ({ id })), shown, resource: replyResource?.id ?? null });
 	cleanAfter(message.replyImages, replyImages);
 	const repliedAt = hasReply(message) ? message.repliedAt : new Date().toISOString();
-	return { ...reply, shown, repliedAt: hasReply(reply) ? repliedAt : null };
+	return { ...reply, shown, repliedAt: hasReply(reply) ? repliedAt : null, awaited: message.awaited && !hasReply(reply) };
 }
 export const saveMessage = (message: string, saved: boolean) => change('save_message', { message, saved });
 export const markShared = (shared: string[]) => change('share_messages', { shared });

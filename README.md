@@ -132,6 +132,8 @@ Conventions:
 
 **Inbox as an app.** `/inbox` can be installed on a phone. `public/inbox` holds its manifest, icons and service worker, which only shows an offline page and notifications and never stores a message. After a new message the database calls `/api/push` with a ticket that works once, and the function wakes the devices of the owner. The push has no content.
 
+**Replies for the sender.** Sending a message gives the browser a secret receipt, and the database keeps only its hash. With it `/messages` shows the reply for 90 days, in the same browser or through a secret link that carries the receipt behind the `#`. A sender can also ask for one notification, shown by the service worker in `public/messages`.
+
 **Motion.** Animations follow the reduced motion setting of the visitor.
 
 ## Database
@@ -142,13 +144,14 @@ The files in `supabase/migrations` create everything the site needs. Run them in
 - Statistics are stored as totals per day. There is no list of visits. To count a person once a day, the address is mixed with a random value that is replaced every day.
 - A message is stored without a name or address. Its time is kept to the minute.
 
-To use the inbox with your own project, turn on GitHub login in Supabase Auth and replace the GitHub account number in `private.check_owner()` with yours. For notifications, also replace the address of the site in `private.announce_message()`.
+To use the inbox with your own project, turn on GitHub login in Supabase Auth and replace the GitHub account number in `private.check_owner()` with yours. For notifications, also replace the address of the site in `private.call_site()`.
 
 ## Security
 
 - Each build writes a content security policy that allows only the inline scripts it contains. `public/_headers` adds the remaining headers.
 - The database accepts 120 requests a minute from one address.
 - Messages are limited to 5 a day per person and 200 a day in total. Links are refused. A message can carry one image, 3 a day per person and 20 a day for all visitors.
+- A sender can read only the messages whose receipt they hold. The notification address of a sender is stored until the reply, and only addresses of known push services are accepted.
 - The inbox opens for one GitHub account. The database checks this on every request, not the page.
 - Formatted text is stored as data, never as HTML. In messages and replies the editor and the database only let bold, italic and lists through. A reply can point to one resource, stored by its id. Resources, written by the owner alone, can also have links, subheadings, code and images.
 - A resource is a draft, open to anyone with its link, or public. Its hearts and reads are public and count a person once a day. The link ends in ten random characters, and only public ones are listed or shown to search engines.

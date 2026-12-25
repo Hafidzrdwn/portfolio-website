@@ -29,10 +29,10 @@ const lineHeight = 1.3;
 export type Sizes = { largest: number; smallest: number };
 
 /** The largest text that fits the height, or all lines at the smallest size when none does. */
-export function fitText(context: CanvasRenderingContext2D, font: (size: number) => string, text: string, { largest, smallest }: Sizes, height: number) {
+export function fitText(context: CanvasRenderingContext2D, font: (size: number) => string, text: string, { largest, smallest }: Sizes, height: number, width = textWidth) {
 	for (let size = largest; ; size -= 2) {
 		context.font = font(size);
-		const lines = wrapText(context, text, textWidth);
+		const lines = wrapText(context, text, width);
 		const line = size * lineHeight;
 		if (lines.length * line <= height || size <= smallest) return { size, line, lines };
 	}

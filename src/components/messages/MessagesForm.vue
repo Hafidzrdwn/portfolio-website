@@ -10,6 +10,7 @@ import { sendImages } from '@/lib/images/upload';
 import { clearDraft, keepDraft, keptDraft } from '@/lib/messages/message-draft';
 import { hasLink, kinds, maxLength, messageRoom, requestGuestImage, sendMessage, type Kind, type MessagesCopy, type Mistake, type Room } from '@/lib/messages/messages';
 import { obstacleOf, type Obstacle } from '@/lib/messages/obstacle';
+import { keepReceipt } from '@/lib/messages/receipts';
 import { plainText, type Block } from '@/lib/rich-text/blocks';
 import MessagesPaper from './MessagesPaper.vue';
 import MessagesSent from './MessagesSent.vue';
@@ -25,11 +26,10 @@ const trap = ref('');
 const sending = ref(false);
 const mistake = ref<Mistake>();
 const obstacle = ref<Obstacle>();
-const alias = ref<number>();
+const sent = ref<{ alias: number; receipt: string }>();
 const paper = ref<InstanceType<typeof MessagesPaper>>();
 const room = ref<Room>({ messages: 'open', images: 'open' });
 
-const sent = computed(() => alias.value !== undefined);
 const text = computed(() => plainText(blocks.value));
 const closed = computed(() => (room.value.messages === 'open' ? undefined : props.copy.closed[room.value.messages]));
 const isBlank = computed(() => !text.value && !images.value.length);
@@ -63,7 +63,8 @@ async function send() {
 		const answer = await sendMessage(kind.value, blocks.value, images.value, trap.value);
 		if (answer.error === 'limit' || answer.error === 'full') return void (room.value = { ...room.value, messages: answer.error });
 		if (answer.error !== undefined) return void (mistake.value = answer.error);
-		alias.value = answer.alias;
+		sent.value = answer;
+		keepReceipt(answer.receipt);
 	} catch (error) {
 		obstacle.value = obstacleOf(error, props.lang, props.copy, props.editorCopy);
 		if (obstacle.value.images) room.value = { ...room.value, images: obstacle.value.images };
@@ -84,7 +85,7 @@ async function sendWithoutImage() {
 }
 
 async function writeAgain() {
-	alias.value = undefined;
+	sent.value = undefined;
 	await nextTick();
 	paper.value?.focus();
 }
@@ -93,8 +94,8 @@ const leave = 'transition-[opacity,translate,scale] duration-200 ease-out motion
 </script>
 
 <template>
-	<div class="relative overflow-hidden rounded-sheet corner-glow-tight p-5 outline -outline-offset-1 outline-night-edge **:focus-visible:outline-paper sm:p-7">
-		<form :class="['flex flex-col gap-4', leave, sent && 'opacity-0']" :inert="sent" @submit.prevent="send">
+	<div class="relative grid items-center overflow-hidden rounded-sheet corner-glow-tight p-5 outline -outline-offset-1 outline-night-edge **:focus-visible:outline-paper sm:p-7">
+		<form :class="['col-start-1 row-start-1 flex min-w-0 flex-col gap-4', leave, sent && 'opacity-0']" :inert="!!sent" @submit.prevent="send">
 			<h2 class="font-display text-24 leading-tight font-semibold text-paper">{{ copy.title }}</h2>
 			<!-- The card is dark in both themes. -->
 			<div v-if="closed && isBlank && !sent" data-theme="dark"><Notice look="limit" :title="closed.title" :text="closed.text" /></div>
@@ -142,6 +143,6 @@ const leave = 'transition-[opacity,translate,scale] duration-200 ease-out motion
 				<p class="text-center text-13 text-night-muted">{{ copy.note }}</p>
 			</template>
 		</form>
-		<MessagesSent v-if="alias !== undefined" :alias="aliasName(alias, lang)" :copy="copy.sent" @again="writeAgain" />
+		<MessagesSent v-if="sent" class="col-start-1 row-start-1" :alias="aliasName(sent.alias, lang)" :receipt="sent.receipt" :copy="copy" :lang="lang" @again="writeAgain" />
 	</div>
 </template>
