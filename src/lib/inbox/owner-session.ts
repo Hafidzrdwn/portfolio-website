@@ -4,6 +4,7 @@ type Session = { access: string; refresh: string; expires: number };
 
 const sessionKey = 'inbox-session';
 const verifierKey = 'inbox-verifier';
+const wantedKey = 'inbox-wanted';
 const inboxPath = '/inbox/';
 
 const base64Url = (bytes: Uint8Array) => btoa(String.fromCharCode(...bytes)).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '');
@@ -34,6 +35,8 @@ export async function login(): Promise<boolean> {
 	const challenge = base64Url(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier))));
 	// Not sessionStorage: on a phone the GitHub app can bring the login back in another tab.
 	localStorage.setItem(verifierKey, verifier);
+	// GitHub always returns to the inbox, so the page that asked for the login is remembered here.
+	localStorage.setItem(wantedKey, location.pathname + location.search);
 	const query = new URLSearchParams({ provider: 'github', redirect_to: location.origin + inboxPath, code_challenge: challenge, code_challenge_method: 's256' });
 	location.assign(`${databaseUrl}/auth/v1/authorize?${query}`);
 	return true;
@@ -47,7 +50,12 @@ export async function finishLogin(): Promise<boolean> {
 	history.replaceState(history.state, '', location.pathname);
 	const verifier = localStorage.getItem(verifierKey);
 	localStorage.removeItem(verifierKey);
-	return !!code && !!verifier && !!(await trade('pkce', { auth_code: code, code_verifier: verifier }));
+	const isIn = !!code && !!verifier && !!(await trade('pkce', { auth_code: code, code_verifier: verifier }));
+	const wanted = localStorage.getItem(wantedKey);
+	localStorage.removeItem(wantedKey);
+	if (!isIn || !wanted?.startsWith(inboxPath) || wanted === inboxPath) return isIn;
+	location.replace(wanted);
+	return new Promise(() => {});
 }
 
 export const isLoggedIn = () => !!savedSession();

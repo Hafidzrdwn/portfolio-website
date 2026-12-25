@@ -19,7 +19,8 @@ const source = findSource();
 
 /** Counts the open page and gives the visits of this month, or nothing when the page was counted before. */
 export async function logVisit() {
-	const page = pagePath(location.pathname) || 'home';
+	// One resource counts as a visit of resources.
+	const page = pagePath(location.pathname).split('/')[0] || 'home';
 	const { lang } = document.documentElement;
 	return isNew(`${page} ${lang}`) ? ask<number>('record_visit', { page, lang, source }) : undefined;
 }

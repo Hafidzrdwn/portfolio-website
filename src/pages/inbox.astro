@@ -2,18 +2,14 @@
 import { getImage } from 'astro:assets';
 import contactWave from '@/assets/contact-wave.png';
 import InboxBoard from '@/components/inbox/InboxBoard.vue';
-import Wordmark from '@/components/ui/Wordmark.astro';
 import { inboxCopy } from '@/data/inbox';
 import { useTranslations } from '@/i18n';
-import Layout from '@/layouts/Layout.astro';
+import InboxLayout from '@/layouts/InboxLayout.astro';
 
 const { form } = useTranslations('id').messages;
 const figure = await getImage({ src: contactWave, width: contactWave.width, format: 'webp' });
 ---
 
-<Layout title={inboxCopy.title} lang="id">
-	<main class="mx-auto flex min-h-dvh max-w-225 flex-col gap-8 px-5 pt-6 pb-20 lg:pt-10">
-		<a href="/id/" class="w-fit"><Wordmark class="text-24"><span class="pb-2 pl-0.5"><span class="block size-2 rounded-2xs bg-success"></span></span></Wordmark></a>
-		<InboxBoard client:only="vue" copy={inboxCopy} kindNames={form.kinds} figure={figure.src} />
-	</main>
-</Layout>
+<InboxLayout title={inboxCopy.title}>
+	<InboxBoard client:only="vue" copy={inboxCopy} kindNames={form.kinds} figure={figure.src} />
+</InboxLayout>

@@ -1,0 +1,12 @@
+---
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+	href: string;
+}
+---
+
+<a href={Astro.props.href} class="group/back tap-area flex w-fit items-center gap-1.5 text-14 font-medium text-muted transition-colors duration-150 ease-out hover:text-ink-strong">
+	<Icon name="lucide:arrow-left" class="size-4 transition-[translate] duration-200 ease-out group-hover/back:-translate-x-0.5 motion-reduce:translate-none" />
+	<slot />
+</a>

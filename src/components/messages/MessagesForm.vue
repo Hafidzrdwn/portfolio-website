@@ -4,8 +4,9 @@ import { aliasName } from '@/data/aliases';
 import type { EditorCopy } from '@/data/editor';
 import type { Lang } from '@/i18n';
 import type { StoredImage } from '@/lib/images/limits';
+import { sendImages, UploadError } from '@/lib/images/upload';
 import { clearDraft, keepDraft, keptDraft } from '@/lib/messages/message-draft';
-import { kinds, maxLength, sendMessage, type Kind, type MessagesCopy, type SendAnswer } from '@/lib/messages/messages';
+import { hasLink, kinds, maxLength, requestGuestImage, sendMessage, type Kind, type MessagesCopy } from '@/lib/messages/messages';
 import { plainText, type Block } from '@/lib/rich-text/blocks';
 import MessagesPaper from './MessagesPaper.vue';
 import MessagesSent from './MessagesSent.vue';
@@ -17,10 +18,9 @@ const ready = ref(false);
 const kind = ref<Kind>('hello');
 const blocks = ref<Block[]>([]);
 const images = ref<StoredImage[]>([]);
-const uploading = ref(false);
 const trap = ref('');
 const sending = ref(false);
-const error = ref<SendAnswer['error']>();
+const error = ref('');
 const alias = ref<number>();
 const paper = ref<InstanceType<typeof MessagesPaper>>();
 
@@ -29,18 +29,30 @@ const sent = computed(() => alias.value !== undefined);
 onBeforeMount(() => ({ kind: kind.value, blocks: blocks.value, images: images.value } = keptDraft()));
 onMounted(() => (ready.value = true));
 onBeforeUnmount(() => keepDraft({ kind: kind.value, blocks: blocks.value, images: images.value }));
-watch(blocks, () => (error.value = undefined));
+watch([blocks, images], () => (error.value = ''));
+
+function mistake() {
+	const text = plainText(blocks.value);
+	if (text.length < 2 && !images.value.length) return props.copy.errors.length;
+	if (text.length > maxLength) return props.copy.errors.long;
+	return hasLink(text) ? props.copy.errors.link : '';
+}
 
 async function send() {
-	if (sending.value || uploading.value) return;
-	const { length } = plainText(blocks.value);
-	error.value = length < 2 ? 'length' : length > maxLength ? 'long' : undefined;
+	if (sending.value) return;
+	error.value = mistake();
 	if (error.value) return paper.value?.focus();
 	sending.value = true;
-	const answer = await sendMessage(kind.value, blocks.value, images.value, trap.value);
-	sending.value = false;
-	if (answer.error !== undefined) return void (error.value = answer.error);
-	alias.value = answer.alias;
+	try {
+		if (!trap.value) await sendImages(images.value, requestGuestImage);
+		const answer = await sendMessage(kind.value, blocks.value, images.value, trap.value);
+		if (answer.error !== undefined) return void (error.value = props.copy.errors[answer.error]);
+		alias.value = answer.alias;
+	} catch (problem) {
+		return void (error.value = problem instanceof UploadError ? props.editorCopy.problems[problem.problem] : props.copy.errors.failed);
+	} finally {
+		sending.value = false;
+	}
 	blocks.value = [];
 	images.value = [];
 	clearDraft();
@@ -74,20 +86,19 @@ const leave = 'transition-[opacity,translate,scale] duration-200 ease-out motion
 				ref="paper"
 				v-model:blocks="blocks"
 				v-model:images="images"
-				v-model:sending="uploading"
 				:class="[leave, sent && 'motion-safe:-translate-y-10 motion-safe:scale-90']"
 				:copy="copy"
 				:editor-copy="editorCopy"
 				:placeholder="copy.placeholders[kind]"
-				:error="error && 'message-error'"
+				:error="error ? 'message-error' : undefined"
 			/>
 			<div class="absolute -left-[999rem]" aria-hidden="true">
 				<label>{{ copy.trap }}<input v-model="trap" type="text" name="trap" tabindex="-1" autocomplete="off" /></label>
 			</div>
-			<p v-if="error" id="message-error" role="alert" class="text-14 text-paper">{{ copy.errors[error] }}</p>
+			<p v-if="error" id="message-error" role="alert" class="text-14 text-paper">{{ error }}</p>
 			<button
 				type="submit"
-				:disabled="!ready || sending || uploading"
+				:disabled="!ready || sending"
 				class="rounded-xl bg-success px-5 py-3.5 text-16 font-semibold text-on-success transition-[scale,opacity] duration-150 ease-out disabled:opacity-70 motion-safe:enabled:active:scale-96"
 			>
 				{{ sending ? copy.sending : copy.send }}

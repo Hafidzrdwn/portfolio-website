@@ -1,0 +1,17 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import ResourcesBoard from '@/components/resources/ResourcesBoard.vue';
+import { getLang, languages, useTranslations } from '@/i18n';
+import CommunityHeading from './CommunityHeading.astro';
+import CommunityPage from './CommunityPage.astro';
+
+const lang = getLang(Astro.currentLocale);
+const { resources: t } = useTranslations(lang);
+---
+
+<CommunityPage page="resources">
+	<section id="resources" class="page-x flex flex-col gap-10 pt-8 pb-16 lg:gap-14 lg:pt-14 lg:pb-24">
+		<CommunityHeading {...t} />
+		<ResourcesBoard client:idle copy={t} lang={lang} locale={languages[lang].locale} home={getRelativeLocaleUrl(lang, 'resources')} messages={getRelativeLocaleUrl(lang, 'messages')} />
+	</section>
+</CommunityPage>

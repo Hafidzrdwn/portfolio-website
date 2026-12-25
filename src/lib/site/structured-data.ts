@@ -8,7 +8,7 @@ const name = 'Hafidz Ridwan Cahya';
 
 /** Tells search engines who the site is about and how its pages hang together. */
 export function structuredData(page: Page, lang: Lang, site: URL) {
-	const { meta, lab, analytics, messages, community } = useTranslations(lang);
+	const { meta, lab, analytics, messages, resources, community } = useTranslations(lang);
 	const home = pageUrls('')[lang];
 	const url = pageUrls(page)[lang];
 	const [personId, siteId] = [`${site.origin}/#person`, `${site.origin}/#website`];
@@ -34,6 +34,7 @@ export function structuredData(page: Page, lang: Lang, site: URL) {
 		playground: { '@type': 'CollectionPage', label: 'Playground', name: lab.title, description: lab.description },
 		analytics: { '@type': 'WebPage', label: community.pages.analytics, name: analytics.meta.title, description: analytics.meta.description },
 		messages: { '@type': 'WebPage', label: community.pages.messages, name: messages.meta.title, description: messages.meta.description },
+		resources: { '@type': 'CollectionPage', label: community.pages.resources, name: resources.meta.title, description: resources.meta.description },
 	};
 	const { label, ...about } = page === '' ? { label: '' } : inner[page];
 	const shown =

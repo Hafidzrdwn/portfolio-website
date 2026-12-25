@@ -25,7 +25,8 @@ Every public page exists twice, in English at the root and in Indonesian under `
 | `/playground` | Smaller projects, shown as a desktop with windows, a dock and a terminal, or as a phone on small screens |
 | `/analytics` | Visitor statistics that anyone can read |
 | `/messages` | A form for anonymous messages, and the ones chosen to be shown |
-| `/inbox` | Where the owner reads and answers those messages, after a login |
+| `/resources` | Setups, skills and notes to take along, each with a page of its own |
+| `/inbox` | Where the owner answers those messages and writes the resources, after a login |
 
 ## Built with
 
@@ -35,9 +36,9 @@ Every public page exists twice, in English at the root and in Indonesian under `
 | [Vue](https://vuejs.org) | The parts that hold state, loaded as islands |
 | [Tailwind CSS v4](https://tailwindcss.com) | Styling, configured in CSS |
 | [Supabase](https://supabase.com) | Database and the login of the inbox, called with plain `fetch` |
-| [Cloudflare Pages](https://pages.cloudflare.com) | Hosting, and the functions for GitHub activity and images |
-| [Cloudinary](https://cloudinary.com) | Storage of the images in replies |
-| [ProseMirror](https://prosemirror.net) | The text editor of the inbox |
+| [Cloudflare Pages](https://pages.cloudflare.com) | Hosting, and the functions for GitHub activity, images and resources |
+| [Cloudinary](https://cloudinary.com) | Storage of the images in messages, replies and resources |
+| [ProseMirror](https://prosemirror.net) | The text editor for messages, replies and resources |
 
 ## Getting started
 
@@ -79,7 +80,7 @@ Once they are filled in, a message sent from the dev server lands in the real da
 ## Project structure
 
 ```text
-functions/api/        Cloudflare functions for the GitHub activity and images
+functions/            Cloudflare functions for the GitHub activity, images, resources and sitemap
 public/               Files served as they are: CV, icons, share image, response headers
 scripts/              Content security policy and the two helper scripts
 supabase/migrations/  The database, one file per change
@@ -95,6 +96,8 @@ src/
     inbox/            Islands of /inbox
     lab/              Islands of /playground
     messages/         Islands of /messages
+    resource-admin/   Islands of /inbox/resources
+    resources/        Islands of /resources
     rich-text/        The text editor and the formatted text
   data/               Content without a language: projects, roles, links
   i18n/               Every text, in English and Indonesian
@@ -122,7 +125,9 @@ Conventions:
 
 **GitHub activity.** The build contains a saved copy. In production, `/api/activity` adds current data for the last two years, which Cloudflare caches for an hour. The page only takes it when it is newer than the build.
 
-**Images in replies.** The browser crops and shrinks an image. A Cloudflare function checks it, stores it in Cloudinary and serves it from the site's own domain. Without the Cloudinary secrets the rest of the site still works.
+**Resources.** The build contains one empty page per language. A Cloudflare function fills in the note that the address asks for, so a new note needs no deployment and its link has a preview. The database is asked once a minute at most, and the last copy stays online while it is away.
+
+**Images.** The browser crops and shrinks an image, and sends it together with the text. A Cloudflare function checks it, stores it in Cloudinary and serves it from the site's own domain. Without the Cloudinary secrets the rest of the site still works.
 
 **Motion.** Animations follow the reduced motion setting of the visitor.
 
@@ -142,7 +147,8 @@ To use the inbox with your own project, turn on GitHub login in Supabase Auth an
 - The database accepts 120 requests a minute from one address.
 - Messages are limited to 5 a day per person and 200 a day in total. Links are refused. A message can carry one image, 3 a day per person and 20 a day for all visitors.
 - The inbox opens for one GitHub account. The database checks this on every request, not the page.
-- Formatted text is stored as data, never as HTML. The editor and the database only let bold, italic and lists through.
+- Formatted text is stored as data, never as HTML. In messages and replies the editor and the database only let bold, italic and lists through. Resources, written by the owner alone, can also have links, subheadings, code and images.
+- A resource is a draft, open to anyone with its link, or public. The link ends in ten random characters, and only public ones are listed or shown to search engines.
 - Images are limited to 1.5 MB, 30 a day and 500 in total. Each upload needs a ticket that works once, and stored images open only through signed addresses. A visitor never gets the address of an image. Images of visitors are deleted after 30 days unless the message is shown or saved.
 - Only the publishable key reaches the browser. `.env` is ignored by Git.
 

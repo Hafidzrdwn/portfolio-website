@@ -3,6 +3,7 @@ import { editorCopy } from './editor';
 /** Only the owner sees this page, so it exists in Indonesian alone. */
 export const inboxCopy = {
 	title: 'Inbox',
+	tabs: { messages: 'Pesan', resources: 'Resources' },
 	logout: 'Keluar',
 	login: {
 		title: 'Inbox pribadi',
@@ -50,6 +51,8 @@ export const inboxCopy = {
 	},
 	guestImage: {
 		has: 'Ada gambar',
+		only: 'Mengirim gambar tanpa teks.',
+		gone: 'Pesan ini hanya berisi gambar, dan gambarnya sudah dihapus setelah 30 hari.',
 		label: 'Gambar dari pengirim',
 		reveal: 'Lihat',
 		open: 'Lihat gambar dari pengirim',

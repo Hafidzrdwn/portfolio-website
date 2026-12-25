@@ -1,5 +1,6 @@
 /** Formatted text as plain data. It never becomes an HTML string, so a message cannot bring its own markup. The database checks the same shape again. */
-export type Run = { text: string; bold?: boolean; italic?: boolean };
+/** Only a resource has links. The database takes them out of a message. */
+export type Run = { text: string; bold?: boolean; italic?: boolean; link?: string };
 export type Block = { kind: 'paragraph' | 'bullets' | 'numbers'; items: Run[][] };
 
 export const blocksOf = (text: string | null): Block[] =>

@@ -1,20 +1,19 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import type { InboxCopy } from '@/data/inbox';
-import { deleteMessage } from '@/lib/inbox/inbox';
-import InboxButton from './InboxButton.vue';
+import ActionButton from '@/components/ui/ActionButton.vue';
 
-const props = defineProps<{ id: string; copy: InboxCopy['card'] }>();
+const props = defineProps<{ remove: () => Promise<void>; copy: Pick<InboxCopy['card'], 'delete' | 'confirm' | 'yes' | 'no' | 'saveFailed'> }>();
 const emit = defineEmits<{ gone: [] }>();
 
 const asking = ref(false);
 const deleting = ref(false);
 const failed = ref(false);
 
-async function remove() {
+async function confirm() {
 	deleting.value = true;
 	try {
-		await deleteMessage(props.id);
+		await props.remove();
 		emit('gone');
 	} catch {
 		failed.value = true;
@@ -24,10 +23,10 @@ async function remove() {
 </script>
 
 <template>
-	<InboxButton v-if="!asking" @click="asking = true">{{ copy.delete }}</InboxButton>
+	<ActionButton v-if="!asking" @click="asking = true">{{ copy.delete }}</ActionButton>
 	<div v-else role="group" :aria-label="copy.confirm" class="flex w-full flex-wrap items-center gap-2">
 		<p role="status" class="w-full text-14 text-ink">{{ failed ? copy.saveFailed : copy.confirm }}</p>
-		<InboxButton look="danger" :disabled="deleting" @click="remove">{{ copy.yes }}</InboxButton>
-		<InboxButton @click="asking = failed = false">{{ copy.no }}</InboxButton>
+		<ActionButton look="danger" :disabled="deleting" @click="confirm">{{ copy.yes }}</ActionButton>
+		<ActionButton @click="asking = failed = false">{{ copy.no }}</ActionButton>
 	</div>
 </template>

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue';
-import InboxButton from '@/components/inbox/InboxButton.vue';
-import InboxChoice from '@/components/inbox/InboxChoice.vue';
+import ActionButton from '@/components/ui/ActionButton.vue';
+import ChoiceChips from '@/components/ui/ChoiceChips.vue';
 import type { EditorCopy } from '@/data/editor';
 import { areaOf, cut, maxZoom, paint, ratios, type Point, type Ratio, type View } from '@/lib/images/crop';
 
@@ -83,10 +83,10 @@ async function finish() {
 			></canvas>
 			<p class="text-14 leading-normal text-muted">{{ copy.hint }}</p>
 			<label class="flex items-center gap-3 text-14 font-medium text-ink">{{ copy.zoom }}<input v-model.number="view.zoom" type="range" min="1" :max="maxZoom" step="0.01" class="h-11 flex-1 accent-success" /></label>
-			<InboxChoice v-model="view.ratio" name="crop-ratio" :label="copy.ratio" :options="ratioOptions" />
+			<ChoiceChips v-model="view.ratio" name="crop-ratio" :label="copy.ratio" :options="ratioOptions" />
 			<div class="flex justify-end gap-2">
-				<InboxButton @click="dialog!.close()">{{ copy.cancel }}</InboxButton>
-				<InboxButton look="main" :disabled="cutting" @click="finish">{{ copy.done }}</InboxButton>
+				<ActionButton @click="dialog!.close()">{{ copy.cancel }}</ActionButton>
+				<ActionButton look="main" :disabled="cutting" @click="finish">{{ copy.done }}</ActionButton>
 			</div>
 		</div>
 	</dialog>

@@ -3,14 +3,13 @@ import { computed, nextTick, onMounted, ref, shallowRef, watch } from 'vue';
 import type RichEditorType from '@/components/rich-text/RichEditor.vue';
 import type { EditorCopy } from '@/data/editor';
 import type { StoredImage } from '@/lib/images/limits';
-import { maxImages, maxLength, requestGuestImage, type MessagesCopy } from '@/lib/messages/messages';
+import { maxImages, maxLength, type MessagesCopy } from '@/lib/messages/messages';
 import { blocksOf, plainText, type Block } from '@/lib/rich-text/blocks';
 import MessagesDice from './MessagesDice.vue';
 
 const props = defineProps<{ copy: MessagesCopy['form']; editorCopy: EditorCopy; placeholder: string; error?: string }>();
 const blocks = defineModel<Block[]>('blocks', { required: true });
 const images = defineModel<StoredImage[]>('images', { required: true });
-const sending = defineModel<boolean>('sending', { required: true });
 
 const text = computed(() => plainText(blocks.value));
 const canRoll = computed(() => !text.value || props.copy.ideas.includes(text.value));
@@ -43,12 +42,10 @@ onMounted(async () => {
 			ref="field"
 			v-model:blocks="blocks"
 			v-model:images="images"
-			v-model:sending="sending"
 			:label="copy.bodyLabel"
 			:placeholder="placeholder"
 			:max-images="maxImages"
 			:copy="editorCopy"
-			:request-ticket="requestGuestImage"
 			:aria-invalid="!!error"
 			:aria-describedby="error"
 		/>

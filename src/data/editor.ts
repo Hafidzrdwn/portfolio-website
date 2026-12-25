@@ -4,7 +4,6 @@ const id = {
 	tools: { bold: 'Tebal', italic: 'Miring', bullets: 'Daftar poin', numbers: 'Daftar bernomor', image: 'Tambah gambar' },
 	image: 'Gambar',
 	remove: 'Hapus gambar',
-	sending: 'Mengirim…',
 	crop: {
 		title: 'Potong gambar',
 		hint: 'Geser gambar untuk mengatur posisi, cubit atau pakai penggeser untuk memperbesar.',
@@ -28,7 +27,6 @@ const en: EditorCopy = {
 	tools: { bold: 'Bold', italic: 'Italic', bullets: 'Bulleted list', numbers: 'Numbered list', image: 'Add an image' },
 	image: 'Image',
 	remove: 'Remove image',
-	sending: 'Sending…',
 	crop: {
 		title: 'Crop the image',
 		hint: 'Drag the image to place it, pinch or use the slider to zoom.',

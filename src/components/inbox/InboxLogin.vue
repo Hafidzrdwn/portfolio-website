@@ -2,7 +2,7 @@
 import { ref } from 'vue';
 import type { InboxCopy } from '@/data/inbox';
 import { login } from '@/lib/inbox/owner-session';
-import InboxButton from './InboxButton.vue';
+import ActionButton from '@/components/ui/ActionButton.vue';
 
 const props = defineProps<{ copy: InboxCopy['login']; refused: boolean }>();
 
@@ -25,6 +25,6 @@ addEventListener('pageshow', () => (leaving.value = false));
 			<p class="text-16 text-muted">{{ copy.lead }}</p>
 		</div>
 		<p v-if="problem" role="alert" class="text-15 text-ink">{{ problem }}</p>
-		<InboxButton look="main" :disabled="leaving" @click="leave">{{ leaving ? copy.wait : copy.button }}</InboxButton>
+		<ActionButton look="main" :disabled="leaving" @click="leave">{{ leaving ? copy.wait : copy.button }}</ActionButton>
 	</div>
 </template>

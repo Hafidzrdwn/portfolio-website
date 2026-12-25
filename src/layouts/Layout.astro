@@ -3,13 +3,13 @@ import { Font } from 'astro:assets';
 import { ClientRouter } from 'astro:transitions';
 import SiteMeta from '@/components/site/SiteMeta.astro';
 import { getLang, useTranslations, type Lang } from '@/i18n';
-import type { Page } from '@/lib/site/pages';
+import type { notePath, Page } from '@/lib/site/pages';
 import '@/styles/global.css';
 
 interface Props {
 	title?: string;
 	description?: string;
-	page?: Page;
+	page?: Page | typeof notePath;
 	/** Only for a page that exists in one language, the address decides otherwise. */
 	lang?: Lang;
 }
@@ -75,6 +75,7 @@ const { title = meta.title, description = meta.description, page } = Astro.props
 			import { initAnchorScroll } from '@/lib/site/scroll';
 			import { initTheme } from '@/lib/site/theme';
 			import { initVisits } from '@/lib/analytics/visits';
+			import { initCopy } from '@/lib/ui/copy';
 			initTheme();
 			initClock();
 			initAnchorScroll();
@@ -88,6 +89,7 @@ const { title = meta.title, description = meta.description, page } = Astro.props
 			initReveal();
 			initVisits();
 			initDragGuard();
+			initCopy();
 		</script>
 	</body>
 </html>

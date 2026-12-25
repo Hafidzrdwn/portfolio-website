@@ -11,7 +11,7 @@ const { handle } = useTranslations(Astro.currentLocale).about;
 
 <button
 	type="button"
-	data-copy={handle.name}
+	data-copy={handle.name.replace('@', '')}
 	aria-label={`${handle.copy} ${handle.name}`}
 	class:list={['group/copy tap-area relative inline-grid w-fit cursor-pointer items-center font-mono text-11 text-faint transition-colors duration-150 hover:text-ink-strong lg:text-12', Astro.props.class]}
 >
@@ -28,38 +28,3 @@ const { handle } = useTranslations(Astro.currentLocale).about;
 	</span>
 	<span role="status" class="sr-only" data-copy-status={handle.copied}></span>
 </button>
-
-<script>
-	const doneMs = 1600;
-
-	// The clipboard API is missing outside https, such as on a phone that opens the dev server by its IP.
-	function copyFromField(text: string) {
-		const field = Object.assign(document.createElement('textarea'), { value: text, readOnly: true });
-		field.style.cssText = 'position: fixed; top: 0; opacity: 0; font-size: 16px';
-		document.body.append(field);
-		field.focus({ preventScroll: true });
-		field.setSelectionRange(0, text.length);
-		const copied = document.execCommand('copy');
-		field.remove();
-		return copied;
-	}
-
-	async function copy(button: HTMLElement) {
-		const name = button.dataset.copy!.replace('@', '');
-		if (navigator.clipboard) await navigator.clipboard.writeText(name);
-		else if (!copyFromField(name)) return;
-		button.focus({ preventScroll: true });
-		const status = button.querySelector<HTMLElement>('[data-copy-status]')!;
-		button.dataset.done = '';
-		status.textContent = status.dataset.copyStatus!;
-		setTimeout(() => {
-			delete button.dataset.done;
-			status.textContent = '';
-		}, doneMs);
-	}
-
-	document.addEventListener('click', (event) => {
-		const button = (event.target as Element).closest<HTMLElement>('[data-copy]');
-		if (button) copy(button);
-	});
-</script>

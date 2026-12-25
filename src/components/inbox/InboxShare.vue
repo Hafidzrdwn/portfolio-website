@@ -2,9 +2,10 @@
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import type { InboxCopy } from '@/data/inbox';
 import { setScrollLocked } from '@/lib/site/scroll';
+import { copyText } from '@/lib/ui/copy';
 import { storySize, type StoryTheme } from '@/lib/inbox/story-canvas';
-import InboxButton from './InboxButton.vue';
-import InboxChoice from './InboxChoice.vue';
+import ActionButton from '@/components/ui/ActionButton.vue';
+import ChoiceChips from '@/components/ui/ChoiceChips.vue';
 
 const props = defineProps<{ title: string; copy: InboxCopy['share']; figure: string; fileName: string; draw: (canvas: HTMLCanvasElement, theme: StoryTheme, figure: HTMLImageElement) => Promise<void> }>();
 const emit = defineEmits<{ close: []; shared: [] }>();
@@ -39,10 +40,8 @@ onMounted(() => {
 onBeforeUnmount(() => setScrollLocked(false));
 watch([theme, () => props.draw], redraw);
 
-const copyText = () => navigator.clipboard?.writeText(link).then(() => true, () => false) ?? Promise.resolve(false);
-
 async function share() {
-	const copying = copyText();
+	const copying = copyText(link);
 	try {
 		await navigator.share({ files: [await file] });
 		emit('shared');
@@ -62,7 +61,7 @@ async function download() {
 }
 
 async function copyLink() {
-	status.value = (await copyText()) ? props.copy.copied : props.copy.copyFailed;
+	status.value = (await copyText(link)) ? props.copy.copied : props.copy.copyFailed;
 }
 </script>
 
@@ -80,14 +79,14 @@ async function copyLink() {
 				<!-- Takes the focus, or a phone would open its keyboard for the first text field. -->
 				<h2 tabindex="-1" autofocus class="font-display text-24 leading-tight font-semibold text-ink-strong outline-none max-sm:sr-only">{{ title }}</h2>
 				<slot />
-				<InboxChoice v-model="theme" name="story-theme" :label="copy.themeLabel" :options="themes" />
+				<ChoiceChips v-model="theme" name="story-theme" :label="copy.themeLabel" :options="themes" />
 				<div class="grid grid-cols-2 gap-2">
-					<InboxButton look="main" class="col-span-2" :disabled="!opensApps" @click="share">{{ copy.share }}</InboxButton>
-					<InboxButton @click="download">{{ copy.download }}</InboxButton>
-					<InboxButton @click="copyLink">{{ copy.copyLink }}</InboxButton>
+					<ActionButton look="main" class="col-span-2" :disabled="!opensApps" @click="share">{{ copy.share }}</ActionButton>
+					<ActionButton @click="download">{{ copy.download }}</ActionButton>
+					<ActionButton @click="copyLink">{{ copy.copyLink }}</ActionButton>
 				</div>
 				<p role="status" class="text-14 leading-normal text-muted">{{ status || (opensApps ? copy.hint : copy.phoneOnly) }}</p>
-				<InboxButton class="sm:mt-auto sm:self-start" @click="dialog!.close()">{{ copy.close }}</InboxButton>
+				<ActionButton class="sm:mt-auto sm:self-start" @click="dialog!.close()">{{ copy.close }}</ActionButton>
 			</div>
 		</div>
 	</dialog>

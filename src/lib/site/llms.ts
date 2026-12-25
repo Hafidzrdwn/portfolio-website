@@ -42,6 +42,7 @@ export function llmsText(site: URL) {
 			`- [Home](${pageUrls('').en}): stack, experience, projects, GitHub activity and contact`,
 			`- [Home in Indonesian](${pageUrls('').id}): the same content in Indonesian`,
 			`- [Playground](${pageUrls('playground').en}): ${t.lab.description}`,
+			`- [Resources](${pageUrls('resources').en}): ${t.resources.meta.description}`,
 			`- [CV](${new URL(cvUrl, site)}): PDF`,
 		]),
 		section('Contact', [`- Email: ${links.email.replace('mailto:', '')}`, `- [LinkedIn](${links.linkedin})`, `- [GitHub](${links.github})`]),

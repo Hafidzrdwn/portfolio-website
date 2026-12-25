@@ -1,0 +1,32 @@
+<script setup lang="ts">
+import InboxGate from '@/components/inbox/InboxGate.vue';
+import type { AdminCopy } from '@/data/resource-admin';
+import { useOwner } from '@/lib/inbox/use-owner';
+import { ownedNote, ownedNotes } from '@/lib/resources/owner-resources';
+import AdminList from './AdminList.vue';
+import AdminNote from './AdminNote.vue';
+
+defineProps<{ copy: AdminCopy }>();
+
+/** The address says what is open, so a refresh and the back button keep the place. */
+const id = new URLSearchParams(location.search).get('note');
+const { data, refusal, loginRefused, loading, load, leave } = useOwner(
+	async () => {
+		const [notes, note] = await Promise.all([ownedNotes(), id && id !== 'new' ? ownedNote(id) : null]);
+		return { notes, note };
+	},
+	{ isLive: !id },
+);
+</script>
+
+<template>
+	<InboxGate :copy="copy.inbox" :refusal="refusal" :login-refused="loginRefused" :has-data="!!data" @leave="leave" @retry="load">
+		<AdminList v-if="!id" :copy="copy" :notes="data?.notes" :loading="loading" :failed="refusal === 'failed'" @refresh="load" @leave="leave" />
+		<div v-else-if="!data" data-wide class="flex flex-col gap-4" aria-busy="true"><span v-for="height in ['h-11', 'h-14', 'h-96']" :key="height" :class="[height, 'rounded-panel bg-bg-muted motion-safe:animate-pulse']"></span></div>
+		<div v-else-if="id !== 'new' && !data.note" class="flex flex-col items-start gap-4 pt-10">
+			<p class="text-16 text-ink">{{ copy.note.gone }}</p>
+			<a href="/inbox/resources/" class="tap-area text-15 font-medium text-ink underline underline-offset-4">{{ copy.note.back }}</a>
+		</div>
+		<AdminNote v-else :copy="copy" :note="data.note ?? undefined" :notes="data.notes" />
+	</InboxGate>
+</template>

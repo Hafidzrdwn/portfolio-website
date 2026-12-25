@@ -1,7 +1,8 @@
+import type { DatabaseEnv } from '../supabase-edge';
 import { maxSide, type StoredImage } from './limits';
 
 /** Only for the functions in functions/api. The values are encrypted variables of Cloudflare and never reach a page. */
-export type Env = Record<'CLOUDINARY_CLOUD_NAME' | 'CLOUDINARY_API_KEY' | 'CLOUDINARY_API_SECRET' | 'PUBLIC_SUPABASE_URL' | 'PUBLIC_SUPABASE_PUBLISHABLE_KEY', string | undefined>;
+export type Env = DatabaseEnv & Record<'CLOUDINARY_CLOUD_NAME' | 'CLOUDINARY_API_KEY' | 'CLOUDINARY_API_SECRET', string | undefined>;
 
 const encoder = new TextEncoder();
 const base64Url = (bytes: Uint8Array) => btoa(String.fromCharCode(...bytes)).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '');
@@ -56,11 +57,4 @@ export async function deleteImages(env: Env, ids: string[]) {
 	const login = btoa(`${env.CLOUDINARY_API_KEY}:${env.CLOUDINARY_API_SECRET}`);
 	const response = await fetch(`https://api.cloudinary.com/v1_1/${env.CLOUDINARY_CLOUD_NAME}/resources/image/authenticated?${query}`, { method: 'DELETE', headers: { Authorization: `Basic ${login}` }, signal: timeout() }).catch(() => undefined);
 	return !!response?.ok;
-}
-
-/** Without a token the database sees a visitor, with one it checks that it belongs to the owner. */
-export async function askDatabase<T>(env: Env, name: string, args: Record<string, unknown>, authorization?: string): Promise<T | undefined> {
-	const headers: HeadersInit = { apikey: env.PUBLIC_SUPABASE_PUBLISHABLE_KEY!, 'Content-Type': 'application/json', ...(authorization && { Authorization: authorization }) };
-	const response = await fetch(`${env.PUBLIC_SUPABASE_URL}/rest/v1/rpc/${name}`, { method: 'POST', headers, body: JSON.stringify(args), signal: timeout() }).catch(() => undefined);
-	return response?.ok ? ((await response.json()) as T) : undefined;
 }

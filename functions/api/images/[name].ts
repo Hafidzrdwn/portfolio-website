@@ -1,6 +1,7 @@
-import { askDatabase, isSetUp, loadImage, signatureOf, storeImage, type Env } from '../../../src/lib/images/cloudinary';
+import { isSetUp, loadImage, signatureOf, storeImage, type Env } from '../../../src/lib/images/cloudinary';
 import { maxBytes, ticketShape } from '../../../src/lib/images/limits';
 import { isOwnPage, isPicture, readUpTo } from '../../../src/lib/images/request';
+import { askDatabase } from '../../../src/lib/supabase-edge';
 
 type Context = { request: Request; env: Env; params: { name: string }; waitUntil(work: Promise<unknown>): void };
 

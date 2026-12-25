@@ -1,1 +1,1 @@
-{ "version": 1, "include": ["/api/activity", "/api/images", "/api/images/*"], "exclude": [] }
+{ "version": 1, "include": ["/api/activity", "/api/images", "/api/images/*", "/resources/*", "/id/resources/*", "/sitemap.xml"], "exclude": ["/resources", "/resources/", "/id/resources", "/id/resources/"] }

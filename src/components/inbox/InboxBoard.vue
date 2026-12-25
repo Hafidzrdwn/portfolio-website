@@ -6,14 +6,14 @@ import { matches, orderOf, type InboxFilter, type Sort } from '@/lib/inbox/inbox
 import { maxQuestions } from '@/lib/inbox/story-questions';
 import { useInbox } from '@/lib/inbox/use-inbox';
 import type { Kind } from '@/lib/messages/messages';
-import InboxButton from './InboxButton.vue';
+import ActionButton from '@/components/ui/ActionButton.vue';
 import InboxCard from './InboxCard.vue';
 import InboxFilters from './InboxFilters.vue';
+import InboxGate from './InboxGate.vue';
+import InboxHeader from './InboxHeader.vue';
 import InboxInvite from './InboxInvite.vue';
-import InboxLogin from './InboxLogin.vue';
 import InboxPicked from './InboxPicked.vue';
 import InboxQuestions from './InboxQuestions.vue';
-import InboxRefresh from './InboxRefresh.vue';
 import InboxStory from './InboxStory.vue';
 
 const props = defineProps<{ copy: InboxCopy; kindNames: Record<Kind, string>; figure: string }>();
@@ -69,55 +69,45 @@ function pick(on: boolean) {
 </script>
 
 <template>
-	<InboxLogin v-if="refusal === 'out'" :copy="copy.login" :refused="loginRefused" />
-	<div v-else-if="refusal && !messages" role="alert" class="flex flex-col items-start gap-4 pt-10">
-		<p class="text-16 text-ink">{{ refusal === 'denied' ? copy.denied : copy.failed }}</p>
-		<InboxButton v-if="refusal === 'denied'" @click="leave">{{ copy.logout }}</InboxButton>
-		<InboxButton v-else @click="load">{{ copy.retry }}</InboxButton>
-	</div>
-	<div v-else class="flex flex-col gap-6" :aria-busy="!messages">
-		<div class="flex items-center justify-between gap-4">
-			<h1 class="font-display text-32 leading-tight font-semibold text-ink-strong">{{ copy.title }}</h1>
-			<div class="flex gap-2">
-				<InboxRefresh :label="copy.refresh" :loading="loading" @click="refresh" />
-				<InboxButton @click="leave">{{ copy.logout }}</InboxButton>
+	<InboxGate :copy="copy" :refusal="refusal" :login-refused="loginRefused" :has-data="!!messages" @leave="leave" @retry="load">
+		<div class="flex flex-col gap-6" :aria-busy="!messages">
+			<InboxHeader :copy="copy" page="messages" :loading="loading" @refresh="refresh" @leave="leave" />
+			<div class="flex items-center justify-between gap-4 rounded-panel bg-success-soft p-4 sm:px-5">
+				<p class="text-15 leading-normal text-pretty text-ink">{{ copy.invite.lead }}</p>
+				<ActionButton look="main" class="shrink-0" @click="inviting = true">{{ copy.invite.open }}</ActionButton>
 			</div>
+			<InboxFilters v-model:view="filter.view" v-model:kind="filter.kind" v-model:search="filter.search" v-model:sort="sort" :copy="copy" :kind-names="kindNames" :messages="messages" />
+			<div class="flex min-h-11 items-center justify-between gap-4">
+				<p role="status" class="text-14 text-muted">{{ picking ? copy.pick.hint.replace('{max}', String(maxQuestions)) : news }}</p>
+				<ActionButton v-if="messages?.length && !picking" @click="pick(true)">{{ copy.pick.start }}</ActionButton>
+			</div>
+			<div v-if="!messages" class="flex flex-col gap-3" aria-hidden="true">
+				<span v-for="card in 4" :key="card" class="h-26 rounded-panel bg-bg-muted motion-safe:animate-pulse"></span>
+			</div>
+			<p v-else-if="!listed.length" class="text-16 text-muted">{{ messages.length ? copy.noMatch : copy.empty }}</p>
+			<ul v-else class="flex flex-col gap-3">
+				<li v-for="message in listed.slice(0, count)" :key="message.id">
+					<InboxCard
+						:message="message"
+						:copy="copy"
+						:kind-name="kindNames[message.kind]"
+						:open="openId === message.id"
+						:picking="picking"
+						:picked="pickedIds.includes(message.id)"
+						:full="pickedIds.length >= maxQuestions"
+						@toggle="toggle(message)"
+						@keep="save(message)"
+						@change="change(message.id, $event)"
+						@gone="remove(message.id)"
+						@share="sharing = message"
+					/>
+				</li>
+			</ul>
+			<ActionButton v-if="listed.length > count" class="self-center" @click="count += step">{{ copy.more }}</ActionButton>
+			<InboxPicked v-if="picking" :copy="copy.pick" :count="picked.length" :max="maxQuestions" @cancel="pick(false)" @make="sharingPicked = true" />
+			<InboxStory v-if="sharing" :message="sharing" :copy="copy" :kind-name="kindNames[sharing.kind]" :figure="figure" @close="sharing = undefined" @shared="shared([sharing])" />
+			<InboxQuestions v-if="sharingPicked" :messages="picked" :copy="copy" :kind-names="kindNames" :figure="figure" @close="sharingPicked = false" @shared="shared(picked)" />
+			<InboxInvite v-if="inviting" :copy="copy" :figure="figure" @close="inviting = false" />
 		</div>
-		<div class="flex items-center justify-between gap-4 rounded-panel bg-success-soft p-4 sm:px-5">
-			<p class="text-15 leading-normal text-pretty text-ink">{{ copy.invite.lead }}</p>
-			<InboxButton look="main" class="shrink-0" @click="inviting = true">{{ copy.invite.open }}</InboxButton>
-		</div>
-		<InboxFilters v-model:view="filter.view" v-model:kind="filter.kind" v-model:search="filter.search" v-model:sort="sort" :copy="copy" :kind-names="kindNames" :messages="messages" />
-		<div class="flex min-h-11 items-center justify-between gap-4">
-			<p role="status" class="text-14 text-muted">{{ picking ? copy.pick.hint.replace('{max}', String(maxQuestions)) : news }}</p>
-			<InboxButton v-if="messages?.length && !picking" @click="pick(true)">{{ copy.pick.start }}</InboxButton>
-		</div>
-		<div v-if="!messages" class="flex flex-col gap-3" aria-hidden="true">
-			<span v-for="card in 4" :key="card" class="h-26 rounded-panel bg-bg-muted motion-safe:animate-pulse"></span>
-		</div>
-		<p v-else-if="!listed.length" class="text-16 text-muted">{{ messages.length ? copy.noMatch : copy.empty }}</p>
-		<ul v-else class="flex flex-col gap-3">
-			<li v-for="message in listed.slice(0, count)" :key="message.id">
-				<InboxCard
-					:message="message"
-					:copy="copy"
-					:kind-name="kindNames[message.kind]"
-					:open="openId === message.id"
-					:picking="picking"
-					:picked="pickedIds.includes(message.id)"
-					:full="pickedIds.length >= maxQuestions"
-					@toggle="toggle(message)"
-					@keep="save(message)"
-					@change="change(message.id, $event)"
-					@gone="remove(message.id)"
-					@share="sharing = message"
-				/>
-			</li>
-		</ul>
-		<InboxButton v-if="listed.length > count" class="self-center" @click="count += step">{{ copy.more }}</InboxButton>
-		<InboxPicked v-if="picking" :copy="copy.pick" :count="picked.length" :max="maxQuestions" @cancel="pick(false)" @make="sharingPicked = true" />
-		<InboxStory v-if="sharing" :message="sharing" :copy="copy" :kind-name="kindNames[sharing.kind]" :figure="figure" @close="sharing = undefined" @shared="shared([sharing])" />
-		<InboxQuestions v-if="sharingPicked" :messages="picked" :copy="copy" :kind-names="kindNames" :figure="figure" @close="sharingPicked = false" @shared="shared(picked)" />
-		<InboxInvite v-if="inviting" :copy="copy" :figure="figure" @close="inviting = false" />
-	</div>
+	</InboxGate>
 </template>

@@ -1,0 +1,82 @@
+import { editorCopy } from './editor';
+import { inboxCopy } from './inbox';
+
+/** The pages where the owner writes resources, in Indonesian alone like the inbox. */
+export const adminCopy = {
+	title: 'Resources | Inbox',
+	inbox: { ...inboxCopy, failed: 'Resources gagal dimuat.' },
+	langs: { id: 'Indonesia', en: 'Inggris' },
+	statuses: { draft: 'Draf', link: 'Lewat tautan', public: 'Publik' },
+	list: {
+		new: 'Tulis baru',
+		all: 'Semua',
+		filterLabel: 'Status',
+		search: 'Cari judul atau tag',
+		untitled: 'Tanpa judul',
+		updated: 'Diubah {date}',
+		empty: 'Belum ada resource.',
+		emptyLead: 'Tulis catatan, setup, atau skill yang mau kamu bagikan. Selama masih draf, hanya kamu yang bisa melihatnya.',
+		first: 'Tulis yang pertama',
+		noMatch: 'Tidak ada resource yang cocok dengan pilihan ini.',
+		failed: 'Gagal memuat ulang. Coba lagi.',
+	},
+	note: {
+		back: 'Semua resource',
+		gone: 'Resource ini sudah tidak ada.',
+		language: 'Bahasa yang ditulis',
+		title: 'Judul',
+		summary: 'Ringkasan',
+		summaryHint: 'Tampil di daftar dan pratinjau tautan.',
+		body: 'Isi',
+		placeholder: 'Tulis isinya di sini…',
+	},
+	tags: { label: 'Tag', hint: 'Maksimal {max}. Tekan Enter untuk menambah.', add: 'Tambah tag', remove: 'Hapus tag {tag}' },
+	share: {
+		title: 'Bagikan',
+		hints: {
+			draft: 'Hanya kamu yang bisa melihatnya. Draf tersimpan otomatis.',
+			link: 'Siapa pun yang punya tautannya bisa membaca. Tidak ada di daftar dan tidak muncul di Google.',
+			public: 'Tampil di halaman Resources dan bisa ditemukan di Google.',
+		},
+		publish: 'Bagikan',
+		save: 'Simpan perubahan',
+		retry: 'Simpan lagi',
+		missing: 'Lengkapi dulu sebelum dibagikan:',
+		address: 'Tautan',
+		copy: 'Salin',
+		open: 'Buka',
+		copied: 'Tautan tersalin.',
+		copyFailed: 'Tautan gagal disalin.',
+	},
+	states: {
+		saving: 'Menyimpan…',
+		saved: 'Tersimpan.',
+		waiting: 'Belum tersimpan.',
+		unsaved: 'Ada perubahan yang belum disimpan.',
+	},
+	problems: {
+		long: 'Isinya lebih dari 10.000 karakter. Ringkas dulu.',
+		incomplete: 'Judul, ringkasan, dan isi harus terisi dalam dua bahasa.',
+		full: 'Sudah ada 200 resource. Hapus yang tidak dipakai dulu.',
+		gone: 'Resource ini sudah dihapus dari perangkat lain.',
+		picture: 'Satu gambar sudah tidak tersimpan. Hapus dari isi, lalu tambahkan lagi.',
+		failed: 'Gagal disimpan. Tulisanmu aman di browser ini.',
+		out: 'Sesi login habis. Tulisanmu aman di browser ini, masuk lagi untuk menyimpannya.',
+		denied: 'Akun GitHub ini tidak punya akses.',
+	},
+	backup: {
+		restored: 'Perubahan yang belum tersimpan sudah dipulihkan.',
+		older: 'Browser ini menyimpan perubahan dari versi yang lebih lama.',
+		use: 'Pulihkan',
+		discard: 'Buang',
+	},
+	editor: {
+		...inboxCopy.editor,
+		problems: { ...inboxCopy.editor.problems, full: 'Jatah gambar sudah penuh. Hapus dulu gambar lama.' },
+		tools: { ...editorCopy.id.tools, link: 'Tautan', heading: 'Subjudul', code: 'Blok kode', divider: 'Garis pemisah', image: 'Gambar' },
+		link: { label: 'Alamat tautan', set: 'Pasang', remove: 'Lepas', refused: 'Pakai alamat https yang lengkap.' },
+		images: { label: 'Pilih gambar', upload: 'Gambar baru', use: 'Pakai gambar {number}', hint: 'Maksimal {max} gambar, dipakai bersama oleh dua bahasa.' },
+		caption: 'Keterangan gambar, boleh kosong',
+	},
+};
+export type AdminCopy = typeof adminCopy;

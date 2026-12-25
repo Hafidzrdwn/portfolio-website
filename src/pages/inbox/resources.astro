@@ -1,0 +1,9 @@
+---
+import AdminPage from '@/components/resource-admin/AdminPage.vue';
+import { adminCopy } from '@/data/resource-admin';
+import InboxLayout from '@/layouts/InboxLayout.astro';
+---
+
+<InboxLayout title={adminCopy.title}>
+	<AdminPage client:only="vue" copy={adminCopy} />
+</InboxLayout>

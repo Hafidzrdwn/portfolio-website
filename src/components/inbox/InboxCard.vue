@@ -3,10 +3,11 @@ import { computed, defineAsyncComponent, ref, watch } from 'vue';
 import RichText from '@/components/rich-text/RichText.vue';
 import { aliasName } from '@/data/aliases';
 import type { InboxCopy } from '@/data/inbox';
-import { maxReplyLength, saveReply, type InboxMessage } from '@/lib/inbox/inbox';
+import { UploadError } from '@/lib/images/upload';
+import { deleteMessage, maxReplyLength, saveReply, type InboxMessage } from '@/lib/inbox/inbox';
 import { bodyBlocksOf, hasReply, kindDot, replyBlocksOf } from '@/lib/messages/messages';
 import { blocksKey, plainText } from '@/lib/rich-text/blocks';
-import InboxButton from './InboxButton.vue';
+import ActionButton from '@/components/ui/ActionButton.vue';
 import InboxDelete from './InboxDelete.vue';
 import InboxGuestImage from './InboxGuestImage.vue';
 import InboxSwitch from './InboxSwitch.vue';
@@ -22,14 +23,13 @@ const timeZone = 'Asia/Jakarta';
 const time = `${sentAt.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', timeZone })}, ${sentAt.toLocaleTimeString('en-GB', { timeStyle: 'short', timeZone })}`;
 const blocks = ref(replyBlocksOf(props.message));
 const images = ref(props.message.replyImages);
-const sending = ref(false);
 const status = ref('');
 const saving = ref(false);
 const keyOf = (text: typeof blocks.value, pictures: typeof images.value) => blocksKey(text) + pictures.map(({ id }) => id);
 const savedKey = computed(() => keyOf(replyBlocksOf(props.message), props.message.replyImages));
 const draftKey = computed(() => keyOf(blocks.value, images.value));
 const changed = computed(() => draftKey.value !== savedKey.value);
-const blocked = computed(() => saving.value || sending.value || plainText(blocks.value).length > maxReplyLength);
+const blocked = computed(() => saving.value || plainText(blocks.value).length > maxReplyLength);
 watch(savedKey, () => {
 	blocks.value = replyBlocksOf(props.message);
 	images.value = props.message.replyImages;
@@ -41,8 +41,8 @@ async function save(shown: boolean) {
 	try {
 		emit('change', await saveReply(props.message, blocks.value, images.value, shown));
 		status.value = props.copy.card.saved;
-	} catch {
-		status.value = props.copy.card.saveFailed;
+	} catch (error) {
+		status.value = error instanceof UploadError ? props.copy.editor.problems[error.problem] : props.copy.card.saveFailed;
 	}
 	saving.value = false;
 }
@@ -65,7 +65,7 @@ const shown = computed({ get: () => props.message.shown, set: save });
 					<span :class="['truncate text-15 text-ink-strong', message.read ? 'font-medium' : 'font-semibold']">{{ aliasName(message.alias, 'id') }}</span>
 					<time :datetime="message.sentAt" class="ml-auto shrink-0 text-12 text-muted">{{ time }}</time>
 				</span>
-				<span v-if="!open" class="line-clamp-2 text-15 leading-normal font-normal wrap-anywhere text-ink">{{ message.body }}</span>
+				<span v-if="!open" class="line-clamp-2 text-15 leading-normal font-normal wrap-anywhere text-ink">{{ message.body || copy.guestImage.only }}</span>
 				<span class="flex flex-wrap gap-x-3 gap-y-1 text-12 font-normal text-muted">
 					<span class="flex items-center gap-1.5"><span :class="['size-2 rounded-full', kindDot[message.kind]]"></span>{{ kindName }}</span>
 					<span v-if="message.bodyImage">{{ copy.guestImage.has }}</span>
@@ -83,17 +83,18 @@ const shown = computed({ get: () => props.message.shown, set: save });
 			<svg :class="['size-5', message.saved && 'fill-current']" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12v17l-6-4.5-6 4.5z" /></svg>
 		</button>
 		<div v-if="open" class="flex flex-col gap-4 px-4 pb-4 sm:px-5 sm:pb-5">
-			<RichText :blocks="bodyBlocksOf(message)" class="text-16 leading-[1.6] text-ink-strong" />
+			<RichText v-if="message.body" :blocks="bodyBlocksOf(message)" class="text-16 leading-[1.6] text-ink-strong" />
+			<p v-else-if="!message.bodyImage" class="text-15 text-muted">{{ copy.guestImage.gone }}</p>
 			<InboxGuestImage v-if="message.bodyImage" :image="message.bodyImage" :copy="copy.guestImage" />
 			<Suspense>
-				<InboxReply v-model:blocks="blocks" v-model:images="images" v-model:sending="sending" :copy="copy.card" :editor-copy="copy.editor" />
+				<InboxReply v-model:blocks="blocks" v-model:images="images" :copy="copy.card" :editor-copy="copy.editor" />
 				<template #fallback><span class="h-52 rounded-xl bg-bg-muted motion-safe:animate-pulse"></span></template>
 			</Suspense>
 			<InboxSwitch v-model="shown" :label="copy.card.show" :disabled="blocked" />
 			<div class="flex flex-wrap items-center gap-2">
-				<InboxButton v-if="changed" look="main" :disabled="blocked" @click="save(message.shown)">{{ copy.card.save }}</InboxButton>
-				<InboxButton @click="emit('share')">{{ copy.card.story }}</InboxButton>
-				<InboxDelete :id="message.id" :copy="copy.card" @gone="emit('gone')" />
+				<ActionButton v-if="changed" look="main" :disabled="blocked" @click="save(message.shown)">{{ copy.card.save }}</ActionButton>
+				<ActionButton @click="emit('share')">{{ copy.card.story }}</ActionButton>
+				<InboxDelete :remove="() => deleteMessage(message)" :copy="copy.card" @gone="emit('gone')" />
 			</div>
 			<p role="status" class="text-14 text-muted empty:hidden">{{ status }}</p>
 		</div>

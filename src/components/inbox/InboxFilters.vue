@@ -4,7 +4,7 @@ import type { InboxCopy } from '@/data/inbox';
 import type { InboxMessage } from '@/lib/inbox/inbox';
 import { views, type Sort, type View } from '@/lib/inbox/inbox-list';
 import { kinds, type Kind } from '@/lib/messages/messages';
-import InboxChoice from './InboxChoice.vue';
+import ChoiceChips from '@/components/ui/ChoiceChips.vue';
 import InboxSelect from './InboxSelect.vue';
 
 const props = defineProps<{ copy: InboxCopy; kindNames: Record<Kind, string>; messages?: InboxMessage[] }>();
@@ -20,7 +20,7 @@ const sortOptions = (Object.keys(props.copy.sorts) as Sort[]).map((value) => ({ 
 
 <template>
 	<div class="flex flex-col gap-3">
-		<InboxChoice v-model="view" name="view" :label="copy.viewLabel" :options="viewOptions" />
+		<ChoiceChips v-model="view" name="view" :label="copy.viewLabel" :options="viewOptions" />
 		<div class="grid grid-cols-2 gap-2 sm:grid-cols-[1fr_auto_auto]">
 			<input
 				v-model="search"

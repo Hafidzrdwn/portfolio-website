@@ -16,6 +16,9 @@ export const replyBlocksOf = ({ reply, replyBlocks }: Reply) => replyBlocks ?? b
 export const bodyBlocksOf = ({ body, bodyBlocks }: ShownMessage) => bodyBlocks ?? blocksOf(body);
 export const hasReply = ({ reply, replyImages }: Reply) => !!reply || !!replyImages.length;
 
+/** The database refuses the same ones. Asking here first keeps a picture from being sent for nothing. */
+export const hasLink = (text: string) => /https?:|www\.|[\p{L}\p{N}-]\.((com|net|org|info|xyz|top|shop|site|online|link|click|store|ru|cn|ly|gg)(?![\p{L}\p{N}_])|[a-z]{2,}\/[\p{L}\p{N}])/iu.test(text);
+
 export const maxLength = 500;
 export const maxImages = 1;
 export const kindDot: Record<Kind, string> = { hello: 'bg-success', message: 'bg-info', idea: 'bg-building', critique: 'bg-flag-red', advice: 'bg-term-dir' };

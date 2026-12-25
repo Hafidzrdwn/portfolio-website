@@ -43,7 +43,7 @@ async function toggle() {
 				{{ copy.form.kinds[message.kind] }}
 			</p>
 		</header>
-		<RichText :blocks="bodyBlocksOf(message)" class="text-15 leading-[1.6] text-ink" />
+		<RichText v-if="message.body" :blocks="bodyBlocksOf(message)" class="text-15 leading-[1.6] text-ink" />
 		<ImageStrip v-if="message.bodyImage" :images="[message.bodyImage]" :label="copy.wall.bodyImage" :close="copy.wall.closeImage" />
 		<div v-if="hasReply(message)" class="flex flex-col gap-2 rounded-xl bg-success-soft px-4 py-3">
 			<p class="text-12 font-semibold text-success-text">{{ copy.wall.reply }}</p>

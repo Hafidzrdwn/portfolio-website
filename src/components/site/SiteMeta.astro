@@ -1,13 +1,13 @@
 ---
 import { getLang, languages, useTranslations } from '@/i18n';
-import { alternates, pageUrls, type Page } from '@/lib/site/pages';
+import { alternates, notePath, pageUrls, type Page } from '@/lib/site/pages';
 import { structuredData } from '@/lib/site/structured-data';
 
 interface Props {
 	title: string;
 	description: string;
 	/** Left out on pages search engines should skip. */
-	page?: Page;
+	page?: Page | typeof notePath;
 }
 
 const { title, description, page } = Astro.props;
@@ -15,7 +15,8 @@ const lang = getLang(Astro.currentLocale);
 const { meta } = useTranslations(lang);
 const ogLocale = (key: keyof typeof languages) => languages[key].locale.replace('-', '_');
 const url = page === undefined ? undefined : pageUrls(page)[lang];
-const jsonLd = page === undefined ? undefined : JSON.stringify(structuredData(page, lang, Astro.site!)).replaceAll('<', '\\u003c');
+const isNote = page === notePath;
+const jsonLd = page === undefined ? undefined : isNote ? '{{data}}' : JSON.stringify(structuredData(page, lang, Astro.site!)).replaceAll('<', '\\u003c');
 ---
 
 <title>{title}</title>
@@ -26,11 +27,11 @@ const jsonLd = page === undefined ? undefined : JSON.stringify(structuredData(pa
 		<meta name="robots" content="noindex" />
 	) : (
 		<>
-			<meta name="robots" content="max-image-preview:large" />
+			<meta name="robots" content={isNote ? '{{robots}}' : 'max-image-preview:large'} />
 			<link rel="canonical" href={url} />
 			{alternates(page).map(({ lang, href }) => <link rel="alternate" hreflang={lang} href={href} />)}
 			<link rel="alternate" type="text/markdown" href="/llms.txt" title="llms.txt" />
-			<meta property="og:type" content="website" />
+			<meta property="og:type" content={isNote ? 'article' : 'website'} />
 			<meta property="og:site_name" content="Hafidz Ridwan Cahya" />
 			<meta property="og:title" content={title} />
 			<meta property="og:description" content={description} />
