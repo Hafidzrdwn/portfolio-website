@@ -72,7 +72,7 @@ class NavigationManager {
   setupProgressBar() {
     this.scrollProgress.style.cssText = `
     position: fixed;
-    top: 0;
+    top: var(--update-height, 0px);
     left: 0;
     width: 0%;
     height: 3px;

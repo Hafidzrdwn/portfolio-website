@@ -109,8 +109,44 @@
     />
 
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="update-bar.css" />
+    <script>
+      // Before the first paint, so a closed bar does not flash
+      try {
+        if (sessionStorage.getItem("update-closed"))
+          document.documentElement.classList.add("update-closed");
+      } catch {}
+    </script>
   </head>
   <body>
+    <!-- Points to the new site -->
+    <aside class="update-bar" id="update-bar" aria-label="New version">
+      <span class="update-fill"></span>
+      <div class="update-content">
+        <span class="update-version">v1 → v2</span>
+        <span class="update-text" role="status"
+          ><strong>Update available</strong
+          ><span class="update-more">, this is my old portfolio.</span></span
+        >
+        <a href="https://hafidzrdwn.dev/" class="update-now">Update now</a>
+      </div>
+      <button type="button" class="update-close" aria-label="Close">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </aside>
+
     <div class="backdrop"></div>
     <!-- Background Elements -->
     <div class="bg-elements">
@@ -951,5 +987,6 @@
     </footer>
 
     <script src="script.js" defer></script>
+    <script src="update-bar.js" defer></script>
   </body>
 </html>

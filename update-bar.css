@@ -1,0 +1,182 @@
+/* Tells visitors of the old site that a newer one exists */
+:root {
+  --update-height: 44px;
+}
+
+.update-closed {
+  --update-height: 0px;
+}
+
+.update-closed .update-bar {
+  display: none;
+}
+
+.navbar {
+  top: var(--update-height);
+}
+
+body {
+  padding-top: var(--update-height);
+}
+
+.update-bar {
+  position: fixed;
+  inset: 0 0 auto;
+  height: var(--update-height);
+  overflow: hidden;
+  z-index: 1001;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-primary);
+  font-size: var(--font-size-sm);
+  transition: transform var(--transition);
+}
+
+.update-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-primary);
+  opacity: 0.25;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.update-content {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  max-width: 1200px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 3.5rem 0 var(--space-lg);
+}
+
+.update-version {
+  font-family: "JetBrains Mono", monospace;
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  white-space: nowrap;
+  padding: 0.125rem 0.5rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-full);
+  background: var(--bg-primary);
+}
+
+.update-text {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.update-text strong {
+  font-weight: 600;
+}
+
+.update-more {
+  color: var(--text-secondary);
+}
+
+.update-now {
+  position: relative;
+  white-space: nowrap;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 28px;
+  padding: 0 0.75rem;
+  border-radius: var(--radius);
+  background: var(--text-primary);
+  color: var(--bg-primary);
+  text-decoration: none;
+  transition: opacity var(--transition);
+}
+
+/* Tall enough for a finger, without a taller bar */
+.update-now::after {
+  content: "";
+  position: absolute;
+  inset: -8px -4px;
+}
+
+.update-now:hover {
+  opacity: 0.85;
+}
+
+.update-close {
+  position: absolute;
+  top: 0;
+  right: 0.5rem;
+  width: 44px;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  border: none;
+  background: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.update-close:hover {
+  color: var(--text-primary);
+}
+
+.update-now:focus-visible,
+.update-close:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.update-close:focus-visible {
+  outline-offset: -6px;
+}
+
+.updating .update-now {
+  visibility: hidden;
+}
+
+@media (max-width: 768px) {
+  .update-more {
+    display: none;
+  }
+
+  .update-content {
+    justify-content: flex-start;
+  }
+
+  .update-now {
+    margin-left: auto;
+  }
+
+  /* Small screens get the room back while scrolling */
+  .update-tucked .update-bar {
+    transform: translateY(-100%);
+  }
+
+  .update-tucked .navbar,
+  .update-tucked .scroll-progress {
+    top: 0 !important;
+  }
+}
+
+@media (max-width: 400px) {
+  .update-content {
+    gap: 0.5rem;
+    padding: 0 3rem 0 0.75rem;
+  }
+
+  .update-close {
+    right: 0.125rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .update-version {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .update-bar {
+    transition: none;
+  }
+}

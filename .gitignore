@@ -1,1 +1,19 @@
 .vscode/
+
+# secrets
+.env
+.env.*
+.dev.vars*
+
+# left in this folder by the other branches
+.astro/
+.wrangler/
+dist/
+node_modules/
+supabase/.temp/
+design/
+portfolio-video/
+contexts/
+AGENTS.md
+CLAUDE.md
+GEMINI.md
