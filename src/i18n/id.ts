@@ -8,7 +8,13 @@ export const id = {
     title: 'Halaman tidak ditemukan',
     lead: 'Hari ini belum ada commit. Halamannya mungkin sudah pindah, atau ada salah ketik di tautannya.',
     home: 'Kembali ke beranda',
-    lab: 'Buka lab',
+    other: 'Buka lab',
+  },
+  away: {
+    title: 'Catatan ini sedang istirahat',
+    lead: 'Tautanmu benar, tetapi servernya sedang tidak bisa mengambil isinya. Coba buka lagi beberapa menit lagi. Kalau masih sama, coba besok.',
+    home: 'Kembali ke beranda',
+    other: 'Lihat semua resources',
   },
   nav: {
     stack: 'Stack',
@@ -414,7 +420,7 @@ export const id = {
     hours: { title: 'Jam ramai', zone: 'Waktu Surabaya (WIB)', slot: '{weekday}, {from} sampai {to}', less: 'Sepi', more: 'Ramai' },
     note: 'Satu orang dihitung sekali sehari. Alamat IP tidak disimpan di database, hanya kode acak yang diganti setiap hari. Bot yang dikenali tidak ikut dihitung.',
     since: '{count} kunjungan tercatat sejak {date}.',
-    error: { text: 'Angkanya gagal dimuat. Cek koneksimu, lalu coba lagi.', retry: 'Coba lagi' },
+    error: 'Angkanya gagal dimuat.',
   },
   messages: {
     meta: {
@@ -462,10 +468,14 @@ export const id = {
         length: 'Tulis minimal dua huruf atau tambahkan gambar.',
         long: 'Pesanmu terlalu panjang. Maksimal 500 karakter.',
         link: 'Tautan tidak bisa dikirim lewat sini. Hapus tautannya, lalu kirim lagi.',
-        limit: 'Kamu sudah mengirim 5 pesan hari ini. Besok bisa menulis lagi.',
-        full: 'Inbox-ku penuh untuk hari ini. Coba lagi besok.',
-        failed: 'Pesanmu gagal terkirim. Teksnya masih ada, coba kirim lagi.',
       },
+      closed: {
+        limit: { title: 'Jatah pesanmu hari ini sudah terpakai.', text: 'Satu orang bisa mengirim 5 pesan sehari. Kamu bisa menulis lagi setelah pukul 00.00 WIB.' },
+        full: { title: 'Inbox-ku penuh untuk hari ini.', text: 'Situs ini berjalan di layanan gratis, jadi jumlah pesan per hari dibatasi. Coba lagi besok, aku tetap mau baca pesanmu.' },
+      },
+      unsent: 'Pesanmu belum terkirim.',
+      kept: 'Tulisanmu masih ada di sini.',
+      withoutImage: 'Kirim tanpa gambar',
       sent: {
         title: 'Pesanmu sudah masuk.',
         as: 'Di halaman ini kamu dikenal sebagai',
@@ -485,7 +495,6 @@ export const id = {
       more: 'Tampilkan lagi',
       empty: 'Belum ada pesan di sini. Pesanmu bisa jadi yang pertama.',
       error: 'Pesannya gagal dimuat.',
-      retry: 'Coba lagi',
     },
   },
   resources: {
@@ -505,7 +514,6 @@ export const id = {
     noMatch: 'Tidak ada yang cocok dengan pencarianmu.',
     reset: 'Tampilkan semua',
     error: 'Resources gagal dimuat.',
-    retry: 'Coba lagi',
     note: { back: 'Semua resources', copyLink: 'Salin tautan', copied: 'Tersalin', share: 'Bagikan', heart: 'Sukai catatan ini' },
   },
   community: {

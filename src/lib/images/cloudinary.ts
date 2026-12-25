@@ -52,9 +52,18 @@ export async function loadImage(env: Env, id: string, small: boolean) {
 	return response?.ok ? response.body : undefined;
 }
 
+const adminLogin = (env: Env) => ({ Authorization: `Basic ${btoa(`${env.CLOUDINARY_API_KEY}:${env.CLOUDINARY_API_SECRET}`)}` });
+
+/** Storage, traffic and changes together, as Cloudinary counts them for the free plan. A clean-up can push the count below zero. */
+export async function readCredits(env: Env) {
+	const response = await fetch(`https://api.cloudinary.com/v1_1/${env.CLOUDINARY_CLOUD_NAME}/usage`, { headers: adminLogin(env), signal: timeout() }).catch(() => undefined);
+	if (!response?.ok) return;
+	const { credits } = (await response.json()) as { credits?: { usage: number; limit?: number } };
+	return credits?.limit ? { used: Math.max(0, credits.usage), limit: credits.limit } : undefined;
+}
+
 export async function deleteImages(env: Env, ids: string[]) {
 	const query = new URLSearchParams(ids.map((id) => ['public_ids[]', publicId(id)]));
-	const login = btoa(`${env.CLOUDINARY_API_KEY}:${env.CLOUDINARY_API_SECRET}`);
-	const response = await fetch(`https://api.cloudinary.com/v1_1/${env.CLOUDINARY_CLOUD_NAME}/resources/image/authenticated?${query}`, { method: 'DELETE', headers: { Authorization: `Basic ${login}` }, signal: timeout() }).catch(() => undefined);
+	const response = await fetch(`https://api.cloudinary.com/v1_1/${env.CLOUDINARY_CLOUD_NAME}/resources/image/authenticated?${query}`, { method: 'DELETE', headers: adminLogin(env), signal: timeout() }).catch(() => undefined);
 	return !!response?.ok;
 }

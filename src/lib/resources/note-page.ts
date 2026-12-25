@@ -2,12 +2,12 @@ import { noteLabels } from '../../data/note-labels';
 import { askDatabase, type DatabaseEnv } from '../supabase-edge';
 import { datesHtml, escapeHtml, noteHtml, tagsHtml } from './note-html';
 import type { SharedResource } from './resources';
+import { slugShape } from './slug';
 
 type Lang = keyof typeof noteLabels;
 type Env = DatabaseEnv & { ASSETS: { fetch(address: URL): Promise<Response> } };
 type Context = { request: Request; env: Env; params: { slug: string }; waitUntil(work: Promise<unknown>): void };
 
-const slugShape = /^([a-z0-9]+-)*[a-km-np-z2-9]{10}$/;
 const freshMs = 60_000;
 const day = 86_400;
 
@@ -29,6 +29,15 @@ const dataOf = ({ title, summary, tags, sharedAt, updatedAt }: SharedResource, u
 	return { '@context': 'https://schema.org', '@type': 'Article', headline: title, description: summary, keywords: tags, inLanguage: lang, datePublished: sharedAt, dateModified: updatedAt, url, mainEntityOfPage: url, image: `${origin}/og.jpg`, author, publisher: author };
 };
 
+/** The status tells search engines that the resource still exists. */
+function away(page: Response) {
+	const headers = new Headers(page.headers);
+	headers.delete('ETag');
+	headers.set('Cache-Control', 'no-store');
+	headers.set('Retry-After', '60');
+	return new Response(page.body, { status: 503, headers });
+}
+
 /** Fills the empty page the build made at /resources/note/ with one resource. */
 export const notePage = (lang: Lang) => async (context: Context) => {
 	const { request, env, params } = context;
@@ -42,7 +51,7 @@ export const notePage = (lang: Lang) => async (context: Context) => {
 	// Without the query, or every made-up one would ask the database again.
 	const resource = await resourceOf({ env, waitUntil: (work) => context.waitUntil(work) }, url.origin + path, params.slug, lang);
 	if (resource === null) return missing();
-	if (!resource) return new Response(null, { status: 503, headers: { 'Retry-After': '60' } });
+	if (!resource) return away(await env.ASSETS.fetch(new URL('/away/', url)));
 
 	const labels = noteLabels[lang];
 	const page = await env.ASSETS.fetch(new URL(`${list}note/`, url));

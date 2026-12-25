@@ -1,24 +1,21 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, shallowRef } from 'vue';
+import { computed, onMounted, ref } from 'vue';
+import LoadTrouble from '@/components/ui/LoadTrouble.vue';
+import { troubleCopy } from '@/data/trouble';
 import type { Lang } from '@/i18n';
-import { shownMessages, type MessagesCopy, type ShownMessage } from '@/lib/messages/messages';
+import { shownMessages, type MessagesCopy } from '@/lib/messages/messages';
+import { useLoad } from '@/lib/ui/load';
 import { heartReceipts } from '@/lib/ui/hearts';
 import MessagesCard from './MessagesCard.vue';
 
 defineProps<{ copy: MessagesCopy; lang: Lang; locale: string }>();
 
 const step = 12;
-const messages = shallowRef<ShownMessage[]>();
-const failed = ref(false);
+const { data: messages, trouble, load } = useLoad(shownMessages);
 const receipts = ref<Record<string, string>>({});
 const count = ref(step);
 const visible = computed(() => messages.value?.slice(0, count.value) ?? []);
 
-async function load() {
-	failed.value = false;
-	messages.value = await shownMessages();
-	failed.value = !messages.value;
-}
 onMounted(() => {
 	receipts.value = heartReceipts();
 	load();
@@ -28,11 +25,8 @@ const button = 'self-center rounded-lg px-4 py-2.5 text-14 font-medium text-ink 
 </script>
 
 <template>
-	<div class="flex flex-col gap-8" :aria-busy="!messages && !failed">
-		<div v-if="failed" role="alert" class="flex flex-col items-start gap-4">
-			<p class="text-15 text-ink">{{ copy.wall.error }}</p>
-			<button type="button" :class="[button, 'self-start!']" @click="load">{{ copy.wall.retry }}</button>
-		</div>
+	<div class="flex flex-col gap-8" :aria-busy="!messages && !trouble">
+		<LoadTrouble v-if="trouble" :title="copy.wall.error" :trouble="trouble" :copy="troubleCopy[lang]" @retry="load" />
 		<div v-else-if="!messages" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-hidden="true">
 			<span v-for="card in 3" :key="card" class="h-40 rounded-panel bg-bg-muted motion-safe:animate-pulse"></span>
 		</div>

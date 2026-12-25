@@ -5,5 +5,5 @@ export async function askDatabase<T>(env: DatabaseEnv, name: string, args: Recor
 	if (!env.PUBLIC_SUPABASE_URL || !env.PUBLIC_SUPABASE_PUBLISHABLE_KEY) return;
 	const headers: HeadersInit = { apikey: env.PUBLIC_SUPABASE_PUBLISHABLE_KEY, 'Content-Type': 'application/json', ...(authorization && { Authorization: authorization }) };
 	const response = await fetch(`${env.PUBLIC_SUPABASE_URL}/rest/v1/rpc/${name}`, { method: 'POST', headers, body: JSON.stringify(args), signal: AbortSignal.timeout(20_000) }).catch(() => undefined);
-	return response?.ok ? ((await response.json()) as T) : undefined;
+	return response?.ok ? (response.json() as Promise<T>).catch(() => undefined) : undefined;
 }

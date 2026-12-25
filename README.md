@@ -80,7 +80,7 @@ Once they are filled in, a message sent from the dev server lands in the real da
 ## Project structure
 
 ```text
-functions/            Cloudflare functions for the GitHub activity, images, resources and sitemap
+functions/            Cloudflare functions for the GitHub activity, images, resources, usage and sitemap
 public/               Files served as they are: CV, icons, share image, response headers
 scripts/              Content security policy and the two helper scripts
 supabase/migrations/  The database, one file per change

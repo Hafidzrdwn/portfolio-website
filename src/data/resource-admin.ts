@@ -19,7 +19,7 @@ export const adminCopy = {
 		emptyLead: 'Tulis catatan, setup, atau skill yang mau kamu bagikan. Selama masih draf, hanya kamu yang bisa melihatnya.',
 		first: 'Tulis yang pertama',
 		noMatch: 'Tidak ada resource yang cocok dengan pilihan ini.',
-		failed: 'Gagal memuat ulang. Coba lagi.',
+		failed: 'Gagal memuat ulang.',
 	},
 	note: {
 		back: 'Semua resource',

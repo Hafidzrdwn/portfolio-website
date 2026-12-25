@@ -1,14 +1,18 @@
 import type { useTranslations } from '@/i18n';
 import type { StoredImage } from '@/lib/images/limits';
-import type { Ticket } from '@/lib/images/upload';
+import type { Ticket, UploadProblem } from '@/lib/images/upload';
 import type { LinkedNote } from '@/lib/resources/owner-resources';
 import { blocksOf, type Block } from '@/lib/rich-text/blocks';
-import { ask } from '@/lib/supabase';
+import { request } from '@/lib/supabase';
 
 export const kinds = ['hello', 'message', 'idea', 'critique', 'advice'] as const;
 export type Kind = (typeof kinds)[number];
 export type MessagesCopy = ReturnType<typeof useTranslations>['messages'];
-export type SendAnswer = { alias: number; error?: undefined } | { error: keyof MessagesCopy['form']['errors'] };
+/** A mistake can be corrected, a closed form opens again another day. */
+export type Mistake = keyof MessagesCopy['form']['errors'];
+export type Closed = keyof MessagesCopy['form']['closed'];
+export type SendAnswer = { alias: number; error?: undefined } | { error: Mistake | Closed | 'failed' };
+export type Room = { messages: 'open' | Closed; images: 'open' | Extract<UploadProblem, Closed> };
 /** The plain words of a reply, and its formatting when it was written with the editor. */
 export type Reply = { reply: string | null; replyBlocks: Block[] | null; replyImages: StoredImage[]; replyResource: LinkedNote | null };
 export type ShownMessage = Reply & { id: string; sentAt: string; kind: Kind; body: string; bodyBlocks: Block[] | null; bodyImage: StoredImage | null; alias: number; hearts: number };
@@ -24,10 +28,7 @@ export const maxLength = 500;
 export const maxImages = 1;
 export const kindDot: Record<Kind, string> = { hello: 'bg-success', message: 'bg-info', idea: 'bg-building', critique: 'bg-flag-red', advice: 'bg-term-dir' };
 
-export async function sendMessage(kind: Kind, blocks: Block[], images: StoredImage[], trap: string): Promise<SendAnswer> {
-	return (await ask<SendAnswer>('send_message', { kind, blocks, picture: images[0]?.id ?? null, trap })) ?? { error: 'failed' };
-}
-
-export const requestGuestImage = async (): Promise<Ticket> => (await ask<Ticket>('request_guest_image')) ?? { error: 'failed' };
-
-export const shownMessages = () => ask<ShownMessage[]>('shown_messages');
+export const sendMessage = (kind: Kind, blocks: Block[], images: StoredImage[], trap: string) => request<SendAnswer>('send_message', { kind, blocks, picture: images[0]?.id ?? null, trap });
+export const requestGuestImage = () => request<Ticket>('request_guest_image');
+export const messageRoom = () => request<Room>('message_room');
+export const shownMessages = () => request<ShownMessage[]>('shown_messages');

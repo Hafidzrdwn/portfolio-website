@@ -10,7 +10,13 @@ export const en: Dictionary = {
     title: 'Page not found',
     lead: 'This day has no commits. The page may have moved, or the link has a typo.',
     home: 'Back to home',
-    lab: 'Open the lab',
+    other: 'Open the lab',
+  },
+  away: {
+    title: 'This note is taking a break',
+    lead: 'Your link is right, but the server can’t get the text at the moment. Try again in a few minutes. If nothing changes, try tomorrow.',
+    home: 'Back to home',
+    other: 'See all resources',
   },
   nav: {
     stack: 'Stack',
@@ -416,7 +422,7 @@ export const en: Dictionary = {
     hours: { title: 'Busy hours', zone: 'Surabaya time (GMT+7)', slot: '{weekday}, {from} to {to}', less: 'Quiet', more: 'Busy' },
     note: 'Each person counts once a day. No IP address is kept in the database, only a random code that is replaced every day. Known bots are left out.',
     since: '{count} visits recorded since {date}.',
-    error: { text: 'The numbers could not be loaded. Check your connection, then try again.', retry: 'Try again' },
+    error: 'The numbers could not be loaded.',
   },
   messages: {
     meta: {
@@ -464,10 +470,14 @@ export const en: Dictionary = {
         length: 'Write at least two characters or add an image.',
         long: 'Your message is too long. The limit is 500 characters.',
         link: 'Links can’t be sent here. Remove the link, then send it again.',
-        limit: 'You’ve sent 5 messages today. You can write again tomorrow.',
-        full: 'My inbox is full for today. Please try again tomorrow.',
-        failed: 'Your message didn’t go through. The text is still here, so try again.',
       },
+      closed: {
+        limit: { title: 'You’ve sent all your messages for today.', text: 'One person can send 5 messages a day. You can write again after midnight in Jakarta (UTC+7).' },
+        full: { title: 'My inbox is full for today.', text: 'This site runs on free services, so the number of messages a day is limited. Please try again tomorrow, I still want to read yours.' },
+      },
+      unsent: 'Your message didn’t go through.',
+      kept: 'Your text is still here.',
+      withoutImage: 'Send without the image',
       sent: {
         title: 'Your message is in.',
         as: 'On this page you are',
@@ -487,7 +497,6 @@ export const en: Dictionary = {
       more: 'Show more',
       empty: 'No messages here yet. Yours could be the first.',
       error: 'The messages could not be loaded.',
-      retry: 'Try again',
     },
   },
   resources: {
@@ -507,7 +516,6 @@ export const en: Dictionary = {
     noMatch: 'Nothing matches your search.',
     reset: 'Show everything',
     error: 'The resources could not be loaded.',
-    retry: 'Try again',
     note: { back: 'All resources', copyLink: 'Copy link', copied: 'Copied', share: 'Share', heart: 'Like this note' },
   },
   community: {

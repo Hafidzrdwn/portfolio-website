@@ -7,6 +7,7 @@ import { login } from '@/lib/inbox/owner-session';
 import { missingIn, noteLength } from '@/lib/resources/note-draft';
 import { limits, statuses, type NoteTexts, type SavedNote, type Status } from '@/lib/resources/owner-resources';
 import type { SaveTrouble } from '@/lib/resources/use-note';
+import type { Trouble } from '@/lib/supabase';
 import AdminAddress from './AdminAddress.vue';
 
 const props = defineProps<{ copy: AdminCopy; figure: string; saved?: SavedNote; texts: NoteTexts; isChanged: boolean; saving: boolean; trouble?: SaveTrouble }>();
@@ -22,7 +23,10 @@ const canSave = computed(() => !props.saving && !missing.value.length && !isTooL
 
 const problem = computed(() => {
 	if (!props.trouble) return '';
-	return 'upload' in props.trouble ? props.copy.editor.problems[props.trouble.upload] : props.copy.problems[props.trouble.note];
+	const { editor, problems, inbox } = props.copy;
+	if ('upload' in props.trouble) return editor.problems[props.trouble.upload];
+	const { note } = props.trouble;
+	return note in problems ? problems[note as keyof typeof problems] : `${problems.failed} ${inbox.trouble[note as Trouble]}`;
 });
 const needsLogin = computed(() => !!props.trouble && 'note' in props.trouble && props.trouble.note === 'out');
 const state = computed(() => {

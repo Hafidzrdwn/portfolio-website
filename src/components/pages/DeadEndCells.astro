@@ -2,12 +2,19 @@
 import { commitLevelFill } from '@/data/commit-panel';
 import { levelPaths } from '@/lib/ui/commit-path';
 
-// "404" written in a week of commits, with today's cell in the corner like the logo.
+interface Props {
+	word: '404' | 'zzz';
+}
+
+const { word } = Astro.props;
+// The word written in a week of commits, with today's cell in the corner like the logo.
 const lastLine = 6;
 const four = ['x..x', 'x..x', 'x..x', 'xxxx', '...x', '...x', '...x'];
 const zero = ['xxxx', 'x..x', 'x..x', 'x..x', 'x..x', 'x..x', 'xxxx'];
+const snore = ['xxxx', '...x', '...x', '..x.', '.x..', 'x...', 'xxxx'];
+const letters = { 404: [four, zero, four], zzz: [snore, snore, snore] }[word];
 const rows = four.map((_, line) =>
-	[four, zero, four]
+	letters
 		.map((digit) => digit[line])
 		.join('.')
 		.replaceAll(/x/g, (_cell, column) => String(3 + ((column * line + column) % 2)))

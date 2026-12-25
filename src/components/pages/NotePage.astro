@@ -5,6 +5,7 @@ import BackLink from '@/components/site/BackLink.astro';
 import SiteFooter from '@/components/site/SiteFooter.astro';
 import SiteNav from '@/components/site/SiteNav.astro';
 import SkipLink from '@/components/site/SkipLink.astro';
+import { troubleCopy } from '@/data/trouble';
 import { getLang, useTranslations } from '@/i18n';
 import Layout from '@/layouts/Layout.astro';
 import { noteLook } from '@/lib/resources/note-look';
@@ -40,12 +41,15 @@ const button = 'group/copy grid min-h-11 cursor-pointer items-center rounded-lg 
 				</div>
 			</div>
 		</header>
-		<article class={noteLook.text} set:html="{{note}}" />
+		<article class={noteLook.text} data-missing-image={troubleCopy[lang].image} set:html="{{note}}" />
 	</main>
 	<SiteFooter />
 </Layout>
 
 <script>
+	import { initNoteImages } from '@/lib/resources/note-images';
+
+	document.addEventListener('astro:page-load', initNoteImages);
 	// Only a browser with a share menu shows the button.
 	document.addEventListener('astro:page-load', () => {
 		const button = document.querySelector<HTMLElement>('[data-share]');

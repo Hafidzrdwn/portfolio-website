@@ -5,6 +5,7 @@ import { aliasName } from '@/data/aliases';
 import type { InboxCopy } from '@/data/inbox';
 import { UploadError } from '@/lib/images/upload';
 import { deleteMessage, maxReplyLength, saveReply, type InboxMessage } from '@/lib/inbox/inbox';
+import { isLocked, refusalOf } from '@/lib/inbox/owner-call';
 import { bodyBlocksOf, hasReply, kindDot, replyBlocksOf } from '@/lib/messages/messages';
 import { blocksKey, plainText } from '@/lib/rich-text/blocks';
 import ActionButton from '@/components/ui/ActionButton.vue';
@@ -38,13 +39,20 @@ watch(savedKey, () => {
 });
 watch(draftKey, () => (status.value = ''));
 
+function reasonOf(error: unknown) {
+	const { card, editor, trouble } = props.copy;
+	if (error instanceof UploadError) return editor.problems[error.problem];
+	const refusal = refusalOf(error);
+	return isLocked(refusal) ? card.locked : `${card.saveFailed} ${trouble[refusal]}`;
+}
+
 async function save(shown: boolean) {
 	saving.value = true;
 	try {
 		emit('change', await saveReply(props.message, { blocks: blocks.value, images: images.value, resource: resource.value }, shown));
 		status.value = props.copy.card.saved;
 	} catch (error) {
-		status.value = error instanceof UploadError ? props.copy.editor.problems[error.problem] : props.copy.card.saveFailed;
+		status.value = reasonOf(error);
 	}
 	saving.value = false;
 }
@@ -87,7 +95,7 @@ const shown = computed({ get: () => props.message.shown, set: save });
 		<div v-if="open" class="flex flex-col gap-4 px-4 pb-4 sm:px-5 sm:pb-5">
 			<RichText v-if="message.body" :blocks="bodyBlocksOf(message)" class="text-16 leading-[1.6] text-ink-strong" />
 			<p v-else-if="!message.bodyImage" class="text-15 text-muted">{{ copy.guestImage.gone }}</p>
-			<InboxGuestImage v-if="message.bodyImage" :image="message.bodyImage" :copy="copy.guestImage" />
+			<InboxGuestImage v-if="message.bodyImage" :image="message.bodyImage" :copy="copy.guestImage" :missing="copy.trouble.image" />
 			<Suspense>
 				<InboxReply v-model:blocks="blocks" v-model:images="images" v-model:resource="resource" :copy="copy.card" :editor-copy="copy.editor" :resource-copy="copy.resource" />
 				<template #fallback><span class="h-52 rounded-xl bg-bg-muted motion-safe:animate-pulse"></span></template>

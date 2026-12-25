@@ -1,12 +1,13 @@
 <script setup lang="ts">
-import { nextTick, ref } from 'vue';
+import { nextTick, reactive, ref } from 'vue';
 import { imageUrl, type StoredImage } from '@/lib/images/limits';
 
-defineProps<{ images: StoredImage[]; label: string; close: string }>();
+defineProps<{ images: StoredImage[]; label: string; close: string; missing: string }>();
 
 const dialog = ref<HTMLDialogElement>();
 const opened = ref<StoredImage>();
 const smallWidth = 480;
+const broken = reactive(new Set<string>());
 
 async function open(image: StoredImage) {
 	opened.value = image;
@@ -18,8 +19,9 @@ async function open(image: StoredImage) {
 <template>
 	<ul class="grid grid-cols-3 gap-2">
 		<li v-for="(image, index) in images" :key="image.id">
-			<button type="button" :aria-label="`${label} ${index + 1}`" class="block w-full cursor-zoom-in overflow-hidden rounded-lg bg-bg-muted transition-[scale] duration-150 ease-out motion-safe:active:scale-96" @click="open(image)">
-				<img :src="imageUrl(image, true)" :width="smallWidth" :height="Math.round((smallWidth * image.height) / image.width)" alt="" loading="lazy" decoding="async" class="aspect-square w-full object-cover" />
+			<p v-if="broken.has(image.id)" class="grid aspect-square place-items-center rounded-lg bg-bg-muted p-2 text-center text-12 leading-normal text-balance text-muted">{{ missing }}</p>
+			<button v-else type="button" :aria-label="`${label} ${index + 1}`" class="block w-full cursor-zoom-in overflow-hidden rounded-lg bg-bg-muted transition-[scale] duration-150 ease-out motion-safe:active:scale-96" @click="open(image)">
+				<img :src="imageUrl(image, true)" :width="smallWidth" :height="Math.round((smallWidth * image.height) / image.width)" alt="" loading="lazy" decoding="async" class="aspect-square w-full object-cover" @error="broken.add(image.id)" />
 			</button>
 		</li>
 	</ul>

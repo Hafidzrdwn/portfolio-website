@@ -1,4 +1,5 @@
 import { editorCopy } from './editor';
+import { troubleCopy } from './trouble';
 
 /** Only the owner sees this page, so it exists in Indonesian alone. */
 export const inboxCopy = {
@@ -15,10 +16,35 @@ export const inboxCopy = {
 	},
 	denied: 'Akun GitHub ini tidak punya akses ke inbox.',
 	failed: 'Inbox gagal dimuat.',
-	retry: 'Coba lagi',
+	trouble: {
+		...troubleCopy.id,
+		quota: 'Jatah gratis Supabase sedang habis. Cek pemakaiannya di dasbor Supabase, jatahnya terisi lagi di periode berikutnya.',
+		down: 'Server tidak menjawab. Kalau terus begini, cek di dasbor Supabase apakah proyeknya dijeda.',
+	},
+	usage: {
+		title: 'Kuota gratis',
+		states: { loading: 'Memuat…', unknown: 'Tidak terbaca', fine: 'Aman', some: '{count} perlu dicek' },
+		near: '{name} hampir penuh.',
+		full: '{name} sudah penuh.',
+		names: { database: 'Database Supabase', messages: 'Pesan 24 jam terakhir', imagesToday: 'Gambar 24 jam terakhir', images: 'Gambar tersimpan', resources: 'Resources', cloudinary: 'Kredit Cloudinary' },
+		advice: {
+			database: 'Kalau lewat batas, Supabase bisa menghentikan databasenya sampai periode berikutnya. Hapus pesan lama yang tidak dipakai.',
+			messages: 'Setelah penuh, pengunjung baru bisa mengirim pesan lagi besok. Tidak ada yang perlu kamu lakukan, kecuali pesannya terlihat seperti spam.',
+			imagesToday: 'Setelah penuh, kamu dan pengunjung baru bisa mengirim gambar lagi besok. Pesan teks tetap jalan.',
+			images: 'Pengunjung berhenti bisa mengirim gambar di 400, kamu di 500. Hapus balasan atau resource lama yang bergambar.',
+			resources: 'Hapus resource yang sudah tidak dipakai supaya bisa menulis yang baru.',
+			cloudinary: 'Kalau lewat batas, Cloudinary bisa menonaktifkan akunmu, termasuk untuk proyek lain. Hapus gambar yang tidak dipakai.',
+		},
+		note: 'Angka database hanya untuk proyek ini, sedangkan Supabase menghitung semua proyekmu. Lalu lintas Supabase dan permintaan Cloudflare hanya bisa dilihat di dasbornya.',
+		dashboards: [
+			{ label: 'Dasbor Supabase', href: 'https://supabase.com/dashboard/org/_/usage' },
+			{ label: 'Dasbor Cloudflare', href: 'https://dash.cloudflare.com/?to=/:account/workers-and-pages' },
+			{ label: 'Dasbor Cloudinary', href: 'https://console.cloudinary.com/' },
+		],
+	},
 	refresh: 'Muat ulang',
 	refreshing: 'Memuat pesan…',
-	fresh: { none: 'Tidak ada pesan baru.', some: '{count} pesan baru.', failed: 'Gagal memuat ulang. Coba lagi.' },
+	fresh: { none: 'Tidak ada pesan baru.', some: '{count} pesan baru.', failed: 'Gagal memuat ulang.' },
 	views: { all: 'Semua', unread: 'Belum dibaca', unanswered: 'Belum dibalas', image: 'Ada gambar', saved: 'Tersimpan', shown: 'Tampil di web', shared: 'Sudah dibagikan' },
 	viewLabel: 'Tampilkan',
 	kindLabel: 'Jenis pesan',
@@ -41,7 +67,9 @@ export const inboxCopy = {
 		tooLong: 'Teksnya terlalu panjang. Ringkas dulu sebelum disimpan.',
 		save: 'Simpan balasan',
 		saved: 'Tersimpan',
-		saveFailed: 'Gagal disimpan, coba lagi.',
+		saveFailed: 'Gagal disimpan.',
+		deleteFailed: 'Gagal dihapus. Coba lagi.',
+		locked: 'Sesi login habis. Salin balasanmu dulu, lalu muat ulang untuk masuk lagi.',
 		show: 'Tampilkan di web',
 		story: 'Bagikan ke story',
 		delete: 'Hapus',
@@ -65,6 +93,7 @@ export const inboxCopy = {
 			...editorCopy.id.problems,
 			full: 'Jatah gambar sudah penuh. Hapus dulu balasan lama yang bergambar.',
 			limit: 'Batas 30 gambar per hari sudah tercapai. Coba lagi besok.',
+			failed: 'Gambar gagal dikirim ke Cloudinary. Coba lagi, atau lepas gambarnya dulu.',
 		},
 	},
 	resource: {

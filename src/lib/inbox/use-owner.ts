@@ -1,5 +1,5 @@
 import { onBeforeUnmount, onMounted, ref, shallowRef } from 'vue';
-import { refusalOf, type Refusal } from './owner-call';
+import { isLocked, refusalOf, type Refusal } from './owner-call';
 import { cleanImages } from './owner-images';
 import { finishLogin, logout } from './owner-session';
 
@@ -20,7 +20,7 @@ export function useOwner<Data>(read: () => Promise<Data>, { isLive = true, onLoa
 		} catch (error) {
 			refusal.value = refusalOf(error);
 			// What is on screen survives a lost connection, but not a lost session.
-			if (refusal.value !== 'failed') data.value = undefined;
+			if (isLocked(refusal.value)) data.value = undefined;
 		}
 		loading.value = false;
 	}

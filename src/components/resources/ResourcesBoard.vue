@@ -1,16 +1,18 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, shallowRef, watch } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
 import ActionButton from '@/components/ui/ActionButton.vue';
 import ChoiceChips from '@/components/ui/ChoiceChips.vue';
+import LoadTrouble from '@/components/ui/LoadTrouble.vue';
+import { troubleCopy } from '@/data/trouble';
 import type { Lang } from '@/i18n';
 import { hasWords, sameTag, tagsOf, type ListedResource, type ResourcesCopy } from '@/lib/resources/resources';
-import { ask } from '@/lib/supabase';
+import { request } from '@/lib/supabase';
+import { useLoad } from '@/lib/ui/load';
 import ResourcesRow from './ResourcesRow.vue';
 
 const props = defineProps<{ copy: ResourcesCopy; lang: Lang; locale: string; home: string; messages: string }>();
 
-const resources = shallowRef<ListedResource[]>();
-const failed = ref(false);
+const { data: resources, trouble, load: loadAll } = useLoad(() => request<ListedResource[]>('shown_resources', { lang: props.lang }));
 const search = ref('');
 // Empty means every tag.
 const tag = ref('');
@@ -19,9 +21,7 @@ const options = computed(() => [{ value: '', label: props.copy.all }, ...tags.va
 const listed = computed(() => resources.value?.filter((resource) => (!tag.value || resource.tags.some((name) => sameTag(name, tag.value))) && hasWords([resource.title, resource.summary, ...resource.tags], search.value)) ?? []);
 
 async function load() {
-	failed.value = false;
-	resources.value = await ask<ListedResource[]>('shown_resources', { lang: props.lang });
-	failed.value = !resources.value;
+	await loadAll();
 	const wanted = new URLSearchParams(location.search).get('tag');
 	tag.value = tags.value.find((name) => wanted && sameTag(name, wanted)) ?? '';
 }
@@ -35,11 +35,8 @@ function reset() {
 </script>
 
 <template>
-	<div class="flex flex-col gap-6" :aria-busy="!resources && !failed">
-		<div v-if="failed" role="alert" class="flex flex-col items-start gap-4">
-			<p class="text-16 text-ink">{{ copy.error }}</p>
-			<ActionButton @click="load">{{ copy.retry }}</ActionButton>
-		</div>
+	<div class="flex flex-col gap-6" :aria-busy="!resources && !trouble">
+		<LoadTrouble v-if="trouble" :title="copy.error" :trouble="trouble" :copy="troubleCopy[lang]" @retry="load" />
 		<div v-else-if="!resources" class="flex flex-col gap-3" aria-hidden="true"><span v-for="row in 3" :key="row" class="h-26 rounded-panel bg-bg-muted motion-safe:animate-pulse"></span></div>
 		<div v-else-if="!resources.length" class="flex flex-col items-start gap-5 border-t border-border pt-8">
 			<div class="flex flex-col gap-1.5">

@@ -2,6 +2,7 @@
 import ActionButton from '@/components/ui/ActionButton.vue';
 import type { InboxCopy } from '@/data/inbox';
 import InboxRefresh from './InboxRefresh.vue';
+import InboxUsage from './InboxUsage.vue';
 
 const props = defineProps<{ copy: InboxCopy; page: 'messages' | 'resources'; loading: boolean }>();
 defineEmits<{ refresh: []; leave: [] }>();
@@ -31,5 +32,6 @@ const tabs = [
 				{{ label }}
 			</a>
 		</nav>
+		<InboxUsage :copy="copy.usage" />
 	</header>
 </template>

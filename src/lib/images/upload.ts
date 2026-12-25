@@ -1,3 +1,4 @@
+import { RequestError, troubleOf } from '../supabase';
 import type { StoredImage } from './limits';
 
 export type UploadProblem = 'full' | 'limit' | 'unreadable' | 'failed';
@@ -16,6 +17,9 @@ const previewOf = (file: Blob) =>
 		reader.readAsDataURL(file);
 	});
 
+// A slow phone needs its time for 1.5 MB.
+const patienceMs = 60_000;
+
 let picked = 0;
 /** Nothing is sent yet, so a picture that is taken out again never leaves the browser. */
 export async function pickImage(file: Blob): Promise<StoredImage> {
@@ -29,8 +33,10 @@ export async function sendImages(images: StoredImage[], requestTicket: () => Pro
 		if (!image.file) continue;
 		const ticket = await requestTicket();
 		if (ticket.error) throw new UploadError(ticket.error);
-		const response = await fetch(`/api/images/${ticket.id}`, { method: 'POST', body: image.file, headers: { 'Content-Type': image.file.type } }).catch(() => undefined);
-		if (!response?.ok) throw new UploadError('failed');
-		Object.assign(image, await response.json(), { file: undefined });
+		const response = await fetch(`/api/images/${ticket.id}`, { method: 'POST', body: image.file, headers: { 'Content-Type': image.file.type }, signal: AbortSignal.timeout(patienceMs) }).catch(() => undefined);
+		if (!response && troubleOf() === 'offline') throw new RequestError('offline');
+		const stored = response?.ok && (await response.json().catch(() => undefined));
+		if (!stored) throw new UploadError('failed');
+		Object.assign(image, stored, { file: undefined });
 	}
 }

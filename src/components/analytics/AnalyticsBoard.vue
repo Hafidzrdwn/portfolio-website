@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
+import LoadTrouble from '@/components/ui/LoadTrouble.vue';
+import type { TroubleCopy } from '@/data/trouble';
 import { fillIn } from '@/lib/activity/activity';
 import { useCountTo } from '@/lib/ui/count-to';
 import { averagePerDay, busiest, dateTexts, type StatsCopy } from '@/lib/analytics/stats';
@@ -9,9 +11,9 @@ import AnalyticsHours from './AnalyticsHours.vue';
 import AnalyticsRank from './AnalyticsRank.vue';
 import AnalyticsSpan from './AnalyticsSpan.vue';
 
-const props = defineProps<{ copy: StatsCopy; locale: string }>();
+const props = defineProps<{ copy: StatsCopy; troubleCopy: TroubleCopy; locale: string }>();
 
-const { span, stats, failed, load } = useVisitStats();
+const { span, stats, trouble, load } = useVisitStats();
 const { shown: shownTotal } = useCountTo(() => stats.value?.total ?? 0);
 
 const dates = dateTexts(props.locale);
@@ -51,23 +53,20 @@ function nameOf(kind: (typeof kinds)[number], name: string) {
 </script>
 
 <template>
-	<div class="flex flex-col gap-10 lg:gap-14" :aria-busy="!stats && !failed">
+	<div class="flex flex-col gap-10 lg:gap-14" :aria-busy="!stats && !trouble">
 		<div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
 			<slot />
 			<div class="flex flex-col gap-4 lg:shrink-0 lg:items-end lg:gap-1.5">
 				<AnalyticsSpan v-model="span" class="sm:max-lg:self-start" :copy="copy" />
 				<div class="flex flex-col gap-1 lg:items-end">
-					<p class="font-display text-64 leading-none font-semibold tracking-[-1.41px] text-ink-strong tabular-nums lg:text-104 lg:tracking-[-2.46px]">{{ failed ? '–' : number.format(shownTotal) }}</p>
+					<p class="font-display text-64 leading-none font-semibold tracking-[-1.41px] text-ink-strong tabular-nums lg:text-104 lg:tracking-[-2.46px]">{{ trouble ? '–' : number.format(shownTotal) }}</p>
 					<p class="text-13 text-muted lg:text-14">{{ copy.total[span] }}</p>
 					<p class="min-h-lh text-13 text-muted lg:text-14">{{ change }}</p>
 				</div>
 			</div>
 		</div>
 
-		<div v-if="failed" role="alert" class="flex flex-col items-start gap-4 rounded-panel bg-bg-subtle p-6 rim rim-border">
-			<p class="text-15 text-ink">{{ copy.error.text }}</p>
-			<button type="button" class="rounded-lg bg-inverse px-4 py-2.5 text-14 font-medium text-on-inverse transition-[scale] duration-150 ease-out motion-safe:active:scale-96" @click="load">{{ copy.error.retry }}</button>
-		</div>
+		<LoadTrouble v-if="trouble" :title="copy.error" :trouble="trouble" :copy="troubleCopy" @retry="load" />
 		<template v-else>
 			<AnalyticsChart v-if="stats" :series="stats.series" :span="span" :copy="copy" :dates="dates" :count-text="countText" />
 			<div v-else class="h-60.5 lg:h-80.5"></div>

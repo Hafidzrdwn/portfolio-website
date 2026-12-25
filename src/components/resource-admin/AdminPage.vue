@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import InboxGate from '@/components/inbox/InboxGate.vue';
 import type { AdminCopy } from '@/data/resource-admin';
+import { isLocked } from '@/lib/inbox/owner-call';
 import { useOwner } from '@/lib/inbox/use-owner';
 import { ownedNote, ownedNotes } from '@/lib/resources/owner-resources';
 import AdminList from './AdminList.vue';
@@ -21,7 +22,7 @@ const { data, refusal, loginRefused, loading, load, leave } = useOwner(
 
 <template>
 	<InboxGate :copy="copy.inbox" :refusal="refusal" :login-refused="loginRefused" :has-data="!!data" @leave="leave" @retry="load">
-		<AdminList v-if="!id" :copy="copy" :notes="data?.notes" :loading="loading" :failed="refusal === 'failed'" @refresh="load" @leave="leave" />
+		<AdminList v-if="!id" :copy="copy" :notes="data?.notes" :loading="loading" :trouble="refusal && !isLocked(refusal) ? refusal : undefined" @refresh="load" @leave="leave" />
 		<div v-else-if="!data" data-wide class="flex flex-col gap-4" aria-busy="true"><span v-for="height in ['h-11', 'h-14', 'h-96']" :key="height" :class="[height, 'rounded-panel bg-bg-muted motion-safe:animate-pulse']"></span></div>
 		<div v-else-if="id !== 'new' && !data.note" class="flex flex-col items-start gap-4 pt-10">
 			<p class="text-16 text-ink">{{ copy.note.gone }}</p>

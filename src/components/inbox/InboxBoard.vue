@@ -3,6 +3,7 @@ import { computed, reactive, ref, shallowRef, watch } from 'vue';
 import type { InboxCopy } from '@/data/inbox';
 import type { InboxMessage } from '@/lib/inbox/inbox';
 import { matches, orderOf, type InboxFilter, type Sort } from '@/lib/inbox/inbox-list';
+import { isLocked } from '@/lib/inbox/owner-call';
 import { maxQuestions } from '@/lib/inbox/story-questions';
 import { useInbox } from '@/lib/inbox/use-inbox';
 import type { Kind } from '@/lib/messages/messages';
@@ -48,8 +49,9 @@ async function refresh() {
 	const known = new Set(byId.value.keys());
 	await load();
 	const { none, some, failed } = props.copy.fresh;
+	if (refusal.value) return void (news.value = isLocked(refusal.value) ? failed : `${failed} ${props.copy.trouble[refusal.value]}`);
 	const arrived = [...byId.value.keys()].filter((id) => !known.has(id)).length;
-	news.value = refusal.value ? failed : arrived ? some.replace('{count}', String(arrived)) : none;
+	news.value = arrived ? some.replace('{count}', String(arrived)) : none;
 }
 
 function toggle(message: InboxMessage) {

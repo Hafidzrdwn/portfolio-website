@@ -17,7 +17,7 @@ const id = {
 		full: 'Tempat gambar sedang penuh. Pesanmu tetap bisa dikirim tanpa gambar.',
 		limit: 'Jatah gambar hari ini sudah habis. Pesanmu tetap bisa dikirim tanpa gambar.',
 		unreadable: 'Gambar ini tidak bisa dibaca. Pakai JPG, PNG, atau WebP.',
-		failed: 'Gambar gagal dikirim. Coba lagi.',
+		failed: 'Gambarmu belum terkirim. Coba lagi, atau kirim pesanmu tanpa gambar.',
 	},
 };
 export type EditorCopy = typeof id;
@@ -40,7 +40,7 @@ const en: EditorCopy = {
 		full: 'There is no room for images right now. You can still send your message without one.',
 		limit: 'No more images can be sent today. You can still send your message without one.',
 		unreadable: 'This image can’t be read. Use a JPG, PNG or WebP.',
-		failed: 'The image didn’t go through. Try again.',
+		failed: 'Your image didn’t go through. Try again, or send your message without it.',
 	},
 };
 

@@ -6,8 +6,9 @@ import ChoiceChips from '@/components/ui/ChoiceChips.vue';
 import type { AdminCopy } from '@/data/resource-admin';
 import { statuses, type NoteItem, type Status } from '@/lib/resources/owner-resources';
 import { dayOf, hasWords } from '@/lib/resources/resources';
+import type { Trouble } from '@/lib/supabase';
 
-const props = defineProps<{ copy: AdminCopy; notes?: NoteItem[]; loading: boolean; failed: boolean }>();
+const props = defineProps<{ copy: AdminCopy; notes?: NoteItem[]; loading: boolean; trouble?: Trouble }>();
 defineEmits<{ refresh: []; leave: [] }>();
 
 const view = ref<Status | 'all'>('all');
@@ -23,7 +24,7 @@ const newNote = '/inbox/resources/?note=new';
 <template>
 	<div class="flex flex-col gap-6" :aria-busy="!notes">
 		<InboxHeader :copy="copy.inbox" page="resources" :loading="loading" @refresh="$emit('refresh')" @leave="$emit('leave')" />
-		<p v-if="failed" role="status" class="text-14 text-ink">{{ copy.list.failed }}</p>
+		<p v-if="trouble" role="status" class="text-14 text-ink">{{ copy.list.failed }} {{ copy.inbox.trouble[trouble] }}</p>
 		<div v-if="!notes" class="flex flex-col gap-3" aria-hidden="true"><span v-for="row in 4" :key="row" class="h-22 rounded-panel bg-bg-muted motion-safe:animate-pulse"></span></div>
 		<div v-else-if="!notes.length" class="flex flex-col items-start gap-4 rounded-panel p-6 rim rim-border sm:p-8">
 			<div class="flex flex-col gap-1.5">

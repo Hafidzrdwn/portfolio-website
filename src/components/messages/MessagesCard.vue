@@ -4,6 +4,7 @@ import ResourceCard from '@/components/resources/ResourceCard.vue';
 import RichText from '@/components/rich-text/RichText.vue';
 import HeartButton from '@/components/ui/HeartButton.vue';
 import { aliasName } from '@/data/aliases';
+import { troubleCopy } from '@/data/trouble';
 import type { Lang } from '@/i18n';
 import { bodyBlocksOf, hasReply, kindDot, replyBlocksOf, type MessagesCopy, type ShownMessage } from '@/lib/messages/messages';
 
@@ -24,11 +25,11 @@ const time = `${day}, ${sentAt.toLocaleTimeString('en-GB', { timeStyle: 'short' 
 			</p>
 		</header>
 		<RichText v-if="message.body" :blocks="bodyBlocksOf(message)" class="text-15 leading-[1.6] text-ink" />
-		<ImageStrip v-if="message.bodyImage" :images="[message.bodyImage]" :label="copy.wall.bodyImage" :close="copy.wall.closeImage" />
+		<ImageStrip v-if="message.bodyImage" :images="[message.bodyImage]" :label="copy.wall.bodyImage" :close="copy.wall.closeImage" :missing="troubleCopy[lang].image" />
 		<div v-if="hasReply(message)" class="flex flex-col gap-2 rounded-xl bg-success-soft px-4 py-3">
 			<p class="text-12 font-semibold text-success-text">{{ copy.wall.reply }}</p>
 			<RichText v-if="message.reply" :blocks="replyBlocksOf(message)" class="-mt-1 text-14 leading-[1.6] text-ink" />
-			<ImageStrip v-if="message.replyImages.length" :images="message.replyImages" :label="copy.wall.image" :close="copy.wall.closeImage" />
+			<ImageStrip v-if="message.replyImages.length" :images="message.replyImages" :label="copy.wall.image" :close="copy.wall.closeImage" :missing="troubleCopy[lang].image" />
 			<ResourceCard v-if="message.replyResource" :resource="message.replyResource" :label="copy.wall.resource" :lang="lang" />
 		</div>
 		<footer class="flex items-center justify-between">

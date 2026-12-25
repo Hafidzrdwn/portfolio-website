@@ -7,7 +7,7 @@ import { maxImages, maxLength, type MessagesCopy } from '@/lib/messages/messages
 import { blocksOf, plainText, type Block } from '@/lib/rich-text/blocks';
 import MessagesDice from './MessagesDice.vue';
 
-const props = defineProps<{ copy: MessagesCopy['form']; editorCopy: EditorCopy; placeholder: string; error?: string }>();
+const props = defineProps<{ copy: MessagesCopy['form']; editorCopy: EditorCopy; placeholder: string; error?: string; hasImageRoom: boolean }>();
 const blocks = defineModel<Block[]>('blocks', { required: true });
 const images = defineModel<StoredImage[]>('images', { required: true });
 
@@ -44,7 +44,7 @@ onMounted(async () => {
 			v-model:images="images"
 			:label="copy.bodyLabel"
 			:placeholder="placeholder"
-			:max-images="maxImages"
+			:max-images="hasImageRoom ? maxImages : 0"
 			:copy="editorCopy"
 			:aria-invalid="!!error"
 			:aria-describedby="error"

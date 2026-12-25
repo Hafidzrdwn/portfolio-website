@@ -5,12 +5,14 @@ const user = 'hafidzrdwn';
 const firstYear = 2021;
 const dayMs = 86_400_000;
 
-async function get(url: string) {
+async function request(url: string) {
 	// GitHub turns away requests without a name, and Cloudflare sends none of its own.
 	const response = await fetch(url, { headers: { 'User-Agent': 'portfolio-website' }, signal: AbortSignal.timeout(8000) });
 	if (!response.ok) throw new Error(`${url} answered ${response.status}`);
 	return response;
 }
+// GitHub turns away a request now and then, mostly from the shared addresses of Cloudflare.
+const get = (url: string) => request(url).catch(() => request(url));
 
 // GitHub has no API for this without a token, so the counts come from the calendar on the public profile.
 async function contributionsIn(year: number) {
