@@ -20,7 +20,7 @@ export function structuredData(page: Page, lang: Lang, site: URL) {
 		name,
 		alternateName: 'hafidzrdwn',
 		url: site.origin,
-		image: `${site.origin}/og.jpg`,
+		image: `${site.origin}/hafidz-ridwan-cahya.jpg`,
 		description: meta.description,
 		jobTitle: 'Full-stack Web Developer',
 		address: { '@type': 'PostalAddress', addressLocality: 'Surabaya', addressCountry: 'ID' },

@@ -2,9 +2,9 @@ export const cvUrl = '/CV_Hafidz_Ridwan_Cahya.pdf';
 export const firstVersionUrl = 'https://v1.hafidzrdwn.dev';
 
 export const links = {
-	linkedin: 'https://linkedin.com/in/hafidzrdwn',
+	linkedin: 'https://www.linkedin.com/in/hafidzrdwn',
 	github: 'https://github.com/hafidzrdwn',
-	instagram: 'https://instagram.com/hafidzrdwn',
+	instagram: 'https://www.instagram.com/hafidzrdwn/',
 	whatsapp: 'https://wa.me/6282141068404',
 	email: 'mailto:hafidz10032005@gmail.com',
 };
