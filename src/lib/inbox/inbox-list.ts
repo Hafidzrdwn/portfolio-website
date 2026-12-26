@@ -23,7 +23,6 @@ export type Sort = keyof typeof sorts;
 
 export type InboxFilter = { view: View; kind: Kind | 'any'; search: string };
 
-/** The messages arrive newest first, and equal ones keep that order. */
 export const orderOf = (messages: InboxMessage[], sort: Sort) => messages.toSorted(sorts[sort]).map(({ id }) => id);
 
 export function matches(message: InboxMessage, { view, kind, search }: InboxFilter) {

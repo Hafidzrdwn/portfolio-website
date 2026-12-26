@@ -5,7 +5,6 @@ import type { SkylineLayout } from '@/lib/activity/skyline';
 const props = defineProps<{
 	layout: SkylineLayout;
 	point: { x: number; y: number };
-	// How much of the label hangs left of the pole, as a share of its own width.
 	overhang: number;
 }>();
 
@@ -16,7 +15,6 @@ const pole = computed(() => {
 	return { left: `${left.value}%`, top: `${percent(top, 'height')}%`, height: `${percent(Math.max(0, props.point.y - top), 'height')}%` };
 });
 const edge = '6px';
-// Keeps the label inside the chart, and always over its pole.
 const label = computed(() => ({
 	left: `${left.value}%`,
 	top: `${percent(props.layout.flag.top, 'height')}%`,

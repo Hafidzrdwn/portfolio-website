@@ -11,7 +11,6 @@ type Word = keyof typeof words;
 type Mark = 'avatar' | 'toggle' | 'swatches';
 type Size = 'sm' | 'lg';
 
-// Phones scale a 390px design pixel up to tablets. Desktops shrink one 1440px design pixel until the headline (513 incl. avatar overhang), lead and CTA fit the first screen (500px = nav, paddings, hero foot).
 const layouts: { size: Size; class: string; style: string; lines: (Word | Mark)[][] }[] = [
 	{
 		size: 'sm',
@@ -27,12 +26,10 @@ const layouts: { size: Size; class: string; style: string; lines: (Word | Mark)[
 	},
 ];
 
-// Underlined one after the other at the first wave. On phones the name shares its text with the next words.
 const underlined = (text: string) => (text === words.greeting ? { tag: 'Greeting', delay: '320ms' } : text.startsWith(words.name) ? { tag: 'Name', delay: '560ms' } : undefined);
 
 const isWord = (piece: Word | Mark): piece is Word => piece in words;
 
-// Neighbouring words share one text node so they keep a real space instead of the flex gap.
 const chunks = (line: (Word | Mark)[]) =>
 	line.reduce<({ text: string } | { mark: Mark })[]>((out, piece) => {
 		const last = out.at(-1);

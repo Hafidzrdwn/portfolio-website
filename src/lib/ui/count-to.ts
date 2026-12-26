@@ -2,7 +2,6 @@ import { onBeforeUnmount, ref, watch } from 'vue';
 
 const countMs = 800;
 
-// Follows a number by counting to it, fast at first and slowing down at the end. countUp starts over from zero.
 export function useCountTo(target: () => number) {
 	const shown = ref(target());
 	let frame = 0;

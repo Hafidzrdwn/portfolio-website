@@ -7,7 +7,6 @@ export interface DockItem {
 	download?: boolean;
 	badge?: number;
 	tile?: string;
-	// Shown on screen, or put away but still running.
 	state?: 'open' | 'minimized';
 	press?: (event: Event) => void;
 }

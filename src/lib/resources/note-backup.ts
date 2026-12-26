@@ -1,6 +1,5 @@
 import type { Draft } from './note-draft';
 
-/** Unsaved writing, kept in this browser until the database has it. The base says which saved version it continues. */
 export type Backup = { base: string; draft: Draft };
 const keyOf = (id: string | undefined) => `resource-${id ?? 'new'}`;
 

@@ -1,8 +1,6 @@
-// Passing over a card on the way to another should not open it.
 const intentMs = 70;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-// Phones swipe through open cards. On wider screens one card is selected by a click, hovering or focusing another opens it only for as long as that lasts.
 export function initEvents(root: HTMLElement) {
 	const gallery = root.querySelector<HTMLElement>('[data-gallery]')!;
 	const cards = [...gallery.querySelectorAll<HTMLElement>('[data-event]')];
@@ -27,7 +25,6 @@ export function initEvents(root: HTMLElement) {
 		open(card);
 	};
 
-	// Where the row rests for each card. The last ones share the end of the row when the screen shows several.
 	const places = () => cards.map((card) => Math.min(card.offsetLeft - cards[0].offsetLeft, gallery.scrollWidth - gallery.clientWidth));
 	const scrollToPlace = (left: number) => gallery.scrollTo({ left, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
 	const nextPlace = (by: number) => (by > 0 ? places().find((place) => place > gallery.scrollLeft + 1) : places().findLast((place) => place < gallery.scrollLeft - 1));
@@ -63,7 +60,6 @@ export function initEvents(root: HTMLElement) {
 	return (index: number) => {
 		select(cards[index]);
 		scrollToPlace(places()[index]);
-		// The first one opens the card and is hidden on phones, where only the photo button is left.
 		[...cards[index].querySelectorAll('button')].find((button) => button.checkVisibility())?.focus({ preventScroll: true });
 	};
 }

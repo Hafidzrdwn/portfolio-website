@@ -11,7 +11,6 @@ interface Props extends HTMLAttributes<'a'> {
 }
 
 const { variant = 'primary', size = 'lg', icon, leadingIcon, class: className, ...attrs } = Astro.props;
-// The arrow leans the way the link goes.
 const lean: Record<string, string> = {
 	'lucide:arrow-down': 'group-hover/button:translate-y-0.5',
 	'lucide:arrow-right': 'group-hover/button:translate-x-0.5',

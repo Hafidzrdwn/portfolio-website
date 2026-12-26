@@ -10,12 +10,10 @@ export interface Rect {
 type Area = { width: number; height: number };
 export type Edge = 'n' | 'e' | 's' | 'w' | 'ne' | 'se' | 'sw' | 'nw';
 
-// Room that keeps the title bar in reach: the menu bar above, the dock below, and a grip at either side.
 const menuBar = 38;
 const dockRoom = 150;
 const grip = 160;
 
-// The smallest size at which a window still reads well.
 export const smallest: Record<WindowId, Area> = {
 	finder: { width: 560, height: 260 },
 	app: { width: 440, height: 280 },
@@ -38,7 +36,6 @@ export const movedBy = (from: Rect, x: number, y: number, area: Area): Rect => (
 	top: clamp(from.top + y, menuBar, area.height - dockRoom),
 });
 
-// Pulls one side or corner, the opposite one stays put.
 export function pulledBy(from: Rect, edge: Edge, x: number, y: number, area: Area, min: Area): Rect {
 	const right = from.left + from.width;
 	const bottom = from.top + from.height;
@@ -52,7 +49,6 @@ export function pulledBy(from: Rect, edge: Edge, x: number, y: number, area: Are
 	return rect;
 }
 
-// A smaller screen pushes free windows back into reach.
 export const rectStyle = ({ left, top, width, height }: Rect) => ({
 	left: `min(${left}px, 100% - ${grip}px)`,
 	top: `min(${top}px, 100% - ${dockRoom}px)`,

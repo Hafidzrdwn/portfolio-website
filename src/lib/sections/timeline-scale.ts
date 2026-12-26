@@ -1,7 +1,6 @@
 import { timelineStart } from '@/data/experience';
 import { buildDate, buildMonth, monthIndex } from './roles';
 
-// The chart in px: a study row, one lane per place, then the years.
 export const studyRow = 44;
 export const lane = 60;
 export const yearRow = 30;

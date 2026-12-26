@@ -1,6 +1,5 @@
 import { draw } from './lab-zoom-motion';
 
-// The way home: the lab goes out like an old screen, flat to a beam of light over the terminal on the home page, then gone. Only snapshots move and scale, which stays smooth in Firefox.
 const switchOffMs = 640;
 const beamHeight = 7;
 const collapse = 'cubic-bezier(0.6, 0, 0.15, 1)';
@@ -19,8 +18,6 @@ export function switchOffLab() {
 	const thin = beamHeight / innerHeight;
 	const timing = { duration: switchOffMs };
 	draw('group(lab-page)', { transform: ['translate(0, 0) scale(1, 1)', `${place} scale(${width}, ${thin})`, `${place} scale(0, ${thin})`], offset: [0, 0.68, 1], easing: [collapse, vanish] }, timing);
-	// The page burns out into the glow that lies behind it.
 	draw('old(lab-page)', { opacity: [1, 1, 0, 0], offset: [0, 0.14, 0.42, 1] }, timing);
-	// The home page waits in the dark until the beam is out.
 	draw('new(root)', { opacity: [0.4, 0.55, 1], offset: [0, 0.55, 1] }, timing);
 }

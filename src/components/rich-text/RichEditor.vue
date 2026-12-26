@@ -9,7 +9,6 @@ import { activeTools, tools, type Active, type Tool } from '@/lib/rich-text/comm
 import { createEditor, stateOf, textFormat } from '@/lib/rich-text/editor';
 import RichToolbar from './RichToolbar.vue';
 
-// The rest of the attributes, such as aria-invalid, belong to the text field.
 defineOptions({ inheritAttrs: false });
 const props = defineProps<{ label: string; placeholder: string; maxImages: number; copy: EditorCopy }>();
 const blocks = defineModel<Block[]>('blocks', { required: true });
@@ -30,7 +29,6 @@ onMounted(() => {
 	});
 });
 onBeforeUnmount(() => view.destroy());
-// The text changed elsewhere, for example in another tab or by the dice.
 watch(blocks, (changed) => {
 	if (blocksKey(changed) === blocksKey(textFormat.blocksOf(view.state.doc))) return;
 	view.updateState(stateOf(textFormat, changed));

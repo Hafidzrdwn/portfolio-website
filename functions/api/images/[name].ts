@@ -9,11 +9,9 @@ const day = 86_400;
 const nameShape = /^([0-9a-f-]{36})-([\w-]{22})(-small)?\.webp$/;
 const refuse = (status: number) => new Response(null, { status, headers: { 'Cache-Control': 'no-store' } });
 
-// Cloudflare keeps every picture for a day in each of its locations, so Cloudinary is rarely asked.
 export async function onRequestGet(context: Context) {
 	const { request, env, params } = context;
 	const [, id, signature, small] = params.name.match(nameShape) ?? [];
-	// Each query string is a new cache entry, so a made-up one would reach Cloudinary every time.
 	if (!id || new URL(request.url).search || !isSetUp(env) || signature !== (await signatureOf(env, id))) return refuse(404);
 	const cache = await caches.open('images');
 	const kept = await cache.match(request.url);
@@ -35,7 +33,6 @@ export async function onRequestGet(context: Context) {
 	return response;
 }
 
-// The name is a ticket from the database. It works once and only for ten minutes.
 export async function onRequestPost({ request, env, params }: Context) {
 	if (!isSetUp(env)) return refuse(503);
 	if (!isOwnPage(request) || !ticketShape.test(params.name)) return refuse(403);
@@ -50,6 +47,5 @@ export async function onRequestPost({ request, env, params }: Context) {
 	if (!stored) return refuse(502);
 	const { signature, width, height } = stored;
 	if (!(await askDatabase<boolean>(env, 'store_image', { ticket, signature, width, height }))) return refuse(502);
-	// With its address a stranger could use the site to host pictures, so only the owner gets it.
 	return Response.json(uploader === 'owner' ? stored : { id: ticket, width, height }, { headers: { 'Cache-Control': 'no-store' } });
 }

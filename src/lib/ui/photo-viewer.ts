@@ -4,12 +4,9 @@ const closeMs = 150;
 const settleMs = 120;
 
 interface Options {
-	/** Buttons whose data-view-photo is the number of a photo. */
 	openers: Iterable<HTMLElement>;
-	/** The small image the page already loaded, shown until the large one arrives. */
 	thumb: (photo: number) => HTMLImageElement;
 	isListed?: (photo: number) => boolean;
-	/** The page follows along: closing hands over the photo seen last when it is not the one opened. */
 	onLeave: (photo: number) => void;
 }
 
@@ -37,7 +34,6 @@ export function initPhotoViewer(name: string, { openers, thumb, isListed = () =>
 
 	const open = (opener: HTMLElement) => {
 		const { left, top, width, height } = opener.getBoundingClientRect();
-		// A dialog below already locked the page, and unlocks it when it closes.
 		overDialog = !!document.querySelector('dialog:modal');
 		if (!overDialog) setScrollLocked(true);
 		listed = slides.map((_, photo) => photo).filter(isListed);
@@ -54,7 +50,6 @@ export function initPhotoViewer(name: string, { openers, thumb, isListed = () =>
 		show(opened, 'instant');
 	};
 
-	// Firefox drops a closed dialog out of the top layer at once, so it fades out before it closes.
 	const close = () => {
 		if ('closing' in viewer.dataset) return;
 		viewer.dataset.closing = '';
@@ -64,7 +59,6 @@ export function initPhotoViewer(name: string, { openers, thumb, isListed = () =>
 	for (const opener of openers) opener.addEventListener('click', () => open(opener));
 	for (const button of viewer.querySelectorAll<HTMLElement>('[data-step]')) button.addEventListener('click', () => step(Number(button.dataset.step)));
 	viewer.querySelector('[data-close]')!.addEventListener('click', close);
-	// The content fills the dialog, so a click on the dialog itself came through the backdrop.
 	viewer.addEventListener('click', (event) => event.target === viewer && close());
 	viewer.addEventListener('cancel', (event) => {
 		event.preventDefault();

@@ -3,11 +3,9 @@ import type { useTranslations } from '@/i18n';
 
 export type ActivityDay = { date: Date; week: number; weekday: number; count: number; level: number };
 export type ActivityCopy = ReturnType<typeof useTranslations>['activity'];
-// Written out on the server, because browsers disagree on how to shorten a month.
 export type DateNames = Record<'weekdays' | 'weekdaysShort' | 'months' | 'monthsShort', string[]>;
 
 const dayMs = 86_400_000;
-// The fewest contributions a day needs for level 1, 2, 3 and 4.
 const levelSteps = [1, 4, 7, 13];
 
 export function toDays({ year, counts }: ActivityYear): ActivityDay[] {
@@ -19,10 +17,8 @@ export function toDays({ year, counts }: ActivityYear): ActivityDay[] {
 	});
 }
 
-// The first and last week can hold days of the years around it.
 export const daysOf = (activityYear: ActivityYear) => toDays(activityYear).filter(({ date }) => date.getUTCFullYear() === activityYear.year);
 
-// Nothing when no two days in a row have contributions.
 export function longestStreak(days: ActivityDay[]) {
 	let best = { from: 0, to: 0 };
 	let start = 0;
@@ -37,7 +33,6 @@ export function longestStreak(days: ActivityDay[]) {
 export const busiestDay = (days: ActivityDay[]) => days.reduce((best, day) => (day.count > best.count ? day : best));
 export const totalOf = (days: ActivityDay[]) => days.reduce((total, { count }) => total + count, 0);
 
-// A view that opens early in a month names that month too, and the last week never names the next year.
 export function monthStarts(days: ActivityDay[]) {
 	const year = days[Math.floor(days.length / 2)].date.getUTCFullYear();
 	return days.filter(({ date }, index) => date.getUTCFullYear() === year && (date.getUTCDate() === 1 || (index === 0 && date.getUTCDate() < 14)));

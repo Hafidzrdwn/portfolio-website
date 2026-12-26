@@ -4,10 +4,8 @@ import avatarHead from '@/assets/avatar-head.png';
 import avatarWave from '@/assets/avatar-wave.png';
 
 const head = { src: avatarHead, alt: '', width: 156, height: 247, loading: 'eager' } as const;
-// The first thing on the page, so it must not wait its turn like other images.
 const wave = { src: avatarWave, alt: '', width: 220, height: 293, loading: 'eager', decoding: 'sync', fetchpriority: 'high' } as const;
 
-// The hand swings past the pill's left side, so its window reaches 60 further out and follows the pill's lower left curve.
 const handWindow = { width: 260, height: 340 };
 const curve = [0, 15, 30, 45, 60, 75, 90].map((degrees) => {
 	const angle = (degrees * Math.PI) / 180;
@@ -18,7 +16,6 @@ const handClip = [[0, 0], [260, 0], [260, 340], ...curve, [0, 290]]
 	.join();
 ---
 
-<!-- Open above the pill, round like the pill below. -->
 <span class="pointer-events-none absolute inset-x-0 -top-60 bottom-0 overflow-hidden rounded-b-[calc(var(--spacing)*12.5)]">
 	<Image {...head} densities={[1, 2]} class="head absolute -bottom-7.25 left-5.5 h-61.75 w-39 max-w-none object-cover" />
 	<span class="half-body absolute bottom-0 -left-2.5 h-73.25 w-55"><Image {...wave} densities={[1, 2]} class="body size-full max-w-none object-cover" /></span>
@@ -28,7 +25,6 @@ const handClip = [[0, 0], [260, 0], [260, 340], ...curve, [0, 290]]
 </span>
 
 <style>
-	/* One figure ducks into the pill, then the other pops up. Growing from the bottom keeps the overshoot from lifting it off the pill. */
 	.head,
 	.half-body {
 		transform-origin: bottom;
@@ -52,7 +48,6 @@ const handClip = [[0, 0], [260, 0], [260, 340], ...curve, [0, 290]]
 			scale 190ms ease-in;
 	}
 
-	/* On a full load the waving figure is already standing there, so the pill is never empty. */
 	:global([data-intro]) .head {
 		translate: 0 100%;
 		transition: none;
@@ -64,7 +59,6 @@ const handClip = [[0, 0], [260, 0], [260, 340], ...curve, [0, 290]]
 		transition: none;
 	}
 
-	/* One picture in two layers, split at the shirt cuff. The body keeps a stub of wrist so the turning hand leaves no gap. */
 	.body {
 		clip-path: polygon(33.5% 0, 100% 0, 100% 100%, 0 100%, 0 62.4%, 11.6% 62.4%, 15% 61.5%, 20% 61.5%, 23.4% 62.9%, 33.5% 61.5%);
 	}

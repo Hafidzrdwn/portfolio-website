@@ -1,4 +1,3 @@
-// Tells a sender that their message has a reply. The push carries no content, so the text is always the same.
 const lang = new URL(self.location.href).searchParams.get('lang') === 'id' ? 'id' : 'en';
 const texts = {
 	en: { title: 'Your message has a reply', body: 'Open it to read what Hafidz wrote.', page: '/messages/#replies' },

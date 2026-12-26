@@ -67,7 +67,6 @@ function step(by: number) {
 	if (at >= 0) bars.value.at((at + by) % menus.value.length)!.show();
 }
 
-// With one menu open, moving to the next name opens that one.
 function hover(index: number) {
 	if (openMenu.value && openMenu.value !== menus.value[index].name) bars.value[index].show();
 }

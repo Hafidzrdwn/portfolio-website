@@ -5,7 +5,6 @@
 @import "./motion.css";
 @import "./transitions.css";
 
-/* Words in the documentation are not class names. */
 @source not "../../README.md";
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));

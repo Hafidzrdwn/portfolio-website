@@ -1,7 +1,6 @@
 import { editorCopy } from './editor';
 import { inboxCopy } from './inbox';
 
-/** The pages where the owner writes resources, in Indonesian alone like the inbox. */
 export const adminCopy = {
 	title: 'Resources | Inbox',
 	inbox: { ...inboxCopy, failed: 'Resources gagal dimuat.' },

@@ -6,7 +6,6 @@ import { placeholderOf } from '@/lib/ui/placeholder';
 
 type Props = ComponentProps<typeof Image> & { src: ImageMetadata; style?: string };
 
-// A blurred miniature holds the place until lib/site/photos.ts sees the photo arrive and lets it sharpen.
 const { style = '', ...image } = Astro.props;
 const placeholder = await placeholderOf(image.src);
 ---

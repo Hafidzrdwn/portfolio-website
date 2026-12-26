@@ -20,7 +20,6 @@ onMounted(() => title.value?.focus({ preventScroll: true }));
 			<p class="font-display text-24 leading-tight font-semibold text-balance text-success">{{ alias }}</p>
 			<p class="max-w-80 text-14 leading-[1.6] text-night-muted">{{ copy.sent.note }}</p>
 		</div>
-		<!-- The card is dark in both themes. -->
 		<div data-theme="dark" class="flex flex-col gap-4 rounded-xl p-4 rim rim-night-line">
 			<p class="text-14 leading-[1.6] text-pretty text-night-muted">{{ copy.receipt.lead }}</p>
 			<MessagesReceipt class="justify-center" :receipt="receipt" :copy="copy.receipt" :lang="lang" />

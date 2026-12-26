@@ -1,4 +1,3 @@
-/** A picture that cannot be loaded makes room for a line that says so. */
 export function initNoteImages() {
 	const note = document.querySelector<HTMLElement>('[data-missing-image]');
 	if (!note) return;
@@ -8,7 +7,6 @@ export function initNoteImages() {
 		line.textContent = note.dataset.missingImage!;
 		image.replaceWith(line);
 	};
-	// The error of an image does not bubble, but it can be caught on the way down.
 	note.addEventListener('error', ({ target }) => target instanceof HTMLImageElement && replace(target), true);
 	for (const image of note.querySelectorAll('img')) if (image.complete && !image.naturalWidth) replace(image);
 }

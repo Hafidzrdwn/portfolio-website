@@ -1,4 +1,3 @@
-// The headline toggle switches between the finished headline and the components behind it.
 export function initBlueprint() {
 	document.addEventListener('click', (event) => {
 		const headline = (event.target as Element).closest('[data-blueprint-toggle]')?.closest('h1');

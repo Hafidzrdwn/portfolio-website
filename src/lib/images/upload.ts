@@ -17,17 +17,14 @@ const previewOf = (file: Blob) =>
 		reader.readAsDataURL(file);
 	});
 
-// A slow phone needs its time for 1.5 MB.
 const patienceMs = 60_000;
 
 let picked = 0;
-/** Nothing is sent yet, so a picture that is taken out again never leaves the browser. */
 export async function pickImage(file: Blob): Promise<StoredImage> {
 	const { width, height } = await createImageBitmap(file);
 	return { id: `new-${++picked}`, signature: '', width, height, preview: await previewOf(file), file };
 }
 
-/** Sends the picked pictures to the site's own server function, right before the text that needs them. One that arrived is not sent again. */
 export async function sendImages(images: StoredImage[], requestTicket: () => Promise<Ticket>) {
 	for (const image of images) {
 		if (!image.file) continue;

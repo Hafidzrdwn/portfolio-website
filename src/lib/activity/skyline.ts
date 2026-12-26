@@ -5,18 +5,15 @@ const block = cell - 4;
 const unit = 11;
 const shift = { x: 12, y: 16 };
 const depth = { x: shift.x * 0.8, y: shift.y * 0.8 };
-// How far below its anchor a block touches the ground.
 export const blockFoot = depth.y;
 
 type Point = { x: number; y: number };
 
-// The first week's Monday block stands at origin, everything else is placed from the top of the stage.
 export type SkylineLayout = {
 	stage: { width: number; height: number };
 	origin: Point;
 	months: Point;
 	bracketTop: number;
-	// The streak label has the highest line for itself, so the flag below never touches it.
 	streakTop: number;
 	flag: { top: number; lineTop: number };
 };
@@ -41,7 +38,6 @@ export const quarterLayout: SkylineLayout = {
 
 export type SkylineView = { origin: Point; firstWeek: number };
 
-// <use> clones never match dark: selectors, but they inherit color-scheme, so light-dark() follows the theme.
 const palette = {
 	top: ['light-dark(#eceef1, #1d1d1d)', 'light-dark(#bbf7d0, #14532d)', 'light-dark(#86efac, #15803d)', 'light-dark(#4ade80, #22c55e)', 'light-dark(#22c55e, #86efac)'],
 	front: ['light-dark(#e1e4e8, #171717)', 'light-dark(#9fe5b9, #0e3a20)', 'light-dark(#62d690, #105e2e)', 'light-dark(#2fbf63, #16a34a)', 'light-dark(#16a34a, #22c55e)'],
@@ -69,23 +65,19 @@ export const anchor = ({ origin, firstWeek }: SkylineView, { week, weekday }: Ac
 	y: origin.y + weekday * shift.y,
 });
 
-// The empty ground under the blocks, one path for the whole view.
 export const ground = {
 	fill: palette.top[0],
 	path: (view: SkylineView, days: ActivityDay[]) =>
 		days.map((day) => anchor(view, day)).map(({ x, y }) => path(topFace({ x, y: y - floorHeight }))).join(''),
 };
 
-// Back rows paint first so the rows in front cover them.
 export const drawOrder = (days: ActivityDay[]) => [...days].sort((a, b) => a.weekday - b.weekday || a.week - b.week);
 
-// Where the flag meets the top face of the day's block.
 export function flagPoint(view: SkylineView, day: ActivityDay): Point {
 	const top = anchor(view, day);
 	return { x: top.x + block / 2 - depth.x / 2, y: top.y - heightOf(day.level) + depth.y / 2 - 11 };
 }
 
-// The frontmost day under a point of the stage. A block covers the point when moving down by at most its height lands on its cell.
 export function dayAt(view: SkylineView, days: ActivityDay[], { x, y }: Point) {
 	const slope = shift.x / shift.y;
 	return drawOrder(days).findLast((day) => {
@@ -97,7 +89,6 @@ export function dayAt(view: SkylineView, days: ActivityDay[], { x, y }: Point) {
 	});
 }
 
-// Far enough left to stay clear of tall blocks in the rows in front.
 export const weekdayLabel = ({ origin }: SkylineView, weekday: number): Point => ({ x: origin.x - weekday * shift.x - 74, y: origin.y + weekday * shift.y + 2 });
 export const monthLabelX = ({ origin, months }: SkylineLayout, firstWeek: number, { week }: ActivityDay) => origin.x + months.x + (week - firstWeek) * cell;
 

@@ -1,4 +1,3 @@
-// The opening of the hero line, in ms after the first paint: typed, struck out, corrected by hand, stamped. It has to end before introMs in greeting.ts.
 export const charMs = 28;
 const typingAt = 700;
 const pauseMs = 80;

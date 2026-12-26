@@ -17,7 +17,6 @@ const isLinkOver = ref(false);
 const { data: answers, trouble, load } = useLoad(async () => {
 	const asked = receipts.value;
 	const found = asked.length ? await ownMessages(asked) : [];
-	// What the database no longer knows was deleted, or is older than the 90 days.
 	const gone = asked.filter((receipt) => !found.some((message) => message.receipt === receipt));
 	if (gone.length) dropReceipts(gone);
 	return found;
@@ -45,7 +44,6 @@ function forget({ receipt, awaited }: OwnMessage) {
 onMounted(() => {
 	readReceipts();
 	open();
-	// The worker reports a new reply, and a tap on its notification.
 	navigator.serviceWorker?.addEventListener('message', hear);
 	addEventListener('hashchange', open);
 });
@@ -53,7 +51,6 @@ onBeforeUnmount(() => {
 	navigator.serviceWorker?.removeEventListener('message', hear);
 	removeEventListener('hashchange', open);
 });
-// The form has sent one more.
 watch(receipts, (now, before) => before.length < now.length && answers.value && load());
 </script>
 

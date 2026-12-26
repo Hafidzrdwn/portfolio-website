@@ -1,4 +1,3 @@
-// Parallax for [data-drift="px"]: the element trails the scroll by that distance while its section comes in, and eases into place before it is read.
 const settledAt = 0.3;
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -20,7 +19,6 @@ function update() {
 		if (offset === layer.offset) continue;
 		layer.offset = offset;
 		layer.element.style.translate = offset ? `0 ${offset}px` : '';
-		// Its own layer only while it moves, which keeps the text from shimmering between pixels.
 		layer.element.style.willChange = offset ? 'translate' : '';
 	}
 }

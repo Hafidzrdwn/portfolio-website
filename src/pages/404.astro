@@ -8,7 +8,6 @@ import DeadEnd from '@/components/pages/DeadEnd.astro';
 	import { slugShape } from '@/lib/resources/slug';
 	import { ask } from '@/lib/supabase';
 
-	// When the free requests of a day are used up, Cloudflare skips the function that builds a note and shows this page instead.
 	document.addEventListener('astro:page-load', async () => {
 		const slug = location.pathname.match(/\/resources\/([^/]+)\/?$/)?.[1];
 		if (!slug || !slugShape.test(slug) || !document.querySelector('[data-dead-end="notFound"]')) return;

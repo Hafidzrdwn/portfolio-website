@@ -1,10 +1,8 @@
 import { nextTick, onBeforeUnmount, ref, shallowRef, watch } from 'vue';
 import type { ActivityDay } from './activity';
 
-// Long enough for the last block to be gone, see the sinking times in ActivityBlocks.
 const sinkMs = 260;
 
-// New days arrive like a new city: the old blocks sink into the ground first, then the new ones rise.
 export function useSkylineSwap(days: () => ActivityDay[], root: () => Element | undefined) {
 	const shown = shallowRef(days());
 	const standing = ref(true);
@@ -13,7 +11,7 @@ export function useSkylineSwap(days: () => ActivityDay[], root: () => Element | 
 	async function rebuild() {
 		shown.value = days();
 		await nextTick();
-		// Measuring makes the browser take in the sunken blocks, without it they would skip the rise.
+		// Forces a layout, or the sunken blocks would skip the rise.
 		root()?.getBoundingClientRect();
 		standing.value = true;
 	}

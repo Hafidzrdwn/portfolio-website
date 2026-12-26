@@ -15,7 +15,6 @@ defineExpose({ choose: () => input.value!.click() });
 
 async function open() {
 	const file = input.value!.files?.[0];
-	// The same file can be chosen again after a cancel.
 	input.value!.value = '';
 	unreadable.value = false;
 	if (file) picture.value = await createImageBitmap(file).catch(() => void (unreadable.value = true));
@@ -31,6 +30,5 @@ async function finish(file: Blob | undefined) {
 <template>
 	<input ref="input" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" :aria-label="copy.tools.image" @change="open" />
 	<p v-if="unreadable" role="alert" class="px-3.5 pb-3.5 text-13 leading-normal text-ink">{{ copy.problems.unreadable }}</p>
-	<!-- Outside the form it may stand in, whose colors and Enter key are not its own. -->
 	<Teleport v-if="picture" to="body"><ImageCrop :picture="picture" :copy="copy.crop" @close="picture = undefined" @done="finish" /></Teleport>
 </template>

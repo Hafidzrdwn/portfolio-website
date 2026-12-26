@@ -62,7 +62,6 @@ function startHold(item: ShelfItem, event: PointerEvent) {
 
 const endHold = () => clearTimeout(holdTimer);
 
-// Lifting the finger after a hold is not a tap.
 function swallowHeldTap(event: Event) {
 	if (!justHeld) return;
 	justHeld = false;

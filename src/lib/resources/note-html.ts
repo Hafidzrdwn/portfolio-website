@@ -5,7 +5,6 @@ import { noteLook } from './note-look';
 import { dayOf, type NoteBlock, type SharedResource } from './resources';
 import { safeLink } from './safe-link';
 
-/** Runs on Cloudflare. Every word goes through escapeHtml, the markup around it is written here alone. */
 type Labels = (typeof noteLabels)['en'];
 
 const entities: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
@@ -51,7 +50,6 @@ export function noteHtml({ blocks, images }: Pick<SharedResource, 'blocks' | 'im
 	return blocks.map(blockHtml).join('');
 }
 
-/** The day it was shared, and the day of the last change when that is another one. */
 export function datesHtml({ sharedAt, updatedAt }: SharedResource, { locale, updated }: Labels) {
 	const [shared, changed] = [dayOf(sharedAt, locale), dayOf(updatedAt, locale)];
 	const isChanged = updatedAt > sharedAt && changed !== shared;

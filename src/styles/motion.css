@@ -1,4 +1,3 @@
-/* Content of a data-reveal block slides in from --enter-from once its --delay is up. */
 @utility enter {
   [data-reveal-state="pending"] & {
     opacity: 0;
@@ -10,7 +9,6 @@
   }
 }
 
-/* The hero opening: rises in on a full page load, while html[data-intro] is set. */
 @utility intro {
   [data-intro] & {
     animation: intro 700ms cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0ms) backwards;
@@ -24,7 +22,6 @@
   }
 }
 
-/* Pen strokes, handwriting and the stamp of the hero opening, timed by lib/sections/hero-timeline.ts. A stroke needs pathLength="1". */
 @utility intro-stroke {
   [data-intro] & {
     stroke-dasharray: 1;
@@ -57,7 +54,6 @@
   }
 }
 
-/* Falls onto the page, gives a little on impact, and sends a ring out. */
 @utility intro-stamp {
   position: relative;
   display: inline-block;
@@ -105,7 +101,6 @@
   }
 }
 
-/* The line the stamp lands on takes the blow. */
 @utility intro-jolt {
   [data-intro] & {
     animation: intro-jolt 260ms ease-out calc(var(--delay, 0ms) + 155ms);
@@ -121,7 +116,6 @@
   }
 }
 
-/* A lab opened straight from its link only fades in. */
 @utility lab-intro {
   [data-intro] & {
     animation: lab-intro 200ms ease-out backwards;
@@ -134,7 +128,6 @@
   }
 }
 
-/* The parts of an unfolding project row rise in one after another. The phone sheet shows the same parts outside a row, where they just stand. */
 @utility case-rise {
   transition: opacity 200ms ease-out var(--delay, 0ms), translate 200ms ease-out var(--delay, 0ms);
 
@@ -149,7 +142,6 @@
   }
 }
 
-/* A text cursor that is drawn, not the browser's own. */
 @utility caret-blink {
   animation: caret-blink 1.1s steps(1) infinite;
 
@@ -164,7 +156,6 @@
   }
 }
 
-/* A photo that arrives late takes over from its miniature and comes into focus, where the screen is not a phone, since a moving blur stutters there. The clip keeps the blur inside its rounded box. */
 @media (prefers-reduced-motion: no-preference) and (width >= 64rem) {
   img[data-photo="arrived"] {
     clip-path: border-box;
@@ -178,7 +169,6 @@
   }
 }
 
-/* Set by lib/ui/loops.ts, important because it stops animations from any component. */
 [data-loop]:not([data-looping]) {
   animation: none !important;
 }

@@ -11,7 +11,6 @@ import Layout from '@/layouts/Layout.astro';
 import { noteLook } from '@/lib/resources/note-look';
 import { notePath } from '@/lib/site/pages';
 
-// The words in double braces are filled in for each resource, see lib/resources/note-page.ts.
 const lang = getLang(Astro.currentLocale);
 const { note: t, reads } = useTranslations(lang).resources;
 const button = 'group/copy grid min-h-11 cursor-pointer items-center rounded-lg px-4 text-center text-14 font-medium text-ink transition-[background-color,scale] duration-150 ease-out rim rim-border-strong hover:bg-bg-muted motion-safe:active:scale-96';
@@ -53,7 +52,6 @@ const button = 'group/copy grid min-h-11 cursor-pointer items-center rounded-lg 
 	import { initNoteImages } from '@/lib/resources/note-images';
 
 	document.addEventListener('astro:page-load', initNoteImages);
-	// Only a browser with a share menu shows the button.
 	document.addEventListener('astro:page-load', () => {
 		const button = document.querySelector<HTMLElement>('[data-share]');
 		if (!button || !navigator.share) return;

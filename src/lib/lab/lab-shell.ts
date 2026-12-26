@@ -2,9 +2,9 @@ import { ref } from 'vue';
 import { playground, type PlaygroundFolder } from '@/data/playground';
 import { fill, type LabApp, type LabCopy } from './lab';
 
-export type Line = { id: number; kind: 'command' | 'note' | 'apps'; text: string; apps?: LabApp[] };
+type Line = { id: number; kind: 'command' | 'note' | 'apps'; text: string; apps?: LabApp[] };
 
-export interface ShellActions {
+interface ShellActions {
 	open: (app: LabApp) => void;
 	code: (app: LabApp) => void;
 	browse: (folder?: PlaygroundFolder) => void;
@@ -102,7 +102,6 @@ export function createShell(apps: LabApp[], copy: LabCopy['terminal'], actions: 
 		else note(fill(copy.unknown, { name }));
 	}
 
-	// Fills in as much as all matching words share, the way a shell does on Tab.
 	function complete(input: string) {
 		const [, before, word] = input.match(/^(.*\s)?(\S*)$/)!;
 		const choices: Record<string, string[]> = { open: [...slugs, ...folders], cd: folders, code: slugs, ls: types, theme: themes, lang: languages };
@@ -114,7 +113,6 @@ export function createShell(apps: LabApp[], copy: LabCopy['terminal'], actions: 
 		return `${before ?? ''}${shared}${found.length === 1 && !before ? ' ' : ''}`;
 	}
 
-	// Projects opened with the mouse show up here as if they were typed.
 	function echoOpen(app: LabApp) {
 		print('command', `open ${app.slug}.app`);
 		describe(app);
@@ -122,5 +120,3 @@ export function createShell(apps: LabApp[], copy: LabCopy['terminal'], actions: 
 
 	return { lines, history, run, complete, echoOpen };
 }
-
-export type Shell = ReturnType<typeof createShell>;

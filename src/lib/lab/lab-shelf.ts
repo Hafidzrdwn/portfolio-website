@@ -7,7 +7,6 @@ export type ShelfItem = PlaygroundSlug | PlaygroundFolder | 'more' | 'readme' | 
 
 export const isApp = (item: ShelfItem): item is PlaygroundSlug => item in playgroundApps;
 
-// The rest waits in a folder until it is opened, searched or filtered.
 const shelfSize = 9;
 
 function matches(app: LabApp, query: string) {
@@ -27,7 +26,6 @@ export function createShelf(apps: LabApp[]) {
 
 	const results = computed(() => {
 		const found = apps.filter(
-			// Search looks inside the folders too.
 			(app) => (category.value ? app.category === category.value : search.value || !isFolder(app.category)) && (!status.value || app.status === status.value) && matches(app, search.value),
 		);
 		if (sort.value === 'oldest') return found.reverse();

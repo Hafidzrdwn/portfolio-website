@@ -13,7 +13,6 @@ const busiest = computed(() => bars.value.findIndex(({ total }) => total === top
 const flagged = computed(() => pointed.value ?? busiest.value);
 const middle = computed(() => ((flagged.value + 0.5) / bars.value.length) * 100);
 
-// Another period starts from the ground again. A refresh of the same period only moves the bars that changed.
 watch(
 	() => props.span + props.series[0]?.start,
 	async () => {
@@ -36,7 +35,6 @@ function pointAt({ clientX }: PointerEvent) {
 	pointed.value = Math.min(bars.value.length - 1, Math.max(0, Math.floor(((clientX - left) / width) * bars.value.length)));
 }
 
-// A lifted finger leaves too, but its day should stay up to be read.
 function leave({ pointerType }: PointerEvent) {
 	if (pointerType === 'mouse') pointed.value = undefined;
 }

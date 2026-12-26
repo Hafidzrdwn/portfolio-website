@@ -1,4 +1,3 @@
-// A click on a bar keeps its tip open. The X, the same bar, Escape or a click elsewhere closes it.
 const openBar = () => document.querySelector<HTMLElement>('[data-bar][aria-expanded="true"]');
 const panelOf = (bar: HTMLElement) => bar.closest<HTMLElement>('[data-timeline-panel]')!;
 
@@ -12,7 +11,6 @@ function unpin(bar: HTMLElement) {
 	delete panelOf(bar).dataset.pinned;
 }
 
-// Closing puts the pointer or the focus on a bar again, which must not reopen a tip at once.
 function dismiss(bar: HTMLElement) {
 	unpin(bar);
 	bar.focus({ preventScroll: true });
@@ -37,7 +35,7 @@ export function initPinnedTips() {
 		if (open) unpin(open);
 		if (bar !== open) pin(bar);
 	});
-	// pointerup, since iOS sends no click for plain page areas. Scrolling cancels it, so a swipe keeps the tip.
+	// iOS sends no click for plain page areas.
 	document.addEventListener('pointerup', ({ target }) => {
 		const open = openBar();
 		if (open && target instanceof Element && !target.closest('[data-bar], [data-tip]')) unpin(open);

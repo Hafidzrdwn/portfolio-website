@@ -6,7 +6,6 @@ import { loadEnv } from 'vite';
 const inlineScript = /<script(?![^>]*\s(?:src=|type="application\/ld\+json"))[^>]*>([\s\S]*?)<\/script>/g;
 const charset = /<meta charset="?utf-8"?\s*\/?>/i;
 
-// Browsers read every line ending as \n before they hash.
 const hashOf = (script) => `'sha256-${createHash('sha256').update(script.replace(/\r\n?/g, '\n')).digest('base64')}'`;
 
 const policyFor = (scripts, visitsUrl = '') =>
@@ -22,7 +21,7 @@ const policyFor = (scripts, visitsUrl = '') =>
 		"form-action 'self' https://wa.me",
 	].join('; ');
 
-// Astro's own CSP does not support the ClientRouter. Every page gets the scripts of all pages, because a page swap runs the next page's scripts under the first page's policy.
+// A page swap runs the next page's scripts under the first page's policy, so every page allows all of them.
 /** @returns {import('astro').AstroIntegration} */
 export function csp() {
 	return {

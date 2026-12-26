@@ -5,7 +5,6 @@ import { useTranslations } from '@/i18n';
 
 const t = useTranslations(Astro.currentLocale).contact;
 const { class: className } = Astro.props;
-// The design scopes this sheet to the dark theme, so its muted and faint text read well on the night card in either theme.
 const appTone: Record<(typeof contactChannels)[number]['key'], string> = {
 	whatsapp: 'bg-success text-on-success',
 	email: 'bg-paper text-paper-ink',

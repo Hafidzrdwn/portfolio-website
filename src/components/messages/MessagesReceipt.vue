@@ -8,7 +8,6 @@ import { startWaiting, stopWaiting, waiting } from '@/lib/messages/reply-notice'
 import { copyText } from '@/lib/ui/copy';
 import { canNotify } from '@/lib/ui/push';
 
-/** What a sender can do with a message: take its secret link, and ask to be told about the reply. */
 const props = defineProps<{ receipt: string; awaited?: boolean; replied?: boolean; copy: MessagesCopy['form']['receipt']; lang: Lang }>();
 
 const status = ref('');

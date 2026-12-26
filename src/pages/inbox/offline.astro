@@ -7,7 +7,6 @@ import Layout from '@/layouts/Layout.astro';
 const { title, lead, retry } = inboxCopy.offline;
 ---
 
-<!-- public/inbox/sw.js keeps this page on the device and shows it at the address that was asked for. -->
 <Layout title={title} lang="id">
 	<main class="page-x mx-auto flex min-h-dvh max-w-180 flex-col items-center justify-center gap-10 py-16 text-center">
 		<div class="flex w-full justify-center" aria-hidden="true"><DeadEndCells word="zzz" /></div>

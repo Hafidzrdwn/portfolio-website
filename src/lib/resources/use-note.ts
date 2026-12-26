@@ -10,14 +10,12 @@ import { saveNote, type NoteProblem, type OwnedNote, type SavedNote, type Status
 const pauseMs = 2000;
 export type SaveTrouble = { upload: UploadProblem } | { note: NoteProblem | Refusal };
 
-/** One resource while it is written. A draft saves itself after a pause, a shared one waits for the button. */
 export function useNote(start: OwnedNote | undefined, onFirstSave: (id: string) => void) {
 	const original = start ? copyOf(start) : emptyDraft();
 	const saved = shallowRef<SavedNote | undefined>(start);
 	const savedStatus = computed(() => saved.value?.status ?? 'draft');
 	const status = ref<Status>(savedStatus.value);
 	const draft = ref(copyOf(original));
-	// An image keeps the id it got when it was picked, also after the server gave it another one.
 	const images = shallowReactive(new Map<string, StoredImage>(start?.images.map((image) => [image.id, image])));
 
 	const key = computed(() => keyOf(draft.value));
@@ -57,7 +55,6 @@ export function useNote(start: OwnedNote | undefined, onFirstSave: (id: string) 
 		saving.value = false;
 		return !trouble.value;
 	}
-	/** One after the other, or a new resource could be made twice. */
 	function save(as: Status) {
 		clearTimeout(pause);
 		return (running = running.then(() => send(as)));
@@ -67,7 +64,6 @@ export function useNote(start: OwnedNote | undefined, onFirstSave: (id: string) 
 	const saveDraft = () => running.then(() => (savesItself() ? save('draft') : true));
 	const backUp = () => keepBackup(saved.value?.id, { base: saved.value?.updatedAt ?? '', draft: withImages(draft.value, storedId) });
 
-	/** The resource is deleted, so nothing of it may be saved any more. */
 	function forget() {
 		clearTimeout(pause);
 		savedKey.value = key.value;

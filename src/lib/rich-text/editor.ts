@@ -11,7 +11,6 @@ import type { Block } from './blocks';
 import { tools } from './commands';
 import { docOf, nodeOf, textBlocksOf, textSchema } from './schema';
 
-/** What an editor can write, and how its document becomes plain data and back. */
 export type Format<Part> = { plugins: Plugin[]; docOf(blocks: Part[]): Node; blocksOf(doc: Node): Part[] };
 
 export function pluginsOf({ nodes }: Schema, rules: InputRule[] = []) {
@@ -37,7 +36,6 @@ export const textFormat: Format<Block> = {
 	blocksOf: textBlocksOf,
 };
 
-/** The cursor starts at the end, where the writing goes on. */
 export function stateOf<Part>({ docOf, plugins }: Format<Part>, blocks: Part[]) {
 	const doc = docOf(blocks);
 	return EditorState.create({ doc, selection: Selection.atEnd(doc), plugins });

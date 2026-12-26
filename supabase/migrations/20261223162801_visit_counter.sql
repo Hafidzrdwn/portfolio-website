@@ -1,4 +1,3 @@
--- Visits per month, one per visitor per day. The browser can only call the two public functions, never the tables.
 create schema if not exists private;
 
 create table private.monthly_visits (
@@ -6,7 +5,6 @@ create table private.monthly_visits (
 	total integer not null default 0
 );
 
--- The salt goes away with its day, so the hashes can never be traced back to an address.
 create table private.visit_days (
 	day date primary key,
 	salt uuid not null default gen_random_uuid()
@@ -37,13 +35,11 @@ language plpgsql security definer set search_path = ''
 as $$
 declare
 	today date := private.today();
-	-- Set by Cloudflare in front of the API, a visitor cannot choose it.
 	address inet := (current_setting('request.headers', true)::json ->> 'cf-connecting-ip')::inet;
 begin
 	if address is null then
 		return private.visits_this_month();
 	end if;
-	-- One home gets a whole IPv6 /64.
 	if family(address) = 6 then
 		address := network(set_masklen(address, 64));
 	end if;

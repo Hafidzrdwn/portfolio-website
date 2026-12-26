@@ -24,7 +24,6 @@
     @apply bg-bg font-sans text-ink antialiased select-none;
   }
 
-  /* Only what is worth copying can be selected, not the pictures and controls around it. */
   :is(h1, h2, h3, h4, p, li, dt, dd, pre, code, input, textarea) {
     @apply select-text;
   }
@@ -35,7 +34,6 @@
     @apply select-none;
   }
 
-  /* Links in a sentence, and contacts and tool names that are links themselves. */
   :is(p a, [data-copyable]) {
     @apply select-text;
   }
@@ -52,7 +50,6 @@
     @apply rounded-xs outline-2 outline-offset-2 outline-ink-strong;
   }
 
-  /* Places a keyboard link moves the focus to, not controls. */
   body:focus-visible,
   #main:focus-visible,
   #main > section:focus-visible {

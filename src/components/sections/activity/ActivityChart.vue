@@ -31,7 +31,6 @@ function pointAt({ clientX, clientY }: PointerEvent) {
 	pointed.value = dayAt(view.value, shown.value, { x: ((clientX - box.left) / box.width) * stage.width, y: ((clientY - box.top) / box.height) * stage.height });
 }
 
-// A lifted finger leaves too, but its day should stay up to be read.
 function leave({ pointerType }: PointerEvent) {
 	if (pointerType === 'mouse') pointed.value = undefined;
 }

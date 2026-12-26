@@ -8,7 +8,6 @@ const hearted = ref(props.receipt !== undefined);
 const touched = ref(false);
 const count = computed(() => props.hearts !== undefined && props.hearts - (props.receipt ? 1 : 0) + (hearted.value ? 1 : 0));
 
-// One request at a time. Taps in between only decide what the last one asks for.
 let saved = hearted.value;
 let saving = false;
 async function toggle() {

@@ -6,7 +6,6 @@ import LabIcon from './LabIcon.vue';
 defineProps<{ title: string; meta?: string; back: string; titleId: string }>();
 
 const dialog = ref<HTMLDialogElement>();
-// The screen grows out of the icon that was tapped.
 const origin = ref('50% 50%');
 
 function open(from?: Element) {
@@ -19,7 +18,6 @@ function open(from?: Element) {
 	setScrollLocked(true);
 }
 
-// Turning a tablet to landscape shows the desktop lab, and a hidden modal would freeze it.
 let desktop: MediaQueryList;
 const closeOnDesktop = () => desktop.matches && dialog.value?.close();
 

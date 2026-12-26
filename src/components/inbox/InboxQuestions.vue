@@ -13,7 +13,6 @@ import InboxSwitch from './InboxSwitch.vue';
 const props = defineProps<{ messages: InboxMessage[]; copy: InboxCopy; kindNames: Record<Kind, string>; figure: string }>();
 defineEmits<{ close: []; shared: [] }>();
 
-/** What stands in the bubble. Nobody else can open a draft. */
 function replyText({ reply, replyResource, replyImages }: InboxMessage) {
 	if (reply) return reply;
 	if (replyResource && replyResource.status !== 'draft') return `${props.copy.image.resource}: ${replyResource.titles.id}`;

@@ -9,7 +9,6 @@ import InboxBoard from './InboxBoard.vue';
 
 defineProps<{ kindNames: Record<Kind, string>; figure: string }>();
 
-/** This island stays on the page between the addresses of the inbox, so a switch never shows an empty page. */
 const place = ref(location.href);
 const isResources = computed(() => new URL(place.value).pathname.startsWith('/inbox/resources'));
 function follow() {

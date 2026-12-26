@@ -11,7 +11,6 @@ const weeks = 13;
 const span = 3;
 const lastStart = 12 - span;
 
-// Opens on the three months up to the latest contribution.
 const latestMonths = () => Math.max(0, (props.days.findLast(({ count }) => count)?.date.getUTCMonth() ?? 11) - span + 1);
 const firstMonth = ref(latestMonths());
 const shown = computed(() => {
@@ -20,7 +19,6 @@ const shown = computed(() => {
 	const firstWeek = firstMonth.value === lastStart ? lastWeek - weeks + 1 : Math.max(0, opening);
 	return props.days.filter(({ week }) => week >= firstWeek && week < firstWeek + weeks);
 });
-// Another year keeps the same months, unless nothing happened in them.
 watch(() => props.days, () => shown.value.some(({ count }) => count) || (firstMonth.value = latestMonths()), { flush: 'sync' });
 const range = computed(() => fillIn(props.copy.range, { from: props.names.months[firstMonth.value], to: props.names.months[firstMonth.value + span - 1] }));
 const step = (months: number) => (firstMonth.value = Math.min(lastStart, Math.max(0, firstMonth.value + months)));

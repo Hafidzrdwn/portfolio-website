@@ -1,6 +1,5 @@
-// Works behind the installed inbox: the offline page and the notifications. It never keeps a message.
 const offlinePage = '/inbox/offline/';
-// Count up when the offline page changes, or devices keep the old one.
+// Count up when the offline page changes.
 const cacheName = 'inbox-1';
 
 const isOurs = ({ url }) => new URL(url).pathname.startsWith('/inbox/');
@@ -18,7 +17,6 @@ async function tidy() {
 }
 
 async function announce() {
-	// The push carries no content, so the text is always the same.
 	await self.registration.showNotification('Pesan baru', {
 		body: 'Ada pesan anonim yang masuk ke inbox.',
 		tag: 'message',

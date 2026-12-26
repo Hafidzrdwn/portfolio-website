@@ -2,7 +2,6 @@ import { textWidth } from './story-canvas';
 
 const graphemes = new Intl.Segmenter();
 
-/** Breaks a word that is wider than a whole line. */
 function splitWord(context: CanvasRenderingContext2D, word: string, width: number) {
 	const parts = [''];
 	for (const { segment } of graphemes.segment(word)) {
@@ -26,9 +25,8 @@ export function wrapText(context: CanvasRenderingContext2D, text: string, width:
 }
 
 const lineHeight = 1.3;
-export type Sizes = { largest: number; smallest: number };
+type Sizes = { largest: number; smallest: number };
 
-/** The largest text that fits the height, or all lines at the smallest size when none does. */
 export function fitText(context: CanvasRenderingContext2D, font: (size: number) => string, text: string, { largest, smallest }: Sizes, height: number, width = textWidth) {
 	for (let size = largest; ; size -= 2) {
 		context.font = font(size);
@@ -39,7 +37,6 @@ export function fitText(context: CanvasRenderingContext2D, font: (size: number) 
 }
 
 const titleLineHeight = 1.16;
-/** The largest title that fits the height. At the smallest size it is cut. */
 export function fitTitle(context: CanvasRenderingContext2D, font: (size: number) => string, text: string, { largest, smallest }: Sizes, height: number) {
 	for (let size = largest; ; size -= 4) {
 		context.font = font(size);
@@ -50,7 +47,6 @@ export function fitTitle(context: CanvasRenderingContext2D, font: (size: number)
 	}
 }
 
-/** Keeps the first lines, and ends the last one with an ellipsis inside the text column. The font has to be set already. */
 export function cutLines(context: CanvasRenderingContext2D, lines: string[], count: number, width = textWidth) {
 	if (lines.length <= count) return lines;
 	const last = [...graphemes.segment(lines[count - 1])].map(({ segment }) => segment);

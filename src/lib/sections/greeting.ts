@@ -1,9 +1,6 @@
-// The hero avatar rests as a head, waves by itself every few seconds and holds the wave while the cursor is on the pill.
 const restMs = 3000;
 const waveMs = 2300;
-// The opening (html[data-intro], set in Layout.astro) waves as soon as the headline is in focus.
 const introWaveMs = 450;
-// The first wave stays up until the line below has been stamped.
 const introHoldMs = 2700;
 const introMs = 3000;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -53,7 +50,6 @@ function connect() {
 	if (!headline) return;
 	observer.observe(headline);
 	for (const pill of headline.querySelectorAll('[data-avatar-pill]')) {
-		// A tap has no hover to hold, so it waves once.
 		pill.addEventListener('pointerenter', (event) => ((event as PointerEvent).pointerType === 'touch' ? waveOnce() : wave()));
 		pill.addEventListener('pointerleave', (event) => {
 			if ((event as PointerEvent).pointerType !== 'touch') rest();

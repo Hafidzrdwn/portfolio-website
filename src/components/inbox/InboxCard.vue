@@ -16,7 +16,6 @@ import InboxSwitch from './InboxSwitch.vue';
 const props = defineProps<{ message: InboxMessage; copy: InboxCopy; kindName: string; open: boolean; picking: boolean; picked: boolean; full: boolean }>();
 const emit = defineEmits<{ toggle: []; keep: []; change: [changes: Partial<InboxMessage>]; gone: []; share: [] }>();
 
-// The editor is the heaviest part of the page, so it arrives with the first message that is opened.
 const InboxReply = defineAsyncComponent(() => import('./InboxReply.vue'));
 
 const sentAt = new Date(props.message.sentAt);

@@ -5,7 +5,6 @@ type Context = { request: Request; env: DatabaseEnv & { ASSETS: { fetch(address:
 
 const hour = 3600;
 
-// The build lists the pages, the resources in the database join them here.
 export async function onRequestGet({ request, env, ...context }: Context) {
 	const url = new URL('/sitemap.xml', request.url);
 	const cache = await caches.open('sitemap');

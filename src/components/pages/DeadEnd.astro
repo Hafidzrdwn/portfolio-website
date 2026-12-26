@@ -9,7 +9,6 @@ interface Props {
 	reason: 'notFound' | 'away';
 }
 
-// Cloudflare serves these pages at any address, so each carries both languages and shows the reader's.
 const { reason } = Astro.props;
 const copies = (['en', 'id'] as Lang[]).map((lang) => ({ lang, ...useTranslations(lang)[reason] }));
 const shown = { en: 'in-[html[lang=id]]:hidden', id: 'in-[html[lang=en]]:hidden' };

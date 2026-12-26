@@ -24,7 +24,6 @@ onMounted(() => {
 onBeforeUnmount(() => props.picture.close());
 watch(view, () => nextTick(draw));
 
-/** Moves the picture under the frame, by a part of the frame's width. */
 function move(right: number, down: number) {
 	const area = areaOf(props.picture, view);
 	view.center = areaOf(props.picture, { ...view, center: { x: area.center.x - right * area.width, y: area.center.y - down * area.width } }).center;

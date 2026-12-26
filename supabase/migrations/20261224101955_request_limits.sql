@@ -1,6 +1,3 @@
--- Every API request passes private.limit_requests() first: 120 a minute for each address, then an answer 429 without doing any work.
-
--- Unlogged, because losing the counts in a crash costs nothing.
 create unlogged table private.request_counts (
 	network text not null,
 	minute timestamptz not null,
@@ -11,19 +8,16 @@ create index request_counts_minute on private.request_counts (minute);
 alter table private.request_counts enable row level security;
 revoke all on private.request_counts from public, anon, authenticated;
 
--- The address of the request, mixed with a random value that is thrown away every day.
 create function private.network_today() returns text
 language plpgsql set search_path = ''
 as $$
 declare
 	today date := private.today();
-	-- Set by Cloudflare in front of the API, a visitor cannot choose it.
 	address inet := private.request_header('cf-connecting-ip')::inet;
 begin
 	if address is null then
 		return null;
 	end if;
-	-- One home gets a whole IPv6 /64.
 	if family(address) = 6 then
 		address := network(set_masklen(address, 64));
 	end if;
@@ -59,7 +53,6 @@ begin
 	if current_setting('role', true) not in ('anon', 'authenticated') then
 		return;
 	end if;
-	-- A read-only request cannot be counted. That is every GET, and a POST to a function that is not volatile. The site only sends POST.
 	if current_setting('transaction_read_only') = 'on' then
 		raise sqlstate 'PGRST' using
 			message = json_build_object('code', '405', 'message', 'Use POST', 'details', null, 'hint', 'Public functions have to be volatile')::text,
@@ -93,13 +86,11 @@ alter function public.visit_stats(text) volatile;
 alter function public.shown_messages() volatile;
 alter function public.inbox_messages() volatile;
 
--- As before, but text far over the limit is turned away before the slower checks read it.
 create or replace function private.send_message(kind text, body text, trap text) returns json
 language plpgsql security definer set search_path = ''
 as $$
 declare
 	daily_limit constant int := 5;
-	-- Keeps a flood from many addresses inside the free plan.
 	site_limit constant int := 200;
 	picked constant smallint := floor(random() * 400);
 	content text;
@@ -139,7 +130,6 @@ begin
 end
 $$;
 
--- New tables and functions start closed. Without this, forgetting a revoke would open them to everyone.
 alter default privileges in schema public revoke all on tables from anon, authenticated;
 alter default privileges in schema public revoke all on sequences from anon, authenticated;
 alter default privileges in schema public revoke all on functions from anon, authenticated;

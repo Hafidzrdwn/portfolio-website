@@ -1,5 +1,3 @@
--- Replies can be formatted and carry pictures. The text is stored as a list of blocks, never as HTML, and rebuilt here from the parts that are allowed.
--- The pictures live in Cloudinary. This table hands out the upload tickets and knows which reply a picture belongs to.
 create table private.images (
 	id uuid primary key default gen_random_uuid(),
 	requested_at timestamptz not null default now(),
@@ -89,7 +87,6 @@ begin
 end
 $$;
 
--- The words alone, for the search, the story and the length.
 create function private.text_of(blocks jsonb) returns text
 language sql immutable set search_path = ''
 as $$
@@ -134,7 +131,6 @@ as $$
 	from (select * from private.messages where shown_at is not null order by shown_at desc limit 60) latest
 $$;
 
--- The page from before this change still saves plain text. A changed text loses its formatting, an unchanged one keeps it.
 create or replace function private.answer_message(message uuid, answer text, shown boolean) returns boolean
 language plpgsql security definer set search_path = ''
 as $$
@@ -150,7 +146,6 @@ begin
 end
 $$;
 
--- Saves the formatted reply, its pictures and whether the site shows the message. Pictures that fall out are deleted by the clean-up.
 create function private.save_reply(message uuid, blocks jsonb, pictures jsonb, shown boolean) returns boolean
 language plpgsql security definer set search_path = ''
 as $$
@@ -189,7 +184,6 @@ begin
 end
 $$;
 
--- A ticket for one upload within ten minutes. The numbers keep the pictures far inside the free plan of Cloudinary, which other projects share.
 create function private.request_image() returns json
 language plpgsql security definer set search_path = ''
 as $$
@@ -199,7 +193,6 @@ declare
 	ticket uuid;
 begin
 	perform private.check_owner();
-	-- One at a time, or two requests could both take the last place.
 	perform pg_advisory_xact_lock(hashtext('private.images'));
 	if (select count(*) from private.images) >= max_images then
 		return json_build_object('error', 'full');
@@ -212,7 +205,6 @@ begin
 end
 $$;
 
--- Called by the server function that receives the picture. A ticket works once, so knowing an old one is worth nothing.
 create function private.redeem_image(ticket uuid) returns boolean
 language plpgsql security definer set search_path = ''
 as $$
@@ -222,7 +214,6 @@ begin
 end
 $$;
 
--- A day of rest, so a picture in a reply that is still being written stays.
 create function private.unused_images() returns json
 language plpgsql stable security definer set search_path = ''
 as $$

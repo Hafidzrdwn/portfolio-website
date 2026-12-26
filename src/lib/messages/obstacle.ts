@@ -5,7 +5,6 @@ import { UploadError } from '@/lib/images/upload';
 import { RequestError } from '@/lib/supabase';
 import type { Closed, MessagesCopy } from './messages';
 
-/** Why a message did not go through although nothing in it is wrong. */
 export type Obstacle = { look: 'limit' | 'trouble'; text: string; isImage: boolean; images?: Closed };
 
 export function obstacleOf(error: unknown, lang: Lang, { kept }: MessagesCopy['form'], { problems }: EditorCopy): Obstacle {

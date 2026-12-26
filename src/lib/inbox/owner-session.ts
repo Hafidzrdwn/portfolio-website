@@ -14,7 +14,6 @@ function savedSession(): Session | undefined {
 	} catch {}
 }
 
-/** Trades a login code or a refresh token for a session. A refusal ends the session, a network failure keeps it. */
 async function trade(grant: 'pkce' | 'refresh_token', proof: Record<string, string>): Promise<Session | undefined> {
 	const response = await post(`/auth/v1/token?grant_type=${grant}`, proof);
 	if (!response?.ok) {
@@ -27,21 +26,18 @@ async function trade(grant: 'pkce' | 'refresh_token', proof: Record<string, stri
 	return session;
 }
 
-/** Leaves for GitHub. False when the browser has no cryptography, which is the case on plain http outside localhost. */
 export async function login(): Promise<boolean> {
 	if (!crypto.subtle) return false;
 	const verifier = base64Url(crypto.getRandomValues(new Uint8Array(48)));
 	const challenge = base64Url(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier))));
-	// Not sessionStorage: on a phone the GitHub app can bring the login back in another tab.
+	// Not sessionStorage: on a phone the login can come back in another tab.
 	localStorage.setItem(verifierKey, verifier);
-	// GitHub always returns to the inbox, so the page that asked for the login is remembered here.
 	localStorage.setItem(wantedKey, location.pathname + location.search);
 	const query = new URLSearchParams({ provider: 'github', redirect_to: location.origin + inboxPath, code_challenge: challenge, code_challenge_method: 's256' });
 	location.assign(`${databaseUrl}/auth/v1/authorize?${query}`);
 	return true;
 }
 
-/** Finishes a login that just came back from GitHub. False when it was refused, true when there was nothing to finish. */
 export async function finishLogin(): Promise<boolean> {
 	const query = new URLSearchParams(location.search);
 	const code = query.get('code');

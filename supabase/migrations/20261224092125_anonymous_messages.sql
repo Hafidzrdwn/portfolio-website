@@ -1,15 +1,11 @@
--- Anonymous messages. Nothing in this table says who wrote one, and the browser never gets to read it directly.
 create table private.messages (
 	id uuid primary key default gen_random_uuid(),
-	-- Rounded to the hour, so a message cannot be matched with a visit or a server log by its time.
 	sent_at timestamptz not null default date_trunc('hour', now()),
 	kind text not null check (kind in ('hello', 'message', 'idea', 'critique', 'advice')),
 	body text not null check (char_length(body) between 2 and 500),
-	-- Picks a pseudonym from the lists in src/data/aliases.ts.
 	alias smallint not null check (alias between 0 and 399),
 	is_read boolean not null default false,
 	reply text check (char_length(reply) between 1 and 500),
-	-- Empty until the owner decides to show the message on the site.
 	shown_at timestamptz,
 	hearts integer not null default 0
 );
@@ -18,7 +14,6 @@ create index messages_shown_at on private.messages (shown_at desc) where shown_a
 alter table private.messages enable row level security;
 revoke all on private.messages from public, anon, authenticated;
 
--- Drops control characters and the invisible marks that can flip or fake text, and long runs of empty lines.
 create function private.clean_text(body text) returns text
 language sql immutable set search_path = ''
 as $$
@@ -34,13 +29,11 @@ as $$
 	select body ~* '(https?:|www\.|[[:alnum:]-]\.(com|net|org|info|xyz|top|shop|site|online|link|click|store|ru|cn|ly|gg)\y|[[:alnum:]-]\.[a-z]{2,}/[[:alnum:]])'
 $$;
 
--- Answers {"alias": n} when the message is in, or {"error": reason}. The trap is a field people never see, so whoever fills it in is a bot.
 create function private.send_message(kind text, body text, trap text) returns json
 language plpgsql security definer set search_path = ''
 as $$
 declare
 	daily_limit constant int := 5;
-	-- Keeps a flood from many addresses inside the free plan.
 	site_limit constant int := 200;
 	picked constant smallint := floor(random() * 400);
 	content text := private.clean_text(body);
@@ -85,7 +78,6 @@ as $$
 	from (select * from private.messages where shown_at is not null order by shown_at desc limit 60) latest
 $$;
 
--- One heart per person per day for each message, and only for messages that are shown.
 create function private.heart_message(message uuid) returns void
 language plpgsql security definer set search_path = ''
 as $$

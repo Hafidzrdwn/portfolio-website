@@ -16,7 +16,6 @@ const shaftMs = 280;
 const headMs = 140;
 const lineHeight = size * 1.05;
 
-// A pen going up and down across a line. Its thick trail is the mask that uncovers the letters, so they appear as if written.
 function scribble(length: number, baseline: number) {
 	const step = size * 0.2;
 	const strokes = Math.ceil((length * size * 0.44) / step);

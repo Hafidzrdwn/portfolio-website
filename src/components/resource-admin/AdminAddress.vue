@@ -18,7 +18,6 @@ async function copyAddress(path: string) {
 	status.value = (await copyText(origin + path)) ? props.copy.share.copied : props.copy.share.copyFailed;
 }
 
-/** The story shows what readers see, not what is being written. */
 async function openStory() {
 	const [id, en] = await Promise.all([sharedNote(props.slug, 'id'), sharedNote(props.slug, 'en')]);
 	status.value = id && en ? '' : props.copy.share.storyFailed;

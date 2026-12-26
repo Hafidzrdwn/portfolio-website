@@ -16,7 +16,6 @@ const { role, lane, left } = Astro.props;
 const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang).experience;
 
-// Must follow its bar in the DOM: the bar right before it shows it.
 const below = lane < 3;
 const x = `left: clamp(0px, calc(${left}% + 0.86px), calc(100% - 340px))`;
 const y = below ? `top: ${barTop(lane) + 30 + 8}px` : `bottom: calc(100% - ${barTop(lane) - 8}px)`;
@@ -47,7 +46,6 @@ const y = below ? `top: ${barTop(lane) + 30 + 8}px` : `bottom: calc(100% - ${bar
 </div>
 
 <style>
-	/* The hovered bar wins over a focused one, so two tips never show at once. */
 	:global([data-timeline-panel]:not([data-pinned], [data-quiet]) [data-bar]:hover) + .tip,
 	:global([data-timeline-panel]:not([data-pinned], [data-quiet], :has([data-bar]:hover)) [data-bar]:focus-visible) + .tip,
 	:global([data-bar][aria-expanded='true']) + .tip {

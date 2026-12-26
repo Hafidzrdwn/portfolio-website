@@ -2,7 +2,7 @@
 import { prefetch } from 'astro:prefetch';
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId } from 'vue';
 
-export type SelectOption = { value: string; label: string; code?: string; href?: string };
+type SelectOption = { value: string; label: string; code?: string; href?: string };
 
 const props = defineProps<{
 	name: string;

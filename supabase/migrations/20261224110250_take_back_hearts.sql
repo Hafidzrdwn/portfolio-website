@@ -1,4 +1,3 @@
--- A heart can be taken back. Whoever gives one gets a random receipt, because the daily visitor hash is gone the next day.
 create table private.hearts (
 	receipt uuid primary key default gen_random_uuid(),
 	message_id uuid not null references private.messages (id) on delete cascade
@@ -7,14 +6,12 @@ create index hearts_message_id on private.hearts (message_id);
 alter table private.hearts enable row level security;
 revoke all on private.hearts from public, anon, authenticated;
 
--- Hearts from before the receipts could never be taken back, so counting starts again. There was one, from testing.
 delete from private.daily_visitors where item like 'heart:%';
 update private.messages set hearts = 0 where hearts > 0;
 
 drop function public.heart_message(uuid);
 drop function private.heart_message(uuid);
 
--- One heart per person per day for each message that is shown. Answers the receipt, or null when this heart was given already.
 create function private.give_heart(message uuid) returns uuid
 language plpgsql security definer set search_path = ''
 as $$
@@ -35,7 +32,6 @@ begin
 end
 $$;
 
--- Each receipt takes back one heart, once. The same person can give it again right after.
 create function private.take_heart(given uuid) returns void
 language plpgsql security definer set search_path = ''
 as $$
@@ -51,7 +47,6 @@ begin
 end
 $$;
 
--- As before, with the hour. It is stored rounded, so it still cannot be matched with a visit.
 create or replace function private.shown_messages() returns json
 language sql stable security definer set search_path = ''
 as $$

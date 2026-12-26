@@ -9,10 +9,8 @@ import Wordmark from '@/components/ui/Wordmark.astro';
 
 const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);
-// The sections live on the home page, other pages link back to it.
 const home = pagePath(Astro.url.pathname) ? getRelativeLocaleUrl(lang) : '';
 const places = sections.map((id) => ({ id, href: `${home}#${id}`, label: t.nav[id] }));
-// In the order of the page, so the dot under the active link only ever moves one way.
 const links = [...places.slice(0, -1), { id: 'playground', href: getRelativeLocaleUrl(lang, 'playground'), label: t.nav.lab }, ...places.slice(-1)];
 const glide = 'duration-500 ease-[cubic-bezier(0.2,0,0,1)] motion-reduce:transition-none';
 const swapIcon = 'col-start-1 row-start-1 transition-[opacity,scale,filter,rotate,translate] duration-300 ease-[cubic-bezier(0.2,0,0,1)]';

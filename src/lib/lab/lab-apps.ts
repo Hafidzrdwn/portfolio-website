@@ -4,7 +4,6 @@ import { languages, type Lang } from '@/i18n';
 import { labAppTexts } from '@/i18n/lab-apps';
 import type { LabApp } from './lab';
 
-// Every project in one language, newest first, ready to hand to the lab islands.
 export function labApps(lang: Lang): LabApp[] {
 	const longMonth = new Intl.DateTimeFormat(languages[lang].locale, { month: 'long', year: 'numeric' });
 	return (Object.keys(playgroundApps) as PlaygroundSlug[])

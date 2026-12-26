@@ -3,7 +3,7 @@ import type { PlaceKey } from './places';
 export type Tone = 'now' | 'intern' | 'partTime' | 'contract';
 export type Kind = Exclude<Tone, 'now'>;
 export type Mode = 'remote' | 'onsite' | 'hybrid';
-export type RoleKey = 'intern' | 'fullstack' | 'fullstackPartTime' | 'mentorLks' | 'instructor' | 'backend' | 'webdev';
+type RoleKey = 'intern' | 'fullstack' | 'fullstackPartTime' | 'mentorLks' | 'instructor' | 'backend' | 'webdev';
 export type RoleId =
 	| 'inosoftIntern'
 	| 'inosoftPartTime'
@@ -18,7 +18,6 @@ export type RoleId =
 export interface Role {
 	id: RoleId;
 	role: RoleKey;
-	// The job title as the CV writes it, kept in English in both languages.
 	title: string;
 	kind: Kind;
 	mode: Mode;
@@ -42,8 +41,6 @@ export const education: { id: 'smk' | 'upn'; from: string; to?: string }[] = [
 	{ id: 'upn', from: '2023-08' },
 ];
 
-// Newest first, places and roles alike. Months are inclusive, `to` left out means ongoing.
-// Placeholder until the user fills them in: the tools of inosoftIntern and smkMentor, which the CV does not list.
 export const experience: { place: PlaceKey; roles: Role[] }[] = [
 	{
 		place: 'cesgs',

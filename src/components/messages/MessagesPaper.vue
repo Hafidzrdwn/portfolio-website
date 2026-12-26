@@ -14,7 +14,6 @@ const images = defineModel<StoredImage[]>('images', { required: true });
 const text = computed(() => plainText(blocks.value));
 const canRoll = computed(() => !text.value || props.copy.ideas.includes(text.value));
 
-// Plain writing works from the start, and keeps working when the editor cannot be loaded.
 const editor = shallowRef<typeof RichEditorType>();
 const typed = ref(text.value);
 function type(event: Event) {
@@ -49,7 +48,6 @@ onMounted(async () => {
 			:aria-invalid="!!error"
 			:aria-describedby="error"
 		/>
-		<!-- As tall as the editor and its buttons, which take its place. -->
 		<textarea
 			v-else
 			ref="field"

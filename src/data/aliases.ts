@@ -2,7 +2,7 @@ import type { Lang } from '@/i18n';
 
 type Word = Record<Lang, string>;
 
-// Both lists hold 20 words, and the database stores a pseudonym as a number from 0 to 399. Changing the order renames old messages.
+// The database stores a position in these lists. Changing the order renames old messages.
 const animals: Word[] = [
 	{ en: 'Cat', id: 'Kucing' },
 	{ en: 'Owl', id: 'Burung Hantu' },

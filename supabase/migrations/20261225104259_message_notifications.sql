@@ -1,8 +1,5 @@
--- Tells the installed inbox that a message arrived. The database calls the site with a ticket that works once, and the site wakes the devices.
--- Neither the ticket nor the notification says anything about the message.
 create extension if not exists pg_net with schema extensions;
 
--- An address is given out by the push service of the browser. Whoever knows it can only wake that device with the key of the site.
 create table private.push_devices (
 	endpoint text primary key check (char_length(endpoint) <= 1000 and endpoint ~ '^https://[a-z0-9-]+(\.[a-z0-9-]+)+/[!-~]+$'),
 	added_at timestamptz not null default now()
@@ -24,12 +21,10 @@ begin
 	if exists (select from private.push_devices) then
 		delete from private.push_tickets where made_at < now() - interval '10 minutes';
 		insert into private.push_tickets default values returning id into ticket;
-		-- Sent after the commit, so the visitor never waits for it.
 		perform net.http_post(url := 'https://hafidzrdwn.dev/api/push', body := jsonb_build_object('ticket', ticket), timeout_milliseconds := 20000);
 	end if;
 	return null;
 exception when others then
-	-- A message counts more than its notification.
 	return null;
 end
 $$;
@@ -47,7 +42,6 @@ begin
 end
 $$;
 
--- For the owner. A sixth device replaces the one that was away the longest.
 create function private.add_push_device(device text) returns boolean
 language plpgsql security definer set search_path = ''
 as $$
@@ -59,7 +53,6 @@ begin
 end
 $$;
 
--- For the site when a device no longer exists, and for a device that is switched off. Knowing the address is the permission.
 create function private.forget_push_devices(gone text[]) returns boolean
 language plpgsql security definer set search_path = ''
 as $$

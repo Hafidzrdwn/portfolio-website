@@ -15,11 +15,9 @@ const props = defineProps<{ message: InboxMessage; copy: InboxCopy; kindName: st
 defineEmits<{ close: []; shared: [] }>();
 
 const { body, bodyImage, replyImages, replyResource } = props.message;
-// A message that is only a picture is nothing without it.
 const withBodyImage = ref(!body);
 const withReply = ref(hasReply(props.message));
 const withImage = ref(false);
-// Nobody else can open a draft.
 const resource = replyResource?.status === 'draft' ? null : replyResource;
 const pickedImage = ref(replyImages[0]);
 const draw = computed(() => {

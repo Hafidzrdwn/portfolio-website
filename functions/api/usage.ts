@@ -1,7 +1,6 @@
 import { isSetUp, readCredits, type Env } from '../../src/lib/images/cloudinary';
 import { askDatabase } from '../../src/lib/supabase-edge';
 
-// How much of the free plan of Cloudinary is used. The database checks that the owner asks.
 export async function onRequestGet({ request, env }: { request: Request; env: Env }) {
 	const authorization = request.headers.get('Authorization');
 	const headers = { 'Cache-Control': 'no-store' };

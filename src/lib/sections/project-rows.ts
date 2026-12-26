@@ -5,7 +5,6 @@ const easeOut = 'ease-out';
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const flights = new WeakMap<HTMLElement, Animation>();
 
-// The thumbnail grows into the preview. A copy makes the trip, because the preview itself is clipped by the unfolding case.
 function fly(row: HTMLElement, opening: boolean) {
 	row.dataset.flying = opening ? 'open' : 'close';
 	const running = flights.get(row);
@@ -30,7 +29,6 @@ function fly(row: HTMLElement, opening: boolean) {
 		height: `${large.height}px`,
 		maxWidth: 'none',
 		opacity: '1',
-		// The large file may still be loading on the first open.
 		background: `url("${thumb.currentSrc}") center / cover`,
 	});
 	stage.append(copy);
@@ -56,7 +54,6 @@ function setOpen(row: HTMLElement, open: boolean) {
 
 const openedRow = (list: HTMLElement) => list.querySelector<HTMLElement>('[data-row][data-open]');
 
-// Opens a row the reader did not click, so it may be off the screen and is scrolled to once the rows have settled.
 export function openProjectRow(list: HTMLElement, row: HTMLElement) {
 	const opened = openedRow(list);
 	if (opened && opened !== row) setOpen(opened, false);
@@ -71,7 +68,6 @@ export function initProjectRows(list: HTMLElement) {
 		const opened = openedRow(list);
 		if (opened === row) return setOpen(row, false);
 
-		// A tall case folding above would pull the clicked row off the screen.
 		if (opened && opened.offsetTop < row.offsetTop) holdInPlace(row, flightMs + 50);
 		if (opened) setOpen(opened, false);
 		setOpen(row, true);

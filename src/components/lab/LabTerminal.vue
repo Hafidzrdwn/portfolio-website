@@ -12,7 +12,6 @@ const scroller = ref<HTMLElement>();
 const input = ref<HTMLInputElement>();
 const typed = ref('');
 const typing = ref(false);
-// How far back in the history the reader is, 0 is the line being typed.
 const back = ref(0);
 
 const nameTone: Record<PlaygroundStatus, string> = { live: 'text-term-live', building: 'text-term-building', code: 'text-term-code', archived: 'text-night-muted' };
@@ -55,7 +54,6 @@ function onKey(event: KeyboardEvent) {
 	const act = {
 		ArrowUp: () => recall(1),
 		ArrowDown: () => recall(-1),
-		// Tab still leaves the terminal when there is nothing to fill in.
 		Tab: completed !== typed.value ? () => (typed.value = completed) : undefined,
 		Escape: typed.value ? () => (typed.value = '') : () => input.value?.blur(),
 	}[event.key];

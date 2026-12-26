@@ -2,7 +2,6 @@ import { deleteImages, isSetUp, type Env } from '../../../src/lib/images/cloudin
 import { isOwnPage } from '../../../src/lib/images/request';
 import { askDatabase } from '../../../src/lib/supabase-edge';
 
-// Deletes the pictures no text uses any more. The database only names them to the owner.
 export async function onRequestDelete({ request, env }: { request: Request; env: Env }) {
 	const authorization = request.headers.get('Authorization');
 	if (!isSetUp(env) || !isOwnPage(request) || !authorization) return new Response(null, { status: 403 });

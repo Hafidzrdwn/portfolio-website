@@ -5,7 +5,6 @@ import StackSlabs from './StackSlabs.astro';
 import StackTool from './StackTool.astro';
 
 const t = useTranslations(Astro.currentLocale).stack;
-// Rows and slabs both appear from the top down, the order they are read in.
 const fallMs = 320;
 const fallGapMs = 70;
 ---
@@ -54,7 +53,6 @@ const fallGapMs = 70;
 <script>
 	import { spotlight } from '@/lib/ui/spotlight';
 
-	// Draws the dashed link from a slab's label to its row, so the eye can follow which layer is which.
 	function linkLayer(section: HTMLElement, key: string | undefined) {
 		const label = section.querySelector(`[data-spot-key="${key}"] [data-slab-label]`);
 		const row = section.querySelector(`[data-stack-row][data-spot-key="${key}"]`);
@@ -69,7 +67,6 @@ const fallGapMs = 70;
 		section.querySelector('[data-stack-link] circle')!.setAttribute('transform', `translate(${x2} ${y2})`);
 	}
 
-	// Touch screens have no hover, so there the row at reading height lights up while scrolling.
 	function lightWhileReading(section: HTMLElement, light: (key: string | undefined) => void) {
 		const reading = new Set<HTMLElement>();
 		const observer = new IntersectionObserver(

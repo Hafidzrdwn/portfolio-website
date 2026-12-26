@@ -1,4 +1,3 @@
-// Commit level per cell (0 to 4, s = success green), row by row, copied from the about panel in the design.
 export const commitPanel = [
 	'00010112222222222211111000',
 	'00011112222222222222111000',
@@ -26,7 +25,6 @@ export const commitPanel = [
 	'00001011111122222211110000',
 ];
 
-// The narrower panel behind the mobile photo tile, also from the design.
 export const commitTile = [
 	'012222210',
 	'122232221',

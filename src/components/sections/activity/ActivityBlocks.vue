@@ -5,7 +5,6 @@ import { anchor, blockFoot, blockLevels, drawOrder, ground, type SkylineView } f
 
 const props = defineProps<{ days: ActivityDay[]; view: SkylineView; id: string }>();
 
-// The rise runs through the weeks like a wave, and through each week from back to front.
 const waveMs = 380;
 const rowMs = 16;
 

@@ -9,7 +9,6 @@ const picked = defineModel<number>({ required: true });
 const pillCount = 3;
 const recent = computed(() => props.years.slice(0, pillCount));
 const older = computed(() => props.years.slice(pillCount));
-// The last segment names the older year that was picked, or the first one on offer.
 const olderYear = computed(() => older.value.find(({ year }) => year === picked.value)?.year ?? older.value[0]?.year);
 const segments = computed(() => recent.value.length + (older.value.length ? 1 : 0));
 const position = computed(() => {

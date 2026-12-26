@@ -43,7 +43,6 @@ onMounted(() => {
 	show();
 });
 onBeforeUnmount(() => view.destroy());
-// The text changed elsewhere, when unsaved writing is restored or thrown away.
 watch(blocks, (changed) => {
 	if (JSON.stringify(changed) === JSON.stringify(noteFormat.blocksOf(view.state.doc))) return;
 	view.updateState(stateOf(noteFormat, changed));

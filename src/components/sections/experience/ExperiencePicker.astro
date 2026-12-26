@@ -15,8 +15,6 @@ interface Props {
 const lang = getLang(Astro.currentLocale);
 const t = useTranslations(Astro.currentLocale).experience;
 
-// Native radios pick the place, so switching needs no JS and arrow keys work. Each card sits right after its coin and only the checked one shows.
-
 const study = education.at(-1)!;
 const period = (roles: (typeof experience)[number]['roles']) => {
 	const [latest, first] = [roles[0], roles.at(-1)!];
@@ -103,7 +101,6 @@ const period = (roles: (typeof experience)[number]['roles']) => {
 		}
 	}
 
-	/* Runs whenever a place becomes the visible one. */
 	.place {
 		animation: place-in 220ms cubic-bezier(0.2, 0, 0, 1);
 	}

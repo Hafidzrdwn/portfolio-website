@@ -8,7 +8,6 @@ interface Props {
 
 const { compact = false, class: className } = Astro.props;
 
-// The phone band uses bigger cells and slightly busier noise than the scaled-down desktop band, as in the design.
 const band: CommitBand = compact
 	? { width: 390, height: 63, cell: 4.5, step: 5.7, radius: 1, brush: 42, density: { light: 0.1, dark: 0.16 } }
 	: { width: 1440, height: 232, cell: 10, step: 12.5, radius: 2, brush: 120, density: { light: 0.08, dark: 0.14 } };
@@ -31,7 +30,6 @@ const layer = 'absolute inset-0 size-full';
 		<rect width="100%" height="100%" fill={`url(#${id}-cell)`} />
 	</svg>
 	<canvas class={layer}></canvas>
-	<!-- A sheet in the page colour with the letters cut out, so the moving cells below never need a mask of their own. -->
 	<svg viewBox={`0 0 ${width} ${height}`} class={`${layer} overflow-visible`}>
 		<defs>
 			<linearGradient id={`${id}-fade`} x1="0" y1="1" x2="0" y2="0">

@@ -7,7 +7,6 @@ export async function loadPicture(address: string) {
 	return image;
 }
 
-/** Every picture gets an equal part of the height, and what a wide one leaves over goes to the others. */
 export function fitPictures(pictures: HTMLImageElement[], width: number, room: number) {
 	const wanted = pictures.map(({ naturalWidth, naturalHeight }) => (width * naturalHeight) / naturalWidth);
 	const heights = [...wanted];

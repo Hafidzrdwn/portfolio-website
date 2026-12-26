@@ -6,7 +6,6 @@ import PhotoViewer from '@/components/ui/PhotoViewer.astro';
 import AboutEventCard from './AboutEventCard.astro';
 
 const t = useTranslations(Astro.currentLocale).about.events;
-// One open card and the closed ones share the row 540 to 204, as in the design.
 const closed = t.items.length - 1;
 const widthOf = (share: number) => `calc((100cqw - ${closed}rem) * ${share} / ${540 + closed * 204})`;
 const steps = [

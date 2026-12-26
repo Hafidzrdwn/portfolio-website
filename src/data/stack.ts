@@ -2,13 +2,11 @@ export interface Tool {
 	name: string;
 	href: string;
 	icon: string;
-	// Shown when the row is hovered. Left out for near-black brands, which keep the ink color to stay visible in dark mode.
 	brand?: string;
 }
 
 const tool = (name: string, href: string, icon: string, brand?: string): Tool => ({ name, href, icon: `stack/${icon}`, brand });
 
-// The union of the CV's skills and the v1 site's tech stack. Frontend sits on top of the pile, tools are its base. Each row starts with the ones used most.
 export const stack = [
 	{
 		category: 'frontend',
@@ -53,7 +51,6 @@ export const stack = [
 			tool('PHP', 'https://www.php.net', 'php', '#777bb4'),
 			tool('JavaScript', 'https://developer.mozilla.org/en-US/docs/Web/JavaScript', 'javascript', '#f7df1e'),
 			tool('Python', 'https://www.python.org', 'python', '#3776ab'),
-			// SQL has neither a logo nor a home page of its own.
 			{ name: 'SQL', href: 'https://en.wikipedia.org/wiki/SQL', icon: 'lucide:database' } as Tool,
 		],
 	},

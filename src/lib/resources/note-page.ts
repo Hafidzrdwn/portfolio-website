@@ -11,7 +11,6 @@ type Context = { request: Request; env: Env; params: { slug: string }; waitUntil
 const freshMs = 60_000;
 const day = 86_400;
 
-/** Asks the database once a minute for each address. When it cannot answer, the last known text stays online for a day. */
 async function resourceOf({ env, waitUntil }: Pick<Context, 'env' | 'waitUntil'>, address: string, slug: string, lang: Lang) {
 	const cache = await caches.open('resources');
 	const kept = await cache.match(address);
@@ -22,14 +21,12 @@ async function resourceOf({ env, waitUntil }: Pick<Context, 'env' | 'waitUntil'>
 	return resource;
 }
 
-/** Tells search engines what the page is, in the words of schema.org. */
 const dataOf = ({ title, summary, tags, sharedAt, updatedAt }: SharedResource, url: string, lang: Lang) => {
 	const { origin } = new URL(url);
 	const author = { '@type': 'Person', '@id': `${origin}/#person`, name: 'Hafidz Ridwan Cahya', url: origin };
 	return { '@context': 'https://schema.org', '@type': 'Article', headline: title, description: summary, keywords: tags, inLanguage: lang, datePublished: sharedAt, dateModified: updatedAt, url, mainEntityOfPage: url, image: `${origin}/og.jpg`, author, publisher: author };
 };
 
-/** The status tells search engines that the resource still exists. */
 function away(page: Response) {
 	const headers = new Headers(page.headers);
 	headers.delete('ETag');
@@ -38,7 +35,6 @@ function away(page: Response) {
 	return new Response(page.body, { status: 503, headers });
 }
 
-/** Fills the empty page the build made at /resources/note/ with one resource. */
 export const notePage = (lang: Lang) => async (context: Context) => {
 	const { request, env, params } = context;
 	const url = new URL(request.url);
@@ -48,7 +44,6 @@ export const notePage = (lang: Lang) => async (context: Context) => {
 	if (!slugShape.test(params.slug)) return missing();
 	if (url.pathname !== path) return Response.redirect(`${url.origin}${path}${url.search}`, 301);
 
-	// Without the query, or every made-up one would ask the database again.
 	const resource = await resourceOf({ env, waitUntil: (work) => context.waitUntil(work) }, url.origin + path, params.slug, lang);
 	if (resource === null) return missing();
 	if (!resource) return away(await env.ASSETS.fetch(new URL('/away/', url)));
@@ -68,7 +63,6 @@ export const notePage = (lang: Lang) => async (context: Context) => {
 		tags: tagsHtml(resource, list),
 		note: noteHtml(resource, labels),
 	};
-	// All in one pass, so words of the resource that look like a gap stay words.
 	const filled = html.replace(/\{\{(\w+)\}\}|\/resources\/note(?=[/"&])/g, (gap, name) => (name ? (parts[name] ?? gap) : `/resources/${params.slug}`));
 	const headers = new Headers(page.headers);
 	headers.delete('ETag');

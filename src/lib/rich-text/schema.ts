@@ -1,7 +1,6 @@
 import { Schema, type Mark, type Node } from 'prosemirror-model';
 import type { Block, Run } from './blocks';
 
-/** Whatever is pasted, only these parts survive. A link turns into its words. */
 export const textNodes = {
 	doc: { content: 'block+' },
 	paragraph: { content: 'text*', group: 'block', parseDOM: [{ tag: 'p' }], toDOM: () => ['p', 0] as const },
@@ -21,7 +20,6 @@ function marksOf({ marks }: Schema, { bold, italic, link }: Run): Mark[] {
 }
 const lineOf = (schema: Schema, runs: Run[], kind = 'paragraph') => schema.nodes[kind].create(null, runs.map((run) => schema.text(run.text, marksOf(schema, run))));
 
-/** One block of text as a node. A kind that is not a list is a single line. */
 export function nodeOf(schema: Schema, { kind, items }: { kind: string; items: Run[][] }): Node {
 	if (kind !== 'bullets' && kind !== 'numbers') return lineOf(schema, items[0], kind);
 	return schema.nodes[kind].create(null, items.map((runs) => schema.nodes.item.create(null, lineOf(schema, runs))));
@@ -33,7 +31,6 @@ function runOf({ text, marks }: Node): Run {
 	const found = Object.fromEntries(marks.map(({ type, attrs }) => [type.name, attrs]));
 	return { text: text!, ...(found.bold && { bold: true }), ...(found.italic && { italic: true }), ...(found.link && { link: found.link.href as string }) };
 }
-/** Empty lines are left out. */
 export const linesOf = (block: Node): Run[][] => (block.isTextblock ? [block] : block.children.map(({ firstChild }) => firstChild!)).map((line) => line.children.map(runOf)).filter((runs) => runs.length);
 
 export const textBlocksOf = (doc: Node): Block[] => doc.children.map((block) => ({ kind: block.type.name as Block['kind'], items: linesOf(block) })).filter(({ items }) => items.length);

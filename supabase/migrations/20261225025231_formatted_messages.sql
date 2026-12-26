@@ -1,4 +1,3 @@
--- Visitors can format a message and add one picture. Links are gone from messages and replies, also for the owner.
 alter table private.messages add column body_blocks jsonb, add column replied_at timestamptz;
 alter table private.images add column is_guest boolean not null default false;
 
@@ -97,7 +96,6 @@ as $$
 	from (select * from private.messages where shown_at is not null order by shown_at desc limit 60) latest
 $$;
 
--- The time of a reply is that of the first one. A reply from before this column has none, and none is made up for it.
 create or replace function private.save_reply(message uuid, blocks jsonb, pictures jsonb, shown boolean) returns boolean
 language plpgsql security definer set search_path = ''
 as $$
@@ -138,7 +136,6 @@ begin
 end
 $$;
 
--- A visitor gets three pictures a day. Together they can take 20 of the 30 a day and 400 of the 500, so the owner always has some left.
 create function private.request_guest_image() returns json
 language plpgsql security definer set search_path = ''
 as $$
@@ -170,7 +167,6 @@ begin
 end
 $$;
 
--- Says who asked for the ticket. The server function hands the address of a picture to the owner only, or strangers could use the site to host pictures.
 drop function public.redeem_image(uuid);
 drop function private.redeem_image(uuid);
 create function private.redeem_image(ticket uuid) returns text
@@ -186,7 +182,6 @@ begin
 end
 $$;
 
--- Called by the server function once the picture is stored. It counts once for each ticket.
 create function private.store_image(ticket uuid, signature text, width int, height int) returns boolean
 language plpgsql security definer set search_path = ''
 as $$
@@ -202,7 +197,6 @@ language plpgsql security definer set search_path = ''
 as $$
 declare
 	daily_limit constant int := 5;
-	-- Keeps a flood from many addresses inside the free plan.
 	site_limit constant int := 200;
 	picked constant smallint := floor(random() * 400);
 	cleaned jsonb;
@@ -255,8 +249,6 @@ begin
 end
 $$;
 
--- Pictures without a message rest for a day, one of them may belong to a text that is still being written.
--- A picture of a visitor goes after 30 days, unless the message is shown or saved.
 create function private.expired_images() returns setof uuid
 language sql stable set search_path = ''
 as $$
@@ -300,7 +292,6 @@ create function public.send_message(kind text, blocks jsonb, picture uuid, trap 
 language sql volatile security invoker set search_path = ''
 as $$ select private.send_message(kind, blocks, picture, trap) $$;
 
--- The inbox saves through save_reply since the last release. The old send_message stays until the new form is online.
 drop function public.answer_message(uuid, text, boolean);
 drop function private.answer_message(uuid, text, boolean);
 

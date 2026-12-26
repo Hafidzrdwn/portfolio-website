@@ -6,7 +6,7 @@ import regarMart from '@/assets/projects/regar-mart.webp';
 import sintesis from '@/assets/projects/sintesis.webp';
 import wilaku from '@/assets/projects/wilaku.webp';
 
-export type ProjectKey = 'sintesis' | 'lunarStore' | 'homelux' | 'nextchamp' | 'regarMart' | 'wilaku';
+type ProjectKey = 'sintesis' | 'lunarStore' | 'homelux' | 'nextchamp' | 'regarMart' | 'wilaku';
 export type ProjectCategory = 'web' | 'mobile';
 
 interface Project {
@@ -15,13 +15,11 @@ interface Project {
 	role: string;
 	category: ProjectCategory;
 	image: ImageMetadata;
-	// The first three show in the collapsed row.
 	stack: string[];
 	live?: string;
 	code?: string;
 }
 
-// Projects without links are private. Content past SINTESIS is drafted from v1, see contexts.
 export const projects: Project[] = [
 	{
 		key: 'sintesis',

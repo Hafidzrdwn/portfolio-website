@@ -14,9 +14,7 @@ const findTeaser = () => document.querySelector<HTMLElement>('[data-lab-teaser]'
 type Trip = { to: 'lab' | 'home'; style: 'lab' | 'home' | 'fade' };
 
 let trip: Trip | undefined;
-// Where the teaser sat on screen when the reader left, so the way back ends in the same place.
 let teaserTop: number | undefined;
-// Set when the reader left from the nav with the teaser out of sight, the way back then ends where they were reading.
 let leftAt: ScrollAnchor | undefined;
 let swipedByBrowser = false;
 
@@ -65,7 +63,6 @@ export function initLabZoom() {
 		endTrip();
 		if (isLab(from) === isLab(to)) return;
 		const started: Trip = { to: isLab(to) ? 'lab' : 'home', style: isLab(to) ? 'lab' : 'home' };
-		// A swipe back already shows the browser's own page slide.
 		if (reducedMotion.matches || (navigationType === 'traverse' && swipedByBrowser)) started.style = 'fade';
 		trip = started;
 		signal.addEventListener('abort', () => trip === started && endTrip());
@@ -74,14 +71,12 @@ export function initLabZoom() {
 			const visible = teaser && isOnScreen(teaser);
 			teaserTop = visible ? teaser.getBoundingClientRect().top : undefined;
 			leftAt = visible ? undefined : captureScrollAnchor();
-			// The forward button goes straight in, the login belongs to the click.
 			if (visible && started.style === 'lab' && navigationType !== 'traverse') {
 				preparation.loader = async () => {
 					await Promise.all([loader(), playLogin(teaser)]);
 				};
 			}
 		}
-		// A name of its own keeps the lab apart from the home page, so it can go out over it.
 		if (started.style === 'home') root.style.viewTransitionName = 'lab-page';
 		root.dataset.labTrip = started.style;
 	});

@@ -14,7 +14,6 @@ const props = defineProps<{ copy: ResourcesCopy; lang: Lang; locale: string; hom
 
 const { data: resources, trouble, load: loadAll } = useLoad(() => request<ListedResource[]>('shown_resources', { lang: props.lang }));
 const search = ref('');
-// Empty means every tag.
 const tag = ref('');
 const tags = computed(() => tagsOf(resources.value ?? []));
 const options = computed(() => [{ value: '', label: props.copy.all }, ...tags.value.map((name) => ({ value: name, label: name }))]);

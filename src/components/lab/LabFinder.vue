@@ -44,7 +44,6 @@ const steps: Record<string, (columns: number) => number> = {
 	ArrowDown: (columns) => columns,
 };
 
-// Moves the selection, and the keyboard focus with it unless the reader is typing in the search field.
 async function move(key: string) {
 	const list = grid.value!.$el as HTMLElement;
 	const columns = getComputedStyle(list).gridTemplateColumns.split(' ').length;
@@ -60,7 +59,6 @@ async function move(key: string) {
 	else icon.focus();
 }
 
-// Entering or leaving a folder removes the icon that was pressed, so the focus moves to the selected one.
 async function press(item: ShelfItem) {
 	openItem(item);
 	if (isApp(item) || item === 'readme') return;
@@ -94,7 +92,6 @@ defineExpose({ move, openSelected });
 					<label class="group/search flex w-52 cursor-text items-center gap-1.5 rounded-md bg-bg-subtle px-2.5 py-1.5 rim rim-border focus-within:rim-success">
 						<LabIcon name="search" class="size-3.5 shrink-0 text-faint" />
 						<span class="relative flex min-w-0 flex-1 items-center">
-							<!-- The browser's own hairline gets lost in the scaled lab, right against the placeholder. -->
 							<span class="pointer-events-none absolute -left-0.75 hidden h-4 w-0.5 caret-blink rounded-full bg-success-strong group-has-[input:focus:placeholder-shown]/search:block" aria-hidden="true"></span>
 							<input
 								v-model="query"

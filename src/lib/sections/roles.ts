@@ -6,7 +6,6 @@ export const monthIndex = (month: string) => {
 	return year * 12 + monthOfYear - 1;
 };
 
-// Ongoing roles count up to the month the site was built.
 export const buildDate = new Date();
 export const buildMonth = buildDate.toISOString().slice(0, 7);
 

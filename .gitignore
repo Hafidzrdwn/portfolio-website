@@ -1,42 +1,31 @@
-# build output
 dist/
 
-# generated types
 .astro/
 
-# dependencies
 node_modules/
 
-# logs
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-# environment variables (Supabase and Cloudinary keys live here)
 .env
 .env.*
 !.env.example
 .dev.vars*
 
-# local state of the Cloudflare and Supabase tools
 .wrangler/
 supabase/.temp/
 
-# macOS-specific files
 .DS_Store
 
-# jetbrains setting folder
 .idea/
 
-# AI agent instructions and shared memory (local only)
 AGENTS.md
 CLAUDE.md
 GEMINI.md
 contexts/
 
-# Design exports, local reference only
 design/
 
-# promo video, a separate Remotion project, local only
 portfolio-video/

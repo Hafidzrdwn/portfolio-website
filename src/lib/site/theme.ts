@@ -1,12 +1,11 @@
 export const themePreferences = ['light', 'dark', 'system'] as const;
-export type ThemePreference = (typeof themePreferences)[number];
+type ThemePreference = (typeof themePreferences)[number];
 type Theme = 'light' | 'dark';
 
 const storageKey = 'theme';
 const revealMs = 400;
 const fadeMs = 200;
 
-// The circle's area, not its radius, is what reads as progress. Radius = sqrt(area) keeps the sweep even and eases only the last stretch.
 const revealEasing = `linear(${Array.from({ length: 17 }, (_, step) => Math.sqrt(1 - (1 - step / 16) ** 1.5).toFixed(3)).join(', ')})`;
 
 const isPreference = (value: unknown): value is ThemePreference => themePreferences.includes(value as ThemePreference);
@@ -19,7 +18,6 @@ function readPreference(): ThemePreference {
 	return 'light';
 }
 
-// The tab icon and the browser's own bars wear the theme too. Mirrored by the inline script in Layout.astro.
 const barColor = { light: '#ffffff', dark: '#0f0f0f' };
 
 function dressBrowser(page: Document, theme: Theme) {
@@ -45,7 +43,6 @@ export function initTheme() {
 	let origin = { x: innerWidth, y: 0 };
 	let running: ViewTransition | undefined;
 
-	// A new reveal cuts the running one short, so quick clicks always answer at once and the latest choice wins.
 	async function reveal() {
 		const apply = () => {
 			root.dataset.theme = target;
@@ -68,9 +65,7 @@ export function initTheme() {
 				easing: reducedMotion.matches ? 'ease-out' : revealEasing,
 				pseudoElement: '::view-transition-new(root)',
 			});
-		} catch {
-			// The router's own view transition skipped this one, the theme is already applied.
-		}
+		} catch {}
 		await transition.finished.catch(() => {});
 		if (running !== transition) return;
 		running = undefined;

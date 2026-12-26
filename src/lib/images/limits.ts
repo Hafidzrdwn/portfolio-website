@@ -1,5 +1,3 @@
-/** Shared by the browser, which prepares a picture, and by the server function, which checks it again. */
-/** A picture with a file is still only in the browser. A visitor never learns the signature and sees the preview instead. */
 export type StoredImage = { id: string; signature: string; width: number; height: number; preview?: string; file?: Blob };
 
 export const maxBytes = 1.5 * 1024 * 1024;

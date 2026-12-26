@@ -6,7 +6,6 @@ import { pageUrls, type Page } from './pages';
 
 const name = 'Hafidz Ridwan Cahya';
 
-/** Tells search engines who the site is about and how its pages hang together. */
 export function structuredData(page: Page, lang: Lang, site: URL) {
 	const { meta, lab, analytics, messages, resources, community } = useTranslations(lang);
 	const home = pageUrls('')[lang];

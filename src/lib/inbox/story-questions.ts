@@ -3,11 +3,9 @@ import { card, cardsEnd, cardTop, figureScales, green, startStory, storyTime, te
 import { drawPicture, fitPictures, loadPicture } from './story-picture';
 import { cutLines, fitText, wrapText } from './story-text';
 
-/** A picture is only shown for a message without words. */
 export type Question = { alias: string; kind: string; body: string; image?: string; sentAt: string; reply?: string };
 
 export const maxQuestions = 4;
-/** More replies would leave only a line or two for each. */
 export const maxAnswered = 3;
 
 const looks = {
@@ -17,10 +15,8 @@ const looks = {
 const bubble = { indent: 40, side: 26, pad: 18, gap: 16, radius: 28 };
 const bubbleWidth = textWidth - bubble.indent - bubble.side;
 const bubbleFrame = bubble.gap + bubble.pad * 2;
-// The name stands beside a picture, which leaves the picture more height.
 const picture = { widest: 440, least: 140, gap: 32, nameLine: 36 };
 
-/** Several messages as a stack of cards, all in one text size. A reply is a green bubble inside the card of its message. */
 export async function drawQuestions(canvas: HTMLCanvasElement, theme: StoryTheme, figure: HTMLImageElement, questions: Question[]) {
 	const pictures = await Promise.all(questions.map(({ image }) => (image ? loadPicture(image) : undefined)));
 	const shownPictures = pictures.filter((shown) => !!shown);
@@ -34,7 +30,6 @@ export async function drawQuestions(canvas: HTMLCanvasElement, theme: StoryTheme
 			const texts = written.map(({ text, width }) => fitText(context, fonts.body, text, { largest: size, smallest: size }, room, width));
 			const line = texts[0]?.line ?? 0;
 			const fits = line && Math.floor(room / line);
-			// Short texts stay whole, the long ones share what is left.
 			let most = Math.max(...texts.map(({ lines }) => lines.length));
 			const isWhole = texts.reduce((total, { lines }) => total + lines.length, 0) <= fits;
 			if (!isWhole && size > sizes.smallest) continue;
@@ -86,9 +81,7 @@ export async function drawQuestions(canvas: HTMLCanvasElement, theme: StoryTheme
 	}
 	function writeReply(lines: string[], y: number) {
 		const left = textLeft + bubble.indent;
-		// The right side of the bubble stands a little outside the text column, the card has room there.
 		block(left - bubble.side, y, bubbleWidth + bubble.side * 2, bubble.pad * 2 + lines.length * line, green.ground, bubble.radius);
-		// A line has its spare room below the letters, half of it goes above them here.
 		writeLines(lines, left, y + bubble.pad + (line - size) / 2, green.ink);
 	}
 }

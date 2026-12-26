@@ -1,7 +1,6 @@
 import { editorCopy } from './editor';
 import { troubleCopy } from './trouble';
 
-/** Only the owner sees this page, so it exists in Indonesian alone. */
 export const inboxCopy = {
 	title: 'Inbox',
 	tabs: { messages: 'Pesan', resources: 'Resources' },

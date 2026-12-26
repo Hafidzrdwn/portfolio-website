@@ -9,7 +9,6 @@ const t = useTranslations(lang);
 
 const today = new Date();
 const daysShown = 14;
-// The bars are the last two weeks on GitHub, up to the deploy.
 const days = [...activity.years]
 	.reverse()
 	.flatMap((year) => daysOf(year).filter(({ date }) => date <= today))

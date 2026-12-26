@@ -8,7 +8,6 @@ import { pageUrls } from './pages';
 
 const section = (title: string, lines: string[]) => `## ${title}\n\n${lines.join('\n')}`;
 
-/** The whole portfolio as one Markdown text for AI assistants, in the llms.txt format, written from the data the pages use. */
 export function llmsText(site: URL) {
 	const t = useTranslations('en');
 	const month = (value?: string) => (value ? formatMonth(value, 'en') : 'now');

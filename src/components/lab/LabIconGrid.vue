@@ -1,5 +1,4 @@
 <script setup lang="ts">
-// Icons glide to their new place when a filter changes. While the reader types they stay still, so the list keeps up.
 defineProps<{ still: boolean }>();
 </script>
 

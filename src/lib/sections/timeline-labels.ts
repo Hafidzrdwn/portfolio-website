@@ -1,6 +1,5 @@
 const gap = 4;
 
-// Moves a label beside its bar when it does not fit inside: after the bar first, before it when that side is blocked.
 export function fitBarLabels(chart: HTMLElement) {
 	const bars = [...chart.querySelectorAll<HTMLElement>('[data-bar]:not([data-fixed])')];
 	const all = [...chart.querySelectorAll<HTMLElement>('[data-bar]')];

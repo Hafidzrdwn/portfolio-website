@@ -20,7 +20,6 @@ const { text, at } = Astro.props;
 		animation: type 1ms var(--at) backwards;
 	}
 
-	/* The caret stands behind the newest letter, and waits a moment behind the last one. */
 	:global([data-intro]) .char::after {
 		content: '';
 		position: absolute;

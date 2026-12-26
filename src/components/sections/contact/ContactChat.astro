@@ -8,7 +8,6 @@ import ContactComposer from './ContactComposer.astro';
 import WavingFigure from '@/components/ui/WavingFigure.astro';
 
 const t = useTranslations(Astro.currentLocale).contact.chat;
-// Phones show only the opening message.
 const bubbleWidth = (index: number) => (index === 0 ? 'w-59 max-w-full lg:w-75' : `max-lg:hidden ${index === t.messages.length - 1 ? 'w-70' : 'w-75'}`);
 ---
 

@@ -33,7 +33,6 @@ const button = 'self-center rounded-lg px-4 py-2.5 text-14 font-medium text-ink 
 		<p v-else-if="!messages.length" class="text-16 leading-[1.6] text-muted">{{ copy.wall.empty }}</p>
 		<template v-else>
 			<ul class="gap-4 sm:columns-2 lg:columns-3">
-				<!-- Firefox ignores break-inside on the last card and carries its padding into the next column. An inline block never splits. -->
 				<li v-for="message in visible" :key="message.id" class="mb-4 inline-block w-full align-top">
 					<MessagesCard :message="message" :copy="copy" :lang="lang" :locale="locale" :receipt="receipts[message.id]" />
 				</li>

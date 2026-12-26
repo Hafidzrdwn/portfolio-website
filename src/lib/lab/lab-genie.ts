@@ -1,8 +1,6 @@
-// The genie: a copy of the window, cut into strips, is pulled through a funnel into its dock icon. Every strip is a trapezoid that continues the one above, so together they bend.
 export interface Spot {
 	left: number;
 	width: number;
-	// The middle of the icon, seen from the window's top edge.
 	middle: number;
 }
 
@@ -11,7 +9,6 @@ type Span = { top: number; bottom: number };
 
 const stripCount = 12;
 const samples = 24;
-// How far a strip reaches under the next one. A thin overlap shrinks along with the window and lets the desktop shine through as lines.
 const tuck = 6;
 const outMs = 460;
 const inMs = 440;
@@ -20,7 +17,6 @@ const clamp = (value: number) => Math.min(1, Math.max(0, value));
 const mix = (from: number, to: number, share: number) => from + (to - from) * share;
 const smooth = (t: number) => t * t * (3 - 2 * t);
 
-// The lower edge reaches for the icon first, then the rest slides down after it and speeds up on the way.
 function funnelAt(progress: number, { width, height }: Size, spot: Spot) {
 	const reach = smooth(clamp(progress / 0.55));
 	const top = mix(0, spot.middle - 5, clamp((progress - 0.18) / 0.82) ** 1.9);
@@ -32,7 +28,6 @@ function funnelAt(progress: number, { width, height }: Size, spot: Spot) {
 	};
 }
 
-// Maps a width x height box onto a trapezoid with level top and bottom edges.
 function trapezoid({ width, height }: Size, upper: { y: number; left: number; right: number }, lower: typeof upper) {
 	const [wide, narrow] = [upper.right - upper.left, lower.right - lower.left];
 	const ratio = wide / narrow;
@@ -40,13 +35,11 @@ function trapezoid({ width, height }: Size, upper: { y: number; left: number; ri
 	return `matrix3d(${[a, 0, 0, 0, b, d, 0, g, 0, 0, 1, 0, upper.left, upper.y, 0, 1].map((value) => value.toFixed(8)).join()})`;
 }
 
-// Copies what a strip shows. Everything outside it becomes an empty box of the same size, so all strips together cost little more than one window.
 function copyBetween(source: HTMLElement, strip: Span, spans: Map<Element, Span & Size>, scrolled: [HTMLElement, number][]) {
 	const copy = source.cloneNode(false) as HTMLElement;
 	copy.removeAttribute('id');
 	if (source instanceof HTMLInputElement) (copy as HTMLInputElement).value = source.value;
 	if (source.scrollHeight > source.clientHeight) {
-		// A copy that could scroll would get a layer of its own in every strip.
 		copy.style.overflow = 'hidden';
 		if (source.scrollTop) scrolled.push([copy, source.scrollTop]);
 	}
@@ -75,7 +68,6 @@ export function startGenie(element: HTMLElement, spot: Spot, scale: number, show
 		return [child, { top: (box.top - origin) / scale, bottom: (box.bottom - origin) / scale, width: box.width / scale, height: box.height / scale }];
 	}));
 	const scrolled: [HTMLElement, number][] = [];
-	// Whole steps keep the content of neighbouring strips on the same pixels on scaled screens.
 	const edgeAt = (index: number) => Math.round((index * size.height) / stripCount / 4) * 4;
 	const slices = Array.from({ length: stripCount }, (_, index) => ({ top: edgeAt(index), bottom: index === stripCount - 1 ? size.height : edgeAt(index + 1) + tuck }));
 	const funnels = Array.from({ length: samples + 1 }, (_, sample) => funnelAt(sample / samples, size, spot));
@@ -93,7 +85,7 @@ export function startGenie(element: HTMLElement, spot: Spot, scale: number, show
 
 	const strips = slices.map(({ top, bottom }) => {
 		const strip = document.createElement('div');
-		// The mask hides nothing. It makes Firefox draw a strip flat before bending it, otherwise the window's border shows up along every cut.
+		// Hides nothing, but makes Firefox flatten a strip before bending it.
 		strip.style.maskImage = 'linear-gradient(#000, #000)';
 		Object.assign(strip.style, { position: 'absolute', inset: '0 auto auto 0', width: placed.width, height: `${bottom - top}px`, contain: 'strict', transformOrigin: '0 0', willChange: 'transform' });
 		const copy = copyBetween(element, { top, bottom }, spans, scrolled);
@@ -104,7 +96,6 @@ export function startGenie(element: HTMLElement, spot: Spot, scale: number, show
 	});
 	element.offsetParent!.append(layer);
 	for (const [copy, top] of scrolled) copy.scrollTop = top;
-	// Hidden this way it keeps the keyboard focus it may just have been given.
 	element.style.opacity = '0';
 
 	const timing: KeyframeAnimationOptions = { duration: outMs, fill: 'both' };
@@ -124,7 +115,6 @@ export function startGenie(element: HTMLElement, spot: Spot, scale: number, show
 		finish();
 		drop();
 	};
-	// Turning around halfway goes back along the same way.
 	function turn(show: boolean, done: () => void) {
 		finish = done;
 		for (const animation of animations) animation.updatePlaybackRate(show ? -outMs / inMs : 1);

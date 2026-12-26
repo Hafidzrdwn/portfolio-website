@@ -1,9 +1,7 @@
 import { canvasScale } from './lab-window-motion';
 
-// A click may shake a little without counting as a drag.
 const dragFrom = 3;
 
-// Follows a pressed pointer until it lets go, and tells how far it went in lab pixels.
 export function hold(event: PointerEvent, move: (x: number, y: number) => void, release: () => void) {
 	if (event.button !== 0 || !event.isPrimary) return;
 	const grip = event.currentTarget as HTMLElement;

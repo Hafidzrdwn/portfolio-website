@@ -1,4 +1,3 @@
--- Visitors see how often a resource was read and liked, in the list and on its page.
 create or replace function private.shown_resources(lang text) returns json
 language sql stable security definer set search_path = ''
 as $$
@@ -9,7 +8,6 @@ as $$
 	from private.resources where status = 'public' and lang in ('en', 'id')
 $$;
 
--- Null for a resource nobody may read. A person counts once a day, and is part of the number they see.
 create function private.open_resource(slug text, counts boolean) returns json
 language plpgsql security definer set search_path = ''
 as $$
@@ -35,7 +33,6 @@ create function public.open_resource(slug text, counts boolean) returns json
 language sql volatile security invoker set search_path = ''
 as $$ select private.open_resource(slug, counts) $$;
 
--- Only for pages from before this change that are still open.
 create or replace function public.read_resource(slug text, counts boolean) returns int
 language sql volatile security invoker set search_path = ''
 as $$ select (private.open_resource(slug, counts) ->> 'hearts')::int $$;

@@ -11,7 +11,6 @@ const notes = shallowRef<LinkedNote[]>([]);
 const failed = shallowRef(false);
 onMounted(async () => (notes.value = await linkableNotes().catch(() => ((failed.value = true), []))));
 
-// The one in the reply stays in the list, also when it became a draft.
 const listed = computed(() => (resource.value && !notes.value.some(({ id }) => id === resource.value!.id) ? [resource.value, ...notes.value] : notes.value));
 const options = computed(() => [{ value: '', label: props.copy.none }, ...listed.value.map(({ id, titles, status }) => ({ value: id, label: titles.id + props.copy.marks[status] }))]);
 const picked = computed({ get: () => resource.value?.id ?? '', set: (id) => (resource.value = listed.value.find((note) => note.id === id) ?? null) });

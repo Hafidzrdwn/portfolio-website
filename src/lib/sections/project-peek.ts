@@ -1,4 +1,3 @@
-// The peek drifts around a spot in the empty middle of the row instead of sitting under the cursor, so the row stays readable.
 const restX = 0.54;
 const restAbove = 79;
 const drift = { x: 0.15, y: 0.3 };

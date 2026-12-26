@@ -16,7 +16,6 @@ export interface PlaygroundApp {
 	repo?: string;
 }
 
-// Keys are the repository names on GitHub, `made` is the day the repository was created.
 const apps = {
 	'gaspol-suroboyo': { category: 'game', status: 'building', icon: 'motorbike', tile: 'success', made: '2026-12-23', stack: ['Three.js', 'Preact', 'TypeScript'] },
 	coverstamp: { category: 'experiment', status: 'code', icon: 'disc-album', tile: 'ink', made: '2026-12-10', stack: ['Python', 'MediaPipe', 'OpenCV'] },
@@ -50,7 +49,6 @@ const folders = [category('data-ai', 'data-ai/', 'folder-kanban'), category('arc
 
 export const isFolder = (key?: string): key is PlaygroundFolder => folders.some((folder) => folder.key === key);
 
-// The total and the statuses count what lies on the desk, each folder has its own count.
 const onDesk = list.filter((app) => !isFolder(app.category));
 const countStatus = (status: PlaygroundStatus) => onDesk.filter((app) => app.status === status).length;
 
@@ -60,7 +58,6 @@ export const playground = {
 	folders,
 	groups: [...categories, ...folders],
 	statuses: { live: countStatus('live'), building: countStatus('building'), code: countStatus('code') },
-	// Last pushed first, as `ls -t` in the teaser says.
 	recent: ['gaspol-suroboyo', 'coverstamp', 'spk-tools', 'devplay', 'forked-pwa', 'doc2md'],
 	featured: 'spk-tools',
 } as const satisfies { recent: readonly PlaygroundSlug[]; featured: PlaygroundSlug; [key: string]: unknown };

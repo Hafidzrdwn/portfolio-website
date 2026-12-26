@@ -13,7 +13,6 @@ const swatch = { sm: 'size-7 inset-ring-3 not-first:-ml-2', lg: 'size-18 inset-r
 </span>
 
 <style>
-	/* Each circle rolls out from under the one before it. */
 	:global([data-intro]) .swatch {
 		animation: roll-out 520ms cubic-bezier(0.34, 1.4, 0.64, 1) calc(700ms + var(--order) * 110ms) backwards;
 	}

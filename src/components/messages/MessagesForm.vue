@@ -17,7 +17,6 @@ import MessagesSent from './MessagesSent.vue';
 
 const props = defineProps<{ copy: MessagesCopy['form']; editorCopy: EditorCopy; lang: Lang }>();
 
-// Nothing can be sent before the script runs, or the browser would put the message in the address.
 const ready = ref(false);
 const kind = ref<Kind>('hello');
 const blocks = ref<Block[]>([]);
@@ -35,7 +34,6 @@ const closed = computed(() => (room.value.messages === 'open' ? undefined : prop
 const isBlank = computed(() => !text.value && !images.value.length);
 const imageHint = computed(() => (room.value.images === 'open' || closed.value || obstacle.value ? '' : props.editorCopy.problems[room.value.images]));
 
-// Without an answer the form stays open, the database has the last word anyway.
 const lookForRoom = async () => (room.value = await messageRoom().catch(() => room.value));
 
 onBeforeMount(() => ({ kind: kind.value, blocks: blocks.value, images: images.value } = keptDraft()));
@@ -97,7 +95,6 @@ const leave = 'transition-[opacity,translate,scale] duration-200 ease-out motion
 	<div class="relative grid items-center overflow-hidden rounded-sheet corner-glow-tight p-5 outline -outline-offset-1 outline-night-edge **:focus-visible:outline-paper sm:p-7">
 		<form :class="['col-start-1 row-start-1 flex min-w-0 flex-col gap-4', leave, sent && 'opacity-0']" :inert="!!sent" @submit.prevent="send">
 			<h2 class="font-display text-24 leading-tight font-semibold text-paper">{{ copy.title }}</h2>
-			<!-- The card is dark in both themes. -->
 			<div v-if="closed && isBlank && !sent" data-theme="dark"><Notice look="limit" :title="closed.title" :text="closed.text" /></div>
 			<template v-else>
 				<fieldset class="flex flex-wrap gap-1.5">

@@ -1,5 +1,3 @@
-// Draws the strips behind blend-* from the colour tokens in tokens.css. Run `npm run blend` after changing one of them.
-// They are pictures because Firefox scrolls a stretched picture smoothly and a CSS gradient of this size does not.
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
@@ -9,7 +7,6 @@ const greenAt = 0.41;
 const greenShare = 0.05;
 
 const css = await readFile(new URL('../src/styles/tokens.css', import.meta.url), 'utf8');
-// The light value of a token comes first in the file, the dark one second.
 const tokens = (name) => [...css.matchAll(new RegExp(`--pf-${name}: #([0-9a-f]{6})`, 'g'))].map(([, hex]) => [0, 2, 4].map((at) => parseInt(hex.slice(at, at + 2), 16)));
 const mix = (from, to, share) => from.map((value, channel) => value + (to[channel] - value) * share);
 

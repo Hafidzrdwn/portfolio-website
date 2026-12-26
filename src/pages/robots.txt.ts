@@ -1,6 +1,5 @@
 import type { APIRoute } from 'astro';
 
-// Named one by one although * already allows them, so it is clear that assistants may read, quote and learn from the site.
 const assistants = [
 	'GPTBot',
 	'OAI-SearchBot',

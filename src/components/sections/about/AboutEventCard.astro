@@ -15,7 +15,6 @@ const { event, index, open = false } = Astro.props;
 const { viewer } = useTranslations(Astro.currentLocale).about.events;
 const photo = eventPhotos[event.key];
 const flag = open ? '' : undefined;
-// The stacked role has to fit the phone card too.
 const roleSize = event.role.length > 6 ? 'text-52' : 'text-64 lg:text-52';
 const roleEchoes = ['opacity-25', 'opacity-55', 'opacity-100'];
 const fade = 'transition-[opacity,visibility] duration-150 ease-out motion-reduce:transition-none';
@@ -102,7 +101,6 @@ const fade = 'transition-[opacity,visibility] duration-150 ease-out motion-reduc
 </li>
 
 <style>
-	/* Every card is as wide as an open one and shows a part of itself. Opening then only slides finished pictures, where changing widths laid out five cards on each frame. */
 	@media (width >= 64rem) {
 		.card {
 			--place: calc(var(--index) * (var(--closed-width) + 1rem));

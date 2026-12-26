@@ -16,7 +16,6 @@ function add() {
 	const name = typed.value.replace(/^[\s#]+|\s+$/g, '');
 	typed.value = '';
 	if (!name || isFull.value || tags.value.some((tag) => sameTag(tag, name))) return;
-	// An existing tag keeps its spelling, or the public filter would list it twice.
 	tags.value = [...tags.value, props.known.find((tag) => sameTag(tag, name)) ?? name];
 }
 </script>

@@ -1,7 +1,5 @@
--- Resources: notes the owner writes in both languages and shares by link or on the site.
 create table private.resources (
 	id uuid primary key default gen_random_uuid(),
-	-- Given when the resource is shared for the first time. It never changes, or shared links would break.
 	slug text unique,
 	status text not null default 'draft' check (status in ('draft', 'link', 'public')),
 	texts jsonb not null,
@@ -16,11 +14,9 @@ revoke all on private.resources from public, anon, authenticated;
 
 alter table private.images
 	add column resource_id uuid references private.resources on delete set null,
-	-- Taken out of its text, so it can be deleted right away.
 	add column is_dropped boolean not null default false;
 create index images_resource_id on private.images (resource_id) where resource_id is not null;
 
--- A message can be a picture alone.
 alter table private.messages drop constraint messages_body_check, add constraint messages_body_check check (char_length(body) <= 500);
 
 create function private.clean_items(items jsonb, with_links boolean) returns jsonb
@@ -91,7 +87,6 @@ begin
 end
 $$;
 
--- The text of a resource also has subheadings, dividers, code and pictures.
 create function private.clean_note(blocks jsonb) returns jsonb
 language plpgsql immutable set search_path = ''
 as $$
@@ -170,7 +165,6 @@ as $$
 	select coalesce(array_agg(distinct (id #>> '{}')::uuid), '{}') from jsonb_path_query(texts, '$.*.blocks[*] ? (@.kind == "image").id') id
 $$;
 
--- The random end has 50 bits, so a resource shared by link cannot be found by guessing.
 create function private.new_slug(title text) returns text
 language sql volatile set search_path = ''
 as $$
@@ -211,7 +205,6 @@ begin
 end
 $$;
 
--- Without an id a new resource is made.
 create function private.save_resource(resource uuid, texts jsonb, tags text[], status text) returns json
 language plpgsql security definer set search_path = ''
 as $$
@@ -263,7 +256,6 @@ begin
 			where image.id = wanted and image.signature is not null and not image.is_guest and image.message_id is null and (image.resource_id is null or image.resource_id = kept.id)
 		)
 	) then
-		-- Undoes the row that was just made.
 		if resource is null then
 			delete from private.resources stored where stored.id = kept.id;
 		end if;
@@ -376,7 +368,6 @@ declare
 	guest constant text := private.visitor_today();
 	ticket uuid;
 begin
-	-- After the last message of the day a picture could only be left behind.
 	if guest is null or exists (select from private.daily_visitors seen where seen.day = private.today() and seen.visitor = guest and seen.item = 'message:5') then
 		return json_build_object('error', 'limit');
 	end if;
@@ -403,7 +394,6 @@ language plpgsql security definer set search_path = ''
 as $$
 declare
 	daily_limit constant int := 5;
-	-- Keeps a flood from many addresses inside the free plan.
 	site_limit constant int := 200;
 	picked constant smallint := floor(random() * 400);
 	cleaned jsonb;
@@ -456,8 +446,6 @@ begin
 end
 $$;
 
--- A picture is sent together with its text, so one that belongs to nothing after an hour was left behind.
--- A picture of a visitor goes after 30 days, unless the message is shown or saved.
 create or replace function private.expired_images() returns setof uuid
 language sql stable set search_path = ''
 as $$
@@ -522,7 +510,6 @@ create function public.shared_resource(slug text, lang text) returns json
 language sql volatile security invoker set search_path = ''
 as $$ select private.shared_resource(slug, lang) $$;
 
--- The page that still called this one is no longer online.
 drop function public.send_message(text, text, text);
 drop function private.send_message(text, text, text);
 

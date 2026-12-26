@@ -10,7 +10,6 @@ interface Props {
 	title?: string;
 	description?: string;
 	page?: Page | typeof notePath;
-	/** Only for a page that exists in one language, the address decides otherwise. */
 	lang?: Lang;
 }
 
@@ -33,7 +32,7 @@ const { title = meta.title, description = meta.description, page } = Astro.props
 		<Font cssVariable="--font-jetbrains" />
 		<Font cssVariable="--font-caveat" />
 		<script is:inline>
-			// Runs before the first paint so a saved dark theme never flashes light and a saved Indonesian choice opens in Indonesian. The hero sky starts at the right hour, and the hero opening only plays on a full load. Mirrors lib/site/theme.ts, lib/site/lang.ts and lib/site/clock.ts.
+			// Mirrors lib/site/theme.ts, lang.ts and clock.ts.
 			(() => {
 				let pref = 'light';
 				let lang = 'en';
@@ -82,7 +81,6 @@ const { title = meta.title, description = meta.description, page } = Astro.props
 			initAnchorScroll();
 			initLanguage();
 			initLabZoom();
-			// After initLanguage and initLabZoom, so on a swap the nav reads the scroll position they restored.
 			initNav();
 			initDrift();
 			initPhotos();

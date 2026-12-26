@@ -28,7 +28,6 @@ const usedImages = computed(() => imageIds(draft.value.texts));
 async function back(event: MouseEvent) {
 	if (!isPlainClick(event)) return;
 	event.preventDefault();
-	// The list would still show the old title.
 	await saveDraft();
 	navigate(listPath);
 }

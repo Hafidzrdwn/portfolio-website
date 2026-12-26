@@ -1,6 +1,5 @@
 const doneMs = 1600;
 
-// The clipboard API is missing outside https, such as on a phone that opens the dev server by its IP.
 function copyFromField(text: string) {
 	const field = Object.assign(document.createElement('textarea'), { value: text, readOnly: true });
 	field.style.cssText = 'position: fixed; top: 0; opacity: 0; font-size: 16px';
@@ -18,7 +17,6 @@ export async function copyText(text: string): Promise<boolean> {
 }
 
 async function copyFrom(button: HTMLElement) {
-	// A button without a text of its own copies the code in its box.
 	const text = button.dataset.copy || button.closest('[data-copy-box]')?.querySelector('code')?.textContent;
 	if (!text || !(await copyText(text))) return;
 	button.focus({ preventScroll: true });
@@ -31,7 +29,6 @@ async function copyFrom(button: HTMLElement) {
 	}, doneMs);
 }
 
-/** Every button with data-copy copies, and shows for a moment that it did. */
 export function initCopy() {
 	document.addEventListener('click', ({ target }) => {
 		const button = (target as Element).closest<HTMLElement>('[data-copy]');

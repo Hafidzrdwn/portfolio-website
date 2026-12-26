@@ -7,7 +7,6 @@ interface MenuParts {
 	open: Ref<boolean>;
 }
 
-// Focus, keys and outside clicks of a button that opens a menu.
 export function useMenu({ root, trigger, list, open }: MenuParts) {
 	const entries = () => [...list.value!.querySelectorAll<HTMLElement>('[role^="menuitem"]')];
 

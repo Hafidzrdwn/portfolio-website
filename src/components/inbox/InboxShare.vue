@@ -21,7 +21,6 @@ const themes = (Object.keys(props.copy.themes) as StoryTheme[]).map((value) => (
 const figure = new Image();
 figure.src = props.figure;
 
-// Made ahead of the tap: a browser only opens the share sheet right after one.
 let file: Promise<File>;
 async function makeFile() {
 	await props.draw(canvas.value!, theme.value, figure);
@@ -33,7 +32,6 @@ const redraw = () => (file = makeFile());
 onMounted(() => {
 	dialog.value!.showModal();
 	setScrollLocked(true);
-	// A computer can have a share menu too, but Instagram is not in it.
 	opensApps.value = matchMedia('(pointer: coarse)').matches && !!navigator.canShare?.({ files: [new File([], props.fileName, { type })] });
 	redraw();
 });
@@ -46,7 +44,6 @@ async function share() {
 		await navigator.share({ files: [await file] });
 		emit('shared');
 	} catch (error) {
-		// Closing the share sheet is no failure.
 		if ((error as Error).name !== 'AbortError') return void (status.value = props.copy.shareFailed);
 	}
 	status.value = (await copying) ? props.copy.shared : props.copy.copyFailed;
@@ -76,7 +73,6 @@ async function copyLink() {
 		<div class="flex flex-col gap-5 p-5 sm:flex-row sm:gap-7 sm:p-6">
 			<canvas ref="canvas" v-bind="storySize" role="img" :aria-label="copy.preview" class="mx-auto h-[min(42dvh,26rem)] rounded-xl bg-bg-muted sm:h-auto sm:max-h-[calc(100dvh-5rem)] sm:w-64 sm:self-start"></canvas>
 			<div class="flex flex-1 flex-col gap-4">
-				<!-- Takes the focus, or a phone would open its keyboard for the first text field. -->
 				<h2 tabindex="-1" autofocus class="font-display text-24 leading-tight font-semibold text-ink-strong outline-none max-sm:sr-only">{{ title }}</h2>
 				<slot />
 				<ChoiceChips v-model="theme" name="story-theme" :label="copy.themeLabel" :options="themes" />

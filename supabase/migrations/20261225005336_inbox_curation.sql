@@ -1,4 +1,3 @@
--- The owner can keep a message for later and sees which ones went to a story already. Both stay out of shown_messages(), visitors never learn them.
 alter table private.messages
 	add column saved_at timestamptz,
 	add column shared_at timestamptz,

@@ -8,7 +8,6 @@ const turns = ref(0);
 let last = -1;
 
 function roll() {
-	// Steps past the last idea by at least one, so the same one never comes twice in a row.
 	last = (last + 1 + Math.floor(Math.random() * (props.ideas.length - 1))) % props.ideas.length;
 	turns.value++;
 	emit('roll', props.ideas[last]);

@@ -8,7 +8,6 @@ export interface LabAppText {
 	features: string[];
 }
 
-// Written from each repository's README and code.
 export const labAppTexts: Record<Lang, Record<PlaygroundSlug, LabAppText>> = {
 	en: {
 		...folderAppTexts.en,

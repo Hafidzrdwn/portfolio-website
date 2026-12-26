@@ -7,7 +7,6 @@ const titleSizes = { largest: 80, smallest: 48 };
 const field = { gap: 48, height: 124, inset: 14, button: 190 };
 const top = cardTop();
 
-/** Invites to /messages. The space between the arrow and the address is for the link sticker of Instagram. */
 export async function drawInvite(canvas: HTMLCanvasElement, theme: StoryTheme, figure: HTMLImageElement, text: string) {
 	const { image } = inboxCopy;
 	const { context, colors, fonts, write, block, wave, pointToLink } = await startStory(canvas, theme, figure, image.orOpen);

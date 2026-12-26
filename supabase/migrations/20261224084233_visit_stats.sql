@@ -1,4 +1,3 @@
--- What the analytics page shows: how often, never who. The browser can only call the public functions, never the tables.
 create table private.daily_counts (
 	day date not null,
 	kind text not null,
@@ -9,7 +8,6 @@ create table private.daily_counts (
 alter table private.daily_counts enable row level security;
 revoke all on private.daily_counts from public, anon, authenticated;
 
--- One person now counts once a day for each thing they do, not only for their visit.
 alter table private.daily_visitors add column item text not null default 'visit';
 alter table private.daily_visitors drop constraint daily_visitors_pkey, add primary key (day, visitor, item);
 
@@ -30,7 +28,6 @@ as $$
 	end
 $$;
 
--- Most browsers also name Chrome and Safari, so those two come last.
 create function private.browser_of(agent text) returns text
 language sql immutable set search_path = ''
 as $$
@@ -45,20 +42,17 @@ as $$
 	end
 $$;
 
--- A hash that only means something today, or nothing for bots and calls that skip Cloudflare.
 create function private.visitor_today() returns text
 language plpgsql volatile set search_path = ''
 as $$
 declare
 	today date := private.today();
-	-- Set by Cloudflare in front of the API, a visitor cannot choose it.
 	address inet := private.request_header('cf-connecting-ip')::inet;
 	agent text := coalesce(private.request_header('user-agent'), 'bot');
 begin
 	if address is null or agent ~* 'bot|crawl|spider|slurp|preview|headless|lighthouse|facebookexternalhit' then
 		return null;
 	end if;
-	-- One home gets a whole IPv6 /64.
 	if family(address) = 6 then
 		address := network(set_masklen(address, 64));
 	end if;
@@ -90,7 +84,6 @@ $$;
 drop function public.record_visit();
 drop function private.record_visit();
 
--- Every name is checked against a fixed list, so a made-up call can never fill the table with its own words.
 create function private.record_visit(page text, lang text, source text) returns integer
 language plpgsql security definer set search_path = ''
 as $$
@@ -139,7 +132,6 @@ begin
 end
 $$;
 
--- span is week, month or year. A year is twelve calendar months, one bar each, the others get one bar per day.
 create function private.visit_stats(span text) returns json
 language sql stable security definer set search_path = ''
 as $$

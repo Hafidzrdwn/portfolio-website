@@ -18,7 +18,6 @@ const gutters = computed(() => [
 function resize(part: keyof Split, size: number, inside: Element) {
 	const height = Math.min(frame.tallest, inside.closest('main')!.clientHeight - frame.aroundHeight);
 	if (part === 'column') split.column = clamp(size, smallest.finder.width, frame.width - gap.column - smallest.app.width);
-	// The terminal never takes more than the 60% that lab-tiles gives it.
 	else split.terminal = clamp(size, smallest.terminal.height, Math.min(height * 0.6, height - gap.row - smallest.finder.height));
 }
 

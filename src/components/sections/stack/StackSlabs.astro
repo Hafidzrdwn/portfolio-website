@@ -10,7 +10,6 @@ interface Props {
 const { fallMs, fallGapMs } = Astro.props;
 const { categories } = useTranslations(Astro.currentLocale).stack;
 
-// Drawn bottom up, so each slab slides out from under the one above it.
 const slabs = stack
 	.map(({ category, tools }, index) => ({ key: `layer-${index}`, label: `${categories[category].toLowerCase()} · ${tools.length}`, top: 14 + index * 21, delay: index * fallGapMs }))
 	.reverse();

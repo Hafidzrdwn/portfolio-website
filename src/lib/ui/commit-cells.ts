@@ -1,6 +1,5 @@
-// Noise, falloff and colours of the footer's commit cells, ported from the design's commit-type shader.
 export type Point = { x: number; y: number };
-export type Cell = Point & { rarity: number; level: number; grain: number; heat: number };
+type Cell = Point & { rarity: number; level: number; grain: number; heat: number };
 
 export const shades = 24;
 
@@ -14,7 +13,6 @@ export const near = (from: number, to: number, distance: number) => {
 };
 const levelFrom = (noise: number) => noise * 0.75 + 0.25;
 
-// Kept per band width, so a language switch shows the pattern the reader was looking at.
 const grids = new Map<number, Cell[]>();
 
 export function cellsOf(width: number, height: number, step: number) {

@@ -3,7 +3,6 @@ const closeShare = 0.35;
 const flickSpeed = 0.5;
 const closeMs = { min: 120, max: 300 };
 
-// Pulls a bottom sheet down with the finger. The handle always pulls, the scrolling body only from its top.
 export function initSheetDrag(sheet: HTMLDialogElement, handle: HTMLElement, body: HTMLElement) {
 	let start: { x: number; y: number } | undefined;
 	let grabbedAt = 0;
@@ -35,12 +34,10 @@ export function initSheetDrag(sheet: HTMLDialogElement, handle: HTMLElement, bod
 			const { clientX, clientY } = event.touches[0];
 			const [dx, dy] = [clientX - start.x, clientY - start.y];
 			if (!dragging()) {
-				// Safari lets go of a pull only when its very first move is claimed.
+				// Safari lets go of a pull unless its very first move is claimed.
 				if (dy > 0 && dy >= Math.abs(dx)) event.preventDefault();
 				if (Math.hypot(dx, dy) < slop) return;
-				// Sideways or upwards belongs to the content.
 				if (dy < Math.abs(dx)) return (start = undefined);
-				// A sheet still sliding is caught where it is.
 				const offset = parseFloat(getComputedStyle(sheet).translate.split(' ')[1] ?? '0');
 				grabbedAt = offset - dy;
 				last = { y: clientY, time: event.timeStamp };
@@ -59,7 +56,6 @@ export function initSheetDrag(sheet: HTMLDialogElement, handle: HTMLElement, bod
 	const release = (event: TouchEvent) => {
 		start = undefined;
 		if (!dragging()) return;
-		// A finger that rested before lifting is not a flick.
 		if (event.timeStamp - last.time > 80) speed = 0;
 		const closing = event.type === 'touchend' && speed > -flickSpeed && (pulled > sheet.offsetHeight * closeShare || speed > flickSpeed);
 		delete sheet.dataset.dragging;

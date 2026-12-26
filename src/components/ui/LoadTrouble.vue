@@ -5,7 +5,6 @@ import type { Trouble } from '@/lib/supabase';
 import ActionButton from './ActionButton.vue';
 import Notice from './Notice.vue';
 
-/** Stands where something could not be loaded, and loads it by itself when the connection is back. */
 defineProps<{ title: string; trouble: Trouble; copy: TroubleCopy }>();
 const emit = defineEmits<{ retry: [] }>();
 

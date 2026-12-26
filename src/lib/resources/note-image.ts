@@ -4,7 +4,6 @@ import { noteLook } from './note-look';
 
 const make = <Made extends HTMLElement>(tag: string, props: Partial<Made>): Made => Object.assign(document.createElement(tag) as Made, props);
 
-/** An image in the editor, with a field for its caption and a button that takes it out. */
 export const noteImage =
 	(imageOf: (id: string) => StoredImage | undefined, copy: { caption: string; image: string; remove: string }): NodeViewConstructor =>
 	(node, view, getPos) => {

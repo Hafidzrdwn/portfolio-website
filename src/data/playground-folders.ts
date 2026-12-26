@@ -1,6 +1,5 @@
 import type { PlaygroundApp } from './playground';
 
-// These wait in a folder of the lab instead of on its desk. `repo` is there when the name on GitHub is too long to show.
 export const folderApps = {
 	'judol-classifier': { category: 'data-ai', status: 'live', icon: 'shield-ban', tile: 'success', made: '2026-12-11', stack: ['Python', 'scikit-learn', 'Streamlit'], site: 'dm-classification-judol.streamlit.app', repo: 'dm-classification-judol' },
 	'absa-mbg': { category: 'data-ai', status: 'building', icon: 'utensils', tile: 'ink', made: '2026-06-28', stack: ['Python', 'YouTube API'] },

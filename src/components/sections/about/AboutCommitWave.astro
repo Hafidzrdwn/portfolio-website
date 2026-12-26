@@ -10,7 +10,6 @@ const { step, cell, x, y } = Astro.props;
 const tile = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${step}' height='${step}'><rect width='${cell}' height='${cell}' rx='2'/></svg>`)}")`;
 ---
 
-<!-- One band of light passes behind a mask of the cells, which costs far less than lighting hundreds of cells one by one. -->
 <div class="wave absolute inset-0 overflow-hidden" style={`mask: ${tile} ${x}px ${y}px / ${step}px ${step}px`} aria-hidden="true">
 	<div class="band absolute inset-0"></div>
 </div>

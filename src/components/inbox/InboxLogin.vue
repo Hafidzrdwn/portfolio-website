@@ -14,7 +14,6 @@ async function leave() {
 	leaving.value = await login();
 	if (!leaving.value) problem.value = props.copy.insecure;
 }
-// The back button can bring this page back exactly as it was left.
 addEventListener('pageshow', () => (leaving.value = false));
 </script>
 

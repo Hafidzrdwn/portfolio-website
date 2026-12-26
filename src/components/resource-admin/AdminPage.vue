@@ -12,14 +12,12 @@ import AdminNote from './AdminNote.vue';
 defineProps<{ copy: AdminCopy; figure: string }>();
 
 const isShared = takeShared();
-/** The address says what is open, so a refresh and the back button keep the place. */
 const id = new URLSearchParams(location.search).get('note');
 const { data, refusal, loginRefused, loading, load, leave } = useOwner<NotesPage>(
 	async () => {
 		const [page, note] = await Promise.all([notesPage(), id && id !== 'new' ? ownedNote(id) : null]);
 		return { ...page, note };
 	},
-	// An open resource always starts from the database, or old text could be saved over newer text.
 	{ keepAs: id ? undefined : 'resources', isLive: !id },
 );
 </script>

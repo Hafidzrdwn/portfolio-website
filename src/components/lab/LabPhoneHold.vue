@@ -11,7 +11,6 @@ const width = 176;
 const height = 92;
 const margin = 14;
 
-// Below the icon, or above it when the dock is in the way.
 const place = computed(() => {
 	const center = props.from.left + props.from.width / 2;
 	const left = Math.min(innerWidth - width - margin, Math.max(margin, center - width / 2));

@@ -1,6 +1,5 @@
 import { cellsOf, distanceToSegment, near, readShades, reroll, shades, type Point } from './commit-cells';
 
-// The footer wordmark is a year of commits: it fills once from the left, a "today" column passes every few seconds and leaves a new random pattern behind, and the pointer paints cells. Mirrors the design's commit-type shader.
 export type CommitBand = {
 	width: number;
 	height: number;
@@ -19,7 +18,6 @@ const fadeMs = 600;
 const trail = 0.4;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-// The fill plays once per visit, not again after a language switch.
 let filled = false;
 
 const easeInOut = (t: number) => (1 - Math.cos(Math.PI * t)) / 2;
@@ -149,6 +147,5 @@ export function initCommitBand() {
 		unmounts = [...document.querySelectorAll<HTMLElement>('[data-commit-band]')].map(mount);
 	};
 	connect();
-	// Before the swap is shown, so the band never blinks empty.
 	document.addEventListener('astro:after-swap', connect);
 }

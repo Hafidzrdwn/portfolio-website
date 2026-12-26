@@ -2,7 +2,6 @@ import { base64Url } from '../base64-url';
 import type { DatabaseEnv } from '../supabase-edge';
 import { maxSide, type StoredImage } from './limits';
 
-/** Only for the functions in functions/api. The values are encrypted variables of Cloudflare and never reach a page. */
 export type Env = DatabaseEnv & Record<'CLOUDINARY_CLOUD_NAME' | 'CLOUDINARY_API_KEY' | 'CLOUDINARY_API_SECRET', string | undefined>;
 
 const encoder = new TextEncoder();
@@ -13,18 +12,16 @@ const publicId = (id: string) => `portfolio-${id}`;
 
 export const isSetUp = (env: Env) => !!(env.CLOUDINARY_CLOUD_NAME && env.CLOUDINARY_API_KEY && env.CLOUDINARY_API_SECRET && env.PUBLIC_SUPABASE_URL && env.PUBLIC_SUPABASE_PUBLISHABLE_KEY);
 
-/** Proves that an address was made here, so a guessed one is refused without asking Cloudinary. */
 export async function signatureOf(env: Env, id: string) {
 	const key = await crypto.subtle.importKey('raw', encoder.encode(env.CLOUDINARY_API_SECRET), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
 	return base64Url(new Uint8Array(await crypto.subtle.sign('HMAC', key, encoder.encode(`image:${id}`)))).slice(0, 22);
 }
 
-export async function signUpload(params: Record<string, string>, secret: string) {
+async function signUpload(params: Record<string, string>, secret: string) {
 	const sorted = Object.keys(params).sort().map((name) => `${name}=${params[name]}`);
 	return hex(await sha1(sorted.join('&') + secret));
 }
 
-/** Cloudinary draws the picture anew as WebP, so nothing hidden in the file survives. Nobody can open it without a signed address. */
 export async function storeImage(env: Env, id: string, file: Uint8Array<ArrayBuffer>): Promise<StoredImage | undefined> {
 	const params = {
 		allowed_formats: 'webp',
@@ -54,7 +51,6 @@ export async function loadImage(env: Env, id: string, small: boolean) {
 
 const adminLogin = (env: Env) => ({ Authorization: `Basic ${btoa(`${env.CLOUDINARY_API_KEY}:${env.CLOUDINARY_API_SECRET}`)}` });
 
-/** Storage, traffic and changes together, as Cloudinary counts them for the free plan. A clean-up can push the count below zero. */
 export async function readCredits(env: Env) {
 	const response = await fetch(`https://api.cloudinary.com/v1_1/${env.CLOUDINARY_CLOUD_NAME}/usage`, { headers: adminLogin(env), signal: timeout() }).catch(() => undefined);
 	if (!response?.ok) return;

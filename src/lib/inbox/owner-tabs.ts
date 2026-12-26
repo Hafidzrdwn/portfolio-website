@@ -11,7 +11,6 @@ const tabs = [
 	{ name: 'resources', read: notesPage },
 ] as const;
 
-/** Loads the tabs that were not open yet, so the first switch is ready too. When it fails, the tab loads by itself. */
 export function warmTabs() {
 	for (const { name, read } of tabs) {
 		if (isKept(name)) continue;

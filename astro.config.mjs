@@ -5,20 +5,17 @@ import vue from '@astrojs/vue';
 import icon from 'astro-icon';
 import { csp } from './scripts/csp.js';
 
-// Astro's own fallbacks look up local("Arial"), which blocks the first layout on Windows and finds nothing on Android.
 const google = { provider: fontProviders.google(), optimizedFallbacks: false };
 
 export default defineConfig({
   site: 'https://hafidzrdwn.dev',
   prefetch: true,
-  // The page can paint as soon as it arrives, without a second trip for its styles.
   build: { inlineStylesheets: 'always' },
   server: { host: true },
   i18n: {
     defaultLocale: 'en',
     locales: ['en', 'id'],
   },
-  // A range is one variable file. Separate weights would download that same file once per weight.
   fonts: [
     { ...google, name: 'Geist', cssVariable: '--font-geist', weights: ['600 700'], styles: ['normal'], fallbacks: ['Arial', 'sans-serif'] },
     { ...google, name: 'Inter', cssVariable: '--font-inter', weights: ['400 700'], styles: ['normal'], fallbacks: ['Arial', 'sans-serif'] },

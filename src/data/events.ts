@@ -7,13 +7,9 @@ import workshop2025 from '@/assets/events/workshop-2025.webp';
 import workshop2026 from '@/assets/events/workshop-2026.webp';
 
 interface EventPhoto {
-	/** Always 3:2, as the viewer shows it. */
 	src: ImageMetadata;
-	/** Upright version for the card, when the wide one loses people there. */
 	card?: ImageMetadata;
-	/** object-position of the photo in an open card. */
 	position: string;
-	/** Slice of that crop a closed card shows, from 0 (left edge) to 1 (right edge). */
 	peek: number;
 }
 

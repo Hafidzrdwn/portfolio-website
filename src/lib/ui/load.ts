@@ -1,7 +1,6 @@
 import { ref, shallowRef } from 'vue';
 import { RequestError, type Trouble } from '@/lib/supabase';
 
-/** Something a page asks for, or why it did not come. */
 export function useLoad<T>(read: () => Promise<T>) {
 	const data = shallowRef<T>();
 	const trouble = ref<Trouble>();

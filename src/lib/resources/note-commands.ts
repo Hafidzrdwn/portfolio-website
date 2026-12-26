@@ -25,7 +25,6 @@ export const insert = (node: Node): Command => (state, dispatch) => {
 
 export const noteTools: Record<Exclude<NoteTool, 'link' | 'image'>, Command> = { ...tools, heading: toggleBlock(nodes.heading), code: toggleBlock(nodes.code), divider: insert(nodes.divider.create()) };
 
-/** The selection, or the whole link when the cursor stands in one. */
 function linkRange({ selection: { empty, from, to, $from } }: EditorState) {
 	const mark = marks.link.isInSet($from.marks());
 	if (!empty || !mark) return { from, to, address: '' };
@@ -38,7 +37,6 @@ function linkRange({ selection: { empty, from, to, $from } }: EditorState) {
 }
 export const addressAt = (state: EditorState) => linkRange(state).address;
 
-/** Links the selected words. Without a selection the address itself becomes the text. */
 export const setLink = (href: string): Command => (state, dispatch) => {
 	if (!state.selection.$from.parent.type.allowsMarkType(marks.link)) return false;
 	const { from, to } = linkRange(state);
@@ -58,7 +56,6 @@ export const removeLink: Command = (state, dispatch) => {
 	return true;
 };
 
-/** Pasting nothing but an address links the selected words. */
 export const linkOfPaste = (event: ClipboardEvent) => {
 	const pasted = event.clipboardData?.getData('text/plain').trim() ?? '';
 	return /^https:\/\/\S+$/.test(pasted) ? safeLink(pasted) : undefined;

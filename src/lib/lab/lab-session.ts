@@ -22,7 +22,6 @@ export function randomApp(apps: LabApp[], except: LabApp) {
 	return others[Math.floor(Math.random() * others.length)];
 }
 
-// lib/site/theme.ts and lib/site/lang.ts listen for this event from the element that carries the matching data-select.
 export function pick(name: 'theme' | 'language', value: string, href?: string) {
 	document.querySelector(`[data-lab-canvas] [data-select="${name}"]`)?.dispatchEvent(new CustomEvent('select-change', { bubbles: true, detail: { value, href } }));
 }
@@ -36,7 +35,6 @@ function createSession({ apps, copy, languages, lang }: LabProps) {
 	function show(app: LabApp) {
 		opened.value = app;
 		selected.value = app.slug;
-		// The folder opens for a project that sits inside it.
 		if (!shelf.filtered.value && !shelf.shown.value.includes(app)) {
 			if (isFolder(app.category)) shelf.category.value = app.category;
 			else shelf.expanded.value = true;
@@ -99,9 +97,8 @@ function createSession({ apps, copy, languages, lang }: LabProps) {
 	return { apps, copy, shelf, desk, shell, opened, selected, openApp, openItem, showCategory, focusSearch, focusTerminal };
 }
 
-export type LabSession = ReturnType<typeof createSession>;
+type LabSession = ReturnType<typeof createSession>;
 
-// A language switch loads the other page, so the desk is handed over and the reader keeps their windows.
 let kept: { lang: string; slug: PlaygroundSlug; mode: DeskMode; split: Split; windows: Desk['windows'] } | undefined;
 
 function keepAcrossLanguages({ apps, lang }: LabProps, { opened, selected, desk }: LabSession) {
@@ -112,7 +109,6 @@ function keepAcrossLanguages({ apps, lang }: LabProps, { opened, selected, desk 
 			selected.value = kept.slug;
 			desk.mode.value = kept.mode;
 			Object.assign(desk.split, kept.split);
-			// Written into the existing windows, since each LabWindow holds on to its own.
 			for (const [id, state] of Object.entries(kept.windows)) Object.assign(desk.windows[id as WindowId], state);
 		}
 		kept = undefined;

@@ -33,7 +33,6 @@ const pickedIds = ref<string[]>([]);
 const sharingPicked = ref(false);
 const news = ref('');
 
-// Sorted only when messages arrive or the sorting changes, so an open message stays in place when its reply is saved.
 const order = shallowRef<string[]>([]);
 const arrange = () => (order.value = orderOf(messages.value ?? [], sort.value));
 const { messages, refusal, loginRefused, loading, load, change, remove, read, save, shared, leave } = useInbox(arrange);
@@ -43,7 +42,6 @@ watch([filter, sort], () => (count.value = step));
 
 const byId = computed(() => new Map(messages.value?.map((message) => [message.id, message])));
 const find = (ids: string[]) => ids.flatMap((id) => byId.value.get(id) ?? []);
-// The open message stays, even when reading it takes it out of the chosen view.
 const listed = computed(() => find(order.value).filter((message) => message.id === openId.value || matches(message, filter)));
 const picked = computed(() => find(pickedIds.value));
 

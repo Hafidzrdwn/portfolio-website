@@ -2,7 +2,6 @@ import type { Lang } from '@/i18n';
 import type { NoteText, NoteTexts } from './owner-resources';
 import type { NoteBlock } from './resources';
 
-/** What is being written, before the database has it. */
 export type Draft = { texts: NoteTexts; tags: string[] };
 
 const emptyText = (): NoteText => ({ title: '', summary: '', blocks: [] });
@@ -23,7 +22,6 @@ const lengthOf = (block: NoteBlock) => {
 export const noteLength = (blocks: NoteBlock[]) => blocks.reduce((sum, block) => sum + lengthOf(block), 0);
 
 export const imageIds = (texts: NoteTexts) => [...new Set(Object.values(texts).flatMap(({ blocks }) => blocks.flatMap((block) => (block.kind === 'image' ? [block.id] : []))))];
-/** Gives every image another id, or takes it out when there is none. */
 export function withImages(draft: Draft, idOf: (id: string) => string | undefined): Draft {
 	const changed = copyOf(draft);
 	for (const text of Object.values(changed.texts)) {

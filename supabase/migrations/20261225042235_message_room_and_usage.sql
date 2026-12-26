@@ -1,5 +1,3 @@
--- What a visitor has left today, asked before the writing starts. Nothing is used up by asking.
--- The numbers are those of send_message and request_guest_image.
 create function private.message_room() returns json
 language plpgsql security definer set search_path = ''
 as $$
@@ -26,7 +24,6 @@ begin
 end
 $$;
 
--- What the site uses of the free plans, for the owner. The size counts every database of the project, as the dashboard does.
 create function private.usage_report() returns json
 language plpgsql stable security definer set search_path = ''
 as $$

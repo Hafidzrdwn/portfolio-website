@@ -7,7 +7,6 @@ defineEmits<{ use: [tool: Tool] }>();
 
 <template>
 	<div role="group" :aria-label="label" class="flex flex-wrap border-b border-border p-1">
-		<!-- Pressing a button must not take the cursor out of the text, or a phone closes its keyboard. -->
 		<button
 			v-for="tool in tools"
 			:key="tool"

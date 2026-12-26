@@ -12,7 +12,6 @@ const statusTone: Record<PlaygroundStatus, string> = {
 	archived: 'text-night-muted',
 };
 const typeMs = 420;
-// The command runs for a moment before it prints, then the lines come in quickly one by one.
 const firstLineMs = typeMs + 160;
 const lineGapMs = 55;
 const lineDelay = (line: number) => `--delay: ${firstLineMs + line * lineGapMs}ms`;
@@ -63,7 +62,6 @@ const lights = ['bg-window-close', 'bg-window-min', 'bg-window-max'];
 		opacity: 0;
 	}
 
-	/* A terminal prints a line at once, so it appears without fading. */
 	[data-reveal-state='in'] .printed {
 		transition: opacity 0s var(--delay);
 	}

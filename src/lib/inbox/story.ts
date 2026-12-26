@@ -13,7 +13,6 @@ const replyHead = 52;
 const replyPad = 34;
 const replyFrame = replyGap + replyHead + replyPad * 2;
 const partGap = 24;
-// The size of the message depends on the message alone, a long reply never shrinks it.
 const messageSizes = { largest: 44, smallest: 36 };
 const messageHeight = 230;
 const linesWithReply = { alone: 6, withPicture: 2 };
@@ -98,7 +97,6 @@ export async function drawStory(canvas: HTMLCanvasElement, theme: StoryTheme, fi
 		block(textLeft, y, textWidth, resource.height, green.field, resource.pad);
 		write(copy.resource, textLeft + resource.pad, y + 20, fonts.body(22), green.muted);
 		context.font = fonts.label(30);
-		// A title is one line here, cut where the card ends.
 		const [line] = context.measureText(title).width > width ? cutLines(context, [title, ''], 1, width) : [title];
 		write(line, textLeft + resource.pad, y + 50, fonts.label(30), green.ink);
 	}

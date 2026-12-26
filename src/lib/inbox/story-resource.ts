@@ -1,8 +1,8 @@
 import { card, cardTop, figureScales, startStory, tapEnd, textLeft, textWidth, timeSize, type StoryTheme } from './story-canvas';
 import { cutLines, fitText, fitTitle, wrapText } from './story-text';
 
-export type ResourceStory = { title: string; summary: string; tags: string[]; day: string; address: string };
-export type ResourceStoryCopy = { from: string; tap: string; more: string };
+type ResourceStory = { title: string; summary: string; tags: string[]; day: string; address: string };
+type ResourceStoryCopy = { from: string; tap: string; more: string };
 
 const head = 62;
 const titleSizes = { largest: 76, smallest: 48 };
@@ -13,7 +13,6 @@ const tagSize = 28;
 const tagLine = 40;
 const tagGap = 30;
 
-/** Shares one resource. The space between the arrow and the address is for the link sticker of Instagram. */
 export async function drawResource(canvas: HTMLCanvasElement, theme: StoryTheme, figure: HTMLImageElement, { title, summary, tags, day, address }: ResourceStory, copy: ResourceStoryCopy) {
 	const { context, colors, fonts, write, block, wave, pointToLink } = await startStory(canvas, theme, figure, copy.more, address);
 	const heading = fitTitle(context, fonts.title, title, titleSizes, titleHeight);

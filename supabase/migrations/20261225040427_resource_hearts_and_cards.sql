@@ -1,9 +1,7 @@
--- Hearts and reads of a resource, and a resource as a card in a reply.
 alter table private.resources
 	add column hearts int not null default 0,
 	add column reads int not null default 0;
 
--- A receipt belongs to a message or to a resource.
 alter table private.hearts
 	alter column message_id drop not null,
 	add column resource_id uuid references private.resources on delete cascade,
@@ -13,7 +11,6 @@ create index hearts_resource_id on private.hearts (resource_id) where resource_i
 alter table private.messages add column reply_resource_id uuid references private.resources on delete set null;
 create index messages_reply_resource_id on private.messages (reply_resource_id) where reply_resource_id is not null;
 
--- Answers the hearts, or null for a resource nobody may read. A person counts once a day.
 create function private.read_resource(slug text, counts boolean) returns int
 language plpgsql security definer set search_path = ''
 as $$
@@ -34,7 +31,6 @@ begin
 end
 $$;
 
--- As for a message: one heart per person per day, and a receipt that can take it back.
 create function private.give_resource_heart(slug text) returns uuid
 language plpgsql security definer set search_path = ''
 as $$
@@ -87,7 +83,6 @@ begin
 end
 $$;
 
--- A draft is only known to the owner, so the card of a resource that went back to one is not shown.
 create function private.reply_resource(resource uuid, for_owner boolean) returns json
 language sql stable set search_path = ''
 as $$
@@ -123,7 +118,6 @@ as $$
 	from (select * from private.messages where shown_at is not null order by shown_at desc limit 60) latest
 $$;
 
--- The resource can be left out, as the page did before it had cards.
 drop function public.save_reply(uuid, jsonb, jsonb, boolean);
 drop function private.save_reply(uuid, jsonb, jsonb, boolean);
 create function private.save_reply(message uuid, blocks jsonb, pictures jsonb, shown boolean, resource uuid) returns boolean

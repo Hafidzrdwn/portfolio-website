@@ -2,7 +2,6 @@
 import { icons } from '@iconify-json/lucide';
 import { playground, playgroundApps } from '@/data/playground';
 
-// The Vue islands draw their icons from this sheet, see LabIcon.vue.
 const names = new Set([
 	...Object.values(playgroundApps).map(({ icon }) => icon),
 	...playground.groups.map(({ icon }) => icon),

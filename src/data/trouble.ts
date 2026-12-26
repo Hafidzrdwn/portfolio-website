@@ -1,6 +1,5 @@
 import type { Trouble } from '@/lib/supabase';
 
-/** What went wrong and what helps, for every part of the site that loads or sends something. */
 type TroubleCopy = Record<Trouble | 'retry' | 'image', string>;
 
 const id: TroubleCopy = {

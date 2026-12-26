@@ -4,7 +4,6 @@ import { isPlainClick, lazySections, renderNow } from './scroll';
 import { captureScrollAnchor, nearbySections, restoreScrollAnchor, type ScrollAnchor } from './scroll-anchor';
 
 const storageKey = 'lang';
-// The switch slides its pill to the choice before the page swaps, so the swap finds it already settled.
 const slideMs = 220;
 
 const localeOf = (url: URL) => (url.pathname === '/id' || url.pathname.startsWith('/id/') ? 'id' : 'en');
@@ -15,7 +14,6 @@ function saveLanguage(lang: string) {
 	} catch {}
 }
 
-// The new page's images are already cached, eager sync decoding gets them into the incoming snapshot instead of popping in after it.
 function decodeVisibleImages(newDocument: Document) {
 	for (const image of document.images) {
 		const { top, bottom } = image.getBoundingClientRect();
@@ -27,7 +25,6 @@ function decodeVisibleImages(newDocument: Document) {
 	}
 }
 
-// The swap replaces the control that switched the language, so keyboard focus moves to its copy on the new page.
 function focusTwin(focused: Element | null) {
 	const select = focused?.closest<HTMLElement>('[data-select]');
 	if (select) return `[data-select="${select.dataset.select}"] button`;
@@ -46,14 +43,12 @@ async function loadPage(href: string) {
 	} catch {}
 }
 
-// The other language is fetched and parsed as soon as a pointer or focus reaches a language control, so choosing it swaps at once.
 function warmOtherLanguage(event: Event) {
 	if (!(event.target as Element).closest?.('a[hreflang], [data-select="language"]')) return;
 	const other = document.querySelector<HTMLAnchorElement>('a[hreflang]:not([aria-current])');
 	if (other && warmed?.href !== other.href) warmed = { href: other.href, page: loadPage(other.href) };
 }
 
-// Marks the choice on the header switch. Animated when the switch itself was clicked, instant when the footer select chose.
 function showChoice(lang: string, animate: boolean) {
 	const group = document.querySelector<HTMLElement>('[data-lang-switch]');
 	if (!group) return;

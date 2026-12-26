@@ -1,4 +1,3 @@
-/** The texts of the editor, for the message form in both languages and for the inbox. */
 const id = {
 	toolbar: 'Format teks',
 	tools: { bold: 'Tebal', italic: 'Miring', bullets: 'Daftar poin', numbers: 'Daftar bernomor', image: 'Tambah gambar' },

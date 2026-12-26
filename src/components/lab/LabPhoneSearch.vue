@@ -14,7 +14,6 @@ const filters = computed(() => [
 	...playground.groups,
 ]);
 
-// A folder opened from its icon can have its chip outside the row.
 const chips = ref<HTMLElement>();
 watch(category, async () => {
 	await nextTick();
@@ -25,7 +24,6 @@ watch(category, async () => {
 <template>
 	<label class="flex h-11 items-center gap-2 rounded-panel bg-glass-strong pr-3 pl-3.5 rim rim-glass-line backdrop-blur-[10px] focus-within:rim-success">
 		<LabIcon name="search" class="size-4 shrink-0 text-faint" />
-		<!-- 16px on touch, below that iOS zooms the page in on focus. -->
 		<input
 			v-model="query"
 			type="search"

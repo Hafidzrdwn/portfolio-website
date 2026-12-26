@@ -1,15 +1,11 @@
--- Lets a sender read the reply to their message, without an account. Sending gives the browser a receipt, and only its hash is stored.
--- The receipt opens one message for 90 days after the reply. Messages from before this have none.
 create table private.reply_receipts (
 	message_id uuid primary key references private.messages on delete cascade,
 	code text not null unique,
-	-- Where the browser wants to hear about the reply, until it did. Only push services, so nobody can make the site call an address of their choice.
 	endpoint text check (char_length(endpoint) <= 1000 and endpoint ~ '^https://(fcm\.googleapis\.com|jmt17\.google\.com|web\.push\.apple\.com|([a-z0-9-]+\.)+(push\.services\.mozilla\.com|notify\.windows\.com))/[!-~]+$')
 );
 alter table private.reply_receipts enable row level security;
 revoke all on private.reply_receipts from public, anon, authenticated;
 
--- The address of a sender. Without one a ticket is for the devices of the owner.
 alter table private.push_tickets add column endpoint text;
 
 create function private.receipt_code(receipt uuid) returns text
@@ -20,7 +16,6 @@ create function private.is_reply_open(replied_at timestamptz) returns boolean
 language sql stable set search_path = ''
 as $$ select replied_at is null or replied_at > now() - interval '90 days' $$;
 
--- Sent after the commit, so nobody waits for it.
 create function private.call_site(device text) returns void
 language plpgsql set search_path = ''
 as $$
@@ -42,12 +37,10 @@ begin
 	end if;
 	return null;
 exception when others then
-	-- A message counts more than its notification.
 	return null;
 end
 $$;
 
--- The address of the sender is forgotten with the reply, whether the notification arrives or not.
 create function private.announce_reply() returns trigger
 language plpgsql security definer set search_path = ''
 as $$
@@ -89,7 +82,6 @@ language plpgsql security definer set search_path = ''
 as $$
 declare
 	daily_limit constant int := 5;
-	-- Keeps a flood from many addresses inside the free plan.
 	site_limit constant int := 200;
 	picked constant smallint := floor(random() * 400);
 	receipt constant uuid := gen_random_uuid();
@@ -144,7 +136,6 @@ begin
 end
 $$;
 
--- What a sender sees of their own messages. A picture they sent is only mentioned, because a visitor never gets the address of one.
 create function private.my_replies(receipts uuid[]) returns json
 language plpgsql stable security definer set search_path = ''
 as $$
@@ -166,7 +157,6 @@ begin
 end
 $$;
 
--- Without a device the sender no longer waits. False when the reply is already there, or when the receipt opens nothing.
 create function private.await_reply(receipt uuid, device text) returns boolean
 language plpgsql security definer set search_path = ''
 as $$

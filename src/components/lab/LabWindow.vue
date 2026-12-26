@@ -9,13 +9,11 @@ import { filledStyle, movedBy, pulledBy, rectStyle, smallest, windowKey, type Ed
 import LabWindowEdges from './LabWindowEdges.vue';
 import LabWindowLights from './LabWindowLights.vue';
 
-// A floating window lies over the desk and brings its own place in `frame`, the others get theirs from the tiles.
 const props = defineProps<{ id: WindowId; title: string; meta: string; frame: string; dark?: boolean; floating?: boolean }>();
 
 const { desk } = useLab();
 const state = desk.windows[props.id];
 const root = ref<HTMLElement>();
-// A wide shadow makes Firefox drop frames, so a window in the hand carries a tight one.
 const held = ref(false);
 const open = computed(() => state.shown === 'open');
 const tiled = computed(() => isTile(props.id) && desk.mode.value === 'tiled');
@@ -41,7 +39,6 @@ function grab(event: PointerEvent, edge?: Edge) {
 	);
 }
 
-// The dock grows an icon for a minimized project, so the way out waits until it is there.
 async function leave(element: Element, done: () => void) {
 	await nextTick();
 	moveWindow(element as HTMLElement, props.id, state.via, false, done);

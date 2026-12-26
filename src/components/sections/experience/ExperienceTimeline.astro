@@ -15,7 +15,6 @@ const t = useTranslations(Astro.currentLocale).experience;
 
 const lanesBottom = studyRow + experience.length * lane;
 const tones: Tone[] = ['now', 'intern', 'partTime', 'contract'];
-// Bars grow one after another, the top lane first. A role that starts in the month the one before it ends is drawn a month later, so the two never overlap.
 const bars = experience
 	.flatMap(({ place, roles }, laneIndex) =>
 		roles.map((role) => ({ place, role, laneIndex, left: percentAt(role.from, roles.some(({ to }) => to === role.from) ? 1 : 0) })),
@@ -108,7 +107,6 @@ const growMs = 400 + (bars.length - 1) * 60;
 
 	initPinnedTips();
 
-	// ClientRouter swaps pages without reloading, so the observers are set up again after every navigation.
 	document.addEventListener('astro:page-load', () => {
 		for (const chart of document.querySelectorAll<HTMLElement>('[data-timeline]')) {
 			new ResizeObserver(() => fitBarLabels(chart)).observe(chart);

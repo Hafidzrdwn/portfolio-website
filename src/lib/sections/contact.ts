@@ -3,11 +3,9 @@ import { formatTime } from '@/lib/site/clock';
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
 const flightMs = 240;
-// The reader sees the message land before the new tab covers the page. Browsers still count the send as a click this soon after it.
 const openAfterMs = 400;
 const glowReach = 40;
 
-// The new message flies out of the composer while the older ones make room, and those pushed past the top leave.
 function pushBubble(list: HTMLElement, bubble: HTMLElement, from: DOMRect) {
 	const older = [...list.children] as HTMLElement[];
 	list.style.height = `${list.offsetHeight}px`;
@@ -50,7 +48,6 @@ function initComposer(card: HTMLElement) {
 	}
 	field.addEventListener('input', sync);
 	field.addEventListener('keydown', (event) => {
-		// Touch keyboards have no Shift+Enter, so there Enter keeps adding lines.
 		if (event.key !== 'Enter' || event.shiftKey || event.isComposing || !finePointer.matches) return;
 		event.preventDefault();
 		form.requestSubmit();
@@ -65,7 +62,6 @@ function initComposer(card: HTMLElement) {
 		bubble.querySelector<HTMLAnchorElement>('[data-bubble-link]')!.href = url;
 		bubble.querySelector('time')!.textContent = formatTime(new Date());
 		pushBubble(list, bubble, field.getBoundingClientRect());
-		// The button is about to be disabled, which would drop a keyboard user's focus.
 		if (send.matches(':focus-visible')) field.focus();
 		field.value = '';
 		sync();
@@ -75,7 +71,6 @@ function initComposer(card: HTMLElement) {
 		}
 		setTimeout(() => window.open(url, '_blank', 'noopener'), reducedMotion.matches ? 0 : openAfterMs);
 	});
-	// The browser may restore a draft on reload.
 	sync();
 }
 

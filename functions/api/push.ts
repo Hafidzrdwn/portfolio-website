@@ -8,13 +8,11 @@ const ticketShape = /^\{"ticket": ?"([0-9a-f-]{36})"\}$/;
 const headers = { 'Cache-Control': 'no-store' };
 const answer = (status: number) => new Response(null, { status, headers });
 
-// A browser needs the public half of the key to switch notifications on.
 export function onRequestGet({ env }: Context) {
 	const key = publicKeyOf(env);
 	return key ? Response.json({ key }, { headers }) : answer(503);
 }
 
-// Called by the database after a new message. The ticket works once, and only the database can make one.
 export async function onRequestPost({ request, env }: Context) {
 	if (!publicKeyOf(env)) return answer(503);
 	const body = await readUpTo(request.body, 100);

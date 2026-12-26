@@ -1,12 +1,10 @@
--- The owner's inbox. Signing in is not enough: every function first checks that the session belongs to the owner's GitHub account.
--- 81140870 is the public id of github.com/Hafidzrdwn. Names and emails can be changed or copied, this number cannot.
+-- 81140870 is the public GitHub id of the owner.
 create function private.check_owner() returns void
 language plpgsql stable security definer set search_path = ''
 as $$
 begin
 	if not exists (
 		select from auth.identities identity
-		-- The session has to exist still, so signing out locks the inbox at once instead of when the token expires.
 		join auth.sessions session on session.user_id = identity.user_id
 		where identity.user_id = (select auth.uid())
 			and identity.provider = 'github'
@@ -42,7 +40,6 @@ begin
 end
 $$;
 
--- Saves the reply and whether the site shows the message. An empty reply removes it.
 create function private.answer_message(message uuid, answer text, shown boolean) returns boolean
 language plpgsql security definer set search_path = ''
 as $$

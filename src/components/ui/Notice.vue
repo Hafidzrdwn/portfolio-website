@@ -1,5 +1,4 @@
 <script setup lang="ts">
-// A limit is part of how the site works, so it stays calm. Trouble is a failure and is announced at once.
 defineProps<{ look: 'limit' | 'trouble'; title: string; text: string }>();
 const icons = { limit: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 7.5V12l3 2', trouble: 'M12 4 2.8 19.5h18.4zM12 10v4M12 16.8v.2' };
 </script>

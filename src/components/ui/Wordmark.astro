@@ -8,11 +8,9 @@ interface Props {
 
 const { class: className, compact = false, island = false } = Astro.props;
 const tail = compact ? 'max-lg:hidden' : undefined;
-// In the nav the tails fold away while the header floats, so "hafidzrdwn." closes into "hr.".
 const fold = island
 	? 'inline-grid grid-cols-[1fr] transition-[grid-template-columns,opacity] duration-500 ease-[cubic-bezier(0.2,0,0,1)] group-data-floating/nav:grid-cols-[0fr] group-data-floating/nav:opacity-0 motion-reduce:transition-none'
 	: undefined;
-// On hover "rdwn" stretches into "ridwan". The margin gives back what the letters take, so nothing beside the wordmark moves.
 const giveBack = compact ? 'lg:hover:-mr-[0.83em] lg:group-data-floating/nav:hover:mr-0' : 'hover:-mr-[0.83em]';
 const stretch = 'transition-[width,margin,opacity] duration-300 ease-[cubic-bezier(0.2,0,0,1)] motion-reduce:transition-none';
 const letter = `inline-block w-0 overflow-hidden align-bottom opacity-0 group-hover/wordmark:opacity-100 ${stretch}`;
