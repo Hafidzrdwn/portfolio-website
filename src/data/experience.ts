@@ -101,7 +101,7 @@ export const experience: { place: PlaceKey; roles: Role[] }[] = [
 			{
 				id: 'smkInstructor',
 				role: 'instructor',
-				title: 'Instructor Web Programming',
+				title: 'Web Programming Instructor',
 				kind: 'contract',
 				mode: 'onsite',
 				tools: ['HTML', 'CSS', 'PHP', 'MySQL'],
